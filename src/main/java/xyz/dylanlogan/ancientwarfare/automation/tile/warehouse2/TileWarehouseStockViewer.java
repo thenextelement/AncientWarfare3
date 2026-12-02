@@ -1,11 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2;
 
+import java.util.*;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
+
 import xyz.dylanlogan.ancientwarfare.automation.container.ContainerWarehouseStockViewer;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IInteractableTile;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.INBTSerialable;
@@ -13,8 +16,6 @@ import xyz.dylanlogan.ancientwarfare.core.interfaces.IOwnable;
 import xyz.dylanlogan.ancientwarfare.core.inventory.ItemQuantityMap.ItemHashEntry;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
-
-import java.util.*;
 
 public class TileWarehouseStockViewer extends TileControlled implements IOwnable, IInteractableTile {
 
@@ -25,8 +26,7 @@ public class TileWarehouseStockViewer extends TileControlled implements IOwnable
 
     private final Set<ContainerWarehouseStockViewer> viewers = new HashSet<ContainerWarehouseStockViewer>();
 
-    public TileWarehouseStockViewer() {
-    }
+    public TileWarehouseStockViewer() {}
 
     public void updateViewers() {
         for (ContainerWarehouseStockViewer viewer : viewers) {
@@ -49,9 +49,10 @@ public class TileWarehouseStockViewer extends TileControlled implements IOwnable
     public void setFilters(List<WarehouseStockFilter> filters) {
         this.filters.clear();
         this.filters.addAll(filters);
-        shouldUpdate = false;//set to false, as we are manually updating right now
-        recountFilters(false);//recount filters, do not send update
-        this.worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);//to re-send description packet to client with new filters
+        shouldUpdate = false;// set to false, as we are manually updating right now
+        recountFilters(false);// recount filters, do not send update
+        this.worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);// to re-send description packet to client with new
+                                                                 // filters
     }
 
     /**
@@ -87,12 +88,12 @@ public class TileWarehouseStockViewer extends TileControlled implements IOwnable
     }
 
     @Override
-    public boolean isOwner(EntityPlayer player){
-        if(player == null)
-            return false;
-        if(owner!=null)
-            return player.getUniqueID().equals(owner);
-        return player.getCommandSenderName().equals(ownerName);
+    public boolean isOwner(EntityPlayer player) {
+        if (player == null) return false;
+        if (owner != null) return player.getUniqueID()
+            .equals(owner);
+        return player.getCommandSenderName()
+            .equals(ownerName);
     }
 
     @Override
@@ -147,23 +148,24 @@ public class TileWarehouseStockViewer extends TileControlled implements IOwnable
     public boolean receiveClientEvent(int a, int b) {
         if (worldObj.isRemote) {
             if (a >= 0 && a < filters.size()) {
-                filters.get(a).setQuantity(b);
+                filters.get(a)
+                    .setQuantity(b);
                 updateViewers();
             }
         }
         return true;
     }
 
-    private void checkOwnerName(){
-        if(hasWorldObj()){
-            if(owner!=null) {
+    private void checkOwnerName() {
+        if (hasWorldObj()) {
+            if (owner != null) {
                 EntityPlayer player = worldObj.func_152378_a(owner);
                 if (player != null) {
                     setOwner(player);
                 }
-            }else if(ownerName!=null){
+            } else if (ownerName != null) {
                 EntityPlayer player = worldObj.getPlayerEntityByName(ownerName);
-                if(player!=null){
+                if (player != null) {
                     setOwner(player);
                 }
             }
@@ -175,8 +177,7 @@ public class TileWarehouseStockViewer extends TileControlled implements IOwnable
         super.readFromNBT(tag);
         filters.addAll(INBTSerialable.Helper.read(tag, "filterList", WarehouseStockFilter.class));
         ownerName = tag.getString("ownerName");
-        if(tag.hasKey("ownerId"))
-            owner = UUID.fromString(tag.getString("ownerId"));
+        if (tag.hasKey("ownerId")) owner = UUID.fromString(tag.getString("ownerId"));
     }
 
     @Override
@@ -185,17 +186,16 @@ public class TileWarehouseStockViewer extends TileControlled implements IOwnable
         INBTSerialable.Helper.write(tag, "filterList", filters);
         checkOwnerName();
         tag.setString("ownerName", ownerName);
-        if(owner!=null)
-            tag.setString("ownerId", owner.toString());
+        if (owner != null) tag.setString("ownerId", owner.toString());
     }
 
-    public static class WarehouseStockFilter implements INBTSerialable{
+    public static class WarehouseStockFilter implements INBTSerialable {
+
         private ItemStack item;
         ItemHashEntry hashKey;
         private int quantity;
 
-        public WarehouseStockFilter() {
-        }
+        public WarehouseStockFilter() {}
 
         public WarehouseStockFilter(ItemStack item, int qty) {
             setQuantity(qty);

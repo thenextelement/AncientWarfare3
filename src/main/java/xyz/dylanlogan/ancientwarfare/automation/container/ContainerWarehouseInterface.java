@@ -1,15 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.automation.container;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Slot;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2.TileWarehouseInterface;
 import xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2.WarehouseInterfaceFilter;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerTileBase;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.INBTSerialable;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class ContainerWarehouseInterface extends ContainerTileBase<TileWarehouseInterface> {
 
@@ -36,12 +37,13 @@ public class ContainerWarehouseInterface extends ContainerTileBase<TileWarehouse
         sendDataToClient(getTagToSend());
     }
 
-    public void sendFiltersToServer()//should be called whenever filters change, so that the base container/etc can be updated
+    public void sendFiltersToServer()// should be called whenever filters change, so that the base container/etc can be
+                                     // updated
     {
         sendDataToServer(getTagToSend());
     }
 
-    public NBTTagCompound getTagToSend(){
+    public NBTTagCompound getTagToSend() {
         NBTTagCompound tag = new NBTTagCompound();
         INBTSerialable.Helper.write(tag, "filterList", filters);
         return tag;
@@ -50,7 +52,8 @@ public class ContainerWarehouseInterface extends ContainerTileBase<TileWarehouse
     @Override
     public void handlePacketData(NBTTagCompound tag) {
         if (tag.hasKey("filterList")) {
-            List<WarehouseInterfaceFilter> filters = INBTSerialable.Helper.read(tag, "filterList", WarehouseInterfaceFilter.class);
+            List<WarehouseInterfaceFilter> filters = INBTSerialable.Helper
+                .read(tag, "filterList", WarehouseInterfaceFilter.class);
             if (player.worldObj.isRemote) {
                 this.filters = filters;
                 refreshGui();

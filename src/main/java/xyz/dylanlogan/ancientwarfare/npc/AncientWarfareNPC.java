@@ -1,6 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.npc;
 
-import xyz.dylanlogan.ancientwarfare.Tags;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.world.WorldEvent;
+
 import cpw.mods.fml.client.event.ConfigChangedEvent.OnConfigChangedEvent;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
@@ -12,8 +14,7 @@ import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.world.WorldEvent;
+import xyz.dylanlogan.ancientwarfare.Tags;
 import xyz.dylanlogan.ancientwarfare.core.AncientWarfareCore;
 import xyz.dylanlogan.ancientwarfare.core.api.ModuleStatus;
 import xyz.dylanlogan.ancientwarfare.core.gamedata.AWGameData;
@@ -33,24 +34,20 @@ import xyz.dylanlogan.ancientwarfare.npc.network.PacketFactionUpdate;
 import xyz.dylanlogan.ancientwarfare.npc.network.PacketNpcCommand;
 import xyz.dylanlogan.ancientwarfare.npc.proxy.NpcCommonProxy;
 
-@Mod
-        (
-                name = "Ancient Warfare NPCs",
-                modid = "AncientWarfareNpc",
-                version = Tags.VERSION,
-                dependencies = "required-after:AncientWarfare"
-        )
+@Mod(
+    name = "Ancient Warfare NPCs",
+    modid = "AncientWarfareNpc",
+    version = Tags.VERSION,
+    dependencies = "required-after:AncientWarfare")
 
 public class AncientWarfareNPC {
 
     @Instance(value = "AncientWarfareNpc")
     public static AncientWarfareNPC instance;
 
-    @SidedProxy
-            (
-                    clientSide = "xyz.dylanlogan.ancientwarfare.npc.proxy.NpcClientProxy",
-                    serverSide = "xyz.dylanlogan.ancientwarfare.npc.proxy.NpcCommonProxy"
-            )
+    @SidedProxy(
+        clientSide = "xyz.dylanlogan.ancientwarfare.npc.proxy.NpcClientProxy",
+        serverSide = "xyz.dylanlogan.ancientwarfare.npc.proxy.NpcCommonProxy")
     public static NpcCommonProxy proxy;
 
     public static AWNPCStatics statics;
@@ -63,9 +60,13 @@ public class AncientWarfareNPC {
          * setup module-owned config file and config-access class
          */
         statics = new AWNPCStatics("AncientWarfareNpc");
-        proxy.registerClient();//must be loaded after configs
-        FMLCommonHandler.instance().bus().register(FactionTracker.INSTANCE);
-        FMLCommonHandler.instance().bus().register(this);
+        proxy.registerClient();// must be loaded after configs
+        FMLCommonHandler.instance()
+            .bus()
+            .register(FactionTracker.INSTANCE);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(this);
         MinecraftForge.EVENT_BUS.register(xyz.dylanlogan.ancientwarfare.npc.event.EventHandler.INSTANCE);
 
         /**
@@ -82,7 +83,8 @@ public class AncientWarfareNPC {
         NetworkHandler.registerContainer(NetworkHandler.GUI_NPC_WORK_ORDER, ContainerWorkOrder.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_NPC_UPKEEP_ORDER, ContainerUpkeepOrder.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_NPC_COMBAT_ORDER, ContainerCombatOrder.class);
-        NetworkHandler.registerContainer(NetworkHandler.GUI_NPC_FACTION_TRADE_SETUP, ContainerNpcFactionTradeSetup.class);
+        NetworkHandler
+            .registerContainer(NetworkHandler.GUI_NPC_FACTION_TRADE_SETUP, ContainerNpcFactionTradeSetup.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_NPC_FACTION_TRADE_VIEW, ContainerNpcFactionTradeView.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_NPC_ROUTING_ORDER, ContainerRoutingOrder.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_NPC_TOWN_HALL, ContainerTownHall.class);

@@ -7,6 +7,7 @@ import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.automation.config.AWAutomationStatics;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITorque.TorqueCell;
 
@@ -23,7 +24,11 @@ public class TileWaterwheel extends TileTorqueSingleCell {
     public boolean validSetup = false;
 
     public TileWaterwheel() {
-        torqueCell = new TorqueCell(0, 4, AWAutomationStatics.low_transfer_max, AWAutomationStatics.low_efficiency_factor);
+        torqueCell = new TorqueCell(
+            0,
+            4,
+            AWAutomationStatics.low_transfer_max,
+            AWAutomationStatics.low_efficiency_factor);
         float maxWheelRpm = 20;
         rotTick = maxWheelRpm * AWAutomationStatics.rpmToRpt;
     }
@@ -41,7 +46,7 @@ public class TileWaterwheel extends TileTorqueSingleCell {
                     worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
                 }
             }
-            if (validSetup)//server, update power gen
+            if (validSetup)// server, update power gen
             {
                 torqueCell.setEnergy(torqueCell.getEnergy() + AWAutomationStatics.waterwheel_generator_output);
             }
@@ -97,10 +102,9 @@ public class TileWaterwheel extends TileTorqueSingleCell {
         int x = xCoord + d.offsetX;
         int y = yCoord + d.offsetY;
         int z = zCoord + d.offsetZ;
-        //quick check for invalid setup
-        //must have air inside the inner two blocks
-        if(getValidationType(x, y + 1, z) != 1 || getValidationType(x, y, z) != 1)
-            return false;
+        // quick check for invalid setup
+        // must have air inside the inner two blocks
+        if (getValidationType(x, y + 1, z) != 1 || getValidationType(x, y, z) != 1) return false;
         ForgeDirection dr = getRight(d);
         ForgeDirection dl = dr.getOpposite();
         int x1 = x + dr.offsetX;
@@ -119,23 +123,23 @@ public class TileWaterwheel extends TileTorqueSingleCell {
                 return false;
             }
         }
-        if (validationGrid[2] == 2 && validationGrid[4] == 2)//left side water flowing down
+        if (validationGrid[2] == 2 && validationGrid[4] == 2)// left side water flowing down
         {
-            //check opposite side for air (underneath has already been checked by quick block check above)
+            // check opposite side for air (underneath has already been checked by quick block check above)
             if (validationGrid[1] == 1 && validationGrid[3] == 1) {
-                rotationDirection = -1;//TODO check if these are correct rotation directions
+                rotationDirection = -1;// TODO check if these are correct rotation directions
                 return true;
             }
             return false;
-        } else if (validationGrid[3] == 2 && validationGrid[5] == 2)//right side water flowing down
+        } else if (validationGrid[3] == 2 && validationGrid[5] == 2)// right side water flowing down
         {
-            //check opposite side for air (underneath has already been checked by quick block check above)
+            // check opposite side for air (underneath has already been checked by quick block check above)
             if (validationGrid[0] == 1 && validationGrid[2] == 1) {
                 rotationDirection = 1;
                 return true;
             }
             return false;
-        } else//not a direct flow downwards, check underneath for flow
+        } else// not a direct flow downwards, check underneath for flow
         {
             if (validationGrid[4] != 2 || validationGrid[5] != 2 || getValidationType(x, y - 1, z) != 2) {
                 return false;

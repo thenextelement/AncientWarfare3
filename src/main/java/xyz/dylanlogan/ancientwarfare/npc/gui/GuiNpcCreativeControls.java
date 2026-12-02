@@ -32,6 +32,7 @@ public class GuiNpcCreativeControls extends GuiContainerBase<ContainerNpcCreativ
         addGuiElement(label);
 
         ownerNameInput = new Text(100, totalHeight, 256 - 16 - 100, "", this) {
+
             @Override
             public void onTextUpdated(String oldText, String newText) {
                 getContainer().ownerName = newText;
@@ -45,6 +46,7 @@ public class GuiNpcCreativeControls extends GuiContainerBase<ContainerNpcCreativ
         addGuiElement(label);
 
         customTexInput = new Text(100, totalHeight, 256 - 16 - 100, "", this) {
+
             @Override
             public void onTextUpdated(String oldText, String newText) {
                 getContainer().customTexRef = newText;
@@ -58,6 +60,7 @@ public class GuiNpcCreativeControls extends GuiContainerBase<ContainerNpcCreativ
         addGuiElement(label);
 
         maxHealthOverrideInput = new NumberInput(120, totalHeight, 60, 0, this) {
+
             @Override
             public void onValueUpdated(float value) {
                 getContainer().maxHealth = (int) value;
@@ -65,13 +68,15 @@ public class GuiNpcCreativeControls extends GuiContainerBase<ContainerNpcCreativ
             }
         };
         addGuiElement(maxHealthOverrideInput);
-        maxHealthOverrideInput.setIntegerValue().setAllowNegative();
+        maxHealthOverrideInput.setIntegerValue()
+            .setAllowNegative();
         totalHeight += 12;
 
         label = new Label(8, totalHeight + 1, "guistrings.npc.damage_override");
         addGuiElement(label);
 
         attackDamageOverrideInput = new NumberInput(120, totalHeight, 60, 0, this) {
+
             @Override
             public void onValueUpdated(float value) {
                 getContainer().attackDamage = (int) value;
@@ -79,13 +84,15 @@ public class GuiNpcCreativeControls extends GuiContainerBase<ContainerNpcCreativ
             }
         };
         addGuiElement(attackDamageOverrideInput);
-        attackDamageOverrideInput.setIntegerValue().setAllowNegative();
+        attackDamageOverrideInput.setIntegerValue()
+            .setAllowNegative();
         totalHeight += 12;
 
         label = new Label(8, totalHeight + 1, "guistrings.npc.armor_override");
         addGuiElement(label);
 
         armorValueOverrideInput = new NumberInput(120, totalHeight, 60, 0, this) {
+
             @Override
             public void onValueUpdated(float value) {
                 getContainer().armorValue = (int) value;
@@ -93,10 +100,12 @@ public class GuiNpcCreativeControls extends GuiContainerBase<ContainerNpcCreativ
             }
         };
         addGuiElement(armorValueOverrideInput);
-        armorValueOverrideInput.setIntegerValue().setAllowNegative();
+        armorValueOverrideInput.setIntegerValue()
+            .setAllowNegative();
         totalHeight += 12;
 
         wanderCheckbox = new Checkbox(8, totalHeight, 16, 16, "guistrings.npc.allow_wander") {
+
             @Override
             public void onToggled() {
                 getContainer().wander = checked();

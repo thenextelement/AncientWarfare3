@@ -1,9 +1,13 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.load;
 
+import java.io.File;
+import java.util.*;
+
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.*;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
 import xyz.dylanlogan.ancientwarfare.structure.api.TemplateRule;
@@ -14,11 +18,8 @@ import xyz.dylanlogan.ancientwarfare.structure.template.build.validation.Structu
 import xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.block_rules.*;
 import xyz.dylanlogan.ancientwarfare.structure.template.save.TemplateExporter;
 
-import java.io.File;
-import java.util.*;
-
-
 public class TemplateFormatConverter {
+
     /**
      * cached TE instances to use for writing out of basic NBT data into tag to use for
      * converted rule
@@ -32,7 +33,9 @@ public class TemplateFormatConverter {
     private static TileEntityBrewingStand teBrewingStand = new TileEntityBrewingStand();
     private static TileEntityChest teChest = new TileEntityChest();
 
-    private static HashSet<Block> specialHandledBlocks = new HashSet<Block>();//just a temp cache to keep track of what blocks to not register with blanket block rule
+    private static HashSet<Block> specialHandledBlocks = new HashSet<Block>();// just a temp cache to keep track of what
+                                                                              // blocks to not register with blanket
+                                                                              // block rule
 
     static {
         specialHandledBlocks.add(Blocks.standing_sign);
@@ -40,7 +43,7 @@ public class TemplateFormatConverter {
         specialHandledBlocks.add(Blocks.iron_door);
         specialHandledBlocks.add(Blocks.wooden_door);
         specialHandledBlocks.add(Blocks.command_block);
-        specialHandledBlocks.add(Blocks.mob_spawner);//noop
+        specialHandledBlocks.add(Blocks.mob_spawner);// noop
         specialHandledBlocks.add(Blocks.furnace);
         specialHandledBlocks.add(Blocks.lit_furnace);
         specialHandledBlocks.add(Blocks.skull);
@@ -118,23 +121,23 @@ public class TemplateFormatConverter {
                 groupedLines.clear();
             } else if (lower.startsWith("entity:")) {
                 parseTag("entity", it, groupedLines);
-                //NO SUPPORT FOR CARYING ENTITIES OVER FROM OLD VERSION
+                // NO SUPPORT FOR CARYING ENTITIES OVER FROM OLD VERSION
                 groupedLines.clear();
             } else if (lower.startsWith("npc:")) {
                 parseTag("npc", it, groupedLines);
-                //NO SUPPORT FOR CARYING NPCS OVER FROM OLD VERSION
+                // NO SUPPORT FOR CARYING NPCS OVER FROM OLD VERSION
                 groupedLines.clear();
             } else if (lower.startsWith("gate:")) {
                 parseTag("gate", it, groupedLines);
-                //NO SUPPORT FOR CARYING NPCS OVER FROM OLD VERSION
+                // NO SUPPORT FOR CARYING NPCS OVER FROM OLD VERSION
                 groupedLines.clear();
             } else if (lower.startsWith("vehicle:")) {
                 parseTag("vehicle", it, groupedLines);
-                //NO SUPPORT FOR CARYING VEHICLES OVER FROM OLD VERSION
+                // NO SUPPORT FOR CARYING VEHICLES OVER FROM OLD VERSION
                 groupedLines.clear();
             } else if (lower.startsWith("civic:")) {
                 parseTag("civic", it, groupedLines);
-                //NO DIRECT SUPPORT FOR CARYING CIVICS OVER FROM OLD VERSION
+                // NO DIRECT SUPPORT FOR CARYING CIVICS OVER FROM OLD VERSION
                 groupedLines.clear();
             }
         }
@@ -156,12 +159,14 @@ public class TemplateFormatConverter {
             entityRules[i] = entityRule;
         }
 
-        zOffset = zSize - 1 - zOffset;//invert offset to normalize for the new top-left oriented template construction
+        zOffset = zSize - 1 - zOffset;// invert offset to normalize for the new top-left oriented template construction
         StructureTemplate template = new StructureTemplate(name, xSize, ySize, zSize, xOffset, yOffset, zOffset);
         template.setRuleArray(rules);
         template.setEntityRules(entityRules);
         template.setTemplateData(templateData);
-        template.setValidationSettings(StructureValidationType.GROUND.getValidator().setDefaults(template));
+        template.setValidationSettings(
+            StructureValidationType.GROUND.getValidator()
+                .setDefaults(template));
         TemplateExporter.exportTo(template, new File(TemplateLoader.outputDirectory));
         return template;
     }
@@ -169,7 +174,8 @@ public class TemplateFormatConverter {
     private List<String> parseTag(String tag, Iterator<String> it, List<String> output) {
         String line;
         while (it.hasNext() && (line = it.next()) != null) {
-            if (line.toLowerCase(Locale.ENGLISH).startsWith(":end" + tag)) {
+            if (line.toLowerCase(Locale.ENGLISH)
+                .startsWith(":end" + tag)) {
                 break;
             }
             output.add(line);
@@ -184,20 +190,24 @@ public class TemplateFormatConverter {
         int buildPass = 0;
         for (String line : lines) {
             lineNumber++;
-            if (line.toLowerCase(Locale.ENGLISH).startsWith("number=")) {
+            if (line.toLowerCase(Locale.ENGLISH)
+                .startsWith("number=")) {
                 number = StringTools.safeParseInt("=", line);
-            } else if (line.toLowerCase(Locale.ENGLISH).startsWith("blocks=")) {
-                String[] blockLines = StringTools.safeParseString("=", line).split(",");
-                String[] blockData = blockLines[0].split("-");
-                id = StringTools.safeParseInt(blockData[0]);
-                meta = StringTools.safeParseInt(blockData[1]);
-            } else if (line.toLowerCase(Locale.ENGLISH).startsWith("order=")) {
-                buildPass = StringTools.safeParseInt("=", line);
-            }
+            } else if (line.toLowerCase(Locale.ENGLISH)
+                .startsWith("blocks=")) {
+                    String[] blockLines = StringTools.safeParseString("=", line)
+                        .split(",");
+                    String[] blockData = blockLines[0].split("-");
+                    id = StringTools.safeParseInt(blockData[0]);
+                    meta = StringTools.safeParseInt(blockData[1]);
+                } else if (line.toLowerCase(Locale.ENGLISH)
+                    .startsWith("order=")) {
+                        buildPass = StringTools.safeParseInt("=", line);
+                    }
         }
 
         Block block = Block.getBlockById(id);
-        if (block == null)//skip air block rule (0/null), or non-present blocks
+        if (block == null)// skip air block rule (0/null), or non-present blocks
         {
             return null;
         } else if (id > 256) {
@@ -223,15 +233,15 @@ public class TemplateFormatConverter {
             rule.blockName = BlockDataManager.INSTANCE.getNameForBlock(block);
             rule.meta = meta;
             rule.buildPass = buildPass;
-        }//vanilla door rule
+        } // vanilla door rule
         else if (block == Blocks.standing_sign || block == Blocks.wall_sign) {
             rule = new TemplateRuleBlockSign();
             rule.ruleNumber = number;
             rule.blockName = BlockDataManager.INSTANCE.getNameForBlock(block);
             rule.meta = meta;
             rule.buildPass = buildPass;
-            ((TemplateRuleBlockSign) rule).signContents = new String[]{"", "", "", ""};
-        }//vanilla sign rule
+            ((TemplateRuleBlockSign) rule).signContents = new String[] { "", "", "", "" };
+        } // vanilla sign rule
         else if (block == Blocks.command_block) {
             NBTTagCompound tag = new NBTTagCompound();
             teCommand.writeToNBT(tag);
@@ -243,8 +253,8 @@ public class TemplateFormatConverter {
             rule.buildPass = buildPass;
             ((TemplateRuleBlockLogic) rule).tag = tag;
         } else if (block == Blocks.mob_spawner) {
-            //NOOP -- no previous spawner-block handling
-        }//vanilla spawner rule
+            // NOOP -- no previous spawner-block handling
+        } // vanilla spawner rule
         else if (block == Blocks.lit_furnace || block == Blocks.furnace) {
             NBTTagCompound tag = new NBTTagCompound();
             teFurnace.writeToNBT(tag);
@@ -286,7 +296,7 @@ public class TemplateFormatConverter {
             rule.buildPass = buildPass;
             ((TemplateRuleBlockInventory) rule).tag = tag;
             ((TemplateRuleBlockInventory) rule).randomLootLevel = 1;
-        }//vanilla chests
+        } // vanilla chests
         else if (block == Blocks.dispenser) {
             NBTTagCompound tag = new NBTTagCompound();
             teDispenser.writeToNBT(tag);
@@ -349,6 +359,5 @@ public class TemplateFormatConverter {
             z++;
         }
     }
-
 
 }

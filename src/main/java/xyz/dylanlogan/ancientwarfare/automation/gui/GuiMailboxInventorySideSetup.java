@@ -1,6 +1,11 @@
 package xyz.dylanlogan.ancientwarfare.automation.gui;
 
+import java.util.EnumSet;
+
 import net.minecraft.client.Minecraft;
+
+import org.lwjgl.input.Mouse;
+
 import xyz.dylanlogan.ancientwarfare.automation.container.ContainerMailbox;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RelativeSide;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RotationType;
@@ -8,9 +13,6 @@ import xyz.dylanlogan.ancientwarfare.core.block.Direction;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Button;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Label;
-import org.lwjgl.input.Mouse;
-
-import java.util.EnumSet;
 
 public class GuiMailboxInventorySideSetup extends GuiContainerBase<ContainerMailbox> {
 
@@ -47,8 +49,13 @@ public class GuiMailboxInventorySideSetup extends GuiContainerBase<ContainerMail
             label = new Label(8, height, side.getTranslationKey());
             addGuiElement(label);
 
-            dir = RelativeSide.getMCSideToAccess(RotationType.FOUR_WAY, getContainer().tileEntity.getBlockMetadata(), side);
-            label = new Label(74, height, Direction.getDirectionFor(dir).getTranslationKey());
+            dir = RelativeSide
+                .getMCSideToAccess(RotationType.FOUR_WAY, getContainer().tileEntity.getBlockMetadata(), side);
+            label = new Label(
+                74,
+                height,
+                Direction.getDirectionFor(dir)
+                    .getTranslationKey());
             addGuiElement(label);
 
             accessed = getContainer().sideMap.get(side);
@@ -64,14 +71,16 @@ public class GuiMailboxInventorySideSetup extends GuiContainerBase<ContainerMail
         getContainer().addSlots();
         int x = Mouse.getX();
         int y = Mouse.getY();
-        Minecraft.getMinecraft().displayGuiScreen(parent);
+        Minecraft.getMinecraft()
+            .displayGuiScreen(parent);
         Mouse.setCursorPosition(x, y);
         return false;
     }
 
     private class SideButton extends Button {
-        final RelativeSide side;//base side
-        RelativeSide selection;//accessed side
+
+        final RelativeSide side;// base side
+        RelativeSide selection;// accessed side
 
         public SideButton(int topLeftX, int topLeftY, RelativeSide side, RelativeSide selection) {
             super(topLeftX, topLeftY, 55, 12, selection.getTranslationKey());

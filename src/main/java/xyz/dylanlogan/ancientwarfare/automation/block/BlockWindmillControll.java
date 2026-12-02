@@ -1,7 +1,5 @@
 package xyz.dylanlogan.ancientwarfare.automation.block;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.init.Blocks;
@@ -9,6 +7,9 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import xyz.dylanlogan.ancientwarfare.automation.item.AWAutomationItemLoader;
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileWindmillController;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RotationType;
@@ -54,8 +55,7 @@ public class BlockWindmillControll extends BlockTorqueBase {
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void registerBlockIcons(IIconRegister register) {
-    }
+    public void registerBlockIcons(IIconRegister register) {}
 
     @Override
     @SideOnly(Side.CLIENT)

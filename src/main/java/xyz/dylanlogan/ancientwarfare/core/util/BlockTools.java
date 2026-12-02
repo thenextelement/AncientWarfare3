@@ -1,5 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.core.util;
 
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
@@ -11,9 +13,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.world.BlockEvent;
-import xyz.dylanlogan.ancientwarfare.core.config.AWCoreStatics;
 
-import java.util.List;
+import xyz.dylanlogan.ancientwarfare.core.config.AWCoreStatics;
 
 public class BlockTools {
 
@@ -117,11 +118,16 @@ public class BlockTools {
 
         Vec3 var25 = player.getLook(scaleFactor);
         float var27 = 1.0F;
-        List<Entity> entitiesPossiblyHitByVector = world.getEntitiesWithinAABBExcludingEntity(player, player.boundingBox.addCoord(var25.xCoord * reachLength, var25.yCoord * reachLength, var25.zCoord * reachLength).expand(var27, var27, var27));
+        List<Entity> entitiesPossiblyHitByVector = world.getEntitiesWithinAABBExcludingEntity(
+            player,
+            player.boundingBox
+                .addCoord(var25.xCoord * reachLength, var25.yCoord * reachLength, var25.zCoord * reachLength)
+                .expand(var27, var27, var27));
         for (Entity testEntity : entitiesPossiblyHitByVector) {
             if (testEntity.canBeCollidedWith()) {
                 float bbExpansionSize = testEntity.getCollisionBorderSize();
-                AxisAlignedBB entityBB = testEntity.boundingBox.expand(bbExpansionSize, bbExpansionSize, bbExpansionSize);
+                AxisAlignedBB entityBB = testEntity.boundingBox
+                    .expand(bbExpansionSize, bbExpansionSize, bbExpansionSize);
                 /**
                  * if an entity is hit, return its position
                  */
@@ -222,6 +228,7 @@ public class BlockTools {
     public static BlockPosition getMin(BlockPosition pos1, BlockPosition pos2) {
         return new BlockPosition(Math.min(pos1.x, pos2.x), Math.min(pos1.y, pos2.y), Math.min(pos1.z, pos2.z));
     }
+
     /**
      * return a new BlockPosition containing the maximum coordinates from the two passed in BlockPositions
      */
@@ -243,7 +250,7 @@ public class BlockTools {
             yaw -= 360.d;
         }
         double adjYaw = yaw + 45;
-        adjYaw *= 4;//multiply by four
+        adjYaw *= 4;// multiply by four
         adjYaw /= 360.d;
         return (MathHelper.floor_double(adjYaw)) % 4;
     }
@@ -269,7 +276,7 @@ public class BlockTools {
     }
 
     /**
-     * rotates a given block-position in a given area by the number of turns.  Used by templates
+     * rotates a given block-position in a given area by the number of turns. Used by templates
      * to get a relative position.
      */
     public static BlockPosition rotateInArea(BlockPosition pos, int xSize, int zSize, int turns) {
@@ -302,7 +309,8 @@ public class BlockTools {
         return breakBlock(world, player, x, y, z, 0, true);
     }
 
-    public static boolean breakBlock(World world, EntityPlayer player, int x, int y, int z, int fortune, boolean doDrop) {
+    public static boolean breakBlock(World world, EntityPlayer player, int x, int y, int z, int fortune,
+        boolean doDrop) {
         if (world.isRemote) {
             return false;
         }
@@ -320,9 +328,9 @@ public class BlockTools {
         return world.setBlockToAir(x, y, z);
     }
 
-
     public static boolean canBreakBlock(World world, EntityPlayer player, int x, int y, int z, Block block, int meta) {
-        return !AWCoreStatics.fireBlockBreakEvents || !MinecraftForge.EVENT_BUS.post(new BlockEvent.BreakEvent(x, y, z, world, block, meta, player));
+        return !AWCoreStatics.fireBlockBreakEvents
+            || !MinecraftForge.EVENT_BUS.post(new BlockEvent.BreakEvent(x, y, z, world, block, meta, player));
     }
 
 }

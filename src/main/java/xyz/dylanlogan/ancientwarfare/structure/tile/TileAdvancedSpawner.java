@@ -8,6 +8,7 @@ import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.inventory.InventoryBasic;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 
@@ -85,7 +86,8 @@ public class TileAdvancedSpawner extends TileEntity {
         while (xp > 0) {
             int j = EntityXPOrb.getXPSplit(xp);
             xp -= j;
-            this.worldObj.spawnEntityInWorld(new EntityXPOrb(this.worldObj, this.xCoord + 0.5d, this.yCoord, this.zCoord + 0.5d, j));
+            this.worldObj.spawnEntityInWorld(
+                new EntityXPOrb(this.worldObj, this.xCoord + 0.5d, this.yCoord, this.zCoord + 0.5d, j));
         }
         InventoryBasic inv = settings.getInventory();
         ItemStack item;

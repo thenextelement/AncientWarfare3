@@ -1,7 +1,5 @@
 package xyz.dylanlogan.ancientwarfare.automation.block;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -11,6 +9,9 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import xyz.dylanlogan.ancientwarfare.automation.item.AWAutomationItemLoader;
 import xyz.dylanlogan.ancientwarfare.automation.tile.TileMailbox;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler;
@@ -21,8 +22,6 @@ import xyz.dylanlogan.ancientwarfare.core.block.IconRotationMap;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 
-import java.util.Locale;
-
 public class BlockMailbox extends Block implements IRotatableBlock {
 
     IconRotationMap iconMap = new IconRotationMap();
@@ -32,7 +31,7 @@ public class BlockMailbox extends Block implements IRotatableBlock {
         this.setBlockName(regName);
         this.setCreativeTab(AWAutomationItemLoader.automationTab);
         setHardness(2.f);
-        String icon = "ancientwarfare:automation/"+regName;
+        String icon = "ancientwarfare:automation/" + regName;
         setIcon(RelativeSide.TOP, icon);
         setIcon(RelativeSide.FRONT, icon);
         setIcon(RelativeSide.REAR, icon);
@@ -52,7 +51,7 @@ public class BlockMailbox extends Block implements IRotatableBlock {
     }
 
     public BlockMailbox setIcon(RelativeSide relativeSide, String texName) {
-        this.iconMap.setIcon(this, relativeSide, texName+"_"+relativeSide);
+        this.iconMap.setIcon(this, relativeSide, texName + "_" + relativeSide);
         return this;
     }
 
@@ -69,7 +68,8 @@ public class BlockMailbox extends Block implements IRotatableBlock {
     }
 
     @Override
-    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ) {
+    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX,
+        float hitY, float hitZ) {
         if (!world.isRemote) {
             NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_MAILBOX_INVENTORY, x, y, z);
         }
@@ -78,8 +78,7 @@ public class BlockMailbox extends Block implements IRotatableBlock {
 
     @Override
     public boolean rotateBlock(World worldObj, int x, int y, int z, ForgeDirection axis) {
-        if(worldObj.isRemote)
-            return false;
+        if (worldObj.isRemote) return false;
         int meta = worldObj.getBlockMetadata(x, y, z);
         int rMeta = BlockRotationHandler.getRotatedMeta(this, meta, axis);
         if (rMeta != meta) {

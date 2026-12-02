@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.npc.gui;
 
 import net.minecraft.client.Minecraft;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Button;
@@ -11,6 +12,7 @@ import xyz.dylanlogan.ancientwarfare.npc.container.ContainerTownHall;
 public class GuiTownHallInventory extends GuiContainerBase<ContainerTownHall> {
 
     private NumberInput input;
+
     public GuiTownHallInventory(ContainerBase container) {
         super(container);
         this.ySize = 3 * 18 + 4 * 18 + 8 + 8 + 4 + 8 + 16;
@@ -19,12 +21,15 @@ public class GuiTownHallInventory extends GuiContainerBase<ContainerTownHall> {
 
     @Override
     public void initElements() {
-        this.getContainer().addSlots();
+        this.getContainer()
+            .addSlots();
         Button button = new Button(8, 8, 75, 12, "guistrings.npc.death_list") {
+
             @Override
             protected void onPressed() {
                 getContainer().removeSlots();
-                Minecraft.getMinecraft().displayGuiScreen(new GuiTownHallDeathList(GuiTownHallInventory.this));
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(new GuiTownHallDeathList(GuiTownHallInventory.this));
             }
         };
         addGuiElement(button);
@@ -41,7 +46,7 @@ public class GuiTownHallInventory extends GuiContainerBase<ContainerTownHall> {
 
     @Override
     protected boolean onGuiCloseRequested() {
-        if(getContainer().tileEntity.getRange()!=input.getIntegerValue()) {
+        if (getContainer().tileEntity.getRange() != input.getIntegerValue()) {
             getContainer().setRange(input.getIntegerValue());
         }
         return super.onGuiCloseRequested();

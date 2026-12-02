@@ -5,6 +5,7 @@ import net.minecraft.entity.EntityHanging;
 import net.minecraft.entity.EntityList;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.structure.api.IStructureBuilder;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBuildingException.EntityPlacementException;
@@ -14,7 +15,7 @@ public class TemplateRuleEntityHanging extends TemplateRuleVanillaEntity {
     public NBTTagCompound tag = new NBTTagCompound();
     public int direction;
 
-    BlockPosition hangTarget = new BlockPosition();//cached location for use during placement
+    BlockPosition hangTarget = new BlockPosition();// cached location for use during placement
 
     public TemplateRuleEntityHanging(World world, Entity entity, int turns, int x, int y, int z) {
         super(world, entity, turns, x, y, z);
@@ -30,7 +31,8 @@ public class TemplateRuleEntityHanging extends TemplateRuleVanillaEntity {
     }
 
     @Override
-    public void handlePlacement(World world, int turns, int x, int y, int z, IStructureBuilder builder) throws EntityPlacementException {
+    public void handlePlacement(World world, int turns, int x, int y, int z, IStructureBuilder builder)
+        throws EntityPlacementException {
         Entity e = EntityList.createEntityByName(mobID, world);
         if (e == null) {
             throw new EntityPlacementException("Could not create entity for type: " + mobID);

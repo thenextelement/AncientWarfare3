@@ -1,16 +1,5 @@
 package xyz.dylanlogan.ancientwarfare.structure.api;
 
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.JsonToNBT;
-import net.minecraft.nbt.NBTBase;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.world.World;
-import xyz.dylanlogan.ancientwarfare.core.util.Json;
-import xyz.dylanlogan.ancientwarfare.core.util.JsonTagReader;
-import xyz.dylanlogan.ancientwarfare.core.util.JsonTagWriter;
-import xyz.dylanlogan.ancientwarfare.structure.api.TemplateParsingException.TemplateRuleParsingException;
-import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBuildingException;
-
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -18,10 +7,22 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.JsonToNBT;
+import net.minecraft.nbt.NBTBase;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.world.World;
+
+import xyz.dylanlogan.ancientwarfare.core.util.Json;
+import xyz.dylanlogan.ancientwarfare.core.util.JsonTagReader;
+import xyz.dylanlogan.ancientwarfare.core.util.JsonTagWriter;
+import xyz.dylanlogan.ancientwarfare.structure.api.TemplateParsingException.TemplateRuleParsingException;
+import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBuildingException;
+
 /**
- * base template-rule class.  Plugins should define their own rule classes.
+ * base template-rule class. Plugins should define their own rule classes.
  * all data to place the block/entity/target of the rule must be contained in the rule.
- * ONLY one rule per block-position in the template.  So -- no entity/block combination in same space unless
+ * ONLY one rule per block-position in the template. So -- no entity/block combination in same space unless
  * handled specially via a plugin rule
  *
  * 
@@ -31,7 +32,8 @@ public abstract class TemplateRule {
     public int ruleNumber = -1;
 
     /**
-     * all sub-classes must implement a no-param constructor for when loaded from file (at which point they should initialize from the parseRuleData method)
+     * all sub-classes must implement a no-param constructor for when loaded from file (at which point they should
+     * initialize from the parseRuleData method)
      */
     public TemplateRule() {
 
@@ -40,7 +42,8 @@ public abstract class TemplateRule {
     /**
      * input params are the target position for placement of this rule and destination orientation
      */
-    public abstract void handlePlacement(World world, int turns, int x, int y, int z, IStructureBuilder builder) throws StructureBuildingException;
+    public abstract void handlePlacement(World world, int turns, int x, int y, int z, IStructureBuilder builder)
+        throws StructureBuildingException;
 
     public abstract void parseRuleData(NBTTagCompound tag);
 
@@ -69,15 +72,16 @@ public abstract class TemplateRule {
     }
 
     public final NBTTagCompound readTag(List<String> ruleData) throws TemplateRuleParsingException {
-        for (String line : ruleData)//new json format
+        for (String line : ruleData)// new json format
         {
             if (line.startsWith("JSON:{")) {
                 return JsonTagReader.parseTagCompound(line);
             }
         }
-        for (String line : ruleData)//old json format
+        for (String line : ruleData)// old json format
         {
-            if (line.toLowerCase(Locale.ENGLISH).startsWith("jsontag=")) {
+            if (line.toLowerCase(Locale.ENGLISH)
+                .startsWith("jsontag=")) {
                 try {
                     NBTBase tag = JsonToNBT.func_150315_a(line.split("=", -1)[1]);
                     if (tag instanceof NBTTagCompound) {
@@ -89,7 +93,7 @@ public abstract class TemplateRule {
                 }
             }
         }
-        //old tag: format
+        // old tag: format
         List<String> tagLines = new ArrayList<String>();
         String line;
         Iterator<String> it = ruleData.iterator();

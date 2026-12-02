@@ -1,30 +1,32 @@
 package xyz.dylanlogan.ancientwarfare.npc.item;
 
-import cpw.mods.fml.common.registry.GameRegistry;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.item.Item;
-import net.minecraft.item.Item.ToolMaterial;
-import net.minecraft.item.ItemStack;
-import xyz.dylanlogan.ancientwarfare.core.api.AWItems;
-import xyz.dylanlogan.ancientwarfare.core.item.AWCoreItemLoader;
-import xyz.dylanlogan.ancientwarfare.core.item.ItemComponent;
-
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
+import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.item.Item;
+import net.minecraft.item.Item.ToolMaterial;
+import net.minecraft.item.ItemStack;
+
+import cpw.mods.fml.common.registry.GameRegistry;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import xyz.dylanlogan.ancientwarfare.core.api.AWItems;
+import xyz.dylanlogan.ancientwarfare.core.item.AWCoreItemLoader;
+import xyz.dylanlogan.ancientwarfare.core.item.ItemComponent;
+
 public class AWNpcItemLoader {
 
     public static final CreativeTabs npcTab = new CreativeTabs("tabs.npc") {
+
         @Override
         @SideOnly(Side.CLIENT)
         public Item getTabIconItem() {
             return AWItems.npcSpawner;
         }
 
-        @SuppressWarnings({"rawtypes", "unchecked"})
+        @SuppressWarnings({ "rawtypes", "unchecked" })
         @Override
         public void displayAllReleventItems(List par1List) {
             super.displayAllReleventItems(par1List);
@@ -32,7 +34,9 @@ public class AWNpcItemLoader {
         }
     };
     private static final String PREFIX = "ancientwarfare:npc/";
-    public static final ItemCommandBaton commandBatonIron = new ItemCommandBaton("iron_command_baton", ToolMaterial.IRON);
+    public static final ItemCommandBaton commandBatonIron = new ItemCommandBaton(
+        "iron_command_baton",
+        ToolMaterial.IRON);
     public static final ItemBardInstrument bardInstrument = new ItemBardInstrument("bard_instrument");
     public static final ItemShield woodenShield = new ItemShield("wooden_shield", ToolMaterial.WOOD);
     public static final ItemShield stoneShield = new ItemShield("stone_shield", ToolMaterial.STONE);
@@ -47,11 +51,14 @@ public class AWNpcItemLoader {
         AWItems.combatOrder = AWCoreItemLoader.INSTANCE.register(new ItemCombatOrder(), "combat_order", PREFIX);
         AWItems.routingOrder = AWCoreItemLoader.INSTANCE.register(new ItemRoutingOrder(), "routing_order", PREFIX);
         AWItems.tradeOrder = AWCoreItemLoader.INSTANCE.register(new ItemTradeOrder(), "trade_order", PREFIX);
-        GameRegistry.registerItem(new ItemCommandBaton("wooden_command_baton", ToolMaterial.WOOD), "wooden_command_baton");
-        GameRegistry.registerItem(new ItemCommandBaton("stone_command_baton", ToolMaterial.STONE), "stone_command_baton");
+        GameRegistry
+            .registerItem(new ItemCommandBaton("wooden_command_baton", ToolMaterial.WOOD), "wooden_command_baton");
+        GameRegistry
+            .registerItem(new ItemCommandBaton("stone_command_baton", ToolMaterial.STONE), "stone_command_baton");
         GameRegistry.registerItem(commandBatonIron, "iron_command_baton");
         GameRegistry.registerItem(new ItemCommandBaton("gold_command_baton", ToolMaterial.GOLD), "gold_command_baton");
-        GameRegistry.registerItem(new ItemCommandBaton("diamond_command_baton", ToolMaterial.EMERALD), "diamond_command_baton");
+        GameRegistry
+            .registerItem(new ItemCommandBaton("diamond_command_baton", ToolMaterial.EMERALD), "diamond_command_baton");
         GameRegistry.registerItem(bardInstrument, "bard_instrument");
 
         GameRegistry.registerItem(woodenShield, "wooden_shield");
@@ -75,7 +82,8 @@ public class AWNpcItemLoader {
                 if (i1 == AWItems.npcSpawner && i2 == AWItems.npcSpawner) {
                     return compareSpawnerStacks(arg0, arg1);
                 }
-                return arg0.getDisplayName().compareTo(arg1.getDisplayName());
+                return arg0.getDisplayName()
+                    .compareTo(arg1.getDisplayName());
             } else {
                 return i1p < i2p ? -1 : 1;
             }
@@ -84,8 +92,20 @@ public class AWNpcItemLoader {
         private int compareSpawnerStacks(ItemStack arg0, ItemStack arg1) {
             String s1 = arg0.getUnlocalizedName();
             String s2 = arg1.getUnlocalizedName();
-            boolean f1 = s1.contains("bandit") || s1.contains("viking") || s1.contains("native") || s1.contains("desert") || s1.contains("pirate") || s1.contains("custom_1") || s1.contains("custom_2") || s1.contains("custom_3");
-            boolean f2 = s2.contains("bandit") || s2.contains("viking") || s2.contains("native") || s2.contains("desert") || s2.contains("pirate") || s2.contains("custom_1") || s2.contains("custom_2") || s2.contains("custom_3");
+            boolean f1 = s1.contains("bandit") || s1.contains("viking")
+                || s1.contains("native")
+                || s1.contains("desert")
+                || s1.contains("pirate")
+                || s1.contains("custom_1")
+                || s1.contains("custom_2")
+                || s1.contains("custom_3");
+            boolean f2 = s2.contains("bandit") || s2.contains("viking")
+                || s2.contains("native")
+                || s2.contains("desert")
+                || s2.contains("pirate")
+                || s2.contains("custom_1")
+                || s2.contains("custom_2")
+                || s2.contains("custom_3");
             if (f1 == f2) {
                 return s1.compareTo(s2);
             } else {

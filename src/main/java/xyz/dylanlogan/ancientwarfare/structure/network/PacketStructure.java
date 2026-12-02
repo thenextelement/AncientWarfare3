@@ -1,21 +1,21 @@
 package xyz.dylanlogan.ancientwarfare.structure.network;
 
+import java.io.IOException;
+
+import net.minecraft.nbt.CompressedStreamTools;
+import net.minecraft.nbt.NBTTagCompound;
+
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.ByteBufInputStream;
 import io.netty.buffer.ByteBufOutputStream;
-import net.minecraft.nbt.CompressedStreamTools;
-import net.minecraft.nbt.NBTTagCompound;
 import xyz.dylanlogan.ancientwarfare.core.network.PacketBase;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplateManagerClient;
-
-import java.io.IOException;
 
 public class PacketStructure extends PacketBase {
 
     public NBTTagCompound packetData = new NBTTagCompound();
 
-    public PacketStructure() {
-    }
+    public PacketStructure() {}
 
     @Override
     protected void writeToStream(ByteBuf data) {
@@ -51,7 +51,8 @@ public class PacketStructure extends PacketBase {
 
     @Override
     protected void execute() {
-        StructureTemplateManagerClient.instance().onTemplateData(packetData);
+        StructureTemplateManagerClient.instance()
+            .onTemplateData(packetData);
     }
 
 }

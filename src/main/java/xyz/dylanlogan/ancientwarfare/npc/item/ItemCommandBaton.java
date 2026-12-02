@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.npc.item;
 
-import com.google.common.collect.Multimap;
+import java.util.*;
+
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -16,6 +17,9 @@ import net.minecraft.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.Constants;
+
+import com.google.common.collect.Multimap;
+
 import xyz.dylanlogan.ancientwarfare.core.input.InputHandler;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IItemKeyInterface;
 import xyz.dylanlogan.ancientwarfare.core.util.RayTraceUtils;
@@ -24,12 +28,10 @@ import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 import xyz.dylanlogan.ancientwarfare.npc.npc_command.NpcCommand;
 import xyz.dylanlogan.ancientwarfare.npc.npc_command.NpcCommand.CommandType;
 
-import java.util.*;
-
 public class ItemCommandBaton extends Item implements IItemKeyInterface {
 
     private final double attackDamage;
-    int range = 120;//TODO set range from config;
+    int range = 120;// TODO set range from config;
     private final ToolMaterial material;
 
     public ItemCommandBaton(String name, ToolMaterial material) {
@@ -42,7 +44,7 @@ public class ItemCommandBaton extends Item implements IItemKeyInterface {
         this.setMaxDamage(material.getMaxUses());
     }
 
-    @SuppressWarnings({"unchecked"})
+    @SuppressWarnings({ "unchecked" })
     @Override
     public void addInformation(ItemStack par1ItemStack, EntityPlayer par2EntityPlayer, List list, boolean par4) {
         String keyText, text;
@@ -96,18 +98,21 @@ public class ItemCommandBaton extends Item implements IItemKeyInterface {
     }
 
     @Override
-    public boolean onBlockDestroyed(ItemStack stack, World world, Block block, int x, int y, int z, EntityLivingBase wielder) {
+    public boolean onBlockDestroyed(ItemStack stack, World world, Block block, int x, int y, int z,
+        EntityLivingBase wielder) {
         if (block.getBlockHardness(world, x, y, z) != 0) {
             stack.damageItem(2, wielder);
         }
         return true;
     }
 
-    @SuppressWarnings({"unchecked"})
+    @SuppressWarnings({ "unchecked" })
     @Override
     public Multimap getAttributeModifiers(ItemStack stack) {
         Multimap multimap = super.getAttributeModifiers(stack);
-        multimap.put(SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(), new AttributeModifier(field_111210_e, "Weapon modifier", this.attackDamage, 0));
+        multimap.put(
+            SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(),
+            new AttributeModifier(field_111210_e, "Weapon modifier", this.attackDamage, 0));
         return multimap;
     }
 
@@ -118,11 +123,11 @@ public class ItemCommandBaton extends Item implements IItemKeyInterface {
 
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
-        if(world.isRemote){
+        if (world.isRemote) {
             return stack;
         }
         if (player.isSneaking()) {
-            //TODO openGUI
+            // TODO openGUI
         } else {
             MovingObjectPosition pos = RayTraceUtils.getPlayerTarget(player, range, 0);
             if (pos != null && pos.typeOfHit == MovingObjectType.ENTITY && pos.entityHit instanceof NpcBase) {
@@ -137,7 +142,7 @@ public class ItemCommandBaton extends Item implements IItemKeyInterface {
 
     @Override
     public void onKeyAction(EntityPlayer player, ItemStack stack, ItemKey key) {
-        //noop ...or...??
+        // noop ...or...??
     }
 
     @Override
@@ -147,17 +152,18 @@ public class ItemCommandBaton extends Item implements IItemKeyInterface {
                 MovingObjectPosition hit = new MovingObjectPosition(player);
                 NpcCommand.handleCommandClient(CommandType.CLEAR_COMMAND, hit);
             }
-            break;
-            case KEY_1://attack
+                break;
+            case KEY_1:// attack
             {
                 MovingObjectPosition hit = RayTraceUtils.getPlayerTarget(player, range, 0);
                 if (hit != null) {
-                    CommandType c = hit.typeOfHit == MovingObjectType.ENTITY ? CommandType.ATTACK : CommandType.ATTACK_AREA;
+                    CommandType c = hit.typeOfHit == MovingObjectType.ENTITY ? CommandType.ATTACK
+                        : CommandType.ATTACK_AREA;
                     NpcCommand.handleCommandClient(c, hit);
                 }
             }
-            break;
-            case KEY_2://move/guard
+                break;
+            case KEY_2:// move/guard
             {
                 MovingObjectPosition hit = RayTraceUtils.getPlayerTarget(player, range, 0);
                 if (hit != null) {
@@ -165,7 +171,7 @@ public class ItemCommandBaton extends Item implements IItemKeyInterface {
                     NpcCommand.handleCommandClient(c, hit);
                 }
             }
-            break;
+                break;
             case KEY_3: {
                 MovingObjectPosition hit = RayTraceUtils.getPlayerTarget(player, range, 0);
                 if (hit != null && hit.typeOfHit == MovingObjectType.BLOCK) {
@@ -173,7 +179,7 @@ public class ItemCommandBaton extends Item implements IItemKeyInterface {
                     NpcCommand.handleCommandClient(c, hit);
                 }
             }
-            break;
+                break;
             case KEY_4: {
                 MovingObjectPosition hit = RayTraceUtils.getPlayerTarget(player, range, 0);
                 if (hit != null && hit.typeOfHit == MovingObjectType.BLOCK) {
@@ -181,7 +187,7 @@ public class ItemCommandBaton extends Item implements IItemKeyInterface {
                     NpcCommand.handleCommandClient(c, hit);
                 }
             }
-            break;
+                break;
         }
         return false;
     }
@@ -190,14 +196,16 @@ public class ItemCommandBaton extends Item implements IItemKeyInterface {
         if (player == null || npc == null || stack == null || stack.getItem() != this) {
             return;
         }
-        CommandSet.loadFromStack(stack).onNpcClicked(npc, stack);
+        CommandSet.loadFromStack(stack)
+            .onNpcClicked(npc, stack);
     }
 
     public static List<Entity> getCommandedEntities(World world, ItemStack stack) {
         if (world == null || stack == null || !(stack.getItem() instanceof ItemCommandBaton)) {
             return new ArrayList<Entity>();
         }
-        return CommandSet.loadFromStack(stack).getEntities(world);
+        return CommandSet.loadFromStack(stack)
+            .getEntities(world);
     }
 
     /**
@@ -206,15 +214,18 @@ public class ItemCommandBaton extends Item implements IItemKeyInterface {
      * 
      */
     private static class CommandSet {
+
         private Set<UUID> ids = new HashSet<UUID>();
 
-        private CommandSet() {
-        }
+        private CommandSet() {}
 
         public static CommandSet loadFromStack(ItemStack stack) {
             CommandSet set = new CommandSet();
-            if (stack.hasTagCompound() && stack.getTagCompound().hasKey("entityList")) {
-                set.readFromNBT(stack.getTagCompound().getCompoundTag("entityList"));
+            if (stack.hasTagCompound() && stack.getTagCompound()
+                .hasKey("entityList")) {
+                set.readFromNBT(
+                    stack.getTagCompound()
+                        .getCompoundTag("entityList"));
             }
             return set;
         }

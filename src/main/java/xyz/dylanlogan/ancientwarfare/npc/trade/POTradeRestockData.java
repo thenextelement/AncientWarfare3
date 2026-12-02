@@ -1,15 +1,17 @@
 package xyz.dylanlogan.ancientwarfare.npc.trade;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.inventory.IInventory;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class POTradeRestockData {
+
     private BlockPosition withdrawPoint;
     private int withdrawSide;
     private List<POTradeWithdrawEntry> withdrawList = new ArrayList<POTradeWithdrawEntry>();

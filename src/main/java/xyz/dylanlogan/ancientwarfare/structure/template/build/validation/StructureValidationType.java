@@ -3,13 +3,18 @@ package xyz.dylanlogan.ancientwarfare.structure.template.build.validation;
 import java.util.*;
 
 public enum StructureValidationType {
+
     GROUND(StructureValidatorGround.class),
-    UNDERGROUND(StructureValidatorUnderground.class, new StructureValidationProperty("minGenDepth", 0), new StructureValidationProperty("maxGenDepth", 0), new StructureValidationProperty("minOverfill", 0)),
-    SKY(StructureValidatorSky.class, new StructureValidationProperty("minGenHeight", 0), new StructureValidationProperty("maxGenHeight", 0), new StructureValidationProperty("minFlyingHeight", 0)),
+    UNDERGROUND(StructureValidatorUnderground.class, new StructureValidationProperty("minGenDepth", 0),
+        new StructureValidationProperty("maxGenDepth", 0), new StructureValidationProperty("minOverfill", 0)),
+    SKY(StructureValidatorSky.class, new StructureValidationProperty("minGenHeight", 0),
+        new StructureValidationProperty("maxGenHeight", 0), new StructureValidationProperty("minFlyingHeight", 0)),
     WATER(StructureValidatorWater.class),
-    UNDERWATER(StructureValidatorUnderwater.class, new StructureValidationProperty("minWaterDepth", 0), new StructureValidationProperty("maxWaterDepth", 0)),
+    UNDERWATER(StructureValidatorUnderwater.class, new StructureValidationProperty("minWaterDepth", 0),
+        new StructureValidationProperty("maxWaterDepth", 0)),
     HARBOR(StructureValidatorHarbor.class),
-    ISLAND(StructureValidatorIsland.class, new StructureValidationProperty("minWaterDepth", 0), new StructureValidationProperty("maxWaterDepth", 0));
+    ISLAND(StructureValidatorIsland.class, new StructureValidationProperty("minWaterDepth", 0),
+        new StructureValidationProperty("maxWaterDepth", 0));
 
     private Class<? extends StructureValidator> validatorClass;
 
@@ -35,7 +40,7 @@ public enum StructureValidationType {
 
         properties.add(new StructureValidationProperty(StructureValidator.PROP_BIOME_LIST, new HashSet<String>()));
         properties.add(new StructureValidationProperty(StructureValidator.PROP_BLOCK_LIST, new HashSet<String>()));
-        properties.add(new StructureValidationProperty(StructureValidator.PROP_DIMENSION_LIST, new int[]{}));
+        properties.add(new StructureValidationProperty(StructureValidator.PROP_DIMENSION_LIST, new int[] {}));
 
         properties.add(new StructureValidationProperty(StructureValidator.PROP_BLOCK_SWAP, false));
 
@@ -67,7 +72,7 @@ public enum StructureValidationType {
         }
         try {
             return StructureValidationType.valueOf(name.toUpperCase(Locale.ENGLISH));
-        }catch (IllegalArgumentException illegal){
+        } catch (IllegalArgumentException illegal) {
             return null;
         }
     }
@@ -101,10 +106,11 @@ public enum StructureValidationType {
      */
 
     public static class ValidationProperty {
+
         public String displayName;
         public String propertyName;
         @SuppressWarnings("rawtypes")
-        public Class clz;//property class -- boolean or int for most
+        public Class clz;// property class -- boolean or int for most
 
         @SuppressWarnings("rawtypes")
         public ValidationProperty(String reg, String display, Class clz) {

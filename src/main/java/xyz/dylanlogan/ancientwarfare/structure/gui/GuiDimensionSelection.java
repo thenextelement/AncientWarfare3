@@ -1,13 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.structure.gui;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.StatCollector;
+
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.validation.StructureValidator;
-
-import java.util.HashSet;
-import java.util.Set;
 
 public class GuiDimensionSelection extends GuiContainerBase {
 
@@ -40,6 +41,7 @@ public class GuiDimensionSelection extends GuiContainerBase {
         this.addGuiElement(area);
 
         Button button = new Button(256 - 8 - 55, 8, 55, 12, "guistrings.done") {
+
             @Override
             protected void onPressed() {
                 closeGui();
@@ -48,6 +50,7 @@ public class GuiDimensionSelection extends GuiContainerBase {
         addGuiElement(button);
 
         whiteList = new Checkbox(8, 20, 16, 16, "guistrings.dimension_whitelist") {
+
             @Override
             public void onToggled() {
                 parent.validator.setDimensionWhiteList(checked());
@@ -60,6 +63,7 @@ public class GuiDimensionSelection extends GuiContainerBase {
         dimensionSelection.setIntegerValue();
         dimensionSelection.setAllowNegative();
         button = new Button(140 + 35 + 4, 22, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 int num = dimensionSelection.getIntegerValue();
@@ -88,15 +92,22 @@ public class GuiDimensionSelection extends GuiContainerBase {
 
     @Override
     protected boolean onGuiCloseRequested() {
-        Minecraft.getMinecraft().displayGuiScreen(parent);
+        Minecraft.getMinecraft()
+            .displayGuiScreen(parent);
         return false;
     }
 
     private class DimensionButton extends Button {
+
         final int dim;
 
         public DimensionButton(int topLeftX, int topLeftY, int width, int height, int dim) {
-            super(topLeftX, topLeftY, width, height, StatCollector.translateToLocalFormatted("guistrings.dimension", dim));
+            super(
+                topLeftX,
+                topLeftY,
+                width,
+                height,
+                StatCollector.translateToLocalFormatted("guistrings.dimension", dim));
             this.dim = dim;
         }
 

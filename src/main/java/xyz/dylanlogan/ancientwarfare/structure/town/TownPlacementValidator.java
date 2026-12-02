@@ -1,8 +1,12 @@
 package xyz.dylanlogan.ancientwarfare.structure.town;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.gamedata.AWGameData;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
@@ -11,9 +15,6 @@ import xyz.dylanlogan.ancientwarfare.structure.gamedata.StructureMap;
 import xyz.dylanlogan.ancientwarfare.structure.gamedata.TownMap;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
 import xyz.dylanlogan.ancientwarfare.structure.world_gen.StructureEntry;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class TownPlacementValidator {
 
@@ -29,12 +30,12 @@ public class TownPlacementValidator {
      * @return maximal bounding area for a town, or null if no acceptable area was found starting in the specified chunk
      */
     public static TownBoundingArea findGenerationPosition(World world, int x, int z) {
-        if(world==null){
+        if (world == null) {
             return null;
         }
 
         TownMap tm = AWGameData.INSTANCE.getPerWorldData(world, TownMap.class);
-        if(tm==null){
+        if (tm == null) {
             return null;
         }
         int minDist = AWStructureStatics.townClosestDistance * 16;
@@ -100,13 +101,19 @@ public class TownPlacementValidator {
         if (map == null) {
             return true;
         }
-        StructureBB bb = new StructureBB(new BlockPosition(area.getBlockMinX(), area.getMinY(), area.getBlockMaxX()), new BlockPosition(area.getBlockMaxX(), area.getMaxY(), area.getBlockMaxZ()));
+        StructureBB bb = new StructureBB(
+            new BlockPosition(area.getBlockMinX(), area.getMinY(), area.getBlockMaxX()),
+            new BlockPosition(area.getBlockMaxX(), area.getMaxY(), area.getBlockMaxZ()));
         int size = Math.max(area.getChunkWidth(), area.getChunkLength());
         List<StructureEntry> entries = new ArrayList<StructureEntry>();
         map.getEntriesNear(world, area.getCenterX(), area.getCenterZ(), size, true, entries);
         for (StructureEntry e : entries) {
-            if (e.getBB().crossWith(bb)) {
-                AWLog.logDebug("Skipping town generation at: " + area + " for intersection with existing structure at: " + e.getBB());
+            if (e.getBB()
+                .crossWith(bb)) {
+                AWLog.logDebug(
+                    "Skipping town generation at: " + area
+                        + " for intersection with existing structure at: "
+                        + e.getBB());
                 return false;
             }
         }
@@ -114,8 +121,11 @@ public class TownPlacementValidator {
     }
 
     private static void expandBoundingArea(World world, TownBoundingArea area) {
-        boolean xneg = true, xpos = true, zneg = true, zpos = true;//if should try and expand on this direction next pass, once set to false it never checks that direction again
-        boolean didExpand = false;//set to true if any expansion occurred on that pass.  if false at end of pass, will break out of loop as no more expansion is possible
+        boolean xneg = true, xpos = true, zneg = true, zpos = true;// if should try and expand on this direction next
+                                                                   // pass, once set to false it never checks that
+                                                                   // direction again
+        boolean didExpand = false;// set to true if any expansion occurred on that pass. if false at end of pass, will
+                                  // break out of loop as no more expansion is possible
         do {
             didExpand = false;
             if (xneg && area.getChunkWidth() <= maxSize) {
@@ -134,8 +144,7 @@ public class TownPlacementValidator {
                 zpos = tryExpandZPos(world, area);
                 didExpand = didExpand || zpos;
             }
-        }
-        while (didExpand && (area.getChunkWidth() <= maxSize || area.getChunkLength() <= maxSize));
+        } while (didExpand && (area.getChunkWidth() <= maxSize || area.getChunkLength() <= maxSize));
     }
 
     private static boolean tryExpandXNeg(World world, TownBoundingArea area) {
@@ -191,11 +200,11 @@ public class TownPlacementValidator {
                 val = getTopFilledHeight(chunk, x, z);
                 if (val < 0) {
                     return false;
-                }//exit out if a non-proper block-type is detected
+                } // exit out if a non-proper block-type is detected
                 total += val;
             }
         }
-        total /= world.getHeight();//make it the average top-height
+        total /= world.getHeight();// make it the average top-height
         return total >= min && total <= max;
     }
 
@@ -213,17 +222,24 @@ public class TownPlacementValidator {
             if (AWStructureStatics.skippableBlocksContains(block)) {
                 continue;
             }
-            if (block.getMaterial().isLiquid()) {
+            if (block.getMaterial()
+                .isLiquid()) {
                 if (y >= 56) {
                     continue;
-                }// >=56 is fillable through underfill/border settings.  below that is too deep for a proper gradient on the border.
-                return -1;//return invalid Y if liquid block is too low
+                } // >=56 is fillable through underfill/border settings. below that is too deep for a proper gradient on
+                  // the border.
+                return -1;// return invalid Y if liquid block is too low
             }
             if (!AWStructureStatics.isValidTownTargetBlock(block)) {
-                AWLog.logDebug("rejecting town chunk for non-target block: " + block + " :: " + chunk.xPosition + ":" + chunk.zPosition);
+                AWLog.logDebug(
+                    "rejecting town chunk for non-target block: " + block
+                        + " :: "
+                        + chunk.xPosition
+                        + ":"
+                        + chunk.zPosition);
                 return -1;
             }
-            return y;//if not skippable and is valid target block, return that y-level
+            return y;// if not skippable and is valid target block, return that y-level
         }
         return -1;
     }

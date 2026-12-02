@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.npc.ai.owned;
 
 import net.minecraft.inventory.IInventory;
 import net.minecraft.tileentity.TileEntity;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAI;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcPlayerOwned;
@@ -18,7 +19,9 @@ public class NpcAIPlayerOwnedGetFood extends NpcAI<NpcPlayerOwned> {
         if (!npc.getIsAIEnabled()) {
             return false;
         }
-        return npc.requiresUpkeep() && npc.getUpkeepPoint() != null && npc.getFoodRemaining() == 0 && npc.getUpkeepDimensionId() == npc.worldObj.provider.dimensionId;
+        return npc.requiresUpkeep() && npc.getUpkeepPoint() != null
+            && npc.getFoodRemaining() == 0
+            && npc.getUpkeepDimensionId() == npc.worldObj.provider.dimensionId;
     }
 
     @Override
@@ -26,7 +29,9 @@ public class NpcAIPlayerOwnedGetFood extends NpcAI<NpcPlayerOwned> {
         if (!npc.getIsAIEnabled()) {
             return false;
         }
-        return npc.requiresUpkeep() && npc.getUpkeepPoint() != null && npc.getFoodRemaining() < npc.getUpkeepAmount() && npc.getUpkeepDimensionId() == npc.worldObj.provider.dimensionId;
+        return npc.requiresUpkeep() && npc.getUpkeepPoint() != null
+            && npc.getFoodRemaining() < npc.getUpkeepAmount()
+            && npc.getUpkeepDimensionId() == npc.worldObj.provider.dimensionId;
     }
 
     /**

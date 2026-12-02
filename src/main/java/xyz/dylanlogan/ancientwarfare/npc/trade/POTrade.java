@@ -1,12 +1,13 @@
 package xyz.dylanlogan.ancientwarfare.npc.trade;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 
-import java.util.ArrayList;
-import java.util.List;
+import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 
 public class POTrade extends Trade {
 

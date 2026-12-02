@@ -1,5 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.core.util;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.item.ItemRecord;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
@@ -7,10 +10,8 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.Constants;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class SongPlayData {
+
     private boolean random = false;
     private boolean playOnPlayerEntry = false;
     private int minDelay;
@@ -116,8 +117,9 @@ public class SongPlayData {
     }
 
     public static final class SongEntry {
+
         String name;
-        float length;//length in seconds, used to determine when count down for next tune should start
+        float length;// length in seconds, used to determine when count down for next tune should start
         int volume;// percentage, as integer 0 = 0%, 100=100%, 150=150%
 
         public SongEntry() {
@@ -131,14 +133,14 @@ public class SongPlayData {
         }
 
         public void setName(String name) {
-            if(name == null){
+            if (name == null) {
                 this.name = "";
-            }else{
+            } else {
                 this.name = name;
                 ResourceLocation resource = new ResourceLocation(name);
-                boolean isRecord = resource.getResourcePath().startsWith("records.") || ItemRecord.getRecord("records."+resource.getResourcePath()) != null;
-                if(isRecord && length()<120)
-                    setLength(120);
+                boolean isRecord = resource.getResourcePath()
+                    .startsWith("records.") || ItemRecord.getRecord("records." + resource.getResourcePath()) != null;
+                if (isRecord && length() < 120) setLength(120);
             }
         }
 
@@ -173,10 +175,10 @@ public class SongPlayData {
             return tag;
         }
 
-        public int play(World world, int x, int y, int z){
+        public int play(World world, int x, int y, int z) {
             world.playRecord(null, x, y, z);
             world.playSoundEffect(x + 0.5, y + 0.5, z + 0.5, name, volume * 0.03F, 1);
-            return (int) (length * 20);//seconds(decimal) to ticks conversion
+            return (int) (length * 20);// seconds(decimal) to ticks conversion
         }
     }
 

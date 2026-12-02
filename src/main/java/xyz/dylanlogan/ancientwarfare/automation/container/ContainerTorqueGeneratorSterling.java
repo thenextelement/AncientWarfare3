@@ -5,6 +5,7 @@ import net.minecraft.inventory.ICrafting;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntityFurnace;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileSterlingEngine;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerTileBase;
 
@@ -18,6 +19,7 @@ public class ContainerTorqueGeneratorSterling extends ContainerTileBase<TileSter
     public ContainerTorqueGeneratorSterling(EntityPlayer player, int x, int y, int z) {
         super(player, x, y, z);
         addSlotToContainer(new Slot(tileEntity, 0, 8 + 4 * 18, 8 + 12) {
+
             @Override
             public boolean isItemValid(ItemStack par1ItemStack) {
                 return TileEntityFurnace.isItemFuel(par1ItemStack);
@@ -31,12 +33,10 @@ public class ContainerTorqueGeneratorSterling extends ContainerTileBase<TileSter
         if (par1 == 0) {
             energy = par2 * 0.001d * tileEntity.getMaxTorque(tileEntity.getPrimaryFacing());
             refreshGui();
-        }
-        else if (par1 == 1) {
+        } else if (par1 == 1) {
             burnTime = par2;
             refreshGui();
-        }
-        else if (par1 == 2) {
+        } else if (par1 == 2) {
             burnTimeBase = par2;
             refreshGui();
         }
@@ -80,10 +80,10 @@ public class ContainerTorqueGeneratorSterling extends ContainerTileBase<TileSter
         }
         int slots = tileEntity.getSizeInventory();
         ItemStack stackFromSlot = slot.getStack();
-        if (slotClickedIndex < slots)//click on input slot, merge into player inventory
+        if (slotClickedIndex < slots)// click on input slot, merge into player inventory
         {
             this.mergeItemStack(stackFromSlot, slots, slots + playerSlots, false);
-        } else//click on player slot, attempt merge into te inventory
+        } else// click on player slot, attempt merge into te inventory
         {
             this.mergeItemStack(stackFromSlot, 0, slots, false);
         }

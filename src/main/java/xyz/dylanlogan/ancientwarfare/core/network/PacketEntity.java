@@ -1,23 +1,23 @@
 package xyz.dylanlogan.ancientwarfare.core.network;
 
-import io.netty.buffer.ByteBuf;
-import io.netty.buffer.ByteBufInputStream;
-import io.netty.buffer.ByteBufOutputStream;
+import java.io.IOException;
+
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.nbt.NBTTagCompound;
-import xyz.dylanlogan.ancientwarfare.core.interfaces.IEntityPacketHandler;
 
-import java.io.IOException;
+import io.netty.buffer.ByteBuf;
+import io.netty.buffer.ByteBufInputStream;
+import io.netty.buffer.ByteBufOutputStream;
+import xyz.dylanlogan.ancientwarfare.core.interfaces.IEntityPacketHandler;
 
 public class PacketEntity extends PacketBase {
 
     int entityId;
     public NBTTagCompound packetData = new NBTTagCompound();
 
-    public PacketEntity() {
-    }
+    public PacketEntity() {}
 
     public PacketEntity(Entity e) {
         this.entityId = e.getEntityId();

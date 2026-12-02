@@ -4,6 +4,7 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IOwnable;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAI;
@@ -55,7 +56,8 @@ public class NpcAIPlayerOwnedCourier extends NpcAI<NpcCourier> {
 
     @Override
     public void updateTask() {
-        BlockPosition pos = order.get(routeIndex).getTarget();
+        BlockPosition pos = order.get(routeIndex)
+            .getTarget();
         double dist = npc.getDistanceSq(pos.x, pos.y, pos.z);
         if (dist > 5.d * 5.d) {
             npc.addAITask(TASK_MOVE);
@@ -64,7 +66,8 @@ public class NpcAIPlayerOwnedCourier extends NpcAI<NpcCourier> {
             moveToPosition(pos, dist);
         } else {
             moveRetryDelay = 0;
-            npc.getNavigator().clearPathEntity();
+            npc.getNavigator()
+                .clearPathEntity();
             npc.removeAITask(TASK_MOVE);
             workAtSite();
         }
@@ -75,7 +78,8 @@ public class NpcAIPlayerOwnedCourier extends NpcAI<NpcCourier> {
         ticksToWork = 0;
         ticksAtSite = 0;
         moveRetryDelay = 0;
-        npc.getNavigator().clearPathEntity();
+        npc.getNavigator()
+            .clearPathEntity();
         npc.removeAITask(TASK_WORK + TASK_MOVE);
     }
 
@@ -100,7 +104,8 @@ public class NpcAIPlayerOwnedCourier extends NpcAI<NpcCourier> {
             int moved = order.handleRouteAction(order.get(routeIndex), npc.backpackInventory, target);
             npc.updateBackpackItemContents();
             if (moved > 0) {
-                ticksToWork = (AWNPCStatics.npcWorkTicks - npc.getLevelingStats().getLevel()) * moved;
+                ticksToWork = (AWNPCStatics.npcWorkTicks - npc.getLevelingStats()
+                    .getLevel()) * moved;
                 if (ticksToWork <= 0) {
                     ticksToWork = 0;
                 }
@@ -112,12 +117,13 @@ public class NpcAIPlayerOwnedCourier extends NpcAI<NpcCourier> {
     }
 
     private IInventory getTargetInventory() {
-        BlockPosition pos = order.get(routeIndex).getTarget();
+        BlockPosition pos = order.get(routeIndex)
+            .getTarget();
         TileEntity te = npc.worldObj.getTileEntity(pos.x, pos.y, pos.z);
         if (te instanceof IInventory) {
-            if(te instanceof IOwnable){
+            if (te instanceof IOwnable) {
                 String name = ((IOwnable) te).getOwnerName();
-                if(name != null && !npc.canBeCommandedBy(name)){
+                if (name != null && !npc.canBeCommandedBy(name)) {
                     return null;
                 }
             }

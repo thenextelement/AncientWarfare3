@@ -1,5 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.structure.tile;
 
+import java.util.*;
+
 import net.minecraft.entity.*;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
@@ -7,13 +9,12 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.core.api.AWBlocks;
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.entity.WatchedData;
 import xyz.dylanlogan.ancientwarfare.core.inventory.InventoryBasic;
 import xyz.dylanlogan.ancientwarfare.structure.config.AWStructureStatics;
-
-import java.util.*;
 
 public class SpawnerSettings {
 
@@ -23,9 +24,9 @@ public class SpawnerSettings {
 
     boolean debugMode;
     boolean transparent;
-    boolean respondToRedstone;//should this spawner respond to redstone impulses
-    boolean redstoneMode;//false==toggle, true==pulse/tick to spawn
-    boolean prevRedstoneState;//used to cache the powered status from last tick, to compare to this tick
+    boolean respondToRedstone;// should this spawner respond to redstone impulses
+    boolean redstoneMode;// false==toggle, true==pulse/tick to spawn
+    boolean prevRedstoneState;// used to cache the powered status from last tick, to compare to this tick
 
     int playerRange;
     int mobRange;
@@ -91,16 +92,18 @@ public class SpawnerSettings {
     }
 
     private void updateRedstoneModeToggle() {
-        prevRedstoneState = worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord) || worldObj.getBlockPowerInput(xCoord, yCoord, zCoord) > 0;
+        prevRedstoneState = worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord)
+            || worldObj.getBlockPowerInput(xCoord, yCoord, zCoord) > 0;
         if (respondToRedstone && !redstoneMode && !prevRedstoneState) {
-            //noop
+            // noop
             return;
         }
         updateNormalMode();
     }
 
     private void updateRedstoneModePulse() {
-        boolean powered = worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord) || worldObj.getBlockPowerInput(xCoord, yCoord, zCoord) > 0;
+        boolean powered = worldObj.isBlockIndirectlyGettingPowered(xCoord, yCoord, zCoord)
+            || worldObj.getBlockPowerInput(xCoord, yCoord, zCoord) > 0;
         if (!prevRedstoneState && powered) {
             spawnEntities();
         }
@@ -113,7 +116,7 @@ public class SpawnerSettings {
         }
         if (spawnDelay <= 0) {
             int range = maxDelay - minDelay;
-            spawnDelay = minDelay + (range <= 0 ? 0 :  worldObj.rand.nextInt(range));
+            spawnDelay = minDelay + (range <= 0 ? 0 : worldObj.rand.nextInt(range));
             spawnEntities();
         }
     }
@@ -123,13 +126,16 @@ public class SpawnerSettings {
         if (lightSensitive) {
             int light = worldObj.getBlockLightValue(xCoord, yCoord, zCoord);
 
-            //TODO check this light calculation stuff...
+            // TODO check this light calculation stuff...
             if (light >= 8) {
                 return;
             }
         }
         if (playerRange > 0) {
-            List<EntityPlayer> nearbyPlayers = worldObj.getEntitiesWithinAABB(EntityPlayer.class, AxisAlignedBB.getBoundingBox(xCoord, yCoord, zCoord, xCoord + 1, yCoord + 1, zCoord + 1).expand(playerRange, playerRange, playerRange));
+            List<EntityPlayer> nearbyPlayers = worldObj.getEntitiesWithinAABB(
+                EntityPlayer.class,
+                AxisAlignedBB.getBoundingBox(xCoord, yCoord, zCoord, xCoord + 1, yCoord + 1, zCoord + 1)
+                    .expand(playerRange, playerRange, playerRange));
             if (nearbyPlayers.isEmpty()) {
                 return;
             }
@@ -137,7 +143,7 @@ public class SpawnerSettings {
             for (EntityPlayer player : nearbyPlayers) {
                 if (!debugMode && player.capabilities.isCreativeMode) {
                     continue;
-                }//iterate until a single non-creative mode player is found
+                } // iterate until a single non-creative mode player is found
                 doSpawn = true;
                 break;
             }
@@ -147,7 +153,12 @@ public class SpawnerSettings {
         }
 
         if (maxNearbyMonsters > 0 && mobRange > 0) {
-            int nearbyCount = worldObj.getEntitiesWithinAABB(EntityLivingBase.class, AxisAlignedBB.getBoundingBox(xCoord, yCoord, zCoord, xCoord + 1, yCoord + 1, zCoord + 1).expand(mobRange, mobRange, mobRange)).size();
+            int nearbyCount = worldObj
+                .getEntitiesWithinAABB(
+                    EntityLivingBase.class,
+                    AxisAlignedBB.getBoundingBox(xCoord, yCoord, zCoord, xCoord + 1, yCoord + 1, zCoord + 1)
+                        .expand(mobRange, mobRange, mobRange))
+                .size();
             if (nearbyCount >= maxNearbyMonsters) {
                 AWLog.logDebug("skipping spawning because of too many nearby entities");
                 return;
@@ -155,18 +166,18 @@ public class SpawnerSettings {
         }
 
         int totalWeight = 0;
-        for (EntitySpawnGroup group : this.spawnGroups)//count total weights
+        for (EntitySpawnGroup group : this.spawnGroups)// count total weights
         {
             totalWeight += group.groupWeight;
         }
-        int rand = totalWeight == 0 ? 0 : worldObj.rand.nextInt(totalWeight);//select an object
+        int rand = totalWeight == 0 ? 0 : worldObj.rand.nextInt(totalWeight);// select an object
         int check = 0;
         EntitySpawnGroup toSpawn = null;
         int index = 0;
-        for (EntitySpawnGroup group : this.spawnGroups)//iterate to find selected object
+        for (EntitySpawnGroup group : this.spawnGroups)// iterate to find selected object
         {
             check += group.groupWeight;
-            if (rand < check)//object found, break
+            if (rand < check)// object found, break
             {
                 toSpawn = group;
                 break;
@@ -283,19 +294,19 @@ public class SpawnerSettings {
         this.playerRange = playerRange;
     }
 
-    public final int getMobRange(){
+    public final int getMobRange() {
         return mobRange;
     }
 
-    public final void setMobRange(int mobRange){
+    public final void setMobRange(int mobRange) {
         this.mobRange = mobRange;
     }
 
-    public final int getSpawnRange(){
+    public final int getSpawnRange() {
         return this.range;
     }
 
-    public final void setSpawnRange(int range){
+    public final void setSpawnRange(int range) {
         this.range = range;
     }
 
@@ -304,8 +315,7 @@ public class SpawnerSettings {
     }
 
     public final void setMaxDelay(int maxDelay) {
-        if(minDelay>maxDelay)
-            minDelay = maxDelay;
+        if (minDelay > maxDelay) minDelay = maxDelay;
         this.maxDelay = maxDelay;
     }
 
@@ -314,8 +324,7 @@ public class SpawnerSettings {
     }
 
     public final void setMinDelay(int minDelay) {
-        if(minDelay>maxDelay)
-            maxDelay = minDelay;
+        if (minDelay > maxDelay) maxDelay = minDelay;
         this.minDelay = minDelay;
     }
 
@@ -324,10 +333,8 @@ public class SpawnerSettings {
     }
 
     public final void setSpawnDelay(int spawnDelay) {
-        if(spawnDelay>maxDelay)
-            maxDelay = spawnDelay;
-        if(spawnDelay<minDelay)
-            minDelay = spawnDelay;
+        if (spawnDelay > maxDelay) maxDelay = spawnDelay;
+        if (spawnDelay < minDelay) minDelay = spawnDelay;
         this.spawnDelay = spawnDelay;
     }
 
@@ -376,6 +383,7 @@ public class SpawnerSettings {
     }
 
     public static final class EntitySpawnGroup {
+
         private int groupWeight = 1;
         List<EntitySpawnSettings> entitiesToSpawn = new ArrayList<EntitySpawnSettings>();
 
@@ -451,6 +459,7 @@ public class SpawnerSettings {
     }
 
     public static final class EntitySpawnSettings {
+
         String entityId = "Pig";
         NBTTagCompound customTag;
         List<WatchedData> customData = new ArrayList<WatchedData>();
@@ -477,7 +486,7 @@ public class SpawnerSettings {
             tag.setInteger("maxToSpawn", maxToSpawn);
             tag.setInteger("remainingSpawnCount", remainingSpawnCount);
             NBTTagList list = new NBTTagList();
-            for(WatchedData custom : customData){
+            for (WatchedData custom : customData) {
                 list.appendTag(custom.toTag());
             }
             tag.setTag("customData", list);
@@ -493,9 +502,9 @@ public class SpawnerSettings {
             maxToSpawn = tag.getInteger("maxToSpawn");
             remainingSpawnCount = tag.getInteger("remainingSpawnCount");
             customData.clear();
-            if(tag.hasKey("customData")) {
+            if (tag.hasKey("customData")) {
                 NBTTagList list = tag.getTagList("customData", Constants.NBT.TAG_COMPOUND);
-                for(int i = 0; i < list.tagCount(); i++){
+                for (int i = 0; i < list.tagCount(); i++) {
                     addCustomData(WatchedData.fromTag(list.getCompoundTagAt(i)));
                 }
             }
@@ -508,7 +517,8 @@ public class SpawnerSettings {
                 this.entityId = "Zombie";
             }
             if (AWStructureStatics.excludedSpawnerEntities.contains(this.entityId)) {
-                AWLog.logError(entityId + " has been set as an invalid entity for spawners!  Spawner default to Zombie.");
+                AWLog.logError(
+                    entityId + " has been set as an invalid entity for spawners!  Spawner default to Zombie.");
                 this.entityId = "Zombie";
             }
         }
@@ -517,11 +527,11 @@ public class SpawnerSettings {
             this.customTag = tag;
         }
 
-        public final void addCustomData(WatchedData data){
-            if(data!=null && data.isValid()){
+        public final void addCustomData(WatchedData data) {
+            if (data != null && data.isValid()) {
                 Iterator<WatchedData> itr = customData.iterator();
-                while(itr.hasNext()){
-                    if(data.collideWith(itr.next())){
+                while (itr.hasNext()) {
+                    if (data.collideWith(itr.next())) {
                         itr.remove();
                     }
                 }
@@ -530,7 +540,7 @@ public class SpawnerSettings {
             Collections.sort(customData, WatchedData.IndexSorter.INSTANCE);
         }
 
-        public final List<WatchedData> getCustomData(){
+        public final List<WatchedData> getCustomData() {
             return customData;
         }
 
@@ -539,17 +549,15 @@ public class SpawnerSettings {
         }
 
         public final void setSpawnCountMax(int max) {
-            if(minToSpawn<max)
-                this.maxToSpawn = max;
-            else
-                this.maxToSpawn = this.minToSpawn;
+            if (minToSpawn < max) this.maxToSpawn = max;
+            else this.maxToSpawn = this.minToSpawn;
         }
 
         public final void setSpawnLimitTotal(int total) {
             this.remainingSpawnCount = total;
         }
 
-        public final void toggleForce(){
+        public final void toggleForce() {
             forced = !forced;
         }
 
@@ -561,7 +569,7 @@ public class SpawnerSettings {
             return entityId;
         }
 
-        public final String getEntityName(){
+        public final String getEntityName() {
             return "entity." + entityId + ".name";
         }
 
@@ -577,7 +585,7 @@ public class SpawnerSettings {
             return remainingSpawnCount;
         }
 
-        public final boolean isForced(){
+        public final boolean isForced() {
             return forced;
         }
 
@@ -604,20 +612,18 @@ public class SpawnerSettings {
 
             for (int i = 0; i < toSpawn; i++) {
                 Entity e = EntityList.createEntityByName(entityId, world);
-                if (e == null)
-                    return;
+                if (e == null) return;
                 boolean doSpawn = false;
                 int spawnTry = 0;
                 while (!doSpawn && spawnTry < range + 5) {
-                    int x = xCoord - range + world.rand.nextInt(range*2+1);
-                    int z = zCoord - range + world.rand.nextInt(range*2+1);
+                    int x = xCoord - range + world.rand.nextInt(range * 2 + 1);
+                    int z = zCoord - range + world.rand.nextInt(range * 2 + 1);
                     for (int y = yCoord - range; y <= yCoord + range; y++) {
                         e.setLocationAndAngles(x + 0.5d, y, z + 0.5d, world.rand.nextFloat() * 360, 0);
                         if (!forced && e instanceof EntityLiving) {
                             doSpawn = ((EntityLiving) e).getCanSpawnHere();
-                            if(doSpawn)
-                                break;
-                        }else{
+                            if (doSpawn) break;
+                        } else {
                             doSpawn = true;
                             break;
                         }
@@ -633,9 +639,9 @@ public class SpawnerSettings {
             }
         }
 
-        //TODO  sendSoundPacket(world, xCoord, yCoord, zCoord);
+        // TODO sendSoundPacket(world, xCoord, yCoord, zCoord);
         private void spawnEntityAt(Entity e, World world) {
-            if(e instanceof EntityLiving){
+            if (e instanceof EntityLiving) {
                 ((EntityLiving) e).onSpawnWithEgg(null);
                 ((EntityLiving) e).spawnExplosionParticle();
             }
@@ -643,20 +649,20 @@ public class SpawnerSettings {
                 NBTTagCompound temp = new NBTTagCompound();
                 e.writeToNBT(temp);
                 Set<String> keys = customTag.func_150296_c();
-                for(String key : keys){
+                for (String key : keys) {
                     temp.setTag(key, customTag.getTag(key));
                 }
                 e.readFromNBT(temp);
             }
-            if(!customData.isEmpty()){
+            if (!customData.isEmpty()) {
                 applyCustomData(e.getDataWatcher());
             }
             world.spawnEntityInWorld(e);
         }
 
-        private void applyCustomData(DataWatcher watcher){
+        private void applyCustomData(DataWatcher watcher) {
             List<DataWatcher.WatchableObject> data = watcher.getAllWatched();
-            if(data!=null){
+            if (data != null) {
                 for (WatchedData custom : customData) {
                     for (DataWatcher.WatchableObject vanilla : data) {
                         if (custom.canReplace(vanilla)) {
@@ -665,8 +671,8 @@ public class SpawnerSettings {
                         }
                     }
                 }
-            }else{
-                for(WatchedData d : customData){
+            } else {
+                for (WatchedData d : customData) {
                     d.add(watcher);
                 }
             }

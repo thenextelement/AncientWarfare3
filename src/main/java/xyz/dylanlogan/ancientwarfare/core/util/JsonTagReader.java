@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.core.util;
 
 import net.minecraft.nbt.*;
+
 import xyz.dylanlogan.ancientwarfare.core.util.Json.JsonAbstract;
 import xyz.dylanlogan.ancientwarfare.core.util.Json.JsonArray;
 import xyz.dylanlogan.ancientwarfare.core.util.Json.JsonObject;
@@ -9,8 +10,10 @@ import xyz.dylanlogan.ancientwarfare.core.util.Json.JsonValue;
 /**
  * Reads NBT tags from JSON formatted strings.<br>
  * All tags will have the outer value of "JSON:{}", with all data enclosed by the set of brackets<br>
- * All names and values will be enclosed by double quotes<br>.
- * All NBT types are represented as an object with two value fields, a type-code to denote how to deserialize, and the field containing the value of the object<br>
+ * All names and values will be enclosed by double quotes<br>
+ * .
+ * All NBT types are represented as an object with two value fields, a type-code to denote how to deserialize, and the
+ * field containing the value of the object<br>
  * JSON values should be type-coded with the following codes:<br>
  * <li>NBTTagByte = pb
  * <li>NBTTagByteArray = ab
@@ -86,7 +89,8 @@ public class JsonTagReader {
     private static NBTTagIntArray getIntArrayTagFor(JsonArray value) {
         int[] array = new int[value.size()];
         for (int i = 0; i < value.size(); i++) {
-            array[i] = (int) value.getValue(i).getIntegerValue();
+            array[i] = (int) value.getValue(i)
+                .getIntegerValue();
         }
         return new NBTTagIntArray(array);
     }
@@ -94,7 +98,8 @@ public class JsonTagReader {
     private static NBTTagByteArray getByteArrayTagFor(JsonArray value) {
         byte[] array = new byte[value.size()];
         for (int i = 0; i < value.size(); i++) {
-            array[i] = (byte) value.getValue(i).getIntegerValue();
+            array[i] = (byte) value.getValue(i)
+                .getIntegerValue();
         }
         return new NBTTagByteArray(array);
     }

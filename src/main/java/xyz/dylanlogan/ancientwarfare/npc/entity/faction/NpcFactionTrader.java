@@ -9,6 +9,7 @@ import net.minecraft.entity.ai.EntityAIWatchClosest2;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAIDoor;
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAIFollowPlayer;
@@ -58,7 +59,8 @@ public abstract class NpcFactionTrader extends NpcFaction {
 
     @Override
     protected boolean interact(EntityPlayer player) {
-        boolean baton = player.getCurrentEquippedItem() != null && player.getCurrentEquippedItem().getItem() instanceof ItemCommandBaton;
+        boolean baton = player.getCurrentEquippedItem() != null && player.getCurrentEquippedItem()
+            .getItem() instanceof ItemCommandBaton;
         if (!baton && isEntityAlive()) {
             if (!player.worldObj.isRemote && trader == null) {
                 startTrade(player);

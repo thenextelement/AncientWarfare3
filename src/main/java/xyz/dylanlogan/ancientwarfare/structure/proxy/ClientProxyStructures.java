@@ -1,10 +1,11 @@
 package xyz.dylanlogan.ancientwarfare.structure.proxy;
 
-import cpw.mods.fml.client.registry.ClientRegistry;
-import cpw.mods.fml.client.registry.RenderingRegistry;
 import net.minecraft.item.Item;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.MinecraftForge;
+
+import cpw.mods.fml.client.registry.ClientRegistry;
+import cpw.mods.fml.client.registry.RenderingRegistry;
 import xyz.dylanlogan.ancientwarfare.core.api.AWBlocks;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.proxy.ClientProxyBase;
@@ -28,7 +29,8 @@ public class ClientProxyStructures extends ClientProxyBase {
         NetworkHandler.registerGui(NetworkHandler.GUI_SPAWNER_ADVANCED, GuiSpawnerAdvanced.class);
         NetworkHandler.registerGui(NetworkHandler.GUI_SPAWNER_ADVANCED_BLOCK, GuiSpawnerAdvanced.class);
         NetworkHandler.registerGui(NetworkHandler.GUI_SPAWNER_ADVANCED_INVENTORY, GuiSpawnerAdvancedInventory.class);
-        NetworkHandler.registerGui(NetworkHandler.GUI_SPAWNER_ADVANCED_BLOCK_INVENTORY, GuiSpawnerAdvancedInventory.class);
+        NetworkHandler
+            .registerGui(NetworkHandler.GUI_SPAWNER_ADVANCED_BLOCK_INVENTORY, GuiSpawnerAdvancedInventory.class);
         NetworkHandler.registerGui(NetworkHandler.GUI_GATE_CONTROL, GuiGateControl.class);
         NetworkHandler.registerGui(NetworkHandler.GUI_DRAFTING_STATION, GuiDraftingStation.class);
         NetworkHandler.registerGui(NetworkHandler.GUI_SOUND_BLOCK, GuiSoundBlock.class);
@@ -36,7 +38,9 @@ public class ClientProxyStructures extends ClientProxyBase {
 
         RenderingRegistry.registerEntityRenderingHandler(EntityGate.class, new RenderGateHelper());
         ClientRegistry.bindTileEntitySpecialRenderer(TileStructureBuilder.class, new RenderStructureBuilder());
-        TileCraftingTableRender render = new TileCraftingTableRender(new ModelDraftingStation(), "textures/model/structure/tile_drafting_station.png");
+        TileCraftingTableRender render = new TileCraftingTableRender(
+            new ModelDraftingStation(),
+            "textures/model/structure/tile_drafting_station.png");
         ClientRegistry.bindTileEntitySpecialRenderer(TileDraftingStation.class, render);
         MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(AWBlocks.draftingStation), render);
     }

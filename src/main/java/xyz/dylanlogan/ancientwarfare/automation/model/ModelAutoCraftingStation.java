@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.automation.model;
 
 import net.minecraft.client.model.ModelRenderer;
+
 import xyz.dylanlogan.ancientwarfare.core.model.crafting_table.ModelCraftingBase;
 
 public class ModelAutoCraftingStation extends ModelCraftingBase {

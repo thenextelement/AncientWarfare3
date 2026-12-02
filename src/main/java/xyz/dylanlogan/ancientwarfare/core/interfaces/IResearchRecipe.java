@@ -1,8 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.core.interfaces;
 
-import net.minecraft.item.crafting.IRecipe;
-
 import java.util.Set;
+
+import net.minecraft.item.crafting.IRecipe;
 
 public interface IResearchRecipe extends IRecipe {
 

@@ -1,6 +1,5 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.build;
 
-import cpw.mods.fml.common.eventhandler.Event.Result;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
@@ -9,6 +8,8 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.terraingen.BiomeEvent;
 import net.minecraftforge.event.terraingen.BiomeEvent.GetVillageBlockID;
 import net.minecraftforge.event.terraingen.BiomeEvent.GetVillageBlockMeta;
+
+import cpw.mods.fml.common.eventhandler.Event.Result;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
 
 public class StructureBuilderWorldGen extends StructureBuilder {
@@ -19,7 +20,8 @@ public class StructureBuilderWorldGen extends StructureBuilder {
 
     @Override
     public void placeBlock(int x, int y, int z, Block block, int meta, int priority) {
-        if (template.getValidationSettings().isBlockSwap()) {
+        if (template.getValidationSettings()
+            .isBlockSwap()) {
             BiomeGenBase biome = world.getBiomeGenForCoords(x, z);
             BiomeEvent.GetVillageBlockID evt1 = new GetVillageBlockID(biome, block, meta);
             MinecraftForge.EVENT_BUS.post(evt1);
@@ -70,9 +72,11 @@ public class StructureBuilderWorldGen extends StructureBuilder {
 
     @Override
     public void instantConstruction() {
-        template.getValidationSettings().preGeneration(world, buildOrigin, buildFace, template, bb);
+        template.getValidationSettings()
+            .preGeneration(world, buildOrigin, buildFace, template, bb);
         super.instantConstruction();
-        template.getValidationSettings().postGeneration(world, buildOrigin, bb);
+        template.getValidationSettings()
+            .postGeneration(world, buildOrigin, bb);
     }
 
 }

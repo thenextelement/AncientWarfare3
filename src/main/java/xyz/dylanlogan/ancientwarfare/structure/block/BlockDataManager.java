@@ -1,16 +1,17 @@
 package xyz.dylanlogan.ancientwarfare.structure.block;
 
-import cpw.mods.fml.common.registry.GameData;
+import java.util.HashMap;
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+
+import cpw.mods.fml.common.registry.GameData;
 import xyz.dylanlogan.ancientwarfare.core.config.AWCoreStatics;
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
-
-import java.util.HashMap;
-import java.util.List;
 
 /**
  * Block data manager
@@ -27,7 +28,7 @@ import java.util.List;
 public class BlockDataManager {
 
     /**
-     * Mapping of old 1.6 names to block instances, and vice-versa.  Used to enable loading of pre 1.7 templates.
+     * Mapping of old 1.6 names to block instances, and vice-versa. Used to enable loading of pre 1.7 templates.
      */
     private HashMap<Block, String> blockToName = new HashMap<Block, String>();
     private HashMap<String, Block> blockNameToBlock = new HashMap<String, Block>();
@@ -37,8 +38,7 @@ public class BlockDataManager {
 
     public static final BlockDataManager INSTANCE = new BlockDataManager();
 
-    private BlockDataManager() {
-    }
+    private BlockDataManager() {}
 
     /**
      * must be called during pre-init to load block info for templates to use
@@ -50,7 +50,8 @@ public class BlockDataManager {
         loadBlockPriorities(StringTools.getResourceLines(AWCoreStatics.resourcePath + "block_priorities.csv"));
         loadBlockItems(StringTools.getResourceLines(AWCoreStatics.resourcePath + "block_items.csv"));
 
-        Iterable<Block> blocks = GameData.getBlockRegistry().typeSafeIterable();
+        Iterable<Block> blocks = GameData.getBlockRegistry()
+            .typeSafeIterable();
         for (Block block : blocks) {
             if (block == null) {
                 return;
@@ -76,7 +77,8 @@ public class BlockDataManager {
             id = StringTools.safeParseInt(bits[1]);
             block = Block.getBlockFromName(name);
             if (block == null) {
-                AWLog.logError("ERROR parsing block name from name mapping: " + name + " id: " + id + " found: " + block);
+                AWLog.logError(
+                    "ERROR parsing block name from name mapping: " + name + " id: " + id + " found: " + block);
                 continue;
             }
             blockNameToBlock.put(name, block);
@@ -153,7 +155,7 @@ public class BlockDataManager {
                 } else {
                     info.noItemFlags[blockMeta] = true;
                 }
-                //leave null;
+                // leave null;
             } else {
                 item = (Item) Item.itemRegistry.getObject(itemName);
                 if (item != null) {
@@ -269,10 +271,10 @@ public class BlockDataManager {
         boolean singleItem = false;
         boolean hasRotation = false;
         /**
-         * item-stack map, by block-meta.  if singleItem==true, will use index[0] instead of whatever is passed in
+         * item-stack map, by block-meta. if singleItem==true, will use index[0] instead of whatever is passed in
          */
         ItemStack[] metaStacks = new ItemStack[16];
-        boolean[] noItemFlags = new boolean[16];//flag will be true for a meta if it should return no item
+        boolean[] noItemFlags = new boolean[16];// flag will be true for a meta if it should return no item
 
         byte[] rotations = new byte[16];
         byte buildPriority = 0;

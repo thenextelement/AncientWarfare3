@@ -1,18 +1,20 @@
 package xyz.dylanlogan.ancientwarfare.npc.ai;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAITasks;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.entity.passive.EntityHorse;
-import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 
-import java.util.ArrayList;
-import java.util.List;
+import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 
 /**
  * Created by Olivier on 15/06/2015.
  */
 public class NpcAIRideHorse extends NpcAI<NpcBase> {
+
     private final AttributeModifier followRangeModifier;
     private final AttributeModifier moveSpeedModifier;
 
@@ -62,13 +64,17 @@ public class NpcAIRideHorse extends NpcAI<NpcBase> {
 
     private void applyModifiers() {
         removeModifiers();
-        horse.getEntityAttribute(SharedMonsterAttributes.movementSpeed).applyModifier(moveSpeedModifier);
-        horse.getEntityAttribute(SharedMonsterAttributes.followRange).applyModifier(followRangeModifier);
+        horse.getEntityAttribute(SharedMonsterAttributes.movementSpeed)
+            .applyModifier(moveSpeedModifier);
+        horse.getEntityAttribute(SharedMonsterAttributes.followRange)
+            .applyModifier(followRangeModifier);
     }
 
     private void removeModifiers() {
-        horse.getEntityAttribute(SharedMonsterAttributes.movementSpeed).removeModifier(moveSpeedModifier);
-        horse.getEntityAttribute(SharedMonsterAttributes.followRange).removeModifier(followRangeModifier);
+        horse.getEntityAttribute(SharedMonsterAttributes.movementSpeed)
+            .removeModifier(moveSpeedModifier);
+        horse.getEntityAttribute(SharedMonsterAttributes.followRange)
+            .removeModifier(followRangeModifier);
     }
 
     @SuppressWarnings("unchecked")

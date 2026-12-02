@@ -5,11 +5,13 @@ import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.renderer.entity.RenderItem;
 import net.minecraft.item.ItemStack;
+
+import org.lwjgl.opengl.GL11;
+
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase.ActivationEvent;
 import xyz.dylanlogan.ancientwarfare.core.gui.Listener;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITooltipRenderer;
 import xyz.dylanlogan.ancientwarfare.core.util.RenderTools;
-import org.lwjgl.opengl.GL11;
 
 /**
  * basic item-slot gui element
@@ -22,6 +24,7 @@ import org.lwjgl.opengl.GL11;
  * 
  */
 public class ItemSlot extends GuiElement {
+
     protected static RenderItem itemRender = new RenderItem();
     private ItemStack item;
     protected ITooltipRenderer render;
@@ -37,6 +40,7 @@ public class ItemSlot extends GuiElement {
         this.render = render;
 
         Listener listener = new Listener(Listener.MOUSE_DOWN) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (widget.isMouseOverElement(evt.mx, evt.my)) {
@@ -49,8 +53,8 @@ public class ItemSlot extends GuiElement {
         addNewListener(listener);
     }
 
-    public void addTooltip(String text){
-        if(tooltip==null) {
+    public void addTooltip(String text) {
+        if (tooltip == null) {
             tooltip = new Tooltip(Minecraft.getMinecraft().fontRenderer.getStringWidth(text), 10);
         }
         tooltip.addTooltipElement(new Label(0, 0, text));
@@ -103,17 +107,19 @@ public class ItemSlot extends GuiElement {
             if (this.item != null && this.item.getItem() != null) {
                 RenderHelper.enableGUIStandardItemLighting();
                 itemRender.zLevel = 10.0F;
-                FontRenderer font = item.getItem().getFontRenderer(item);
+                FontRenderer font = item.getItem()
+                    .getFontRenderer(item);
                 if (font == null) {
                     font = mc.fontRenderer;
                 }
 
                 GL11.glEnable(GL11.GL_LIGHTING);
-                GL11.glEnable(GL11.GL_DEPTH_TEST);//fix for chests / tile-renderers improper render stuff
+                GL11.glEnable(GL11.GL_DEPTH_TEST);// fix for chests / tile-renderers improper render stuff
                 itemRender.renderItemAndEffectIntoGUI(font, mc.getTextureManager(), item, renderX + 1, renderY + 1);
                 GL11.glDisable(GL11.GL_DEPTH_TEST);
                 if (renderItemQuantity && item.stackSize > 1) {
-                    itemRender.renderItemOverlayIntoGUI(font, mc.getTextureManager(), item, renderX + 1, renderY + 1, "");
+                    itemRender
+                        .renderItemOverlayIntoGUI(font, mc.getTextureManager(), item, renderX + 1, renderY + 1, "");
                     renderStackSize(renderX + 1, renderY + 1, item.stackSize, font);
                 }
                 GL11.glDisable(GL11.GL_LIGHTING);
@@ -128,8 +134,8 @@ public class ItemSlot extends GuiElement {
             if (isMouseOverElement(mouseX, mouseY)) {
                 if (highlightOnMouseOver) {
                     /**
-                     *  TODO -- find proper alpha for blend..it is close now, but probably not an exact match for vanilla
-                     *  highlighting
+                     * TODO -- find proper alpha for blend..it is close now, but probably not an exact match for vanilla
+                     * highlighting
                      */
                     GL11.glColor4f(1.f, 1.f, 1.f, 0.55f);
                     GL11.glEnable(GL11.GL_BLEND);
@@ -149,7 +155,7 @@ public class ItemSlot extends GuiElement {
                 if (renderTooltip && this.render != null) {
                     if (this.tooltip != null) {
                         this.render.handleElementTooltipRender(tooltip);
-                    } else if(this.item != null){
+                    } else if (this.item != null) {
                         this.render.handleItemStackTooltipRender(item);
                     }
                 }
@@ -175,7 +181,7 @@ public class ItemSlot extends GuiElement {
         float scale = stackSize > 99 ? 0.5f : 1.f;
         int oy1 = stackSize > 99 ? 6 : 0;
 
-//  w *= scale;
+        // w *= scale;
         GL11.glScalef(scale, scale, scale);
 
         fr.drawStringWithShadow(s1, -(int) w, oy1, 16777215);

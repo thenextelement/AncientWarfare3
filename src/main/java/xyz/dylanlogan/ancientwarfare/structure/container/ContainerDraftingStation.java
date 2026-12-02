@@ -1,17 +1,18 @@
 package xyz.dylanlogan.ancientwarfare.structure.container;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.core.inventory.ItemSlotFilter;
 import xyz.dylanlogan.ancientwarfare.core.inventory.SlotFiltered;
 import xyz.dylanlogan.ancientwarfare.structure.tile.TileDraftingStation;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class ContainerDraftingStation extends ContainerStructureSelectionBase {
 
@@ -56,7 +57,7 @@ public class ContainerDraftingStation extends ContainerStructureSelectionBase {
     }
 
     @Override
-    public boolean canInteractWith(EntityPlayer var1){
+    public boolean canInteractWith(EntityPlayer var1) {
         return tile.getDistanceFrom(var1.posX, var1.posY, var1.posZ) <= 64D;
     }
 
@@ -70,15 +71,16 @@ public class ContainerDraftingStation extends ContainerStructureSelectionBase {
 
             int playerSlotStart = tile.inputSlots.getSizeInventory();
             int playerSlotEnd = playerSlotStart + playerSlots;
-            if (slotClickedIndex < playerSlotStart)//storage slots
+            if (slotClickedIndex < playerSlotStart)// storage slots
             {
-                if (!this.mergeItemStack(slotStack, playerSlotStart, playerSlotEnd, false))//merge into player inventory
+                if (!this.mergeItemStack(slotStack, playerSlotStart, playerSlotEnd, false))// merge into player
+                                                                                           // inventory
                 {
                     return null;
                 }
-            } else if (slotClickedIndex < playerSlotEnd)//player slots, merge into storage
+            } else if (slotClickedIndex < playerSlotEnd)// player slots, merge into storage
             {
-                if (!this.mergeItemStack(slotStack, 0, playerSlotStart, false))//merge into storage
+                if (!this.mergeItemStack(slotStack, 0, playerSlotStart, false))// merge into storage
                 {
                     return null;
                 }
@@ -153,8 +155,7 @@ public class ContainerDraftingStation extends ContainerStructureSelectionBase {
             } else {
                 tile.setTemplate(tag.getString("structName"));
             }
-        }
-        else if (tag.hasKey("clearName")) {
+        } else if (tag.hasKey("clearName")) {
             structureName = null;
         }
         if (tag.hasKey("isStarted")) {
@@ -175,8 +176,7 @@ public class ContainerDraftingStation extends ContainerStructureSelectionBase {
         }
         if (tag.hasKey("stop")) {
             tile.stopCurrentWork();
-        }
-        else if (tag.hasKey("start")) {
+        } else if (tag.hasKey("start")) {
             tile.tryStart();
         }
         refreshGui();

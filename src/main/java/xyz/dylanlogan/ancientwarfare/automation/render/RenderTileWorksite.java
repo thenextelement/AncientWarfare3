@@ -3,11 +3,13 @@ package xyz.dylanlogan.ancientwarfare.automation.render;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
+
+import org.lwjgl.opengl.GL11;
+
 import xyz.dylanlogan.ancientwarfare.automation.config.AWAutomationStatics;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IBoundedSite;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.RenderTools;
-import org.lwjgl.opengl.GL11;
 
 public class RenderTileWorksite extends TileEntitySpecialRenderer {
 
@@ -17,7 +19,7 @@ public class RenderTileWorksite extends TileEntitySpecialRenderer {
 
     @Override
     public void renderTileEntityAt(TileEntity var1, double var2, double var4, double var6, float var8) {
-        if(var1 instanceof IBoundedSite) {
+        if (var1 instanceof IBoundedSite) {
             IBoundedSite worksite = (IBoundedSite) var1;
             if (AWAutomationStatics.renderWorkBounds.getBoolean()) {
                 RenderTools.setFullColorLightmap();
@@ -38,7 +40,8 @@ public class RenderTileWorksite extends TileEntitySpecialRenderer {
         }
     }
 
-    private void renderBoundingBox(int x, int y, int z, BlockPosition min, BlockPosition max, float r, float g, float b, float expansion) {
+    private void renderBoundingBox(int x, int y, int z, BlockPosition min, BlockPosition max, float r, float g, float b,
+        float expansion) {
         GL11.glDisable(GL11.GL_LIGHTING);
         GL11.glColor4f(1.f, 1.f, 1.f, 1.f);
         AxisAlignedBB bb = AxisAlignedBB.getBoundingBox(min.x, min.y, min.z, max.x + 1, max.y + 1, max.z + 1);

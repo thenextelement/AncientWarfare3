@@ -6,19 +6,23 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.IItemRenderer;
 import net.minecraftforge.client.MinecraftForgeClient;
+
+import org.lwjgl.opengl.GL11;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.multiblock.TileFlywheelStorage;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelBaseAW;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelLoader;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelPiece;
-import org.lwjgl.opengl.GL11;
 
 public class RenderTileFlywheelStorage extends TileEntitySpecialRenderer implements IItemRenderer {
 
     private final ModelBaseAW smallModel, largeModel;
     private final ResourceLocation smallTex[] = new ResourceLocation[3], largeTex[] = new ResourceLocation[3];
 
-    private final ModelPiece spindleSmall, upperShroudSmall, lowerShroudSmall, flywheelExtensionSmall, lowerWindowSmall, upperWindowSmall, caseBarsSmall;
-    private final ModelPiece spindleLarge, upperShroudLarge, lowerShroudLarge, flywheelExtensionLarge, lowerWindowLarge, upperWindowLarge, caseBarsLarge;
+    private final ModelPiece spindleSmall, upperShroudSmall, lowerShroudSmall, flywheelExtensionSmall, lowerWindowSmall,
+        upperWindowSmall, caseBarsSmall;
+    private final ModelPiece spindleLarge, upperShroudLarge, lowerShroudLarge, flywheelExtensionLarge, lowerWindowLarge,
+        upperWindowLarge, caseBarsLarge;
 
     public RenderTileFlywheelStorage() {
         ModelLoader loader = new ModelLoader();
@@ -31,7 +35,8 @@ public class RenderTileFlywheelStorage extends TileEntitySpecialRenderer impleme
         largeTex[1] = new ResourceLocation("ancientwarfare", "textures/model/automation/flywheel_large_medium.png");
         largeTex[2] = new ResourceLocation("ancientwarfare", "textures/model/automation/flywheel_large_heavy.png");
 
-        smallModel = loader.loadModel(getClass().getResourceAsStream("/assets/ancientwarfare/models/automation/flywheel_small.m2f"));
+        smallModel = loader
+            .loadModel(getClass().getResourceAsStream("/assets/ancientwarfare/models/automation/flywheel_small.m2f"));
         spindleSmall = smallModel.getPiece("spindle");
         upperShroudSmall = smallModel.getPiece("shroudUpper");
         lowerShroudSmall = smallModel.getPiece("shroudLower");
@@ -40,7 +45,8 @@ public class RenderTileFlywheelStorage extends TileEntitySpecialRenderer impleme
         upperWindowSmall = smallModel.getPiece("windowUpper");
         caseBarsSmall = smallModel.getPiece("caseBars");
 
-        largeModel = loader.loadModel(getClass().getResourceAsStream("/assets/ancientwarfare/models/automation/flywheel_large.m2f"));
+        largeModel = loader
+            .loadModel(getClass().getResourceAsStream("/assets/ancientwarfare/models/automation/flywheel_large.m2f"));
         spindleLarge = largeModel.getPiece("spindle");
         upperShroudLarge = largeModel.getPiece("shroudUpper");
         lowerShroudLarge = largeModel.getPiece("shroudLower");
@@ -95,9 +101,9 @@ public class RenderTileFlywheelStorage extends TileEntitySpecialRenderer impleme
         }
         for (int i = 0; i < height; i++) {
             if (pass == 0) {
-                flywheelExtensionSmall.setVisible(i < height - 1);//at every level less than highest
-                upperShroudSmall.setVisible(i == height - 1);//at highest level
-                lowerShroudSmall.setVisible(i == 0);//at ground level
+                flywheelExtensionSmall.setVisible(i < height - 1);// at every level less than highest
+                upperShroudSmall.setVisible(i == height - 1);// at highest level
+                lowerShroudSmall.setVisible(i == 0);// at ground level
                 smallModel.renderModel();
             } else {
                 upperWindowSmall.setVisible(i < height - 1);
@@ -133,9 +139,9 @@ public class RenderTileFlywheelStorage extends TileEntitySpecialRenderer impleme
         }
         for (int i = 0; i < height; i++) {
             if (pass == 0) {
-                flywheelExtensionLarge.setVisible(i < height - 1);//at every level less than highest
-                upperShroudLarge.setVisible(i == height - 1);//at highest level
-                lowerShroudLarge.setVisible(i == 0);//at ground level
+                flywheelExtensionLarge.setVisible(i < height - 1);// at every level less than highest
+                upperShroudLarge.setVisible(i == height - 1);// at highest level
+                lowerShroudLarge.setVisible(i == 0);// at ground level
                 largeModel.renderModel();
             } else {
                 upperWindowLarge.setVisible(i < height - 1);

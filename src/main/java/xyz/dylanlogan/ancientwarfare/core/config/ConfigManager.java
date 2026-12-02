@@ -1,9 +1,9 @@
 package xyz.dylanlogan.ancientwarfare.core.config;
 
-import cpw.mods.fml.client.config.IConfigElement;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import cpw.mods.fml.client.config.IConfigElement;
 
 public class ConfigManager {
 

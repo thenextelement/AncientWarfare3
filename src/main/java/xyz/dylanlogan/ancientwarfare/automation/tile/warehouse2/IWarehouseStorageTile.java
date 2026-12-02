@@ -1,11 +1,12 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2;
 
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
+
 import xyz.dylanlogan.ancientwarfare.automation.container.ContainerWarehouseStorage;
 import xyz.dylanlogan.ancientwarfare.core.inventory.ItemQuantityMap;
-
-import java.util.List;
 
 public interface IWarehouseStorageTile {
 

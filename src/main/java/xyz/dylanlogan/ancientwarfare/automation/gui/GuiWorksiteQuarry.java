@@ -20,5 +20,4 @@ public class GuiWorksiteQuarry extends GuiWorksiteBase {
 
     }
 
-
 }

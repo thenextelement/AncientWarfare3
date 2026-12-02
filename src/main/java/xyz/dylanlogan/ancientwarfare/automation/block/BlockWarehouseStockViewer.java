@@ -1,7 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.automation.block;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -14,14 +14,15 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import xyz.dylanlogan.ancientwarfare.automation.item.AWAutomationItemLoader;
 import xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2.TileWarehouseStockViewer;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.IRotatableBlock;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RelativeSide;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RotationType;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IInteractableTile;
-
-import java.util.List;
 
 public class BlockWarehouseStockViewer extends Block implements IRotatableBlock {
 
@@ -71,14 +72,16 @@ public class BlockWarehouseStockViewer extends Block implements IRotatableBlock 
 
     @SuppressWarnings("rawtypes")
     @Override
-    public void addCollisionBoxesToList(World p_149743_1_, int p_149743_2_, int p_149743_3_, int p_149743_4_, AxisAlignedBB p_149743_5_, List p_149743_6_, Entity p_149743_7_) {
-        //noop for no collisions
+    public void addCollisionBoxesToList(World p_149743_1_, int p_149743_2_, int p_149743_3_, int p_149743_4_,
+        AxisAlignedBB p_149743_5_, List p_149743_6_, Entity p_149743_7_) {
+        // noop for no collisions
     }
 
     @Override
     public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z) {
         int meta = world.getBlockMetadata(x, y, z);
-        ForgeDirection d = ForgeDirection.getOrientation(meta).getOpposite();
+        ForgeDirection d = ForgeDirection.getOrientation(meta)
+            .getOpposite();
         float wmin = 0.125f;
         float wmax = 0.875f;
         float hmin = 0.375f;
@@ -87,23 +90,23 @@ public class BlockWarehouseStockViewer extends Block implements IRotatableBlock 
             case EAST: {
                 setBlockBounds(wmax, hmin, 0, 1.f, hmax, 1);
             }
-            break;
+                break;
             case WEST: {
                 setBlockBounds(0, hmin, 0, wmin, hmax, 1);
             }
-            break;
+                break;
             case NORTH: {
                 setBlockBounds(0, hmin, 0, 1, hmax, wmin);
             }
-            break;
+                break;
             case SOUTH: {
                 setBlockBounds(0, hmin, wmax, 1, hmax, 1);
             }
-            break;
+                break;
             default: {
                 setBlockBounds(0, 0, 0, 1, 1, 1);
             }
-            break;
+                break;
         }
     }
 
@@ -134,7 +137,8 @@ public class BlockWarehouseStockViewer extends Block implements IRotatableBlock 
     }
 
     @Override
-    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int sideHit, float hitX, float hitY, float hitZ) {
+    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int sideHit, float hitX,
+        float hitY, float hitZ) {
         TileEntity te = world.getTileEntity(x, y, z);
         return te instanceof IInteractableTile && ((IInteractableTile) te).onBlockClicked(player);
     }

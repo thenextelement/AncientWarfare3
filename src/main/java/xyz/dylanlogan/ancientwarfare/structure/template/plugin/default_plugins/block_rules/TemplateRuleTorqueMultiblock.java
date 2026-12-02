@@ -1,16 +1,17 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.block_rules;
 
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.structure.api.IStructureBuilder;
 import xyz.dylanlogan.ancientwarfare.structure.api.TemplateRuleBlock;
 import xyz.dylanlogan.ancientwarfare.structure.block.BlockDataManager;
-
-import java.util.List;
 
 public class TemplateRuleTorqueMultiblock extends TemplateRuleBlock {
 
@@ -27,8 +28,7 @@ public class TemplateRuleTorqueMultiblock extends TemplateRuleBlock {
         tile.writeToNBT(tag);
     }
 
-    public TemplateRuleTorqueMultiblock() {
-    }
+    public TemplateRuleTorqueMultiblock() {}
 
     @Override
     public boolean shouldReuseRule(World world, Block block, int meta, int turns, int x, int y, int z) {
@@ -38,9 +38,9 @@ public class TemplateRuleTorqueMultiblock extends TemplateRuleBlock {
     @Override
     public void handlePlacement(World world, int turns, int x, int y, int z, IStructureBuilder builder) {
         Block block = BlockDataManager.INSTANCE.getBlockForName(blockName);
-        if(world.setBlock(x, y, z, block, meta, 3)) {
+        if (world.setBlock(x, y, z, block, meta, 3)) {
             TileEntity tile = world.getTileEntity(x, y, z);
-            if(tile != null) {
+            if (tile != null) {
                 tag.setInteger("x", x);
                 tag.setInteger("y", y);
                 tag.setInteger("z", z);
@@ -67,7 +67,8 @@ public class TemplateRuleTorqueMultiblock extends TemplateRuleBlock {
 
     @Override
     public void addResources(List<ItemStack> resources) {
-        resources.add(new ItemStack(Item.getItemFromBlock(BlockDataManager.INSTANCE.getBlockForName(blockName)), 1, meta));
+        resources
+            .add(new ItemStack(Item.getItemFromBlock(BlockDataManager.INSTANCE.getBlockForName(blockName)), 1, meta));
     }
 
     @Override

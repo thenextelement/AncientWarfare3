@@ -2,13 +2,16 @@ package xyz.dylanlogan.ancientwarfare.structure.entity;
 
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 
-public class RotateBoundingBox extends AxisAlignedBB{
+public class RotateBoundingBox extends AxisAlignedBB {
+
     private final static float TO_RAD = (float) Math.PI / 180F;
     private final int facing;
-    //From vertical axis
+    // From vertical axis
     private float angle;
+
     public RotateBoundingBox(int face, BlockPosition min, BlockPosition max) {
         this(face, min.x, min.y, min.z, max.x, max.y, max.z);
     }
@@ -20,25 +23,23 @@ public class RotateBoundingBox extends AxisAlignedBB{
 
     @Override
     public boolean intersectsWith(AxisAlignedBB mask) {
-        if(mask.maxY > minY) {
+        if (mask.maxY > minY) {
             double height = MathHelper.cos(angle * TO_RAD) * (maxY - minY);
-            if(mask.minY < height + minY) {
-                if(facing%2==0){//z
-                    if(!(mask.minX < maxX && mask.maxX > minX))
-                        return false;
-                }else{//x
-                    if(!(mask.minZ < maxZ && mask.maxZ > minZ))
-                        return false;
+            if (mask.minY < height + minY) {
+                if (facing % 2 == 0) {// z
+                    if (!(mask.minX < maxX && mask.maxX > minX)) return false;
+                } else {// x
+                    if (!(mask.minZ < maxZ && mask.maxZ > minZ)) return false;
                 }
                 double length = MathHelper.sin(angle * TO_RAD) * (maxY - minY + 1);
                 switch (facing) {
-                    case 0://z++
+                    case 0:// z++
                         return mask.minZ < length + minZ && mask.maxZ > minZ;
-                    case 1://x--
+                    case 1:// x--
                         return mask.maxX > maxX - length && mask.minX < maxX;
-                    case 2://z--
+                    case 2:// z--
                         return mask.maxZ > maxZ - length && mask.minZ < maxZ;
-                    case 3://x++
+                    case 3:// x++
                         return mask.minX < length + minX && mask.maxX > minX;
                 }
             }
@@ -53,7 +54,7 @@ public class RotateBoundingBox extends AxisAlignedBB{
         return box;
     }
 
-    public void rotate(float increment){
+    public void rotate(float increment) {
         angle += increment;
     }
 }

@@ -1,12 +1,13 @@
 package xyz.dylanlogan.ancientwarfare.npc.trade;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.common.util.Constants;
-import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 
-import java.util.ArrayList;
-import java.util.List;
+import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 
 public final class POTradeRoute {
 
@@ -52,11 +53,13 @@ public final class POTradeRoute {
     }
 
     public void setPointDelay(int index, int delay) {
-        route.get(index).setDelay(delay);
+        route.get(index)
+            .setDelay(delay);
     }
 
     public void setUpkeep(int index, boolean val) {
-        route.get(index).setShouldUpkeep(val);
+        route.get(index)
+            .setShouldUpkeep(val);
     }
 
     public void readFromNBT(NBTTagCompound tag) {

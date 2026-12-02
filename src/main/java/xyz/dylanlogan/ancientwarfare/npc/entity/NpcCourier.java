@@ -9,6 +9,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.inventory.InventoryBackpack;
 import xyz.dylanlogan.ancientwarfare.core.item.ItemBackpack;
 import xyz.dylanlogan.ancientwarfare.npc.ai.*;
@@ -35,7 +36,7 @@ public class NpcCourier extends NpcPlayerOwned {
         this.tasks.addTask(6, (courierAI = new NpcAIPlayerOwnedCourier(this)));
         this.tasks.addTask(7, new NpcAIMoveHome(this, 50F, 3F, 30F, 3F));
 
-        //post-100 -- used by delayed shared tasks (look at random stuff, wander)
+        // post-100 -- used by delayed shared tasks (look at random stuff, wander)
         this.tasks.addTask(101, new EntityAIWatchClosest2(this, EntityPlayer.class, 3.0F, 1.0F));
         this.tasks.addTask(102, new NpcAIWander(this));
         this.tasks.addTask(103, new EntityAIWatchClosest(this, EntityLiving.class, 8.0F));
@@ -87,6 +88,5 @@ public class NpcCourier extends NpcPlayerOwned {
         super.writeEntityToNBT(tag);
         tag.setTag("courierAI", courierAI.writeToNBT(new NBTTagCompound()));
     }
-
 
 }

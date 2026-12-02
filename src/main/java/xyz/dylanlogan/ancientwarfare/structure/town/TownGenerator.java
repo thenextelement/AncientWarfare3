@@ -1,10 +1,15 @@
 package xyz.dylanlogan.ancientwarfare.structure.town;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
 import net.minecraft.block.Block;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
@@ -13,10 +18,6 @@ import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
 import xyz.dylanlogan.ancientwarfare.structure.town.TownTemplate.TownStructureEntry;
 import xyz.dylanlogan.ancientwarfare.structure.world_gen.WorldGenTickHandler;
 import xyz.dylanlogan.ancientwarfare.structure.world_gen.WorldGenTickHandler.StructureGenerationCallbackTicket;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
 
 /**
  * Responsible for constructing the town -- leveling the area, placing the structures, constructing walls
@@ -31,17 +32,28 @@ public class TownGenerator {
     public final int blockSize;
     public final int plotSize;
     public final StructureBB maximalBounds;
-    public final StructureBB exteriorBounds;//maximal, shrunk by borderSize (16 blocks), maximal area encompassing extents of exterior buffer zone
-    public final StructureBB wallsBounds;//exterior shrunk by exteriorSize (configurable), maximal area encompassing extents of walls
-    public final StructureBB townBounds;//walls shrunk by wallSize (configurable), town generation area
+    public final StructureBB exteriorBounds;// maximal, shrunk by borderSize (16 blocks), maximal area encompassing
+                                            // extents of exterior buffer zone
+    public final StructureBB wallsBounds;// exterior shrunk by exteriorSize (configurable), maximal area encompassing
+                                         // extents of walls
+    public final StructureBB townBounds;// walls shrunk by wallSize (configurable), town generation area
     public final TownPartQuadrant[] quadrants = new TownPartQuadrant[4];
-    public final TownPartQuadrant[] externalQuadrants = new TownPartQuadrant[8];//may be null refs if no exterior area is denoted
-    public final List<StructureTemplate> uniqueTemplatesToGenerate = new ArrayList<StructureTemplate>();//depleted as used
-    public final List<StructureTemplate> mainTemplatesToGenerate = new ArrayList<StructureTemplate>();//depleted as used
-    public final List<StructureTemplate> houseTemplatesToGenerate = new ArrayList<StructureTemplate>();//weighted list
-    public final List<StructureTemplate> cosmeticTemplatesToGenerate = new ArrayList<StructureTemplate>();//weighted list
-    public final List<StructureTemplate> exteriorTemplatesToGenerate = new ArrayList<StructureTemplate>();//weighted list
-    public final List<BlockPosition> structureDoors = new ArrayList<BlockPosition>();//list of all positions for generated doors.  used during lamp-post generation to not generate directly in front of a door
+    public final TownPartQuadrant[] externalQuadrants = new TownPartQuadrant[8];// may be null refs if no exterior area
+                                                                                // is denoted
+    public final List<StructureTemplate> uniqueTemplatesToGenerate = new ArrayList<StructureTemplate>();// depleted as
+                                                                                                        // used
+    public final List<StructureTemplate> mainTemplatesToGenerate = new ArrayList<StructureTemplate>();// depleted as
+                                                                                                      // used
+    public final List<StructureTemplate> houseTemplatesToGenerate = new ArrayList<StructureTemplate>();// weighted list
+    public final List<StructureTemplate> cosmeticTemplatesToGenerate = new ArrayList<StructureTemplate>();// weighted
+                                                                                                          // list
+    public final List<StructureTemplate> exteriorTemplatesToGenerate = new ArrayList<StructureTemplate>();// weighted
+                                                                                                          // list
+    public final List<BlockPosition> structureDoors = new ArrayList<BlockPosition>();// list of all positions for
+                                                                                     // generated doors. used during
+                                                                                     // lamp-post generation to not
+                                                                                     // generate directly in front of a
+                                                                                     // door
 
     public TownGenerator(World world, TownBoundingArea area, TownTemplate template) {
         this.world = world;
@@ -55,10 +67,34 @@ public class TownGenerator {
         area.wallSize = template.getWallSize();
         area.exteriorSize = template.getExteriorSize();
 
-        this.maximalBounds = new StructureBB(area.getBlockMinX(), y1, area.getBlockMinZ(), area.getBlockMaxX(), y2, area.getBlockMaxZ());
-        this.exteriorBounds = new StructureBB(area.getExteriorMinX(), y1, area.getExteriorMinZ(), area.getExteriorMaxX(), y2, area.getExteriorMaxZ());
-        this.wallsBounds = new StructureBB(area.getWallMinX(), y1, area.getWallMinZ(), area.getWallMaxX(), y2, area.getWallMaxZ());
-        this.townBounds = new StructureBB(area.getTownMinX(), y1, area.getTownMinZ(), area.getTownMaxX(), y2, area.getTownMaxZ());
+        this.maximalBounds = new StructureBB(
+            area.getBlockMinX(),
+            y1,
+            area.getBlockMinZ(),
+            area.getBlockMaxX(),
+            y2,
+            area.getBlockMaxZ());
+        this.exteriorBounds = new StructureBB(
+            area.getExteriorMinX(),
+            y1,
+            area.getExteriorMinZ(),
+            area.getExteriorMaxX(),
+            y2,
+            area.getExteriorMaxZ());
+        this.wallsBounds = new StructureBB(
+            area.getWallMinX(),
+            y1,
+            area.getWallMinZ(),
+            area.getWallMaxX(),
+            y2,
+            area.getWallMaxZ());
+        this.townBounds = new StructureBB(
+            area.getTownMinX(),
+            y1,
+            area.getTownMinZ(),
+            area.getTownMaxX(),
+            y2,
+            area.getTownMaxZ());
 
         this.blockSize = template.getTownBlockSize();
         this.plotSize = template.getTownPlotSize();
@@ -76,6 +112,7 @@ public class TownGenerator {
         generateGrid();
         TownGeneratorWalls.generateWalls(world, this, template, rng);
         WorldGenTickHandler.INSTANCE.addStructureGenCallback(new StructureGenerationCallbackTicket() {
+
             @Override
             public void call() {
                 generateRoads();
@@ -86,7 +123,7 @@ public class TownGenerator {
 
     public void generateVillagers() {
         float villagers = template.getRandomVillagersPerChunk();
-        if (villagers > 0)//at least a chance to generate a villager per-chunk
+        if (villagers > 0)// at least a chance to generate a villager per-chunk
         {
             int wholeVillagersPerChunk = 0;
             while (villagers > 1) {
@@ -94,9 +131,10 @@ public class TownGenerator {
                 villagers--;
             }
 
-            //now, for each chunk within town bounds, attempt to add wholeVillagers + partial chance for additional villager
+            // now, for each chunk within town bounds, attempt to add wholeVillagers + partial chance for additional
+            // villager
             int x = townBounds.min.x;
-            int y = townBounds.min.y;//surface height?
+            int y = townBounds.min.y;// surface height?
             int z = townBounds.min.z;
 
             for (int bx = x; bx < x + townBounds.getXSize(); bx += 16) {
@@ -118,7 +156,8 @@ public class TownGenerator {
         for (int i = 0; i < 10; i++) {
             int x = minX + rng.nextInt(16);
             int z = minZ + rng.nextInt(16);
-            if (world.isAirBlock(x, y, z) && world.isAirBlock(x, y + 1, z) && world.isSideSolid(x, y - 1, z, ForgeDirection.UP)) {
+            if (world.isAirBlock(x, y, z) && world.isAirBlock(x, y + 1, z)
+                && world.isSideSolid(x, y - 1, z, ForgeDirection.UP)) {
                 villager.setPosition(x + 0.5d, y, z + 0.5d);
                 world.spawnEntityInWorld(villager);
                 return;
@@ -133,14 +172,12 @@ public class TownGenerator {
         int gen;
         for (TownStructureEntry e : template.getUniqueStructureEntries()) {
             StructureTemplate t = StructureTemplateManager.INSTANCE.getTemplate(e.templateName);
-            if (t != null)
-                uniqueTemplatesToGenerate.add(t);
+            if (t != null) uniqueTemplatesToGenerate.add(t);
         }
 
         for (TownStructureEntry e : template.getMainStructureEntries()) {
             StructureTemplate t = StructureTemplateManager.INSTANCE.getTemplate(e.templateName);
-            if (t != null)
-                mainTemplatesToGenerate.add(t);
+            if (t != null) mainTemplatesToGenerate.add(t);
         }
 
         for (TownStructureEntry e : template.getHouseStructureEntries()) {
@@ -192,30 +229,38 @@ public class TownGenerator {
         TownPartQuadrant tq;
         boolean[] roadBorders;
 
-        //northwest quadrant, pre-shrunk for road borders
-        roadBorders = new boolean[]{true, false, false, true};
-        bb = new StructureBB(new BlockPosition(townBounds.min.x, y1, townBounds.min.z), new BlockPosition(centerX - 2, y2, centerZ - 2));
+        // northwest quadrant, pre-shrunk for road borders
+        roadBorders = new boolean[] { true, false, false, true };
+        bb = new StructureBB(
+            new BlockPosition(townBounds.min.x, y1, townBounds.min.z),
+            new BlockPosition(centerX - 2, y2, centerZ - 2));
         tq = new TownPartQuadrant(Direction.WEST, Direction.NORTH, bb, roadBorders, this);
         tq.subdivide(template.getTownBlockSize(), template.getTownPlotSize(), true);
         quadrants[0] = tq;
 
-        //northeast quadrant
-        roadBorders = new boolean[]{true, true, false, false};
-        bb = new StructureBB(new BlockPosition(centerX + 1, y1, townBounds.min.z), new BlockPosition(townBounds.max.x, y2, centerZ - 2));
+        // northeast quadrant
+        roadBorders = new boolean[] { true, true, false, false };
+        bb = new StructureBB(
+            new BlockPosition(centerX + 1, y1, townBounds.min.z),
+            new BlockPosition(townBounds.max.x, y2, centerZ - 2));
         tq = new TownPartQuadrant(Direction.EAST, Direction.NORTH, bb, roadBorders, this);
         tq.subdivide(template.getTownBlockSize(), template.getTownPlotSize(), true);
         quadrants[1] = tq;
 
-        //southeast quadrant
-        roadBorders = new boolean[]{false, true, true, false};
-        bb = new StructureBB(new BlockPosition(centerX + 1, y1, centerZ + 1), new BlockPosition(townBounds.max.x, y2, townBounds.max.z));
+        // southeast quadrant
+        roadBorders = new boolean[] { false, true, true, false };
+        bb = new StructureBB(
+            new BlockPosition(centerX + 1, y1, centerZ + 1),
+            new BlockPosition(townBounds.max.x, y2, townBounds.max.z));
         tq = new TownPartQuadrant(Direction.EAST, Direction.SOUTH, bb, roadBorders, this);
         tq.subdivide(template.getTownBlockSize(), template.getTownPlotSize(), true);
         quadrants[2] = tq;
 
-        //southwest quadrant
-        roadBorders = new boolean[]{false, false, true, true};
-        bb = new StructureBB(new BlockPosition(townBounds.min.x, y1, centerZ + 1), new BlockPosition(centerX - 2, y2, townBounds.max.z));
+        // southwest quadrant
+        roadBorders = new boolean[] { false, false, true, true };
+        bb = new StructureBB(
+            new BlockPosition(townBounds.min.x, y1, centerZ + 1),
+            new BlockPosition(centerX - 2, y2, townBounds.max.z));
         tq = new TownPartQuadrant(Direction.WEST, Direction.SOUTH, bb, roadBorders, this);
         tq.subdivide(template.getTownBlockSize(), template.getTownPlotSize(), true);
         quadrants[3] = tq;
@@ -242,16 +287,16 @@ public class TownGenerator {
         minY = maximalBounds.min.y;
         maxY = maximalBounds.max.y;
 
-        //1, northwest
+        // 1, northwest
         minX = exteriorBounds.min.x;
         minZ = exteriorBounds.min.z;
         maxX = centerX - 3;
         maxZ = wallsBounds.min.z - 1;
-        roadBorders = new boolean[]{false, false, false, false};//
+        roadBorders = new boolean[] { false, false, false, false };//
         bb = new StructureBB(new BlockPosition(minX, minY, minZ), new BlockPosition(maxX, maxY, maxZ));
         externalQuadrants[0] = new TownPartQuadrant(Direction.WEST, Direction.NORTH, bb, roadBorders, this);
 
-        //2, northeast
+        // 2, northeast
         minX = centerX + 2;
         minZ = exteriorBounds.min.z;
         maxX = exteriorBounds.max.x;
@@ -259,7 +304,7 @@ public class TownGenerator {
         bb = new StructureBB(new BlockPosition(minX, minY, minZ), new BlockPosition(maxX, maxY, maxZ));
         externalQuadrants[1] = new TownPartQuadrant(Direction.EAST, Direction.NORTH, bb, roadBorders, this);
 
-        //3 west, north-part
+        // 3 west, north-part
         minX = exteriorBounds.min.x;
         minZ = wallsBounds.min.z;
         maxX = wallsBounds.min.x - 1;
@@ -267,7 +312,7 @@ public class TownGenerator {
         bb = new StructureBB(new BlockPosition(minX, minY, minZ), new BlockPosition(maxX, maxY, maxZ));
         externalQuadrants[2] = new TownPartQuadrant(Direction.WEST, Direction.NORTH, bb, roadBorders, this);
 
-        //4 east, north-part
+        // 4 east, north-part
         minX = wallsBounds.max.x + 1;
         minZ = wallsBounds.min.z;
         maxX = exteriorBounds.max.x;
@@ -275,7 +320,7 @@ public class TownGenerator {
         bb = new StructureBB(new BlockPosition(minX, minY, minZ), new BlockPosition(maxX, maxY, maxZ));
         externalQuadrants[3] = new TownPartQuadrant(Direction.EAST, Direction.NORTH, bb, roadBorders, this);
 
-        //5 west, south-part
+        // 5 west, south-part
         minX = exteriorBounds.min.x;
         minZ = centerZ + 2;
         maxX = wallsBounds.min.x - 1;
@@ -283,7 +328,7 @@ public class TownGenerator {
         bb = new StructureBB(new BlockPosition(minX, minY, minZ), new BlockPosition(maxX, maxY, maxZ));
         externalQuadrants[4] = new TownPartQuadrant(Direction.WEST, Direction.NORTH, bb, roadBorders, this);
 
-        //6 east, south-part
+        // 6 east, south-part
         minX = wallsBounds.max.x + 1;
         minZ = centerZ + 2;
         maxX = exteriorBounds.max.x;
@@ -291,7 +336,7 @@ public class TownGenerator {
         bb = new StructureBB(new BlockPosition(minX, minY, minZ), new BlockPosition(maxX, maxY, maxZ));
         externalQuadrants[5] = new TownPartQuadrant(Direction.EAST, Direction.NORTH, bb, roadBorders, this);
 
-        //7 southwest
+        // 7 southwest
         minX = exteriorBounds.min.x;
         minZ = wallsBounds.max.z + 1;
         maxX = centerX - 3;
@@ -299,7 +344,7 @@ public class TownGenerator {
         bb = new StructureBB(new BlockPosition(minX, minY, minZ), new BlockPosition(maxX, maxY, maxZ));
         externalQuadrants[6] = new TownPartQuadrant(Direction.WEST, Direction.SOUTH, bb, roadBorders, this);
 
-        //8 southeast
+        // 8 southeast
         minX = centerX + 2;
         minZ = wallsBounds.max.z + 1;
         maxX = exteriorBounds.max.x;
@@ -334,10 +379,10 @@ public class TownGenerator {
         for (int x = minX; x <= maxX; x++) {
             if (tq.hasRoadBorder(Direction.NORTH)) {
                 genRoadBlock(x, tq.bb.min.y - 1, tq.bb.min.z - 1);
-            }//north
+            } // north
             if (tq.hasRoadBorder(Direction.SOUTH)) {
                 genRoadBlock(x, tq.bb.min.y - 1, tq.bb.max.z + 1);
-            }//south
+            } // south
         }
         int minZ = tq.bb.min.z;
         int maxZ = tq.bb.max.z;
@@ -350,10 +395,10 @@ public class TownGenerator {
         for (int z = minZ; z <= maxZ; z++) {
             if (tq.hasRoadBorder(Direction.WEST)) {
                 genRoadBlock(tq.bb.min.x - 1, tq.bb.min.y - 1, z);
-            }//west
+            } // west
             if (tq.hasRoadBorder(Direction.EAST)) {
                 genRoadBlock(tq.bb.max.x + 1, tq.bb.min.y - 1, z);
-            }//east
+            } // east
         }
         for (TownPartBlock tb : tq.blocks) {
             generateRoads(tb);
@@ -375,10 +420,10 @@ public class TownGenerator {
         for (int x = minX; x <= maxX; x++) {
             if (tb.hasRoadBorder(Direction.NORTH)) {
                 genRoadBlock(x, tb.bb.min.y - 1, tb.bb.min.z - 1);
-            }//north
+            } // north
             if (tb.hasRoadBorder(Direction.SOUTH)) {
                 genRoadBlock(x, tb.bb.min.y - 1, tb.bb.max.z + 1);
-            }//south
+            } // south
         }
         int minZ = tb.bb.min.z;
         int maxZ = tb.bb.max.z;
@@ -391,10 +436,10 @@ public class TownGenerator {
         for (int z = minZ; z <= maxZ; z++) {
             if (tb.hasRoadBorder(Direction.WEST)) {
                 genRoadBlock(tb.bb.min.x - 1, tb.bb.min.y - 1, z);
-            }//west
+            } // west
             if (tb.hasRoadBorder(Direction.EAST)) {
                 genRoadBlock(tb.bb.max.x + 1, tb.bb.min.y - 1, z);
-            }//east
+            } // east
         }
     }
 
@@ -405,7 +450,7 @@ public class TownGenerator {
         int minX, minZ, maxX, maxZ, y;
         y = maximalBounds.min.y - 1;
 
-        //northern road
+        // northern road
         minX = maximalBounds.getCenterX() - 2;
         maxX = minX + 3;
         minZ = exteriorBounds.min.z;
@@ -416,7 +461,7 @@ public class TownGenerator {
             }
         }
 
-        //eastern road
+        // eastern road
         minX = townBounds.max.x + 1;
         minZ = maximalBounds.getCenterZ() - 2;
         maxX = exteriorBounds.max.x;
@@ -427,7 +472,7 @@ public class TownGenerator {
             }
         }
 
-        //southern road
+        // southern road
         minX = maximalBounds.getCenterX() - 2;
         minZ = townBounds.max.z + 1;
         maxX = minX + 3;
@@ -438,7 +483,7 @@ public class TownGenerator {
             }
         }
 
-        //western road
+        // western road
         minX = exteriorBounds.min.x;
         minZ = maximalBounds.getCenterZ() - 2;
         maxX = townBounds.min.x - 1;

@@ -1,7 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.npc.ai;
 
-import com.google.common.base.Predicate;
-import com.google.common.collect.Iterables;
+import java.util.Collections;
+import java.util.List;
+
 import net.minecraft.command.IEntitySelector;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -10,10 +11,11 @@ import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget.Sorter;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.AxisAlignedBB;
-import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 
-import java.util.Collections;
-import java.util.List;
+import com.google.common.base.Predicate;
+import com.google.common.collect.Iterables;
+
+import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 
 public class NpcAIMedicBase extends NpcAI<NpcBase> {
 
@@ -31,11 +33,13 @@ public class NpcAIMedicBase extends NpcAI<NpcBase> {
         super(npc);
         sorter = new Sorter(npc);
         selector = new IEntitySelector() {
+
             @Override
             public boolean isEntityApplicable(Entity var1) {
                 if (var1 instanceof EntityLivingBase) {
                     EntityLivingBase e = (EntityLivingBase) var1;
-                    if (e.isEntityAlive() && e.getHealth() < e.getMaxHealth() && !NpcAIMedicBase.this.npc.isHostileTowards(e)) {
+                    if (e.isEntityAlive() && e.getHealth() < e.getMaxHealth()
+                        && !NpcAIMedicBase.this.npc.isHostileTowards(e)) {
                         return true;
                     }
                 }
@@ -57,23 +61,25 @@ public class NpcAIMedicBase extends NpcAI<NpcBase> {
             return false;
         }
         injuredRecheckDelay = injuredRecheckDelayMax;
-        double dist = npc.getEntityAttribute(SharedMonsterAttributes.followRange).getAttributeValue();
+        double dist = npc.getEntityAttribute(SharedMonsterAttributes.followRange)
+            .getAttributeValue();
         AxisAlignedBB bb = npc.boundingBox.expand(dist, dist / 2, dist);
-        List<EntityLivingBase> potentialTargets = npc.worldObj.selectEntitiesWithinAABB(EntityLivingBase.class, bb, selector);
+        List<EntityLivingBase> potentialTargets = npc.worldObj
+            .selectEntitiesWithinAABB(EntityLivingBase.class, bb, selector);
         if (potentialTargets.isEmpty()) {
             return false;
         }
         Collections.sort(potentialTargets, sorter);
         Iterable<EntityLivingBase> sub = Iterables.filter(potentialTargets, new Predicate<EntityLivingBase>() {
+
             @Override
             public boolean apply(EntityLivingBase input) {
                 return input instanceof NpcBase || input instanceof EntityPlayer;
             }
         });
-        for(EntityLivingBase base : sub) {
+        for (EntityLivingBase base : sub) {
             this.targetToHeal = base;
-            if (validateTarget())
-                return true;
+            if (validateTarget()) return true;
         }
         this.targetToHeal = potentialTargets.get(0);
         if (!validateTarget()) {
@@ -83,8 +89,9 @@ public class NpcAIMedicBase extends NpcAI<NpcBase> {
         return true;
     }
 
-    private boolean validateTarget(){
-        return targetToHeal!=null && targetToHeal.isEntityAlive() && targetToHeal.getHealth() < targetToHeal.getMaxHealth();
+    private boolean validateTarget() {
+        return targetToHeal != null && targetToHeal.isEntityAlive()
+            && targetToHeal.getHealth() < targetToHeal.getMaxHealth();
     }
 
     @Override
@@ -104,7 +111,8 @@ public class NpcAIMedicBase extends NpcAI<NpcBase> {
     @Override
     public void updateTask() {
         double dist = npc.getDistanceSqToEntity(targetToHeal);
-        double attackDistance = (double) ((this.npc.width * this.npc.width * 2.0F * 2.0F) + (targetToHeal.width * targetToHeal.width * 2.0F * 2.0F));
+        double attackDistance = (double) ((this.npc.width * this.npc.width * 2.0F * 2.0F)
+            + (targetToHeal.width * targetToHeal.width * 2.0F * 2.0F));
         if (dist > attackDistance) {
             npc.addAITask(TASK_MOVE);
             moveToEntity(targetToHeal, dist);
@@ -114,7 +122,8 @@ public class NpcAIMedicBase extends NpcAI<NpcBase> {
             healDelay--;
             if (healDelay < 0) {
                 healDelay = healDelayMax;
-                float amountToHeal = ((float) npc.getEntityAttribute(SharedMonsterAttributes.attackDamage).getAttributeValue()) / 2.f;
+                float amountToHeal = ((float) npc.getEntityAttribute(SharedMonsterAttributes.attackDamage)
+                    .getAttributeValue()) / 2.f;
                 npc.swingItem();
                 targetToHeal.heal(amountToHeal);
             }
@@ -126,6 +135,5 @@ public class NpcAIMedicBase extends NpcAI<NpcBase> {
         npc.removeAITask(TASK_MOVE + TASK_GUARD);
         targetToHeal = null;
     }
-
 
 }

@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.npc.ai.owned;
 
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IWorkSite;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAI;
@@ -43,7 +44,8 @@ public class NpcAIPlayerOwnedWorkRandom extends NpcAI<NpcWorker> {
             ticksAtSite = 0;
             moveToPosition(pos, dist);
         } else {
-            npc.getNavigator().clearPathEntity();
+            npc.getNavigator()
+                .clearPathEntity();
             npc.removeAITask(TASK_MOVE);
             workAtSite();
         }

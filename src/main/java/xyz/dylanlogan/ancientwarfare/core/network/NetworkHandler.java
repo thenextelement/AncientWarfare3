@@ -1,27 +1,28 @@
 package xyz.dylanlogan.ancientwarfare.core.network;
 
-import cpw.mods.fml.common.network.FMLEventChannel;
-import cpw.mods.fml.common.network.IGuiHandler;
-import cpw.mods.fml.common.network.NetworkRegistry;
-import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
-import cpw.mods.fml.common.network.internal.FMLNetworkHandler;
+import java.util.HashMap;
+import java.util.List;
+
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
+
+import cpw.mods.fml.common.network.FMLEventChannel;
+import cpw.mods.fml.common.network.IGuiHandler;
+import cpw.mods.fml.common.network.NetworkRegistry;
+import cpw.mods.fml.common.network.NetworkRegistry.TargetPoint;
+import cpw.mods.fml.common.network.internal.FMLNetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.AncientWarfareCore;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
-
-import java.util.HashMap;
-import java.util.List;
 
 public final class NetworkHandler implements IGuiHandler {
 
     public static final String CHANNELNAME = "AWCORE";
     public static final NetworkHandler INSTANCE = new NetworkHandler();
 
-    //public static final int PACKET_TEST = 0;//unused id
+    // public static final int PACKET_TEST = 0;//unused id
     public static final int PACKET_GUI = 1;
     public static final int PACKET_STRUCTURE = 2;
     public static final int PACKET_ITEM_KEY_INTERFACE = 3;
@@ -29,14 +30,15 @@ public final class NetworkHandler implements IGuiHandler {
     public static final int PACKET_RESEARCH_INIT = 6;
     public static final int PACKET_RESEARCH_ADD = 7;
     public static final int PACKET_RESEARCH_START = 8;
-    //public static final int PACKET_STRUCTURE_IMAGE_LIST = 9;//unused
-//public static final int PACKET_STRUCTURE_IMAGE_DATA = 10;//unused
+    // public static final int PACKET_STRUCTURE_IMAGE_LIST = 9;//unused
+    // public static final int PACKET_STRUCTURE_IMAGE_DATA = 10;//unused
     public static final int PACKET_STRUCTURE_REMOVE = 11;
     public static final int PACKET_NPC_COMMAND = 12;
     public static final int PACKET_FACTION_UPDATE = 13;
     public static final int PACKET_BLOCK_EVENT = 14;
-    public static final int PACKET_VEHICLE_INPUT_STATE = 15;//full input state packet, from client->server
-    public static final int PACKET_VEHICLE_INPUT_RESPONSE = 16;//response to an input state/change packet, from server->client
+    public static final int PACKET_VEHICLE_INPUT_STATE = 15;// full input state packet, from client->server
+    public static final int PACKET_VEHICLE_INPUT_RESPONSE = 16;// response to an input state/change packet, from
+                                                               // server->client
 
     public static final int GUI_CRAFTING = 0;
     public static final int GUI_SCANNER = 1;
@@ -121,11 +123,13 @@ public final class NetworkHandler implements IGuiHandler {
 
     public static void sendToAllTracking(Entity e, PacketBase pkt) {
         WorldServer server = (WorldServer) e.worldObj;
-        server.getEntityTracker().func_151247_a(e, pkt.getFMLPacket());
+        server.getEntityTracker()
+            .func_151247_a(e, pkt.getFMLPacket());
     }
 
     public static void sendToAllNear(World world, int x, int y, int z, double range, PacketBase pkt) {
-        INSTANCE.channel.sendToAllAround(pkt.getFMLPacket(), new TargetPoint(world.provider.dimensionId, x, y, z, range));
+        INSTANCE.channel
+            .sendToAllAround(pkt.getFMLPacket(), new TargetPoint(world.provider.dimensionId, x, y, z, range));
     }
 
     /**
@@ -138,7 +142,8 @@ public final class NetworkHandler implements IGuiHandler {
     public static void sendToAllTrackingChunk(World world, int cx, int cz, PacketBase pkt) {
         WorldServer server = (WorldServer) world;
         for (EntityPlayer p : (List<EntityPlayer>) server.playerEntities) {
-            if (server.getPlayerManager().isPlayerWatchingChunk((EntityPlayerMP) p, cx, cz)) {
+            if (server.getPlayerManager()
+                .isPlayerWatchingChunk((EntityPlayerMP) p, cx, cz)) {
                 sendToPlayer((EntityPlayerMP) p, pkt);
             }
         }
@@ -149,7 +154,8 @@ public final class NetworkHandler implements IGuiHandler {
         Class<? extends ContainerBase> clz = containerClasses.get(ID);
         if (clz != null) {
             try {
-                return clz.getConstructor(EntityPlayer.class, int.class, int.class, int.class).newInstance(player, x, y, z);
+                return clz.getConstructor(EntityPlayer.class, int.class, int.class, int.class)
+                    .newInstance(player, x, y, z);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -163,8 +169,8 @@ public final class NetworkHandler implements IGuiHandler {
         if (clz != null) {
             Object container = getServerGuiElement(ID, player, world, x, y, z);
             try {
-                if (container != null)
-                    return clz.getConstructor(ContainerBase.class).newInstance(container);
+                if (container != null) return clz.getConstructor(ContainerBase.class)
+                    .newInstance(container);
             } catch (Exception e) {
                 e.printStackTrace();
             }

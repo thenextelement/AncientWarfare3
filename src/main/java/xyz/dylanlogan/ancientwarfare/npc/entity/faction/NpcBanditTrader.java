@@ -13,5 +13,4 @@ public class NpcBanditTrader extends NpcFactionTrader {
         return "bandit.trader";
     }
 
-
 }

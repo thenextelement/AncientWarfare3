@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.core.block;
 
 public enum Direction {
+
     DOWN("guistrings.inventory.direction.down"),
     UP("guistrings.inventory.direction.up"),
     NORTH("guistrings.inventory.direction.north"),

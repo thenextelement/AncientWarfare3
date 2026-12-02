@@ -1,5 +1,13 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.load;
 
+import java.awt.image.BufferedImage;
+import java.io.*;
+import java.util.*;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
+
+import javax.imageio.ImageIO;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWCoreStatics;
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.structure.config.AWStructureStatics;
@@ -8,13 +16,6 @@ import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplateManager
 import xyz.dylanlogan.ancientwarfare.structure.town.TownTemplate;
 import xyz.dylanlogan.ancientwarfare.structure.town.TownTemplateManager;
 import xyz.dylanlogan.ancientwarfare.structure.town.TownTemplateParser;
-
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
-import java.io.*;
-import java.util.*;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipInputStream;
 
 public class TemplateLoader {
 
@@ -35,8 +36,7 @@ public class TemplateLoader {
 
     public static final TemplateLoader INSTANCE = new TemplateLoader();
 
-    private TemplateLoader() {
-    }
+    private TemplateLoader() {}
 
     public void initializeAndExportDefaults(String path) {
         outputDirectory = AWCoreStatics.configPathForFiles + "structures/export/";
@@ -59,14 +59,21 @@ public class TemplateLoader {
     }
 
     public void loadTemplates() {
-        int loadedCount = this.loadDefaultPack();//load default structure pack
+        int loadedCount = this.loadDefaultPack();// load default structure pack
 
         this.locateStructureFiles();
         StructureTemplate template;
         for (File f : this.probableStructureFiles) {
             template = loadTemplateFromFile(f);
             if (template != null) {
-                AWLog.log("Loaded Structure Template: [" + template.name + "] WorldGen: " + template.getValidationSettings().isWorldGenEnabled() + "  Survival: " + template.getValidationSettings().isSurvival());
+                AWLog.log(
+                    "Loaded Structure Template: [" + template.name
+                        + "] WorldGen: "
+                        + template.getValidationSettings()
+                            .isWorldGenEnabled()
+                        + "  Survival: "
+                        + template.getValidationSettings()
+                            .isSurvival());
                 StructureTemplateManager.INSTANCE.addTemplate(template);
                 loadedStructureNames.add(template.name);
                 loadedCount++;
@@ -107,7 +114,8 @@ public class TemplateLoader {
 
     private void validateAndLoadImages() {
         String name;
-        Iterator<String> it = images.keySet().iterator();
+        Iterator<String> it = images.keySet()
+            .iterator();
         while (it.hasNext() && (name = it.next()) != null) {
             if (!loadedStructureNames.contains(name.substring(0, name.length() - 4))) {
                 it.remove();
@@ -170,11 +178,21 @@ public class TemplateLoader {
         }
         try {
             BufferedImage image = ImageIO.read(is);
-            if (image != null && image.getWidth() == AWStructureStatics.structureImageWidth && image.getHeight() == AWStructureStatics.structureImageHeight) {
+            if (image != null && image.getWidth() == AWStructureStatics.structureImageWidth
+                && image.getHeight() == AWStructureStatics.structureImageHeight) {
                 images.put(imageName, image);
                 AWLog.logDebug("loaded structure image of: " + imageName);
             } else {
-                AWLog.logError("Attempted to load improper sized template image: " + imageName + " with dimensions of: " + image.getWidth() + "x" + image.getHeight() + ".  Specified width/height is: " + AWStructureStatics.structureImageWidth + "x" + AWStructureStatics.structureImageHeight);
+                AWLog.logError(
+                    "Attempted to load improper sized template image: " + imageName
+                        + " with dimensions of: "
+                        + image.getWidth()
+                        + "x"
+                        + image.getHeight()
+                        + ".  Specified width/height is: "
+                        + AWStructureStatics.structureImageWidth
+                        + "x"
+                        + AWStructureStatics.structureImageHeight);
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -189,21 +207,34 @@ public class TemplateLoader {
             while ((entry = zis.getNextEntry()) != null) {
                 if (entry.isDirectory()) {
                     continue;
-                }//TODO how to handle subfolders in a zip-file?
+                } // TODO how to handle subfolders in a zip-file?
                 AWLog.logDebug("parsing entry: " + entry.getName());
-                if (entry.getName().toLowerCase(Locale.ENGLISH).endsWith(".png")) {
+                if (entry.getName()
+                    .toLowerCase(Locale.ENGLISH)
+                    .endsWith(".png")) {
                     loadStructureImage(entry.getName(), zis);
-                } else if (entry.getName().toLowerCase(Locale.ENGLISH).endsWith("." + AWStructureStatics.townTemplateExtension)) {
-                    loadTownTemplateFromZip(entry, zis);
-                } else if (entry.getName().toLowerCase(Locale.ENGLISH).endsWith("." + AWStructureStatics.templateExtension)) {
-                    template = loadTemplateFromZip(entry, zis);
-                    if (template != null) {
-                        AWLog.log("Loaded Structure Template: [" + template.name + "] WorldGen: " + template.getValidationSettings().isWorldGenEnabled() + "  Survival: " + template.getValidationSettings().isSurvival());
-                        StructureTemplateManager.INSTANCE.addTemplate(template);
-                        loadedStructureNames.add(template.name);
-                        parsed++;
-                    }
-                }
+                } else if (entry.getName()
+                    .toLowerCase(Locale.ENGLISH)
+                    .endsWith("." + AWStructureStatics.townTemplateExtension)) {
+                        loadTownTemplateFromZip(entry, zis);
+                    } else if (entry.getName()
+                        .toLowerCase(Locale.ENGLISH)
+                        .endsWith("." + AWStructureStatics.templateExtension)) {
+                            template = loadTemplateFromZip(entry, zis);
+                            if (template != null) {
+                                AWLog.log(
+                                    "Loaded Structure Template: [" + template.name
+                                        + "] WorldGen: "
+                                        + template.getValidationSettings()
+                                            .isWorldGenEnabled()
+                                        + "  Survival: "
+                                        + template.getValidationSettings()
+                                            .isSurvival());
+                                StructureTemplateManager.INSTANCE.addTemplate(template);
+                                loadedStructureNames.add(template.name);
+                                parsed++;
+                            }
+                        }
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -294,8 +325,16 @@ public class TemplateLoader {
     }
 
     private void locateStructureFiles() {
-        this.recursiveScan(new File(includeDirectory), probableStructureFiles, probableZipFiles, AWStructureStatics.templateExtension);
-        this.recursiveScan(new File(includeDirectory), probableTownFiles, probableZipFiles, AWStructureStatics.townTemplateExtension);
+        this.recursiveScan(
+            new File(includeDirectory),
+            probableStructureFiles,
+            probableZipFiles,
+            AWStructureStatics.templateExtension);
+        this.recursiveScan(
+            new File(includeDirectory),
+            probableTownFiles,
+            probableZipFiles,
+            AWStructureStatics.townTemplateExtension);
     }
 
     private void recursiveScan(File directory, List<File> fileList, List<File> zipFileList, String extension) {
@@ -305,7 +344,8 @@ public class TemplateLoader {
         }
         File[] allFiles = directory.listFiles();
         if (allFiles == null) {
-            AWLog.logError("Could not locate " + directory + " directory to load structures!--no files in directory file list!");
+            AWLog.logError(
+                "Could not locate " + directory + " directory to load structures!--no files in directory file list!");
             return;
         }
         File currentFile;
@@ -334,7 +374,9 @@ public class TemplateLoader {
     }
 
     private boolean isProbableFile(File file, String extension) {
-        return file.getName().toLowerCase(Locale.ENGLISH).endsWith(extension);
+        return file.getName()
+            .toLowerCase(Locale.ENGLISH)
+            .endsWith(extension);
     }
 
     private boolean isProbableZip(File file) {

@@ -25,6 +25,6 @@ public class OreProcessingRecipe {
 
     ItemStack getOutput() {
         return output;
-    }//TODO remap output dynamically depending upon ore dictionary entry?
+    }// TODO remap output dynamically depending upon ore dictionary entry?
 
 }

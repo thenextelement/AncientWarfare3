@@ -1,7 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.core.network;
 
-import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayer;
+
+import io.netty.buffer.ByteBuf;
 import xyz.dylanlogan.ancientwarfare.core.research.ResearchTracker;
 import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
 

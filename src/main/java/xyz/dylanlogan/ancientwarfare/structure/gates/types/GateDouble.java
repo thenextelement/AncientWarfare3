@@ -4,7 +4,8 @@ import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.structure.entity.EntityGate;
 
-public class GateDouble extends Gate{
+public class GateDouble extends Gate {
+
     /**
      * @param id
      * @param textureLocation

@@ -3,10 +3,12 @@ package xyz.dylanlogan.ancientwarfare.structure.render;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
+
+import org.lwjgl.opengl.GL11;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.RenderTools;
 import xyz.dylanlogan.ancientwarfare.structure.tile.TileStructureBuilder;
-import org.lwjgl.opengl.GL11;
 
 public class RenderStructureBuilder extends TileEntitySpecialRenderer {
 
@@ -31,7 +33,8 @@ public class RenderStructureBuilder extends TileEntitySpecialRenderer {
         }
     }
 
-    private void renderBoundingBox(int x, int y, int z, BlockPosition min, BlockPosition max, float r, float g, float b, float expansion) {
+    private void renderBoundingBox(int x, int y, int z, BlockPosition min, BlockPosition max, float r, float g, float b,
+        float expansion) {
         GL11.glDisable(GL11.GL_LIGHTING);
         GL11.glColor4f(1.f, 1.f, 1.f, 1.f);
         AxisAlignedBB bb = AxisAlignedBB.getBoundingBox(min.x, min.y, min.z, max.x + 1, max.y + 1, max.z + 1);

@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.structure.world_gen;
 
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
@@ -13,8 +14,19 @@ public class StructureEntry {
 
     public StructureEntry(int x, int y, int z, int face, StructureTemplate template) {
         name = template.name;
-        bb = new StructureBB(x, y, z, face, template.xSize, template.ySize, template.zSize, template.xOffset, template.yOffset, template.zOffset);
-        value = template.getValidationSettings().getClusterValue();
+        bb = new StructureBB(
+            x,
+            y,
+            z,
+            face,
+            template.xSize,
+            template.ySize,
+            template.zSize,
+            template.xOffset,
+            template.yOffset,
+            template.zOffset);
+        value = template.getValidationSettings()
+            .getClusterValue();
     }
 
     public StructureEntry(StructureBB bb, String name, int value) {
@@ -25,12 +37,12 @@ public class StructureEntry {
 
     public StructureEntry() {
         bb = new StructureBB(new BlockPosition(), new BlockPosition());
-    }//NBT constructor
+    }// NBT constructor
 
     public void writeToNBT(NBTTagCompound tag) {
         tag.setString("name", name);
         tag.setInteger("value", value);
-        tag.setIntArray("bb", new int[]{bb.min.x, bb.min.y, bb.min.z, bb.max.x, bb.max.y, bb.max.z});
+        tag.setIntArray("bb", new int[] { bb.min.x, bb.min.y, bb.min.z, bb.max.x, bb.max.y, bb.max.z });
     }
 
     public void readFromNBT(NBTTagCompound tag) {

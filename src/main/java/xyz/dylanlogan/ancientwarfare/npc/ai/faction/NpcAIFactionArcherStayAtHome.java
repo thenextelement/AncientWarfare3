@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.npc.ai.faction;
 
 import net.minecraft.util.ChunkCoordinates;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAI;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;

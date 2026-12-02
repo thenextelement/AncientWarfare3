@@ -1,16 +1,17 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.build.validation;
 
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.util.List;
+
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
 import xyz.dylanlogan.ancientwarfare.structure.world_gen.WorldStructureGenerator;
-
-import java.io.BufferedWriter;
-import java.io.IOException;
-import java.util.List;
 
 public class StructureValidatorUnderwater extends StructureValidator {
 
@@ -50,12 +51,14 @@ public class StructureValidatorUnderwater extends StructureValidator {
     }
 
     @Override
-    public int getAdjustedSpawnY(World world, int x, int y, int z, int face, StructureTemplate template, StructureBB bb) {
+    public int getAdjustedSpawnY(World world, int x, int y, int z, int face, StructureTemplate template,
+        StructureBB bb) {
         return WorldStructureGenerator.getTargetY(world, x, z, true) + 1;
     }
 
     @Override
-    public boolean validatePlacement(World world, int x, int y, int z, int face, StructureTemplate template, StructureBB bb) {
+    public boolean validatePlacement(World world, int x, int y, int z, int face, StructureTemplate template,
+        StructureBB bb) {
         int minY = getMinY(template, bb);
         int maxY = getMaxY(template, bb);
         return validateBorderBlocks(world, template, bb, minY, maxY, true);

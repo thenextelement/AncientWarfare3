@@ -1,15 +1,13 @@
 package xyz.dylanlogan.ancientwarfare.structure.render.gate;
 
-import net.minecraft.client.renderer.entity.Render;
-import net.minecraft.entity.Entity;
-import net.minecraft.util.ResourceLocation;
+import org.lwjgl.opengl.GL11;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.structure.entity.EntityGate;
-import xyz.dylanlogan.ancientwarfare.structure.model.ModelGateBasic;
-import org.lwjgl.opengl.GL11;
 
 public final class RenderGateSingle extends RenderGateBasic {
+
     public RenderGateSingle() {
 
     }
@@ -25,7 +23,8 @@ public final class RenderGateSingle extends RenderGateBasic {
     }
 
     @Override
-    protected void postRender(EntityGate gate, int x, float width, int y, float height, boolean wideOnXAxis, float axisRotation, float frame) {
+    protected void postRender(EntityGate gate, int x, float width, int y, float height, boolean wideOnXAxis,
+        float axisRotation, float frame) {
         boolean opensReverse = gate.pos1.x > gate.pos2.x || gate.pos1.z > gate.pos2.z;
         float wallTx = wideOnXAxis ? gate.edgePosition + gate.openingSpeed * (1 - frame) : 0;
         float wallTz = wideOnXAxis ? 0 : gate.edgePosition + gate.openingSpeed * (1 - frame);
@@ -35,7 +34,8 @@ public final class RenderGateSingle extends RenderGateBasic {
                 render = true;
             }
         } else {
-            if ((wideOnXAxis && wallTx + x < gate.edgeMax - 0.5f) || (!wideOnXAxis && wallTz + x < gate.edgeMax - 0.5f)) {
+            if ((wideOnXAxis && wallTx + x < gate.edgeMax - 0.5f)
+                || (!wideOnXAxis && wallTz + x < gate.edgeMax - 0.5f)) {
                 render = true;
             }
         }
@@ -47,7 +47,8 @@ public final class RenderGateSingle extends RenderGateBasic {
             GL11.glPushMatrix();
             GL11.glTranslatef(wallTx, 0, wallTz);
             model.setModelRotation(axisRotation);
-            if (gate.getGateType().getModelType() == 0) {
+            if (gate.getGateType()
+                .getModelType() == 0) {
                 model.renderSolidWall();
             } else {
                 model.renderBars();

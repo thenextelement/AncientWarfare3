@@ -1,12 +1,13 @@
 package xyz.dylanlogan.ancientwarfare.core.model;
 
-import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
-import org.lwjgl.opengl.GL11;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+
+import org.lwjgl.opengl.GL11;
+
+import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
 
 public class ModelBaseAW {
 
@@ -31,7 +32,8 @@ public class ModelBaseAW {
         }
     }
 
-    public void renderForEditor(ModelPiece selectedPiece, Primitive selectedPrimitive, List<ModelPiece> selectedPieceParents) {
+    public void renderForEditor(ModelPiece selectedPiece, Primitive selectedPrimitive,
+        List<ModelPiece> selectedPieceParents) {
         for (ModelPiece piece2 : this.getBasePieces()) {
             piece2.renderForEditor(selectedPiece, selectedPrimitive, selectedPieceParents, textureWidth, textureHeight);
         }
@@ -47,49 +49,56 @@ public class ModelBaseAW {
     public void parseFromLines(List<String> lines) {
         String[] bits;
         for (String line : lines) {
-            if (line.toLowerCase(Locale.ENGLISH).startsWith("#")) {
+            if (line.toLowerCase(Locale.ENGLISH)
+                .startsWith("#")) {
                 continue;
-            } else if (line.toLowerCase(Locale.ENGLISH).startsWith("texturesize=")) {
-                bits = line.split("=")[1].split(",");
-                textureWidth = StringTools.safeParseInt(bits[0]);
-                textureHeight = StringTools.safeParseInt(bits[1]);
-            } else if (line.startsWith("part=")) {
-                ModelPiece piece = new ModelPiece(this, line.split("=")[1]);
-                addPiece(piece);
-            } else if (line.startsWith("box=")) {
-                bits = line.split("=")[1].split(",");
-                //parse old-style x,y,z, w,h,l
-                String parentName = bits[0];
-                ModelPiece piece = getPiece(parentName);
-                if (piece == null) {
-                    throw new IllegalArgumentException("could not construct model, improper piece reference for: " + parentName);
-                }
-                PrimitiveBox box = new PrimitiveBox(piece);
-                box.readFromLine(bits);
-                piece.addPrimitive(box);
-            } else if (line.toLowerCase(Locale.ENGLISH).startsWith("quad")) {
-                bits = line.split("=")[1].split(",");
-                //parse old-style x,y,z, w,h,l
-                String parentName = bits[0];
-                ModelPiece piece = getPiece(parentName);
-                if (piece == null) {
-                    throw new IllegalArgumentException("could not construct model, improper piece reference for: " + parentName);
-                }
-                PrimitiveQuad box = new PrimitiveQuad(piece);
-                box.readFromLine(bits);
-                piece.addPrimitive(box);
-            } else if (line.toLowerCase(Locale.ENGLISH).startsWith("triangle")) {
-                bits = line.split("=")[1].split(",");
-                //parse old-style x,y,z, w,h,l
-                String parentName = bits[0];
-                ModelPiece piece = getPiece(parentName);
-                if (piece == null) {
-                    throw new IllegalArgumentException("could not construct model, improper piece reference for: " + parentName);
-                }
-                PrimitiveTriangle box = new PrimitiveTriangle(piece);
-                box.readFromLine(bits);
-                piece.addPrimitive(box);
-            }
+            } else if (line.toLowerCase(Locale.ENGLISH)
+                .startsWith("texturesize=")) {
+                    bits = line.split("=")[1].split(",");
+                    textureWidth = StringTools.safeParseInt(bits[0]);
+                    textureHeight = StringTools.safeParseInt(bits[1]);
+                } else if (line.startsWith("part=")) {
+                    ModelPiece piece = new ModelPiece(this, line.split("=")[1]);
+                    addPiece(piece);
+                } else if (line.startsWith("box=")) {
+                    bits = line.split("=")[1].split(",");
+                    // parse old-style x,y,z, w,h,l
+                    String parentName = bits[0];
+                    ModelPiece piece = getPiece(parentName);
+                    if (piece == null) {
+                        throw new IllegalArgumentException(
+                            "could not construct model, improper piece reference for: " + parentName);
+                    }
+                    PrimitiveBox box = new PrimitiveBox(piece);
+                    box.readFromLine(bits);
+                    piece.addPrimitive(box);
+                } else if (line.toLowerCase(Locale.ENGLISH)
+                    .startsWith("quad")) {
+                        bits = line.split("=")[1].split(",");
+                        // parse old-style x,y,z, w,h,l
+                        String parentName = bits[0];
+                        ModelPiece piece = getPiece(parentName);
+                        if (piece == null) {
+                            throw new IllegalArgumentException(
+                                "could not construct model, improper piece reference for: " + parentName);
+                        }
+                        PrimitiveQuad box = new PrimitiveQuad(piece);
+                        box.readFromLine(bits);
+                        piece.addPrimitive(box);
+                    } else if (line.toLowerCase(Locale.ENGLISH)
+                        .startsWith("triangle")) {
+                            bits = line.split("=")[1].split(",");
+                            // parse old-style x,y,z, w,h,l
+                            String parentName = bits[0];
+                            ModelPiece piece = getPiece(parentName);
+                            if (piece == null) {
+                                throw new IllegalArgumentException(
+                                    "could not construct model, improper piece reference for: " + parentName);
+                            }
+                            PrimitiveTriangle box = new PrimitiveTriangle(piece);
+                            box.readFromLine(bits);
+                            piece.addPrimitive(box);
+                        }
         }
     }
 

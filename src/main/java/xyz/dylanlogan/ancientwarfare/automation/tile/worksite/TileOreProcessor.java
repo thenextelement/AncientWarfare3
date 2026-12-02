@@ -1,17 +1,18 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.worksite;
 
+import java.util.EnumSet;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInvBasic;
 import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.core.inventory.InventoryBasic;
 import xyz.dylanlogan.ancientwarfare.core.upgrade.WorksiteUpgrade;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 
-import java.util.EnumSet;
-
-public class TileOreProcessor extends TileWorksiteBase implements ISidedInventory,IInvBasic {
+public class TileOreProcessor extends TileWorksiteBase implements ISidedInventory, IInvBasic {
 
     private final InventoryBasic inventory;
 
@@ -38,7 +39,7 @@ public class TileOreProcessor extends TileWorksiteBase implements ISidedInventor
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
-        //TODO set from recipe list
+        // TODO set from recipe list
         return true;
     }
 
@@ -82,7 +83,8 @@ public class TileOreProcessor extends TileWorksiteBase implements ISidedInventor
         return WorkType.CRAFTING;
     }
 
-//************************************** BRIDGE/TEMPLATE/ACCESSOR METHODS ****************************************//
+    // ************************************** BRIDGE/TEMPLATE/ACCESSOR METHODS
+    // ****************************************//
 
     @Override
     public int getSizeInventory() {
@@ -130,20 +132,18 @@ public class TileOreProcessor extends TileWorksiteBase implements ISidedInventor
     }
 
     @Override
-    public void openInventory() {
-    }//NOOP
+    public void openInventory() {}// NOOP
 
     @Override
-    public void closeInventory() {
-    }//NOOP
+    public void closeInventory() {}// NOOP
 
     @Override
     public EnumSet<WorksiteUpgrade> getValidUpgrades() {
         return EnumSet.noneOf(WorksiteUpgrade.class);
-    }//NOOP
+    }// NOOP
 
-
-    //************************************** STANDARD NBT / DATA PACKET METHODS ****************************************//
+    // ************************************** STANDARD NBT / DATA PACKET METHODS
+    // ****************************************//
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);

@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.npc.entity;
 
-import cpw.mods.fml.common.Loader;
+import java.util.Collection;
+
 import net.minecraft.command.IEntitySelector;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
@@ -13,12 +14,12 @@ import net.minecraft.item.ItemBow;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
+
+import cpw.mods.fml.common.Loader;
 import xyz.dylanlogan.ancientwarfare.npc.ai.*;
 import xyz.dylanlogan.ancientwarfare.npc.ai.owned.*;
 import xyz.dylanlogan.ancientwarfare.npc.item.ItemCombatOrder;
 import xyz.dylanlogan.ancientwarfare.npc.item.ItemCommandBaton;
-
-import java.util.Collection;
 
 public class NpcCombat extends NpcPlayerOwned implements IRangedAttackMob {
 
@@ -32,6 +33,7 @@ public class NpcCombat extends NpcPlayerOwned implements IRangedAttackMob {
         arrowAI = new NpcAIPlayerOwnedAttackRanged(this);
 
         IEntitySelector selector = new IEntitySelector() {
+
             @Override
             public boolean isEntityApplicable(Entity entity) {
                 return isHostileTowards(entity);
@@ -47,14 +49,14 @@ public class NpcCombat extends NpcPlayerOwned implements IRangedAttackMob {
         this.tasks.addTask(3, new NpcAIPlayerOwnedAlarmResponse(this));
         this.tasks.addTask(4, new NpcAIPlayerOwnedGetFood(this));
         this.tasks.addTask(5, new NpcAIPlayerOwnedIdleWhenHungry(this));
-        //6--empty....
-        //7==combat task, inserted from onweaponinventoryupdated
+        // 6--empty....
+        // 7==combat task, inserted from onweaponinventoryupdated
         this.tasks.addTask(8, new NpcAIMedicBase(this));
         this.tasks.addTask(9, (patrolAI = new NpcAIPlayerOwnedPatrol(this)));
 
         this.tasks.addTask(10, new NpcAIMoveHome(this, 50F, 5F, 20F, 5F));
 
-        //post-100 -- used by delayed shared tasks (look at random stuff, wander)
+        // post-100 -- used by delayed shared tasks (look at random stuff, wander)
         this.tasks.addTask(101, new EntityAIWatchClosest2(this, EntityPlayer.class, 3.0F, 1.0F));
         this.tasks.addTask(102, new NpcAIWander(this));
         this.tasks.addTask(103, new EntityAIWatchClosest(this, EntityLiving.class, 8.0F));
@@ -65,7 +67,7 @@ public class NpcCombat extends NpcPlayerOwned implements IRangedAttackMob {
     }
 
     @Override
-    public final boolean canPickUpLoot(){
+    public final boolean canPickUpLoot() {
         return !"archer".equals(getSubtypeFromEquipment());
     }
 
@@ -86,7 +88,7 @@ public class NpcCombat extends NpcPlayerOwned implements IRangedAttackMob {
             this.tasks.removeTask(arrowAI);
             this.tasks.removeTask(collideAI);
             ItemStack stack = getHeldItem();
-            if (stack!=null && isBow(stack.getItem())) {
+            if (stack != null && isBow(stack.getItem())) {
                 this.tasks.addTask(7, arrowAI);
             } else {
                 this.tasks.addTask(7, collideAI);
@@ -99,7 +101,7 @@ public class NpcCombat extends NpcPlayerOwned implements IRangedAttackMob {
         return (getHeldItem() != null && isBow(getHeldItem().getItem())) || super.canAttackClass(claz);
     }
 
-    private boolean isBow(Item item){
+    private boolean isBow(Item item) {
         // Inserting QuiverBow recognition here (for b78)
         if (Loader.isModLoaded("quiverchevsky")) {
             if (item instanceof com.domochevsky.quiverbow.weapons._WeaponBase) {
@@ -119,10 +121,9 @@ public class NpcCombat extends NpcPlayerOwned implements IRangedAttackMob {
         if (stack != null && stack.getItem() != null) {
             Item item = stack.getItem();
             Collection<String> tools = item.getToolClasses(stack);
-            if(tools.contains("axe")){
+            if (tools.contains("axe")) {
                 return "medic";
-            }else if(tools.contains("hammer"))
-                return "engineer";
+            } else if (tools.contains("hammer")) return "engineer";
             if (isBow(item)) {
                 return "archer";
             } else if (item instanceof ItemCommandBaton) {

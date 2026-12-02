@@ -4,10 +4,10 @@ import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.AxisAlignedBB;
+
 import org.lwjgl.opengl.GL11;
 
 public class RenderTools {
-
 
     public static void setFullColorLightmap() {
         OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 0.f, 240.f);
@@ -25,8 +25,9 @@ public class RenderTools {
      * @param renderHeight  render height
      * @param renderWidth   render width
      */
-    public static void renderQuarteredTexture(int textureWidth, int textureHeight, int texStartX, int texStartY, int texUsedWidth, int texUsedHeight, int renderStartX, int renderStartY, int renderWidth, int renderHeight) {
-        //perspective percent x, y
+    public static void renderQuarteredTexture(int textureWidth, int textureHeight, int texStartX, int texStartY,
+        int texUsedWidth, int texUsedHeight, int renderStartX, int renderStartY, int renderWidth, int renderHeight) {
+        // perspective percent x, y
         float perX = 1.f / ((float) textureWidth);
         float perY = 1.f / ((float) textureHeight);
         float texMinX = ((float) texStartX) * perX;
@@ -38,20 +39,53 @@ public class RenderTools {
         float halfRenderWidth = ((float) renderWidth) * 0.5f;
         float halfRenderHeight = ((float) renderHeight) * 0.5f;
 
-        //draw top-left quadrant
-        renderTexturedQuad(renderStartX, renderStartY, renderStartX + halfRenderWidth, renderStartY + halfRenderHeight, texMinX, texMinY, texMinX + halfWidth, texMinY + halfHeight);
+        // draw top-left quadrant
+        renderTexturedQuad(
+            renderStartX,
+            renderStartY,
+            renderStartX + halfRenderWidth,
+            renderStartY + halfRenderHeight,
+            texMinX,
+            texMinY,
+            texMinX + halfWidth,
+            texMinY + halfHeight);
 
-        //draw top-right quadrant
-        renderTexturedQuad(renderStartX + halfRenderWidth, renderStartY, renderStartX + halfRenderWidth * 2, renderStartY + halfRenderHeight, texMaxX - halfWidth, texMinY, texMaxX, texMinY + halfHeight);
+        // draw top-right quadrant
+        renderTexturedQuad(
+            renderStartX + halfRenderWidth,
+            renderStartY,
+            renderStartX + halfRenderWidth * 2,
+            renderStartY + halfRenderHeight,
+            texMaxX - halfWidth,
+            texMinY,
+            texMaxX,
+            texMinY + halfHeight);
 
-        //draw bottom-left quadrant
-        renderTexturedQuad(renderStartX, renderStartY + halfRenderHeight, renderStartX + halfRenderWidth, renderStartY + halfRenderHeight * 2, texMinX, texMaxY - halfHeight, texMinX + halfWidth, texMaxY);
+        // draw bottom-left quadrant
+        renderTexturedQuad(
+            renderStartX,
+            renderStartY + halfRenderHeight,
+            renderStartX + halfRenderWidth,
+            renderStartY + halfRenderHeight * 2,
+            texMinX,
+            texMaxY - halfHeight,
+            texMinX + halfWidth,
+            texMaxY);
 
-        //draw bottom-right quadrant
-        renderTexturedQuad(renderStartX + halfRenderWidth, renderStartY + halfRenderHeight, renderStartX + halfRenderWidth * 2, renderStartY + halfRenderHeight * 2, texMaxX - halfWidth, texMaxY - halfHeight, texMaxX, texMaxY);
+        // draw bottom-right quadrant
+        renderTexturedQuad(
+            renderStartX + halfRenderWidth,
+            renderStartY + halfRenderHeight,
+            renderStartX + halfRenderWidth * 2,
+            renderStartY + halfRenderHeight * 2,
+            texMaxX - halfWidth,
+            texMaxY - halfHeight,
+            texMaxX,
+            texMaxY);
     }
 
-    public static void renderTexturedQuad(float x1, float y1, float x2, float y2, float u1, float v1, float u2, float v2) {
+    public static void renderTexturedQuad(float x1, float y1, float x2, float y2, float u1, float v1, float u2,
+        float v2) {
         GL11.glBegin(GL11.GL_QUADS);
         GL11.glTexCoord2f(u1, v1);
         GL11.glVertex2f(x1, y1);
@@ -73,61 +107,133 @@ public class RenderTools {
         GL11.glColor4f(r, g, b, 0.4F);
         GL11.glBindTexture(GL11.GL_TEXTURE_2D, 0);
         float hw = width / 2;
-        drawCuboid((float) bb.minX, (float) bb.minY - hw, (float) bb.minZ - hw, (float) bb.maxX, (float) bb.minY + hw, (float) bb.minZ + hw);
-        drawCuboid((float) bb.minX, (float) bb.maxY - hw, (float) bb.minZ - hw, (float) bb.maxX, (float) bb.maxY + hw, (float) bb.minZ + hw);
-        drawCuboid((float) bb.minX, (float) bb.minY - hw, (float) bb.maxZ - hw, (float) bb.maxX, (float) bb.minY + hw, (float) bb.maxZ + hw);
-        drawCuboid((float) bb.minX, (float) bb.maxY - hw, (float) bb.maxZ - hw, (float) bb.maxX, (float) bb.maxY + hw, (float) bb.maxZ + hw);
+        drawCuboid(
+            (float) bb.minX,
+            (float) bb.minY - hw,
+            (float) bb.minZ - hw,
+            (float) bb.maxX,
+            (float) bb.minY + hw,
+            (float) bb.minZ + hw);
+        drawCuboid(
+            (float) bb.minX,
+            (float) bb.maxY - hw,
+            (float) bb.minZ - hw,
+            (float) bb.maxX,
+            (float) bb.maxY + hw,
+            (float) bb.minZ + hw);
+        drawCuboid(
+            (float) bb.minX,
+            (float) bb.minY - hw,
+            (float) bb.maxZ - hw,
+            (float) bb.maxX,
+            (float) bb.minY + hw,
+            (float) bb.maxZ + hw);
+        drawCuboid(
+            (float) bb.minX,
+            (float) bb.maxY - hw,
+            (float) bb.maxZ - hw,
+            (float) bb.maxX,
+            (float) bb.maxY + hw,
+            (float) bb.maxZ + hw);
 
-        drawCuboid((float) bb.minX - hw, (float) bb.minY, (float) bb.minZ - hw, (float) bb.minX + hw, (float) bb.maxY, (float) bb.minZ + hw);
-        drawCuboid((float) bb.maxX - hw, (float) bb.minY, (float) bb.minZ - hw, (float) bb.maxX + hw, (float) bb.maxY, (float) bb.minZ + hw);
-        drawCuboid((float) bb.minX - hw, (float) bb.minY, (float) bb.maxZ - hw, (float) bb.minX + hw, (float) bb.maxY, (float) bb.maxZ + hw);
-        drawCuboid((float) bb.maxX - hw, (float) bb.minY, (float) bb.maxZ - hw, (float) bb.maxX + hw, (float) bb.maxY, (float) bb.maxZ + hw);
+        drawCuboid(
+            (float) bb.minX - hw,
+            (float) bb.minY,
+            (float) bb.minZ - hw,
+            (float) bb.minX + hw,
+            (float) bb.maxY,
+            (float) bb.minZ + hw);
+        drawCuboid(
+            (float) bb.maxX - hw,
+            (float) bb.minY,
+            (float) bb.minZ - hw,
+            (float) bb.maxX + hw,
+            (float) bb.maxY,
+            (float) bb.minZ + hw);
+        drawCuboid(
+            (float) bb.minX - hw,
+            (float) bb.minY,
+            (float) bb.maxZ - hw,
+            (float) bb.minX + hw,
+            (float) bb.maxY,
+            (float) bb.maxZ + hw);
+        drawCuboid(
+            (float) bb.maxX - hw,
+            (float) bb.minY,
+            (float) bb.maxZ - hw,
+            (float) bb.maxX + hw,
+            (float) bb.maxY,
+            (float) bb.maxZ + hw);
 
-        drawCuboid((float) bb.minX - hw, (float) bb.minY - hw, (float) bb.minZ, (float) bb.minX + hw, (float) bb.minY + hw, (float) bb.maxZ);
-        drawCuboid((float) bb.minX - hw, (float) bb.maxY - hw, (float) bb.minZ, (float) bb.minX + hw, (float) bb.maxY + hw, (float) bb.maxZ);
-        drawCuboid((float) bb.maxX - hw, (float) bb.minY - hw, (float) bb.minZ, (float) bb.maxX + hw, (float) bb.minY + hw, (float) bb.maxZ);
-        drawCuboid((float) bb.maxX - hw, (float) bb.maxY - hw, (float) bb.minZ, (float) bb.maxX + hw, (float) bb.maxY + hw, (float) bb.maxZ);
+        drawCuboid(
+            (float) bb.minX - hw,
+            (float) bb.minY - hw,
+            (float) bb.minZ,
+            (float) bb.minX + hw,
+            (float) bb.minY + hw,
+            (float) bb.maxZ);
+        drawCuboid(
+            (float) bb.minX - hw,
+            (float) bb.maxY - hw,
+            (float) bb.minZ,
+            (float) bb.minX + hw,
+            (float) bb.maxY + hw,
+            (float) bb.maxZ);
+        drawCuboid(
+            (float) bb.maxX - hw,
+            (float) bb.minY - hw,
+            (float) bb.minZ,
+            (float) bb.maxX + hw,
+            (float) bb.minY + hw,
+            (float) bb.maxZ);
+        drawCuboid(
+            (float) bb.maxX - hw,
+            (float) bb.maxY - hw,
+            (float) bb.minZ,
+            (float) bb.maxX + hw,
+            (float) bb.maxY + hw,
+            (float) bb.maxZ);
         GL11.glDisable(GL11.GL_BLEND);
     }
 
     public static void drawCuboid(float x, float y, float z, float mx, float my, float mz) {
         GL11.glBegin(GL11.GL_QUADS);
-        //z+ side
+        // z+ side
         GL11.glNormal3f(0, 0, 1);
         GL11.glVertex3f(x, my, mz);
         GL11.glVertex3f(x, y, mz);
         GL11.glVertex3f(mx, y, mz);
         GL11.glVertex3f(mx, my, mz);
 
-        //x+ side
+        // x+ side
         GL11.glNormal3f(1, 0, 0);
         GL11.glVertex3f(mx, my, mz);
         GL11.glVertex3f(mx, y, mz);
         GL11.glVertex3f(mx, y, z);
         GL11.glVertex3f(mx, my, z);
 
-        //y+ side
+        // y+ side
         GL11.glNormal3f(0, 1, 0);
         GL11.glVertex3f(x, my, z);
         GL11.glVertex3f(x, my, mz);
         GL11.glVertex3f(mx, my, mz);
         GL11.glVertex3f(mx, my, z);
 
-        //z- side
+        // z- side
         GL11.glNormal3f(0, 0, -1);
         GL11.glVertex3f(x, my, z);
         GL11.glVertex3f(mx, my, z);
         GL11.glVertex3f(mx, y, z);
         GL11.glVertex3f(x, y, z);
 
-        //x-side
+        // x-side
         GL11.glNormal3f(-1, 0, 0);
         GL11.glVertex3f(x, y, mz);
         GL11.glVertex3f(x, my, mz);
         GL11.glVertex3f(x, my, z);
         GL11.glVertex3f(x, y, z);
 
-        //y- side
+        // y- side
         GL11.glNormal3f(0, -1, 0);
         GL11.glVertex3f(x, y, z);
         GL11.glVertex3f(mx, y, z);
@@ -149,13 +255,12 @@ public class RenderTools {
 
         GL11.glColor4f(colorMult, colorMult, colorMult, 1.f);
 
-        //draw origin point
+        // draw origin point
         GL11.glBegin(GL11.GL_POINTS);
         GL11.glVertex3f(0, 0, 0);
         GL11.glEnd();
 
-
-        GL11.glColor4f(colorMult, 0, 0, 1.f);//red for x axis
+        GL11.glColor4f(colorMult, 0, 0, 1.f);// red for x axis
         GL11.glBegin(GL11.GL_LINES);
         GL11.glVertex3f(0, 0, 0);
         GL11.glVertex3f(1, 0, 0);
@@ -165,8 +270,7 @@ public class RenderTools {
         GL11.glVertex3f(1, 0, 0);
         GL11.glEnd();
 
-
-        GL11.glColor4f(0, colorMult, 0, 1.f);//green for y axis
+        GL11.glColor4f(0, colorMult, 0, 1.f);// green for y axis
         GL11.glBegin(GL11.GL_LINES);
         GL11.glVertex3f(0, 0, 0);
         GL11.glVertex3f(0, 1, 0);
@@ -176,8 +280,7 @@ public class RenderTools {
         GL11.glVertex3f(0, 1, 0);
         GL11.glEnd();
 
-
-        GL11.glColor4f(0, 0, colorMult, 1.f);//blue for z axis
+        GL11.glColor4f(0, 0, colorMult, 1.f);// blue for z axis
         GL11.glBegin(GL11.GL_LINES);
         GL11.glVertex3f(0, 0, 0);
         GL11.glVertex3f(0, 0, 1);

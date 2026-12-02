@@ -1,12 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.core.gamedata;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldSavedData;
 import net.minecraft.world.storage.MapStorage;
-import net.minecraftforge.event.world.WorldEvent;
-
-import java.util.HashMap;
 
 /**
  * Helps building specific world data.
@@ -24,12 +20,13 @@ public final class AWGameData {
     }
 
     @SuppressWarnings("unchecked")
-    private <T extends WorldSavedData> T initData(MapStorage storage, Class<T> clz){
-        String name = "AW"+clz.getSimpleName();
+    private <T extends WorldSavedData> T initData(MapStorage storage, Class<T> clz) {
+        String name = "AW" + clz.getSimpleName();
         T data = (T) storage.loadData(clz, name);
         if (data == null) {
             try {
-                data = clz.getConstructor(String.class).newInstance(name);
+                data = clz.getConstructor(String.class)
+                    .newInstance(name);
                 storage.setData(name, data);
             } catch (Exception e) {
                 e.printStackTrace();

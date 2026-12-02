@@ -1,18 +1,20 @@
 package xyz.dylanlogan.ancientwarfare.automation.chunkloader;
 
+import java.util.List;
+
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 import net.minecraftforge.common.ForgeChunkManager.LoadingCallback;
 import net.minecraftforge.common.ForgeChunkManager.Ticket;
+
 import xyz.dylanlogan.ancientwarfare.core.AncientWarfareCore;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IChunkLoaderTile;
-
-import java.util.List;
 
 public final class AWChunkLoader implements LoadingCallback {
 
     public final static AWChunkLoader INSTANCE = new AWChunkLoader();
+
     private AWChunkLoader() {
 
     }
@@ -20,8 +22,12 @@ public final class AWChunkLoader implements LoadingCallback {
     @Override
     public void ticketsLoaded(List<Ticket> tickets, World world) {
         for (Ticket tk : tickets) {
-            if (!tk.isPlayerTicket() && tk.getModId().startsWith(AncientWarfareCore.modID) && tk.getModData().hasKey("tilePosition")) {
-                NBTTagCompound posTag = tk.getModData().getCompoundTag("tilePosition");
+            if (!tk.isPlayerTicket() && tk.getModId()
+                .startsWith(AncientWarfareCore.modID)
+                && tk.getModData()
+                    .hasKey("tilePosition")) {
+                NBTTagCompound posTag = tk.getModData()
+                    .getCompoundTag("tilePosition");
                 int x = posTag.getInteger("x");
                 int y = posTag.getInteger("y");
                 int z = posTag.getInteger("z");
@@ -38,7 +44,8 @@ public final class AWChunkLoader implements LoadingCallback {
         posTag.setInteger("x", x);
         posTag.setInteger("y", y);
         posTag.setInteger("z", z);
-        tk.getModData().setTag("tilePosition", posTag);
+        tk.getModData()
+            .setTag("tilePosition", posTag);
     }
 
 }

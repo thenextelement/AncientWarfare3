@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.npc.ai;
 
 import net.minecraft.util.ChunkCoordinates;
+
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 
 public class NpcAIMoveHome extends NpcAI<NpcBase> {
@@ -60,7 +61,8 @@ public class NpcAIMoveHome extends NpcAI<NpcBase> {
             moveToPosition(cc.posX, cc.posY, cc.posZ, dist);
         } else {
             npc.removeAITask(TASK_MOVE);
-            npc.getNavigator().clearPathEntity();
+            npc.getNavigator()
+                .clearPathEntity();
         }
     }
 

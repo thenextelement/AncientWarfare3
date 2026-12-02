@@ -1,12 +1,13 @@
 package xyz.dylanlogan.ancientwarfare.core.interfaces;
 
+import java.util.EnumSet;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.scoreboard.Team;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWCoreStatics;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITorque.ITorqueTile;
 import xyz.dylanlogan.ancientwarfare.core.upgrade.WorksiteUpgrade;
-
-import java.util.EnumSet;
 
 public interface IWorkSite extends ITorqueTile {
 
@@ -36,13 +37,13 @@ public interface IWorkSite extends ITorqueTile {
     public EnumSet<WorksiteUpgrade> getValidUpgrades();
 
     /**
-     * Add the input upgrade to the present upgrade set.  Apply any necessary bonuses at this time.<br>
+     * Add the input upgrade to the present upgrade set. Apply any necessary bonuses at this time.<br>
      * Calling this method with an upgrade that is already present has undefined results.
      */
     public void addUpgrade(WorksiteUpgrade upgrade);
 
     /**
-     * Remove the input upgrade from the present upgrade set.  Remove any bonuses that it had applied.<br>
+     * Remove the input upgrade from the present upgrade set. Remove any bonuses that it had applied.<br>
      * Calling this method with an upgrade that is not present has undefined results.
      */
     public void removeUpgrade(WorksiteUpgrade upgrade);
@@ -50,6 +51,7 @@ public interface IWorkSite extends ITorqueTile {
     public void onBlockBroken();
 
     public static enum WorkType {
+
         /**
          * any change to reg. names will fubar npc-leveling system, as they use these names to store accumulated xp
          */
@@ -59,6 +61,7 @@ public interface IWorkSite extends ITorqueTile {
         CRAFTING("work_type.crafting"),
         RESEARCH("work_type.research"),
         NONE("work_type.none");
+
         public final String regName;
 
         WorkType(String regName) {
@@ -73,8 +76,7 @@ public interface IWorkSite extends ITorqueTile {
      */
     public static final class WorksiteImplementation {
 
-        private WorksiteImplementation() {
-        }
+        private WorksiteImplementation() {}
 
         public static double getEnergyPerActivation(double efficiencyBonusFactor) {
             return AWCoreStatics.energyPerWorkUnit * 1.f - efficiencyBonusFactor;

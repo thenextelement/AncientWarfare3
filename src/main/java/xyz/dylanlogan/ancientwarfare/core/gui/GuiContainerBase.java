@@ -1,5 +1,9 @@
 package xyz.dylanlogan.ancientwarfare.core.gui;
 
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.gui.inventory.GuiContainer;
@@ -9,24 +13,21 @@ import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
+
+import org.lwjgl.input.Keyboard;
+import org.lwjgl.input.Mouse;
+import org.lwjgl.opengl.GL11;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.GuiElement;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Tooltip;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IContainerGuiCallback;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITooltipRenderer;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IWidgetSelection;
-import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
-import xyz.dylanlogan.ancientwarfare.core.network.PacketGui;
 import xyz.dylanlogan.ancientwarfare.core.util.RenderTools;
-import org.lwjgl.input.Keyboard;
-import org.lwjgl.input.Mouse;
-import org.lwjgl.opengl.GL11;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-
-public abstract class GuiContainerBase<T extends ContainerBase> extends GuiContainer implements IContainerGuiCallback, ITooltipRenderer, IWidgetSelection {
+public abstract class GuiContainerBase<T extends ContainerBase> extends GuiContainer
+    implements IContainerGuiCallback, ITooltipRenderer, IWidgetSelection {
 
     protected static final String defaultBackground = "ancientwarfare:textures/gui/guiBackgroundLarge.png";
 
@@ -113,7 +114,8 @@ public abstract class GuiContainerBase<T extends ContainerBase> extends GuiConta
         boolean state = Mouse.getEventButtonState();
         int wheel = Mouse.getEventDWheel();
 
-        int type = button >= 0 ? (state ? Listener.MOUSE_DOWN : Listener.MOUSE_UP) : wheel != 0 ? Listener.MOUSE_WHEEL : Listener.MOUSE_MOVED;
+        int type = button >= 0 ? (state ? Listener.MOUSE_DOWN : Listener.MOUSE_UP)
+            : wheel != 0 ? Listener.MOUSE_WHEEL : Listener.MOUSE_MOVED;
         ActivationEvent evt = new ActivationEvent(type, button, state, x, y, wheel);
         for (GuiElement element : this.elements) {
             element.handleMouseInput(evt);
@@ -157,8 +159,10 @@ public abstract class GuiContainerBase<T extends ContainerBase> extends GuiConta
     }
 
     /**
-     * over-rideable method for onGuiClosed w/ proper functionality -- (is called before the fucking container disappears)
-     * derived classes can override this to handle custom onClosed functionality (e.g. call container to send data to server/
+     * over-rideable method for onGuiClosed w/ proper functionality -- (is called before the fucking container
+     * disappears)
+     * derived classes can override this to handle custom onClosed functionality (e.g. call container to send data to
+     * server/
      * finalize settings)
      *
      * @return true if the GUI should closed -- false if another GUI has been opened/the GUI should not closed
@@ -198,11 +202,27 @@ public abstract class GuiContainerBase<T extends ContainerBase> extends GuiConta
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
         if (backgroundTexture != null) {
             Minecraft.getMinecraft().renderEngine.bindTexture(backgroundTexture);
-            RenderTools.renderQuarteredTexture(256, 256, 0, 0, 256, 240, width / 2 - xSize / 2, (height / 2) - (ySize / 2), xSize, ySize);
+            RenderTools.renderQuarteredTexture(
+                256,
+                256,
+                0,
+                0,
+                256,
+                240,
+                width / 2 - xSize / 2,
+                (height / 2) - (ySize / 2),
+                xSize,
+                ySize);
         }
         Minecraft.getMinecraft().renderEngine.bindTexture(GuiElement.widgetTexture1);
         for (Slot slot : (List<Slot>) this.inventorySlots.inventorySlots) {
-            this.drawTexturedModalRect(slot.xDisplayPosition - 1 + guiLeft, slot.yDisplayPosition - 1 + guiTop, 152, 120, 18, 18);
+            this.drawTexturedModalRect(
+                slot.xDisplayPosition - 1 + guiLeft,
+                slot.yDisplayPosition - 1 + guiTop,
+                152,
+                120,
+                18,
+                18);
         }
     }
 
@@ -251,9 +271,12 @@ public abstract class GuiContainerBase<T extends ContainerBase> extends GuiConta
     public abstract void initElements();
 
     /**
-     * sub-classes should implement this method to setup/change any elements that need adjusting when the gui is initialized<br>
-     * any elements that are positioned outside of the gui-window space will need their positions updated by calling element.setPosition(xPos, yPos)
-     * as they reference internal position relative to the guiLeft / guiTop values from this gui (which are passed in and updated directly after setupElements() is called)<br>
+     * sub-classes should implement this method to setup/change any elements that need adjusting when the gui is
+     * initialized<br>
+     * any elements that are positioned outside of the gui-window space will need their positions updated by calling
+     * element.setPosition(xPos, yPos)
+     * as they reference internal position relative to the guiLeft / guiTop values from this gui (which are passed in
+     * and updated directly after setupElements() is called)<br>
      * Always called at least once, directly after {@link #initElements()}
      */
     public abstract void setupElements();
@@ -297,11 +320,13 @@ public abstract class GuiContainerBase<T extends ContainerBase> extends GuiConta
     }
 
     /**
-     * Action event for gui-widgets.  A single event is sent to all element / listeners for each input event (key up/down, mouse up/down/move/wheel)
+     * Action event for gui-widgets. A single event is sent to all element / listeners for each input event (key
+     * up/down, mouse up/down/move/wheel)
      *
      * 
      */
     public static class ActivationEvent {
+
         /**
          * the type of event:<br>
          * 0=Key up <br>
@@ -326,7 +351,7 @@ public abstract class GuiContainerBase<T extends ContainerBase> extends GuiConta
          */
         public int mButton;
         /**
-         * the state of the button or key.  true for pressed, false for released
+         * the state of the button or key. true for pressed, false for released
          */
         public boolean state;
         /**
@@ -344,7 +369,7 @@ public abstract class GuiContainerBase<T extends ContainerBase> extends GuiConta
         /**
          * mouse-wheel delta movement
          */
-        public int mw;//mousewheel delta movement
+        public int mw;// mousewheel delta movement
 
         private ActivationEvent(int type, int button, boolean state, int mx, int my, int mw) {
             this.type = type;
@@ -362,7 +387,6 @@ public abstract class GuiContainerBase<T extends ContainerBase> extends GuiConta
             this.state = state;
         }
     }
-
 
     /**
      * Push a new scissors-test viewport onto the stack.<br>
@@ -421,7 +445,11 @@ public abstract class GuiContainerBase<T extends ContainerBase> extends GuiConta
             int guiScale = scaledRes.getScaleFactor();
             GL11.glEnable(GL11.GL_SCISSOR_TEST);
 
-            GL11.glScissor(p.x * guiScale, mc.displayHeight - p.y * guiScale - p.h * guiScale, p.w * guiScale, p.h * guiScale);
+            GL11.glScissor(
+                p.x * guiScale,
+                mc.displayHeight - p.y * guiScale - p.h * guiScale,
+                p.w * guiScale,
+                p.h * guiScale);
         } else {
             GL11.glDisable(GL11.GL_SCISSOR_TEST);
         }
@@ -433,6 +461,7 @@ public abstract class GuiContainerBase<T extends ContainerBase> extends GuiConta
      *
      */
     private static class Viewport {
+
         int x, y, w, h;
 
         private Viewport(int x, int y, int w, int h) {

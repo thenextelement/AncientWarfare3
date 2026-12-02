@@ -1,20 +1,21 @@
 package xyz.dylanlogan.ancientwarfare.automation.container;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2.TileWarehouseStorage;
 import xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2.WarehouseStorageFilter;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerTileBase;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.INBTSerialable;
 import xyz.dylanlogan.ancientwarfare.core.inventory.ItemQuantityMap;
 import xyz.dylanlogan.ancientwarfare.core.inventory.ItemQuantityMap.ItemHashEntry;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class ContainerWarehouseStorage extends ContainerTileBase<TileWarehouseStorage> {
 
@@ -76,23 +77,22 @@ public class ContainerWarehouseStorage extends ContainerTileBase<TileWarehouseSt
     @Override
     public void handlePacketData(NBTTagCompound tag) {
         if (tag.hasKey("filterList")) {
-            List<WarehouseStorageFilter> filters = INBTSerialable.Helper.read(tag, "filterList", WarehouseStorageFilter.class);
+            List<WarehouseStorageFilter> filters = INBTSerialable.Helper
+                .read(tag, "filterList", WarehouseStorageFilter.class);
             if (player.worldObj.isRemote) {
                 this.filters = filters;
                 refreshGui();
             } else {
                 tileEntity.setFilters(filters);
             }
-        }
-        else if (tag.hasKey("slotClick")) {
+        } else if (tag.hasKey("slotClick")) {
             NBTTagCompound reqTag = tag.getCompoundTag("slotClick");
             ItemStack item = null;
             if (reqTag.hasKey("reqItem")) {
                 item = ItemStack.loadItemStackFromNBT(reqTag.getCompoundTag("reqItem"));
             }
             tileEntity.handleSlotClick(player, item, reqTag.getBoolean("isShiftClick"));
-        }
-        else if (tag.hasKey("changeList")) {
+        } else if (tag.hasKey("changeList")) {
             handleChangeList(tag.getTagList("changeList", Constants.NBT.TAG_COMPOUND));
             refreshGui();
         }
@@ -118,7 +118,7 @@ public class ContainerWarehouseStorage extends ContainerTileBase<TileWarehouseSt
             qty = tag.getInteger("qty");
             if (qty == 0) {
                 itemMap.remove(wrap);
-            } else if(wrap != null) {
+            } else if (wrap != null) {
                 itemMap.put(wrap, qty);
             }
         }
@@ -128,9 +128,9 @@ public class ContainerWarehouseStorage extends ContainerTileBase<TileWarehouseSt
         /**
          *
          * need to loop through this.itemMap and compare quantities to warehouse.itemMap
-         *    add any changes to change-list
+         * add any changes to change-list
          * need to loop through warehouse.itemMap and find new entries
-         *    add any new entries to change-list
+         * add any new entries to change-list
          */
 
         cache.clear();

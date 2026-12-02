@@ -7,6 +7,7 @@ import net.minecraft.entity.player.EntityPlayer;
  * Created by Olivier on 05/02/2015.
  */
 public class ContainerEntityBase<T extends Entity> extends ContainerBase {
+
     public final T entity;
 
     public ContainerEntityBase(EntityPlayer player, int id) {

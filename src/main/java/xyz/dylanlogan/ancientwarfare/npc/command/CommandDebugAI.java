@@ -1,15 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.npc.command;
 
+import java.util.List;
+
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommand;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.command.WrongUsageException;
 import net.minecraft.util.ChatComponentTranslation;
+
 import xyz.dylanlogan.ancientwarfare.core.gamedata.AWGameData;
 import xyz.dylanlogan.ancientwarfare.core.gamedata.WorldData;
 import xyz.dylanlogan.ancientwarfare.npc.config.AWNPCStatics;
-
-import java.util.List;
 
 public class CommandDebugAI extends CommandBase {
 

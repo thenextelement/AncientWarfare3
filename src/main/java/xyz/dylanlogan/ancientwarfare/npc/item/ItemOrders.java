@@ -1,16 +1,17 @@
 package xyz.dylanlogan.ancientwarfare.npc.item;
 
+import java.util.Collection;
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.StatCollector;
+
 import xyz.dylanlogan.ancientwarfare.core.input.InputHandler;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IItemKeyInterface;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
-
-import java.util.Collection;
-import java.util.List;
 
 public abstract class ItemOrders extends Item implements IItemKeyInterface {
 
@@ -18,7 +19,7 @@ public abstract class ItemOrders extends Item implements IItemKeyInterface {
         this.setCreativeTab(AWNpcItemLoader.npcTab);
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public void addInformation(ItemStack par1ItemStack, EntityPlayer par2EntityPlayer, List list, boolean par4) {
         list.add(StatCollector.translateToLocal("guistrings.npc.orders.open_gui"));
@@ -33,7 +34,7 @@ public abstract class ItemOrders extends Item implements IItemKeyInterface {
 
     public abstract Collection<? extends BlockPosition> getPositionsForRender(ItemStack stack);
 
-    public void addMessage(EntityPlayer player){
+    public void addMessage(EntityPlayer player) {
         player.addChatComponentMessage(new ChatComponentTranslation("guistrings.npc.orders.position_added"));
     }
 }

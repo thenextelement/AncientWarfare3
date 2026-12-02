@@ -1,15 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.structure.gui;
 
+import java.util.HashMap;
+import java.util.List;
+
 import net.minecraft.client.Minecraft;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
 import xyz.dylanlogan.ancientwarfare.structure.container.ContainerSpawnerAdvancedBase;
 import xyz.dylanlogan.ancientwarfare.structure.tile.SpawnerSettings.EntitySpawnGroup;
 import xyz.dylanlogan.ancientwarfare.structure.tile.SpawnerSettings.EntitySpawnSettings;
-
-import java.util.HashMap;
-import java.util.List;
 
 public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvancedBase> {
 
@@ -37,6 +38,7 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
         addGuiElement(area);
 
         Button done = new Button(256 - 8 - 55, 8, 55, 12, "guistrings.done") {
+
             @Override
             protected void onPressed() {
                 closeGui();
@@ -59,6 +61,7 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
         int totalHeight = 3;
 
         Checkbox box = new Checkbox(8, totalHeight, 16, 16, "guistrings.spawner.light_sensitive") {
+
             @Override
             public void onToggled() {
                 getContainer().settings.toggleLightSensitive();
@@ -69,6 +72,7 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
         totalHeight += 16;
 
         box = new Checkbox(8, totalHeight, 16, 16, "guistrings.spawner.redstone_sensitive") {
+
             @Override
             public void onToggled() {
                 getContainer().settings.toggleRespondToRedstone();
@@ -79,6 +83,7 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
         totalHeight += 16;
 
         box = new Checkbox(8, totalHeight, 16, 16, "guistrings.spawner.redstone_mode") {
+
             @Override
             public void onToggled() {
                 getContainer().settings.toggleRedstoneMode();
@@ -89,6 +94,7 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
         totalHeight += 16;
 
         box = new Checkbox(8, totalHeight, 16, 16, "guistrings.spawner.transparent") {
+
             @Override
             public void onToggled() {
                 getContainer().settings.toggleTransparent();
@@ -99,6 +105,7 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
         totalHeight += 16;
 
         box = new Checkbox(8, totalHeight, 16, 16, "guistrings.spawner.debug_mode") {
+
             @Override
             public void onToggled() {
                 getContainer().settings.toggleDebugMode();
@@ -111,9 +118,10 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
         Label label = new Label(8, totalHeight, "guistrings.required_player_range");
         area.addGuiElement(label);
         NumberInput input = new NumberInput(180, totalHeight, 50, getContainer().settings.getPlayerRange(), this) {
+
             @Override
             public void onValueUpdated(float value) {
-                getContainer().settings.setPlayerRange((int)value);
+                getContainer().settings.setPlayerRange((int) value);
             }
         };
         input.setIntegerValue();
@@ -123,6 +131,7 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
         label = new Label(8, totalHeight, "guistrings.spawner.max_nearby_entities");
         area.addGuiElement(label);
         input = new NumberInput(180, totalHeight, 50, getContainer().settings.getMaxNearbyMonsters(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 getContainer().settings.setMaxNearbyMonsters((int) value);
@@ -135,6 +144,7 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
         label = new Label(8, totalHeight, "guistrings.spawner.mob_range");
         area.addGuiElement(label);
         input = new NumberInput(180, totalHeight, 50, getContainer().settings.getMobRange(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 getContainer().settings.setMobRange((int) value);
@@ -147,6 +157,7 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
         label = new Label(8, totalHeight, "guistrings.spawner.spawn_range");
         area.addGuiElement(label);
         input = new NumberInput(180, totalHeight, 50, getContainer().settings.getSpawnRange(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 getContainer().settings.setSpawnRange((int) value);
@@ -159,6 +170,7 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
         label = new Label(8, totalHeight, "guistrings.spawner.delay");
         area.addGuiElement(label);
         input = new NumberInput(180, totalHeight, 50, getContainer().settings.getSpawnDelay(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 getContainer().settings.setSpawnDelay((int) value);
@@ -171,9 +183,10 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
         label = new Label(8, totalHeight, "guistrings.spawner.min_spawn_delay");
         area.addGuiElement(label);
         input = new NumberInput(180, totalHeight, 50, getContainer().settings.getMinDelay(), this) {
+
             @Override
             public void onValueUpdated(float value) {
-                getContainer().settings.setMinDelay((int)value);
+                getContainer().settings.setMinDelay((int) value);
             }
         };
         input.setIntegerValue();
@@ -183,9 +196,10 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
         label = new Label(8, totalHeight, "guistrings.spawner.max_spawn_delay");
         area.addGuiElement(label);
         input = new NumberInput(180, totalHeight, 50, getContainer().settings.getMaxDelay(), this) {
+
             @Override
             public void onValueUpdated(float value) {
-                getContainer().settings.setMaxDelay((int)value);
+                getContainer().settings.setMaxDelay((int) value);
             }
         };
         input.setIntegerValue();
@@ -195,9 +209,10 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
         label = new Label(8, totalHeight, "guistrings.spawner.xp_to_drop");
         area.addGuiElement(label);
         input = new NumberInput(180, totalHeight, 50, getContainer().settings.getXpToDrop(), this) {
+
             @Override
             public void onValueUpdated(float value) {
-                getContainer().settings.setXpToDrop((int)value);
+                getContainer().settings.setXpToDrop((int) value);
             }
         };
         input.setIntegerValue();
@@ -207,6 +222,7 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
         label = new Label(8, totalHeight, "guistrings.spawner.block_hardness");
         area.addGuiElement(label);
         input = new NumberInput(180, totalHeight, 50, getContainer().settings.getBlockHardness(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 getContainer().settings.setBlockHardness(value);
@@ -226,10 +242,12 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
         for (EntitySpawnGroup group : spawnGroups) {
 
             button = new Button(256 - 16 - 95, totalHeight, 95, 12, "guistrings.spawner.remove_group") {
+
                 @Override
                 protected void onPressed() {
                     EntitySpawnGroup g = groupMapByButton.get(this);
-                    getContainer().settings.getSpawnGroups().remove(g);
+                    getContainer().settings.getSpawnGroups()
+                        .remove(g);
                     groupMapByButton.remove(this);
                     refreshGui();
                 }
@@ -241,11 +259,12 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
             area.addGuiElement(label);
 
             input = new NumberInput(100, totalHeight, 30, group.getWeight(), this) {
+
                 @Override
                 public void onValueUpdated(float value) {
                     EntitySpawnGroup g = groupMapByInput.get(this);
                     if (g != null) {
-                        g.setWeight((int)value);
+                        g.setWeight((int) value);
                     }
                 }
             };
@@ -273,10 +292,16 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
                     continue;
                 }
                 button = new Button(30, totalHeight, 100, 12, settings.getEntityName()) {
+
                     @Override
                     protected void onPressed() {
                         EntitySpawnSettings set = settingsMapByButton.get(this);
-                        Minecraft.getMinecraft().displayGuiScreen(new GuiSpawnerAdvancedAddEntity(GuiSpawnerAdvanced.this, groupMapByButton.get(this), set));
+                        Minecraft.getMinecraft()
+                            .displayGuiScreen(
+                                new GuiSpawnerAdvancedAddEntity(
+                                    GuiSpawnerAdvanced.this,
+                                    groupMapByButton.get(this),
+                                    set));
                     }
                 };
                 groupMapByButton.put(button, group);
@@ -284,19 +309,24 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
                 area.addGuiElement(button);
 
                 input = new NumberInput(130, totalHeight, 30, settings.getSpawnMin(), this) {
+
                     @Override
                     public void onValueUpdated(float value) {
-                        settingsMapByInput.get(this).setSpawnCountMin((int) value);
+                        settingsMapByInput.get(this)
+                            .setSpawnCountMin((int) value);
                     }
                 };
                 settingsMapByInput.put(input, settings);
                 area.addGuiElement(input);
-                input.setIntegerValue();//for some reason, I have to set this _after_ adding to the setting map, or it NPEs on retrieval...a very large WTF
+                input.setIntegerValue();// for some reason, I have to set this _after_ adding to the setting map, or it
+                                        // NPEs on retrieval...a very large WTF
 
                 input = new NumberInput(160, totalHeight, 30, settings.getSpawnMax(), this) {
+
                     @Override
                     public void onValueUpdated(float value) {
-                        settingsMapByInput.get(this).setSpawnCountMax((int) value);
+                        settingsMapByInput.get(this)
+                            .setSpawnCountMax((int) value);
                     }
                 };
                 settingsMapByInput.put(input, settings);
@@ -304,9 +334,11 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
                 input.setIntegerValue();
 
                 input = new NumberInput(190, totalHeight, 30, settings.getSpawnTotal(), this) {
+
                     @Override
                     public void onValueUpdated(float value) {
-                        settingsMapByInput.get(this).setSpawnLimitTotal((int)value);
+                        settingsMapByInput.get(this)
+                            .setSpawnLimitTotal((int) value);
                     }
                 };
                 settingsMapByInput.put(input, settings);
@@ -315,11 +347,13 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
                 input.setAllowNegative();
 
                 button = new Button(220, totalHeight, 12, 12, "guistrings.spawner.remove") {
+
                     @Override
                     protected void onPressed() {
                         EntitySpawnSettings set = settingsMapByButton.get(this);
                         EntitySpawnGroup g = groupMapByButton.get(this);
-                        g.getEntitiesToSpawn().remove(set);
+                        g.getEntitiesToSpawn()
+                            .remove(set);
                         refreshGui();
                     }
                 };
@@ -330,10 +364,12 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
             }
 
             button = new Button(30, totalHeight, 120, 12, "guistrings.spawner.add_entity") {
+
                 @Override
                 protected void onPressed() {
                     EntitySpawnGroup g = groupMapByButton.get(this);
-                    Minecraft.getMinecraft().displayGuiScreen(new GuiSpawnerAdvancedAddEntity(GuiSpawnerAdvanced.this, g, null));
+                    Minecraft.getMinecraft()
+                        .displayGuiScreen(new GuiSpawnerAdvancedAddEntity(GuiSpawnerAdvanced.this, g, null));
                 }
             };
             area.addGuiElement(button);
@@ -342,10 +378,10 @@ public class GuiSpawnerAdvanced extends GuiContainerBase<ContainerSpawnerAdvance
 
         }
 
-
         totalHeight += 8;
 
         button = new Button(8, totalHeight, 120, 12, "guistrings.spawner.add_group") {
+
             @Override
             protected void onPressed() {
                 getContainer().settings.addSpawnGroup(new EntitySpawnGroup());

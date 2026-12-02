@@ -3,37 +3,37 @@ package xyz.dylanlogan.ancientwarfare.structure.entity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 
-public class DualBoundingBox extends AxisAlignedBB{
+public class DualBoundingBox extends AxisAlignedBB {
 
     private double yOffset;
+
     public DualBoundingBox(BlockPosition min, BlockPosition max) {
         super(min.x, min.y, min.z, max.x + 1, max.y + 1, max.z + 1);
     }
 
-    public AxisAlignedBB getMin(){
+    public AxisAlignedBB getMin() {
         return getBoundingBox(minX, minY - yOffset, minZ, minX + 1, maxY, minZ + 1);
     }
 
-    public AxisAlignedBB getMax(){
+    public AxisAlignedBB getMax() {
         return getBoundingBox(maxX - 1, minY - yOffset, maxZ - 1, maxX, maxY, maxZ);
     }
 
-    public AxisAlignedBB getTop(){
+    public AxisAlignedBB getTop() {
         return getBoundingBox(minX, maxY - 1, minZ, maxX, maxY, maxZ);
     }
 
-    private DualBoundingBox(double mX, double mY, double mZ, double MX, double MY, double MZ){
+    private DualBoundingBox(double mX, double mY, double mZ, double MX, double MY, double MZ) {
         super(mX, mY, mZ, MX, MY, MZ);
     }
 
     @Override
     public AxisAlignedBB setBounds(double pX, double pY, double pZ, double PX, double PY, double PZ) {
-        if(yOffset == 0 && pY>minY)
-            yOffset = pY - minY;
-        if(yOffset != 0 && pY<minY)
-            yOffset = 0;
+        if (yOffset == 0 && pY > minY) yOffset = pY - minY;
+        if (yOffset != 0 && pY < minY) yOffset = 0;
         return super.setBounds(pX, pY, pZ, PX, PY, PZ);
     }
 
@@ -56,7 +56,7 @@ public class DualBoundingBox extends AxisAlignedBB{
         return box;
     }
 
-    @Override//Union
+    @Override // Union
     public AxisAlignedBB func_111270_a(AxisAlignedBB bb) {
         DualBoundingBox box = (DualBoundingBox) copy();
         box.setBB(super.func_111270_a(bb));

@@ -1,11 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.worksite;
 
+import java.util.Collection;
+import java.util.EnumSet;
+import java.util.Iterator;
+
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.ChunkCoordIntPair;
 import net.minecraftforge.common.ForgeChunkManager;
+
 import xyz.dylanlogan.ancientwarfare.automation.AncientWarfareAutomation;
 import xyz.dylanlogan.ancientwarfare.automation.chunkloader.AWChunkLoader;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IBoundedSite;
@@ -13,10 +18,6 @@ import xyz.dylanlogan.ancientwarfare.core.interfaces.IChunkLoaderTile;
 import xyz.dylanlogan.ancientwarfare.core.upgrade.WorksiteUpgrade;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
-
-import java.util.Collection;
-import java.util.EnumSet;
-import java.util.Iterator;
 
 public abstract class TileWorksiteBounded extends TileWorksiteBase implements IBoundedSite, IChunkLoaderTile {
 
@@ -27,7 +28,7 @@ public abstract class TileWorksiteBounded extends TileWorksiteBase implements IB
     private BlockPosition bbMin;
 
     /**
-     * maximum position of the work bounding box.  May be null
+     * maximum position of the work bounding box. May be null
      */
     private BlockPosition bbMax;
 
@@ -36,15 +37,14 @@ public abstract class TileWorksiteBounded extends TileWorksiteBase implements IB
     @Override
     public EnumSet<WorksiteUpgrade> getValidUpgrades() {
         return EnumSet.of(
-                WorksiteUpgrade.ENCHANTED_TOOLS_1,
-                WorksiteUpgrade.ENCHANTED_TOOLS_2,
-                WorksiteUpgrade.SIZE_MEDIUM,
-                WorksiteUpgrade.SIZE_LARGE,
-                WorksiteUpgrade.TOOL_QUALITY_1,
-                WorksiteUpgrade.TOOL_QUALITY_2,
-                WorksiteUpgrade.TOOL_QUALITY_3,
-                WorksiteUpgrade.BASIC_CHUNK_LOADER
-        );
+            WorksiteUpgrade.ENCHANTED_TOOLS_1,
+            WorksiteUpgrade.ENCHANTED_TOOLS_2,
+            WorksiteUpgrade.SIZE_MEDIUM,
+            WorksiteUpgrade.SIZE_LARGE,
+            WorksiteUpgrade.TOOL_QUALITY_1,
+            WorksiteUpgrade.TOOL_QUALITY_2,
+            WorksiteUpgrade.TOOL_QUALITY_3,
+            WorksiteUpgrade.BASIC_CHUNK_LOADER);
     }
 
     @Override
@@ -60,7 +60,7 @@ public abstract class TileWorksiteBounded extends TileWorksiteBase implements IB
     public void addUpgrade(WorksiteUpgrade upgrade) {
         super.addUpgrade(upgrade);
         if (upgrade == WorksiteUpgrade.BASIC_CHUNK_LOADER || upgrade == WorksiteUpgrade.QUARRY_CHUNK_LOADER) {
-            setupInitialTicket();//setup chunkloading for the worksite
+            setupInitialTicket();// setup chunkloading for the worksite
         }
     }
 
@@ -68,7 +68,7 @@ public abstract class TileWorksiteBounded extends TileWorksiteBase implements IB
     public final void removeUpgrade(WorksiteUpgrade upgrade) {
         super.removeUpgrade(upgrade);
         if (upgrade == WorksiteUpgrade.BASIC_CHUNK_LOADER || upgrade == WorksiteUpgrade.QUARRY_CHUNK_LOADER) {
-            setTicket(null);//release any existing ticket
+            setTicket(null);// release any existing ticket
         }
     }
 
@@ -96,7 +96,8 @@ public abstract class TileWorksiteBounded extends TileWorksiteBase implements IB
 
     @Override
     public int getBoundsMaxWidth() {
-        return getUpgrades().contains(WorksiteUpgrade.SIZE_LARGE) ? 16 : getUpgrades().contains(WorksiteUpgrade.SIZE_MEDIUM) ? 9 : 5;
+        return getUpgrades().contains(WorksiteUpgrade.SIZE_LARGE) ? 16
+            : getUpgrades().contains(WorksiteUpgrade.SIZE_MEDIUM) ? 9 : 5;
     }
 
     @Override
@@ -135,8 +136,11 @@ public abstract class TileWorksiteBounded extends TileWorksiteBase implements IB
         if (chunkTicket != null) {
             ForgeChunkManager.releaseTicket(chunkTicket);
         }
-        if (getUpgrades().contains(WorksiteUpgrade.BASIC_CHUNK_LOADER) || getUpgrades().contains(WorksiteUpgrade.QUARRY_CHUNK_LOADER)) {
-            setTicket(ForgeChunkManager.requestTicket(AncientWarfareAutomation.instance, worldObj, ForgeChunkManager.Type.NORMAL));
+        if (getUpgrades().contains(WorksiteUpgrade.BASIC_CHUNK_LOADER)
+            || getUpgrades().contains(WorksiteUpgrade.QUARRY_CHUNK_LOADER)) {
+            setTicket(
+                ForgeChunkManager
+                    .requestTicket(AncientWarfareAutomation.instance, worldObj, ForgeChunkManager.Type.NORMAL));
         }
     }
 
@@ -149,7 +153,7 @@ public abstract class TileWorksiteBounded extends TileWorksiteBase implements IB
 
     @Override
     public void onBoundsAdjusted() {
-        //TODO implement to check target blocks, clear invalid ones
+        // TODO implement to check target blocks, clear invalid ones
     }
 
     @Override
@@ -162,7 +166,7 @@ public abstract class TileWorksiteBounded extends TileWorksiteBase implements IB
     }
 
     protected void validateCollection(Collection<BlockPosition> blocks) {
-        if(!hasWorkBounds()){
+        if (!hasWorkBounds()) {
             blocks.clear();
             return;
         }
@@ -177,7 +181,7 @@ public abstract class TileWorksiteBounded extends TileWorksiteBase implements IB
 
     @Override
     public final void setWorkBoundsMin(BlockPosition min) {
-        if(min != bbMin){
+        if (min != bbMin) {
             bbMin = min;
             markDirty();
         }
@@ -185,7 +189,7 @@ public abstract class TileWorksiteBounded extends TileWorksiteBase implements IB
 
     @Override
     public final void setWorkBoundsMax(BlockPosition max) {
-        if(max != bbMax){
+        if (max != bbMax) {
             bbMax = max;
             markDirty();
         }

@@ -1,5 +1,9 @@
 package xyz.dylanlogan.ancientwarfare.npc.ai;
 
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
 import net.minecraft.command.IEntitySelector;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
@@ -8,14 +12,11 @@ import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.Vec3;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.npc.AncientWarfareNPC;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcPlayerOwned;
-
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
 
 public class NpcAIFleeHostiles extends NpcAI<NpcPlayerOwned> {
 
@@ -29,9 +30,10 @@ public class NpcAIFleeHostiles extends NpcAI<NpcPlayerOwned> {
     public NpcAIFleeHostiles(NpcPlayerOwned npc) {
         super(npc);
         selector = new IEntitySelector() {
+
             @Override
             public boolean isEntityApplicable(Entity var1) {
-                if(var1.isEntityAlive()) {
+                if (var1.isEntityAlive()) {
                     if (var1 instanceof NpcBase) {
                         return ((NpcBase) var1).isHostileTowards(NpcAIFleeHostiles.this.npc);
                     }
@@ -44,26 +46,34 @@ public class NpcAIFleeHostiles extends NpcAI<NpcPlayerOwned> {
         this.setMutexBits(ATTACK + MOVE);
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public boolean shouldExecute() {
         if (!npc.getIsAIEnabled()) {
             return false;
         }
-        List list = this.npc.worldObj.selectEntitiesWithinAABB(EntityLiving.class, this.npc.boundingBox.expand(this.distanceFromEntity, 3.0D, this.distanceFromEntity), this.selector);
+        List list = this.npc.worldObj.selectEntitiesWithinAABB(
+            EntityLiving.class,
+            this.npc.boundingBox.expand(this.distanceFromEntity, 3.0D, this.distanceFromEntity),
+            this.selector);
         if (list.isEmpty()) {
             return false;
         }
         Collections.sort(list, sorter);
         EntityLiving fleeTarget = (EntityLiving) list.get(0);
-        //TODO check if can-see the target?
+        // TODO check if can-see the target?
         boolean flee = false;
         if (npc.getTownHallPosition() != null || npc.hasHome()) {
             flee = true;
         } else {
-            fleeVector = RandomPositionGenerator.findRandomTargetBlockAwayFrom(this.npc, MAX_FLEE_RANGE, HEIGHT_CHECK, Vec3.createVectorHelper(fleeTarget.posX, fleeTarget.posY, fleeTarget.posZ));
-            if (fleeVector == null || fleeTarget.getDistanceSq(fleeVector.xCoord, fleeVector.yCoord, fleeVector.zCoord) < fleeTarget.getDistanceSqToEntity(this.npc)) {
-                flee = false;//did not find random flee-towards target, perhaps retry next tick
+            fleeVector = RandomPositionGenerator.findRandomTargetBlockAwayFrom(
+                this.npc,
+                MAX_FLEE_RANGE,
+                HEIGHT_CHECK,
+                Vec3.createVectorHelper(fleeTarget.posX, fleeTarget.posY, fleeTarget.posZ));
+            if (fleeVector == null || fleeTarget.getDistanceSq(fleeVector.xCoord, fleeVector.yCoord, fleeVector.zCoord)
+                < fleeTarget.getDistanceSqToEntity(this.npc)) {
+                flee = false;// did not find random flee-towards target, perhaps retry next tick
             } else {
                 flee = true;
             }
@@ -82,7 +92,8 @@ public class NpcAIFleeHostiles extends NpcAI<NpcPlayerOwned> {
         if (!npc.getIsAIEnabled() || npc.getAttackTarget() == null || npc.getAttackTarget().isDead) {
             return false;
         }
-        return stayAtHomeTimer != 0 || npc.getAttackTarget().getDistanceSqToEntity(this.npc) < distanceFromEntity * distanceFromEntity;
+        return stayAtHomeTimer != 0 || npc.getAttackTarget()
+            .getDistanceSqToEntity(this.npc) < distanceFromEntity * distanceFromEntity;
     }
 
     @Override
@@ -101,31 +112,38 @@ public class NpcAIFleeHostiles extends NpcAI<NpcPlayerOwned> {
             distSq = npc.getDistanceSqFromHome();
             ChunkCoordinates cc = npc.getHomePosition();
             pos = new BlockPosition(cc.posX, cc.posY, cc.posZ);
-        } else
-        {
-            if(fleeVector == null){
+        } else {
+            if (fleeVector == null) {
                 return;
-            }//check distance to flee vector
+            } // check distance to flee vector
             distSq = npc.getDistanceSq(fleeVector.xCoord, fleeVector.yCoord, fleeVector.zCoord);
             if (distSq > MIN_RANGE) {
                 moveToPosition(fleeVector.xCoord, fleeVector.yCoord, fleeVector.zCoord, distSq);
             } else {
-                if (npc.getDistanceSqToEntity(npc.getAttackTarget()) < PURSUE_RANGE)//entity still chasing, find a new flee vector
+                if (npc.getDistanceSqToEntity(npc.getAttackTarget()) < PURSUE_RANGE)// entity still chasing, find a new
+                                                                                    // flee vector
                 {
-                    fleeVector = RandomPositionGenerator.findRandomTargetBlockAwayFrom(this.npc, MAX_FLEE_RANGE, HEIGHT_CHECK, Vec3.createVectorHelper(npc.getAttackTarget().posX, npc.getAttackTarget().posY, npc.getAttackTarget().posZ));
+                    fleeVector = RandomPositionGenerator.findRandomTargetBlockAwayFrom(
+                        this.npc,
+                        MAX_FLEE_RANGE,
+                        HEIGHT_CHECK,
+                        Vec3.createVectorHelper(
+                            npc.getAttackTarget().posX,
+                            npc.getAttackTarget().posY,
+                            npc.getAttackTarget().posZ));
                     if (fleeVector == null) {
-                        npc.setAttackTarget(null);//retry next tick..perhaps...
+                        npc.setAttackTarget(null);// retry next tick..perhaps...
                     }
-                } else//entity too far to care, stop running
+                } else// entity too far to care, stop running
                 {
                     npc.setAttackTarget(null);
                 }
             }
         }
-        if (pos!=null && distSq > MIN_RANGE) {
+        if (pos != null && distSq > MIN_RANGE) {
             moveToPosition(pos, distSq);
             stayAtHomeTimer = MAX_STAY_HOME;
-        }else {
+        } else {
             if (stayAtHomeTimer > 0) {
                 stayAtHomeTimer--;
             }
@@ -135,7 +153,8 @@ public class NpcAIFleeHostiles extends NpcAI<NpcPlayerOwned> {
     @Override
     public void resetTask() {
         fleeVector = null;
-        npc.getNavigator().clearPathEntity();
+        npc.getNavigator()
+            .clearPathEntity();
         npc.setAttackTarget(null);
     }
 

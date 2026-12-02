@@ -1,13 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.core.model;
 
-import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
-import org.lwjgl.opengl.GL11;
-
 import java.util.*;
 
+import org.lwjgl.opengl.GL11;
+
+import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
+
 /**
- * A single piece of a model.  A piece is a discrete static component of the model.  Pieces may be rotated and moved
- * relative to other pieces in the model (in contrast to boxes, which may not be altered).  All animation is done
+ * A single piece of a model. A piece is a discrete static component of the model. Pieces may be rotated and moved
+ * relative to other pieces in the model (in contrast to boxes, which may not be altered). All animation is done
  * by moving pieces relative to each-other and the model origin.
  * <p/>
  * Each piece has a box list for the boxes of that piece, as well as a children list for sub-pieces
@@ -20,10 +21,14 @@ public class ModelPiece {
 
     private String pieceName;
     private boolean visible = true;
-    private float x, y, z;//manipulatable coordinates for this piece, relative to either model origin or parent-piece origin (if base piece or has parent)
-    private float rx, ry, rz;//manipulatable rotation for this piece, relative to either model rotation or parent-piece rotation (if base piece or has parent)
-    private Set<ModelPiece> children = new HashSet<ModelPiece>();//the children of this piece
-    private List<Primitive> primitives = new ArrayList<Primitive>();//the list of boxes that make up this piece, really only used during first construction of display list
+    private float x, y, z;// manipulatable coordinates for this piece, relative to either model origin or parent-piece
+                          // origin (if base piece or has parent)
+    private float rx, ry, rz;// manipulatable rotation for this piece, relative to either model rotation or parent-piece
+                             // rotation (if base piece or has parent)
+    private Set<ModelPiece> children = new HashSet<ModelPiece>();// the children of this piece
+    private List<Primitive> primitives = new ArrayList<Primitive>();// the list of boxes that make up this piece, really
+                                                                    // only used during first construction of display
+                                                                    // list
     private ModelPiece parent;
 
     boolean compiled = false;
@@ -191,7 +196,8 @@ public class ModelPiece {
         GL11.glPopMatrix();
     }
 
-    public void renderForEditor(ModelPiece piece, Primitive prim, List<ModelPiece> highlightedPieces, float tw, float th) {
+    public void renderForEditor(ModelPiece piece, Primitive prim, List<ModelPiece> highlightedPieces, float tw,
+        float th) {
         GL11.glPushMatrix();
         if (x != 0 || y != 0 || z != 0) {
             GL11.glTranslatef(x, y, z);
@@ -271,7 +277,7 @@ public class ModelPiece {
             g = (byte) ((model.iterationNum >> 7) & 0x7f);
             b = (byte) ((model.iterationNum >> 0) & 0x7f);
 
-//    AWLog.logDebug("rendering for selection: "+model.iterationNum+" :: "+r+","+g+","+b);    
+            // AWLog.logDebug("rendering for selection: "+model.iterationNum+" :: "+r+","+g+","+b);
             GL11.glColor3b(r, g, b);
 
             GL11.glPushMatrix();
@@ -299,9 +305,21 @@ public class ModelPiece {
 
     public void addPieceLines(ArrayList<String> lines) {
         StringBuilder b = new StringBuilder("part=");
-        b.append(this.pieceName).append(",");
-        b.append(this.parent == null ? "null" : this.parent.getName()).append(",");
-        b.append(x).append(",").append(y).append(",").append(z).append(",").append(rx).append(",").append(ry).append(",").append(rz);
+        b.append(this.pieceName)
+            .append(",");
+        b.append(this.parent == null ? "null" : this.parent.getName())
+            .append(",");
+        b.append(x)
+            .append(",")
+            .append(y)
+            .append(",")
+            .append(z)
+            .append(",")
+            .append(rx)
+            .append(",")
+            .append(ry)
+            .append(",")
+            .append(rz);
         lines.add(b.toString());
         for (Primitive p : this.primitives) {
             p.addPrimitiveLines(lines);

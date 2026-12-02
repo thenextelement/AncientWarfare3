@@ -1,24 +1,28 @@
 package xyz.dylanlogan.ancientwarfare.core.gui.elements;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.renderer.entity.RenderItem;
 import net.minecraft.item.ItemStack;
+
+import org.lwjgl.opengl.GL11;
+
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITooltipRenderer;
 import xyz.dylanlogan.ancientwarfare.core.util.RenderTools;
-import org.lwjgl.opengl.GL11;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class CompositeItemSlots extends CompositeScrolled {
+
     protected static RenderItem itemRender = new RenderItem();
     private List<ItemSlot> itemSlots = new ArrayList<ItemSlot>();
     ITooltipRenderer render;
 
-    public CompositeItemSlots(GuiContainerBase gui, int topLeftX, int topLeftY, int width, int height, ITooltipRenderer render) {
+    public CompositeItemSlots(GuiContainerBase gui, int topLeftX, int topLeftY, int width, int height,
+        ITooltipRenderer render) {
         super(gui, topLeftX, topLeftY, width, height);
         this.render = render;
     }
@@ -30,15 +34,15 @@ public class CompositeItemSlots extends CompositeScrolled {
             mouseY = Integer.MIN_VALUE;
         }
         Minecraft.getMinecraft().renderEngine.bindTexture(backgroundTextureLocation);
-        //render background before setting viewport so that it is not cropped
+        // render background before setting viewport so that it is not cropped
         RenderTools.renderQuarteredTexture(256, 256, 0, 0, 256, 240, renderX, renderY, width, height);
         setViewport();
         for (GuiElement element : this.elements) {
             if (element.renderY > renderY + height || element.renderY + element.height < renderY) {
-                continue;//manual frustrum culling of elements, on Y axis
+                continue;// manual frustrum culling of elements, on Y axis
             }
             if (element.renderX > renderX + width || element.renderX + element.width < renderX) {
-                continue;//manual frustrum culling of elements, on X axis
+                continue;// manual frustrum culling of elements, on X axis
             }
             if (element instanceof ItemSlot) {
                 itemSlots.add((ItemSlot) element);
@@ -50,8 +54,8 @@ public class CompositeItemSlots extends CompositeScrolled {
         Minecraft mc = Minecraft.getMinecraft();
         mc.renderEngine.bindTexture(widgetTexture1);
 
-        //needs texture enabled
-        //lighting, full color and alpha, depth-test disabled
+        // needs texture enabled
+        // lighting, full color and alpha, depth-test disabled
         GL11.glEnable(GL11.GL_TEXTURE_2D);
         GL11.glDisable(GL11.GL_LIGHTING);
         GL11.glDisable(GL11.GL_DEPTH_TEST);
@@ -60,7 +64,7 @@ public class CompositeItemSlots extends CompositeScrolled {
             renderSlotBackground(slot);
         }
 
-        //needs texture, lighting, color, alpha, and depth-test enabled
+        // needs texture, lighting, color, alpha, and depth-test enabled
         GL11.glEnable(GL11.GL_DEPTH_TEST);
         GL11.glEnable(GL11.GL_LIGHTING);
         GL11.glEnable(GL11.GL_TEXTURE_2D);
@@ -70,8 +74,8 @@ public class CompositeItemSlots extends CompositeScrolled {
             renderItemStack(slot, mouseX, mouseY);
         }
 
-        //needs texture(fonts), color, alpha enabled
-        //needs lighting, depth-test disabled
+        // needs texture(fonts), color, alpha enabled
+        // needs lighting, depth-test disabled
         GL11.glDisable(GL11.GL_DEPTH_TEST);
         GL11.glDisable(GL11.GL_LIGHTING);
         GL11.glEnable(GL11.GL_TEXTURE_2D);
@@ -79,7 +83,7 @@ public class CompositeItemSlots extends CompositeScrolled {
             renderOverlay(slot, mouseX, mouseY);
         }
 
-        //needs texture disabled (draw white quad @ alpha for highlight)
+        // needs texture disabled (draw white quad @ alpha for highlight)
         GL11.glDisable(GL11.GL_DEPTH_TEST);
         GL11.glDisable(GL11.GL_LIGHTING);
         GL11.glDisable(GL11.GL_TEXTURE_2D);
@@ -89,18 +93,28 @@ public class CompositeItemSlots extends CompositeScrolled {
         }
         GL11.glColor4f(1.f, 1.f, 1.f, 1.f);
 
-        //reset renderabled and render-viewport
+        // reset renderabled and render-viewport
         itemSlots.clear();
         popViewport();
 
-        //scroll-bar rendering, needs lighting/depth test disabled, texture enabled
+        // scroll-bar rendering, needs lighting/depth test disabled, texture enabled
         GL11.glEnable(GL11.GL_TEXTURE_2D);
         scrollbar.render(mouseX, mouseY, partialTick);
     }
 
     private void renderSlotBackground(ItemSlot slot) {
         if (slot.visible && slot.renderSlotBackground) {
-            RenderTools.renderQuarteredTexture(256, 256, 152, 120, 18, 18, slot.renderX, slot.renderY, slot.width, slot.height);
+            RenderTools.renderQuarteredTexture(
+                256,
+                256,
+                152,
+                120,
+                18,
+                18,
+                slot.renderX,
+                slot.renderY,
+                slot.width,
+                slot.height);
         }
     }
 
@@ -111,8 +125,8 @@ public class CompositeItemSlots extends CompositeScrolled {
         }
         if (slot.highlightOnMouseOver && slot.isMouseOverElement(mouseX, mouseY)) {
             /**
-             *  TODO -- find proper alpha for blend..it is close now, but probably not an exact match for vanilla
-             *  highlighting
+             * TODO -- find proper alpha for blend..it is close now, but probably not an exact match for vanilla
+             * highlighting
              */
             GL11.glEnable(GL11.GL_BLEND);
             GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
@@ -139,12 +153,14 @@ public class CompositeItemSlots extends CompositeScrolled {
             return;
         }
         Minecraft mc = Minecraft.getMinecraft();
-        FontRenderer font = stack.getItem().getFontRenderer(stack);
+        FontRenderer font = stack.getItem()
+            .getFontRenderer(stack);
         if (font == null) {
             font = mc.fontRenderer;
         }
         if (slot.renderItemQuantity && slot.getStack().stackSize > 1) {
-            itemRender.renderItemOverlayIntoGUI(font, mc.getTextureManager(), stack, slot.renderX + 1, slot.renderY + 1, "");
+            itemRender
+                .renderItemOverlayIntoGUI(font, mc.getTextureManager(), stack, slot.renderX + 1, slot.renderY + 1, "");
             slot.renderStackSize(slot.renderX + 1, slot.renderY + 1, stack.stackSize, font);
         }
     }
@@ -155,7 +171,8 @@ public class CompositeItemSlots extends CompositeScrolled {
             return;
         }
         Minecraft mc = Minecraft.getMinecraft();
-        FontRenderer font = stack.getItem().getFontRenderer(stack);
+        FontRenderer font = stack.getItem()
+            .getFontRenderer(stack);
         if (font == null) {
             font = mc.fontRenderer;
         }

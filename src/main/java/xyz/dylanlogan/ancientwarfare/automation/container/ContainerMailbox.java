@@ -1,5 +1,9 @@
 package xyz.dylanlogan.ancientwarfare.automation.container;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
@@ -7,6 +11,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.automation.gamedata.MailboxData;
 import xyz.dylanlogan.ancientwarfare.automation.tile.TileMailbox;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.InventorySided;
@@ -14,10 +19,6 @@ import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RelativeSid
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerTileBase;
 import xyz.dylanlogan.ancientwarfare.core.gamedata.AWGameData;
 import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
 
 public class ContainerMailbox extends ContainerTileBase<TileMailbox> {
 
@@ -114,14 +115,14 @@ public class ContainerMailbox extends ContainerTileBase<TileMailbox> {
         if (tag.hasKey("clearMailbox")) {
             mailboxName = null;
             tileEntity.setMailboxName(null);
-        }else if (tag.hasKey("mailboxName")) {
+        } else if (tag.hasKey("mailboxName")) {
             mailboxName = tag.getString("mailboxName");
             tileEntity.setMailboxName(mailboxName);
         }
         if (tag.hasKey("clearTarget")) {
             targetName = null;
             tileEntity.setTargetName(null);
-        }else if (tag.hasKey("targetName")) {
+        } else if (tag.hasKey("targetName")) {
             targetName = tag.getString("targetName");
             tileEntity.setTargetName(targetName);
         }
@@ -142,11 +143,9 @@ public class ContainerMailbox extends ContainerTileBase<TileMailbox> {
         if (tag.hasKey("addMailbox") || tag.hasKey("deleteMailbox")) {
             MailboxData data = AWGameData.INSTANCE.getData(player.worldObj, MailboxData.class);
             String name = tag.getString("addMailbox");
-            if(!name.isEmpty())
-                data.addMailbox(tileEntity.isPrivateBox() ? tileEntity.getOwnerName() : null, name);
+            if (!name.isEmpty()) data.addMailbox(tileEntity.isPrivateBox() ? tileEntity.getOwnerName() : null, name);
             name = tag.getString("deleteMailbox");
-            if(!name.isEmpty())
-                data.deleteMailbox(tileEntity.isPrivateBox() ? tileEntity.getOwnerName() : null, name);
+            if (!name.isEmpty()) data.deleteMailbox(tileEntity.isPrivateBox() ? tileEntity.getOwnerName() : null, name);
         }
         refreshGui();
     }
@@ -158,7 +157,8 @@ public class ContainerMailbox extends ContainerTileBase<TileMailbox> {
         int index = 0;
         for (RelativeSide rSide : sideMap.keySet()) {
             rMap[index] = rSide.ordinal();
-            iMap[index] = sideMap.get(rSide).ordinal();
+            iMap[index] = sideMap.get(rSide)
+                .ordinal();
             index++;
         }
         NBTTagCompound accessTag = new NBTTagCompound();

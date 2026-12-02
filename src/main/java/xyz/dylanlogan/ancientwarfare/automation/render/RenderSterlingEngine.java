@@ -7,12 +7,14 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.IItemRenderer;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import org.lwjgl.opengl.GL11;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileSterlingEngine;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelBaseAW;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelLoader;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelPiece;
 import xyz.dylanlogan.ancientwarfare.core.util.Trig;
-import org.lwjgl.opengl.GL11;
 
 public class RenderSterlingEngine extends TileEntitySpecialRenderer implements IItemRenderer {
 
@@ -23,7 +25,8 @@ public class RenderSterlingEngine extends TileEntitySpecialRenderer implements I
     public RenderSterlingEngine() {
         ModelLoader loader = new ModelLoader();
         texture = new ResourceLocation("ancientwarfare:textures/model/automation/sterling_engine.png");
-        model = loader.loadModel(getClass().getResourceAsStream("/assets/ancientwarfare/models/automation/sterling_engine.m2f"));
+        model = loader
+            .loadModel(getClass().getResourceAsStream("/assets/ancientwarfare/models/automation/sterling_engine.m2f"));
         flywheel = model.getPiece("flywheel2");
         pistonCrank = model.getPiece("piston_crank");
         pistonCrank2 = model.getPiece("piston_crank2");
@@ -37,13 +40,14 @@ public class RenderSterlingEngine extends TileEntitySpecialRenderer implements I
     public void renderTileEntityAt(TileEntity tile, double x, double y, double z, float partialTick) {
         TileSterlingEngine tt = (TileSterlingEngine) tile;
         ForgeDirection d = tt.getPrimaryFacing();
-        float baseRotation = d == ForgeDirection.SOUTH ? 180.f : d == ForgeDirection.WEST ? 270.f : d == ForgeDirection.EAST ? 90.f : 0.f;
+        float baseRotation = d == ForgeDirection.SOUTH ? 180.f
+            : d == ForgeDirection.WEST ? 270.f : d == ForgeDirection.EAST ? 90.f : 0.f;
 
         float rotation = -(tt.getClientOutputRotation(d, partialTick));
 
         GL11.glPushMatrix();
 
-//  GL11.glEnable(GL12.GL_RESCALE_NORMAL);
+        // GL11.glEnable(GL12.GL_RESCALE_NORMAL);
         GL11.glTranslated(x + 0.5d, y, z + 0.5d);
         GL11.glRotatef(-baseRotation, 0, 1, 0);
         bindTexture(texture);
@@ -58,7 +62,7 @@ public class RenderSterlingEngine extends TileEntitySpecialRenderer implements I
         piston_arm.setRotation(0, 0, rotation + armAngle);
         piston_arm2.setRotation(0, 0, rotation + armAngle2);
         model.renderModel();
-//  GL11.glDisable(GL12.GL_RESCALE_NORMAL);
+        // GL11.glDisable(GL12.GL_RESCALE_NORMAL);
         GL11.glPopMatrix();
     }
 
@@ -66,8 +70,8 @@ public class RenderSterlingEngine extends TileEntitySpecialRenderer implements I
 
     private void calculateArmAngle1(float crankAngle) {
         float ra = crankAngle * Trig.TORADIANS;
-        float crankDistance = 1.f;//side a
-        float crankLength = 9.f;//side b
+        float crankDistance = 1.f;// side a
+        float crankLength = 9.f;// side b
         calculatePistonPosition1(ra, crankDistance, crankLength);
     }
 
@@ -87,8 +91,8 @@ public class RenderSterlingEngine extends TileEntitySpecialRenderer implements I
 
     private void calculateArmAngle2(float crankAngle) {
         float ra = crankAngle * Trig.TORADIANS;
-        float crankDistance = 1.f;//side a
-        float crankLength = 7.f;//side b
+        float crankDistance = 1.f;// side a
+        float crankLength = 7.f;// side b
         calculatePistonPosition2(ra, crankDistance, crankLength);
     }
 
@@ -105,7 +109,6 @@ public class RenderSterlingEngine extends TileEntitySpecialRenderer implements I
         float rlrA = (float) Math.atan2(cx - bx, cy - by);
         armAngle2 = rlrA * Trig.TODEGREES;
     }
-
 
     @Override
     public boolean handleRenderType(ItemStack item, ItemRenderType type) {

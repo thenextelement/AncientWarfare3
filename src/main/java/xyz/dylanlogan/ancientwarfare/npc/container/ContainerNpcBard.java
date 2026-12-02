@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.npc.container;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.core.util.SongPlayData;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBard;
 
@@ -30,7 +31,8 @@ public class ContainerNpcBard extends ContainerNpcBase<NpcBard> {
     }
 
     public void sendTuneDataToServer() {
-        if (player.worldObj.isRemote)//handles sending new/updated/changed data back to server on GUI close.  the last GUI to close will be the one whose data 'sticks'
+        if (player.worldObj.isRemote)// handles sending new/updated/changed data back to server on GUI close. the last
+                                     // GUI to close will be the one whose data 'sticks'
         {
             NBTTagCompound tag = new NBTTagCompound();
             tag.setTag("tuneData", data.writeToNBT(new NBTTagCompound()));

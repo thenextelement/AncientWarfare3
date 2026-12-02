@@ -1,8 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.core.config;
 
-import net.minecraftforge.common.config.Configuration;
-
 import java.io.File;
+
+import net.minecraftforge.common.config.Configuration;
 
 /**
  * static-data configuration class.
@@ -11,6 +11,7 @@ import java.io.File;
  * 
  */
 public abstract class ModConfiguration {
+
     /**
      * category names
      */
@@ -27,7 +28,7 @@ public abstract class ModConfiguration {
         load();
     }
 
-    public ModConfiguration(String modid){
+    public ModConfiguration(String modid) {
         this(getConfigFor(modid));
     }
 
@@ -46,8 +47,7 @@ public abstract class ModConfiguration {
     }
 
     public void save() {
-        if(config.hasChanged())
-            config.save();
+        if (config.hasChanged()) config.save();
     }
 
     public boolean updatedVersion() {

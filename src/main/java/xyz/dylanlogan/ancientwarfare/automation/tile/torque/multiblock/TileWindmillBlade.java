@@ -1,5 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.torque.multiblock;
 
+import java.util.List;
+
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.Packet;
@@ -7,13 +9,12 @@ import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import org.apache.commons.lang3.tuple.Pair;
+
 import xyz.dylanlogan.ancientwarfare.automation.config.AWAutomationStatics;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockFinder;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
-import org.apache.commons.lang3.tuple.Pair;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class TileWindmillBlade extends TileEntity {
 
@@ -22,8 +23,8 @@ public class TileWindmillBlade extends TileEntity {
 
     public BlockPosition controlPos;
 
-    public boolean isControl = false;//set to true if this is the control block for a setup
-    protected float rotation, prevRotation;//used in rendering
+    public boolean isControl = false;// set to true if this is the control block for a setup
+    protected float rotation, prevRotation;// used in rendering
 
     /**
      * the raw size of the windmill in blocks tall
@@ -46,14 +47,12 @@ public class TileWindmillBlade extends TileEntity {
     @Override
     public void updateEntity() {
         if (isControl) {
-            if (!worldObj.isRemote)
-                energy = windmillSize * AWAutomationStatics.windmill_per_size_output;
-            else
-                updateRotation();
+            if (!worldObj.isRemote) energy = windmillSize * AWAutomationStatics.windmill_per_size_output;
+            else updateRotation();
         }
     }
 
-    public float getRotation(float delta){
+    public float getRotation(float delta) {
         return prevRotation + (rotation - prevRotation) * delta;
     }
 
@@ -63,21 +62,20 @@ public class TileWindmillBlade extends TileEntity {
     }
 
     public void blockPlaced() {
-        if(!worldObj.isRemote)
-            validateSetup();
+        if (!worldObj.isRemote) validateSetup();
     }
 
     public void blockBroken() {
-        if(!worldObj.isRemote) {
-            if(isControl){
+        if (!worldObj.isRemote) {
+            if (isControl) {
                 int expand = (windmillSize - 1) / 2;
-                if(expand>0) {
+                if (expand > 0) {
                     TileEntity tileEntity;
                     if (windmillDirection == 2 || windmillDirection == 3) {
                         for (int j = -expand; j < expand + 1; j++) {
                             for (int i = -expand; i < expand + 1; i++) {
                                 tileEntity = worldObj.getTileEntity(xCoord + i, yCoord + j, zCoord);
-                                if (tileEntity instanceof TileWindmillBlade){
+                                if (tileEntity instanceof TileWindmillBlade) {
                                     ((TileWindmillBlade) tileEntity).setController(null);
                                 }
                             }
@@ -94,13 +92,11 @@ public class TileWindmillBlade extends TileEntity {
                     }
                 }
                 isControl = false;
-            }else if(controlPos!=null){
+            } else if (controlPos != null) {
                 TileEntity te = worldObj.getTileEntity(controlPos.x, controlPos.y, controlPos.z);
                 controlPos = null;
-                if(te instanceof TileWindmillBlade)
-                    ((TileWindmillBlade) te).validateSetup();
-            }else
-                informNeighborsToValidate();
+                if (te instanceof TileWindmillBlade) ((TileWindmillBlade) te).validateSetup();
+            } else informNeighborsToValidate();
         }
     }
 
@@ -108,16 +104,17 @@ public class TileWindmillBlade extends TileEntity {
         if (controlPos != null) {
             TileEntity te = worldObj.getTileEntity(controlPos.x, controlPos.y, controlPos.z);
             return te instanceof TileWindmillBlade ? (TileWindmillBlade) te : null;
-        }else if(isControl)
-            return this;
+        } else if (isControl) return this;
         return null;
     }
 
     protected boolean validateSetup() {
-        BlockFinder finder = new BlockFinder(worldObj, getBlockType(), getBlockMetadata(), 9*9);
-        Pair<BlockPosition, BlockPosition> corners = finder.cross(new BlockPosition(xCoord, yCoord, zCoord), new BlockPosition(17, 17, 17));
+        BlockFinder finder = new BlockFinder(worldObj, getBlockType(), getBlockMetadata(), 9 * 9);
+        Pair<BlockPosition, BlockPosition> corners = finder
+            .cross(new BlockPosition(xCoord, yCoord, zCoord), new BlockPosition(17, 17, 17));
         int minX = corners.getLeft().x, minY = corners.getLeft().y, minZ = corners.getLeft().z;
-        int xSize = corners.getRight().x - minX + 1, ySize = corners.getRight().y - minY + 1, zSize = corners.getRight().z - minZ + 1;
+        int xSize = corners.getRight().x - minX + 1, ySize = corners.getRight().y - minY + 1,
+            zSize = corners.getRight().z - minZ + 1;
 
         /**
          * if y size >= 5
@@ -125,9 +122,13 @@ public class TileWindmillBlade extends TileEntity {
          * and h%2==1 (is an odd size, 5, 7, 9, etc)
          * and either x or z size == 1 (one needs to be a single block thick)
          * and either x or z == y size (the other needs to be the same size as height)
-         * and is full cube (all block spots filled) (will need to modify this check for those sizes with missing corner blocks, create bit mask 2d array to test for proper setup)
+         * and is full cube (all block spots filled) (will need to modify this check for those sizes with missing corner
+         * blocks, create bit mask 2d array to test for proper setup)
          */
-        boolean valid = ySize >= 5 && ySize % 2 == 1 && (zSize == 1 || xSize == 1) && (zSize == ySize || xSize == ySize) && finder.box(corners);
+        boolean valid = ySize >= 5 && ySize % 2 == 1
+            && (zSize == 1 || xSize == 1)
+            && (zSize == ySize || xSize == ySize)
+            && finder.box(corners);
         if (valid) {
             /**
              * calculate the control block coordinates from the min coordinate and sizes
@@ -136,15 +137,15 @@ public class TileWindmillBlade extends TileEntity {
 
             int halfSize = (ySize - 1) / 2;
 
-            controlY = minY + halfSize;//should be the center
-            if (xSize > 1)//widest on X axis
+            controlY = minY + halfSize;// should be the center
+            if (xSize > 1)// widest on X axis
             {
-                controlX = minX + halfSize;//should be the center
-                controlZ = minZ;//only 1 z-coordinate
-            } else//widest on Z axis
+                controlX = minX + halfSize;// should be the center
+                controlZ = minZ;// only 1 z-coordinate
+            } else// widest on Z axis
             {
-                controlX = minX;//only 1 x-coordinate
-                controlZ = minZ + halfSize;//should be the center
+                controlX = minX;// only 1 x-coordinate
+                controlZ = minZ + halfSize;// should be the center
             }
             setValidSetup(finder.getPositions(), controlX, controlY, controlZ, xSize, ySize, zSize);
         } else {
@@ -170,17 +171,15 @@ public class TileWindmillBlade extends TileEntity {
 
     private void setController(BlockPosition pos) {
         boolean dirty = false;
-        if(pos == null) {
-            if(isControl || controlPos!=null)
-                dirty = true;
+        if (pos == null) {
+            if (isControl || controlPos != null) dirty = true;
             isControl = false;
             controlPos = null;
-        }else {
-            if(!pos.equals(controlPos))
-                dirty = true;
+        } else {
+            if (!pos.equals(controlPos)) dirty = true;
             controlPos = pos;
         }
-        if(dirty){
+        if (dirty) {
             markDirty();
             worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
         }
@@ -207,8 +206,7 @@ public class TileWindmillBlade extends TileEntity {
                     ((TileWindmillBlade) te).setController(controlPos);
                 }
             }
-        }else
-            controlPos = null;
+        } else controlPos = null;
     }
 
     private void setAsController(int xSize, int ySize, int zSize) {
@@ -273,7 +271,13 @@ public class TileWindmillBlade extends TileEntity {
     public AxisAlignedBB getRenderBoundingBox() {
         if (isControl) {
             int expand = (windmillSize - 1) / 2;
-            return AxisAlignedBB.getBoundingBox(xCoord - expand, yCoord - expand, zCoord - expand, xCoord + 1 + expand, yCoord + 1 + expand, zCoord + 1 + expand);
+            return AxisAlignedBB.getBoundingBox(
+                xCoord - expand,
+                yCoord - expand,
+                zCoord - expand,
+                xCoord + 1 + expand,
+                yCoord + 1 + expand,
+                zCoord + 1 + expand);
         }
         return getBlockType().getCollisionBoundingBoxFromPool(worldObj, xCoord, yCoord, zCoord);
     }

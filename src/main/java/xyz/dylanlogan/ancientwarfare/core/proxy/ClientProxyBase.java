@@ -3,6 +3,7 @@ package xyz.dylanlogan.ancientwarfare.core.proxy;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.input.InputHandler;
 import xyz.dylanlogan.ancientwarfare.core.input.InputHandler.Keybind;
 
@@ -26,7 +27,7 @@ public class ClientProxyBase extends CommonProxyBase {
 
     @Override
     public final World getWorld(int dimension) {
-        if(Minecraft.getMinecraft().theWorld.provider.dimensionId == dimension){
+        if (Minecraft.getMinecraft().theWorld.provider.dimensionId == dimension) {
             return Minecraft.getMinecraft().theWorld;
         }
         return null;

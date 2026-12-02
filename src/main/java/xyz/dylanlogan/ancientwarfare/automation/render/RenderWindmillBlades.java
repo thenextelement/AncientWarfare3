@@ -5,13 +5,15 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.IItemRenderer;
+
+import org.lwjgl.opengl.GL11;
+import org.lwjgl.opengl.GL12;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.multiblock.TileWindmillBlade;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITorque;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelBaseAW;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelLoader;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelPiece;
-import org.lwjgl.opengl.GL11;
-import org.lwjgl.opengl.GL12;
 
 public class RenderWindmillBlades extends TileEntitySpecialRenderer implements IItemRenderer {
 
@@ -21,7 +23,8 @@ public class RenderWindmillBlades extends TileEntitySpecialRenderer implements I
 
     public RenderWindmillBlades() {
         ModelLoader loader = new ModelLoader();
-        model = loader.loadModel(getClass().getResourceAsStream("/assets/ancientwarfare/models/automation/windmill_blade.m2f"));
+        model = loader
+            .loadModel(getClass().getResourceAsStream("/assets/ancientwarfare/models/automation/windmill_blade.m2f"));
         cube = loader.loadModel(getClass().getResourceAsStream("/assets/ancientwarfare/models/automation/cube.m2f"));
         windmillShaft = model.getPiece("windmillShaft");
         blade = model.getPiece("blade");
@@ -53,8 +56,7 @@ public class RenderWindmillBlades extends TileEntitySpecialRenderer implements I
         float[] rot = ITorque.forgeDiretctionToRotationMatrix[face];
         if (rot[0] != 0) {
             GL11.glRotatef(rot[0], 1, 0, 0);
-        }
-        else if (rot[1] != 0) {
+        } else if (rot[1] != 0) {
             GL11.glRotatef(rot[1], 0, 1, 0);
         }
 
@@ -70,8 +72,7 @@ public class RenderWindmillBlades extends TileEntitySpecialRenderer implements I
                 blade.render(textureWidth, textureHeight);
                 if (k == height - 1) {
                     bladeJoint.render(textureWidth, textureHeight);
-                }
-                else {
+                } else {
                     GL11.glTranslatef(0, 1, 0);
                 }
             }
@@ -109,8 +110,7 @@ public class RenderWindmillBlades extends TileEntitySpecialRenderer implements I
             blade.render(textureWidth, textureHeight);
             if (k == height - 1) {
                 bladeJoint.render(textureWidth, textureHeight);
-            }
-            else {
+            } else {
                 GL11.glTranslatef(0, 1, 0);
             }
         }

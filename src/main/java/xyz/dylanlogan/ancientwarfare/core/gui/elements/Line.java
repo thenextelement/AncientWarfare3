@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.core.gui.elements;
 
 import net.minecraft.client.Minecraft;
+
 import org.lwjgl.opengl.GL11;
 
 public class Line extends GuiElement {
@@ -24,7 +25,6 @@ public class Line extends GuiElement {
     public void render(int mouseX, int mouseY, float partialTick) {
         GL11.glDisable(GL11.GL_TEXTURE_2D);
         GL11.glDisable(GL11.GL_LIGHTING);
-
 
         GL11.glLineWidth(lineWidth * getScaleFactor());
         setColor();
@@ -59,7 +59,8 @@ public class Line extends GuiElement {
         if (guiScale == 0) {
             guiScale = 1000;
         }
-        while (scaleFactor < guiScale && scaledWidth / (scaleFactor + 1) >= 320 && scaledHeight / (scaleFactor + 1) >= 240) {
+        while (scaleFactor < guiScale && scaledWidth / (scaleFactor + 1) >= 320
+            && scaledHeight / (scaleFactor + 1) >= 240) {
             ++scaleFactor;
         }
         return scaleFactor;

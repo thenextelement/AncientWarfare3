@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.automation.gui;
 
 import net.minecraft.item.ItemStack;
+
 import xyz.dylanlogan.ancientwarfare.core.api.AWItems;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
@@ -15,7 +16,10 @@ public class GuiWarehouseCraftingStation extends GuiContainerBase {
     @Override
     public void initElements() {
         ItemSlot bookSlotIcon = new ItemSlot(8, 8, new ItemStack(AWItems.researchBook), this);
-        bookSlotIcon.setRenderTooltip(false).setHighlightOnMouseOver(false).setRenderSlotBackground(false).setRenderItemQuantity(false);
+        bookSlotIcon.setRenderTooltip(false)
+            .setHighlightOnMouseOver(false)
+            .setRenderSlotBackground(false)
+            .setRenderItemQuantity(false);
         addGuiElement(bookSlotIcon);
     }
 

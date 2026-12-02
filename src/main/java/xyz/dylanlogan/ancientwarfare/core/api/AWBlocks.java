@@ -19,5 +19,4 @@ public class AWBlocks {
     public static Block builderBlock;
     public static Block soundBlock;
 
-
 }

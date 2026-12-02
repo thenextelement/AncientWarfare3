@@ -1,7 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.automation.block;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import java.util.HashMap;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -12,6 +12,9 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileTorqueBase;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.IRotatableBlock;
@@ -20,8 +23,6 @@ import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RelativeSid
 import xyz.dylanlogan.ancientwarfare.core.block.IconRotationMap;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IInteractableTile;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
-
-import java.util.HashMap;
 
 public abstract class BlockTorqueBase extends Block implements IRotatableBlock {
 
@@ -33,7 +34,8 @@ public abstract class BlockTorqueBase extends Block implements IRotatableBlock {
     }
 
     @Override
-    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int sideHit, float hitX, float hitY, float hitZ) {
+    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int sideHit, float hitX,
+        float hitY, float hitZ) {
         TileEntity te = world.getTileEntity(x, y, z);
         return te instanceof IInteractableTile && ((IInteractableTile) te).onBlockClicked(player);
     }
@@ -86,19 +88,22 @@ public abstract class BlockTorqueBase extends Block implements IRotatableBlock {
 
     @Override
     public BlockTorqueBase setIcon(RelativeSide side, String texName) {
-        throw new UnsupportedOperationException("Cannot set side icons directly on torque block, need to use meta-sensitive version");
+        throw new UnsupportedOperationException(
+            "Cannot set side icons directly on torque block, need to use meta-sensitive version");
     }
 
     public BlockTorqueBase setIcon(int meta, RelativeSide side, String texName) {
         if (!this.iconMaps.containsKey(meta)) {
             this.iconMaps.put(meta, new IconRotationMap());
         }
-        iconMaps.get(meta).setIcon(this, side, texName);
+        iconMaps.get(meta)
+            .setIcon(this, side, texName);
         return this;
     }
 
     public IIcon getIcon(int meta, RelativeSide side) {
-        return iconMaps.get(meta).getIcon(side);
+        return iconMaps.get(meta)
+            .getIcon(side);
     }
 
     @Override
@@ -125,7 +130,8 @@ public abstract class BlockTorqueBase extends Block implements IRotatableBlock {
             return false;
         }
         IRotatableTile tt = (IRotatableTile) worldObj.getTileEntity(x, y, z);
-        int meta = tt.getPrimaryFacing().ordinal();
+        int meta = tt.getPrimaryFacing()
+            .ordinal();
         int rMeta = BlockRotationHandler.getRotatedMeta(this, meta, axis);
         if (rMeta != meta) {
             tt.setPrimaryFacing(ForgeDirection.getOrientation(rMeta));

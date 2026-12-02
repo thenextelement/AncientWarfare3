@@ -1,14 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.structure.town;
 
-import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
-import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
-
 import java.util.ArrayList;
 import java.util.List;
 
+import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
+import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
+
 public class TownPartBlock {
 
-    int x, z;//index of block in the quadrant
+    int x, z;// index of block in the quadrant
     float distFromTownCenter;
     private boolean[] roadBorders;
     TownPartQuadrant quadrant;
@@ -76,7 +76,11 @@ public class TownPartBlock {
                 zEnd = zStart + quadrant.getZDir().zDirection * (zSize - 1);
                 zIndex = quadrant.getZDir() == Direction.NORTH ? (zDivs - 1) - z : z;
 
-                plot = new TownPartPlot(this, new StructureBB(new BlockPosition(xStart, y1, zStart), new BlockPosition(xEnd, y2, zEnd)), xIndex, zIndex);
+                plot = new TownPartPlot(
+                    this,
+                    new StructureBB(new BlockPosition(xStart, y1, zStart), new BlockPosition(xEnd, y2, zEnd)),
+                    xIndex,
+                    zIndex);
                 setRoadBorders(plot);
 
                 plots.add(plot);
@@ -107,19 +111,19 @@ public class TownPartBlock {
     }
 
     private void setRoadBorders(TownPartPlot plot) {
-        //check north side
+        // check north side
         if (roadBorders[2] && plot.z == 0) {
             plot.roadBorders[2] = true;
         }
-        //check south side
+        // check south side
         if (roadBorders[0] && plot.z == plotsLength - 1) {
             plot.roadBorders[0] = true;
         }
-        //check west side
+        // check west side
         if (roadBorders[1] && plot.x == 0) {
             plot.roadBorders[1] = true;
         }
-        //check east side
+        // check east side
         if (roadBorders[3] && plot.x == plotsWidth - 1) {
             plot.roadBorders[3] = true;
         }

@@ -1,21 +1,23 @@
 package xyz.dylanlogan.ancientwarfare.npc.container;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerTileBase;
 import xyz.dylanlogan.ancientwarfare.npc.tile.TileTownHall;
 import xyz.dylanlogan.ancientwarfare.npc.tile.TileTownHall.NpcDeathEntry;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class ContainerTownHall extends ContainerTileBase<TileTownHall> {
 
     List<NpcDeathEntry> deathList = new ArrayList<NpcDeathEntry>();
+
     public ContainerTownHall(EntityPlayer player, int x, int y, int z) {
         super(player, x, y, z);
         int xPos, yPos;
@@ -40,15 +42,14 @@ public class ContainerTownHall extends ContainerTileBase<TileTownHall> {
                 deathList.add(new NpcDeathEntry(list.getCompoundTagAt(i)));
             }
             refreshGui();
-        }
-        else if (tag.hasKey("clear")) {
+        } else if (tag.hasKey("clear")) {
             tileEntity.clearDeathNotices();
         }
-        if(tag.hasKey("range")){
+        if (tag.hasKey("range")) {
             tileEntity.setRange(tag.getInteger("range"));
             refreshGui();
         }
-        if(!tileEntity.getWorldObj().isRemote){
+        if (!tileEntity.getWorldObj().isRemote) {
             tileEntity.markDirty();
         }
     }
@@ -70,14 +71,14 @@ public class ContainerTownHall extends ContainerTileBase<TileTownHall> {
         sendDeathListToClient(false);
     }
 
-    public void setRange(int value){
+    public void setRange(int value) {
         tileEntity.setRange(value);
         NBTTagCompound tag = new NBTTagCompound();
         tag.setInteger("range", value);
         sendDataToServer(tag);
     }
 
-    public void clearList(){
+    public void clearList() {
         NBTTagCompound tag = new NBTTagCompound();
         tag.setBoolean("clear", true);
         sendDataToServer(tag);
@@ -90,8 +91,7 @@ public class ContainerTownHall extends ContainerTileBase<TileTownHall> {
         }
         NBTTagCompound tag = new NBTTagCompound();
         tag.setTag("deathList", list);
-        if(withRange)
-            tag.setInteger("range", tileEntity.getRange());
+        if (withRange) tag.setInteger("range", tileEntity.getRange());
         sendDataToClient(tag);
     }
 
@@ -106,14 +106,19 @@ public class ContainerTownHall extends ContainerTileBase<TileTownHall> {
         if (theSlot != null && theSlot.getHasStack()) {
             ItemStack slotStack = theSlot.getStack();
             slotStackCopy = slotStack.copy();
-            if (slotClickedIndex < tileEntity.getSizeInventory())//book slot
+            if (slotClickedIndex < tileEntity.getSizeInventory())// book slot
             {
-                if (!this.mergeItemStack(slotStack, tileEntity.getSizeInventory(), tileEntity.getSizeInventory() + playerSlots, false))//merge into player inventory
+                if (!this.mergeItemStack(
+                    slotStack,
+                    tileEntity.getSizeInventory(),
+                    tileEntity.getSizeInventory() + playerSlots,
+                    false))// merge into player inventory
                 {
                     return null;
                 }
             } else {
-                if (!this.mergeItemStack(slotStack, 0, tileEntity.getSizeInventory(), false))//merge into player inventory
+                if (!this.mergeItemStack(slotStack, 0, tileEntity.getSizeInventory(), false))// merge into player
+                                                                                             // inventory
                 {
                     return null;
                 }

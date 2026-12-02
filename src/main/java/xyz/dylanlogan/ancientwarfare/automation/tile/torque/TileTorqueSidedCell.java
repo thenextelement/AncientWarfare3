@@ -7,6 +7,7 @@ import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.Constants;
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.automation.config.AWAutomationStatics;
 import xyz.dylanlogan.ancientwarfare.core.api.ModuleStatus;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITorque.ITorqueTile;
@@ -171,7 +172,8 @@ public abstract class TileTorqueSidedCell extends TileTorqueBase {
         for (int i = 0; i < cache.length; i++) {
             dir = ForgeDirection.values()[i];
             if (cache[i] != null) {
-                connections[i] = (cache[i].canInputTorque(dir.getOpposite()) && canOutputTorque(dir)) || (cache[i].canOutputTorque(dir.getOpposite()) && canInputTorque(dir));
+                connections[i] = (cache[i].canInputTorque(dir.getOpposite()) && canOutputTorque(dir))
+                    || (cache[i].canOutputTorque(dir.getOpposite()) && canInputTorque(dir));
             }
         }
         if (ModuleStatus.redstoneFluxEnabled) {
@@ -179,7 +181,7 @@ public abstract class TileTorqueSidedCell extends TileTorqueBase {
             for (int i = 0; i < tes.length; i++) {
                 if (cache[i] != null) {
                     continue;
-                }//already examined that side..
+                } // already examined that side..
                 if (tes[i] != null) {
                     connections[i] = true;
                 }

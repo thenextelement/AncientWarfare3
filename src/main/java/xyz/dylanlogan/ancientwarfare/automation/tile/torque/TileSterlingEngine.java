@@ -6,6 +6,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntityFurnace;
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.automation.config.AWAutomationStatics;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITorque.TorqueCell;
 import xyz.dylanlogan.ancientwarfare.core.inventory.InventoryBasic;
@@ -14,6 +15,7 @@ import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 public class TileSterlingEngine extends TileTorqueSingleCell implements IInventory {
 
     private final InventoryBasic fuelInventory = new InventoryBasic(1) {
+
         @Override
         public boolean isItemValidForSlot(int var1, ItemStack var2) {
             return TileEntityFurnace.getItemBurnTime(var2) > 0;
@@ -32,7 +34,7 @@ public class TileSterlingEngine extends TileTorqueSingleCell implements IInvento
         super.updateEntity();
         if (!worldObj.isRemote) {
             if (burnTime <= 0 && torqueCell.getEnergy() < torqueCell.getMaxEnergy()) {
-                //if fueled, consume one, set burn-ticks to fuel value
+                // if fueled, consume one, set burn-ticks to fuel value
                 int ticks = TileEntityFurnace.getItemBurnTime(getStackInSlot(0));
                 if (ticks > 0) {
                     decrStackSize(0, 1);
@@ -49,7 +51,8 @@ public class TileSterlingEngine extends TileTorqueSingleCell implements IInvento
     @Override
     public boolean onBlockClicked(EntityPlayer player) {
         if (!player.worldObj.isRemote) {
-            NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_TORQUE_GENERATOR_STERLING, xCoord, yCoord, zCoord);
+            NetworkHandler.INSTANCE
+                .openGui(player, NetworkHandler.GUI_TORQUE_GENERATOR_STERLING, xCoord, yCoord, zCoord);
         }
         return true;
     }
@@ -75,8 +78,7 @@ public class TileSterlingEngine extends TileTorqueSingleCell implements IInvento
     @Override
     public ItemStack decrStackSize(int var1, int var2) {
         ItemStack stack = fuelInventory.decrStackSize(var1, var2);
-        if(stack!=null)
-            markDirty();
+        if (stack != null) markDirty();
         return stack;
     }
 

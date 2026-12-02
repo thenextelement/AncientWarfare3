@@ -1,16 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.npc.block;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.IRotatableBlock;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RelativeSide;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RotationType;
@@ -84,11 +84,12 @@ public class BlockTownHall extends Block implements IRotatableBlock {
     }
 
     @Override
-    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int sideHit, float hitX, float hitY, float hitZ) {
+    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int sideHit, float hitX,
+        float hitY, float hitZ) {
         TileEntity te = world.getTileEntity(x, y, z);
         return te instanceof IInteractableTile && ((IInteractableTile) te).onBlockClicked(player);
     }
-    
+
     /**
      * Lets the block know when one of its neighbor changes. Doesn't know which neighbor changed (coordinates passed are
      * their own) Args: x, y, z, neighbor Block
@@ -97,10 +98,8 @@ public class BlockTownHall extends Block implements IRotatableBlock {
     public void onNeighborBlockChange(World world, int x, int y, int z, Block block) {
         if (!world.isRemote) {
             TileTownHall tileTownHall = (TileTownHall) world.getTileEntity(x, y, z);
-            if (world.isBlockIndirectlyGettingPowered(x, y, z))
-                tileTownHall.alarmActive = true;
-            else
-                tileTownHall.alarmActive = false;
+            if (world.isBlockIndirectlyGettingPowered(x, y, z)) tileTownHall.alarmActive = true;
+            else tileTownHall.alarmActive = false;
         }
     }
 }

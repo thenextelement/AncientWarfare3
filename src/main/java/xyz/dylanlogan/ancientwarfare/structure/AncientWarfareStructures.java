@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.structure;
 
-import xyz.dylanlogan.ancientwarfare.Tags;
+import net.minecraft.entity.player.EntityPlayerMP;
+
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.Mod.EventHandler;
@@ -11,7 +12,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
-import net.minecraft.entity.player.EntityPlayerMP;
+import xyz.dylanlogan.ancientwarfare.Tags;
 import xyz.dylanlogan.ancientwarfare.core.api.ModuleStatus;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.network.PacketBase;
@@ -34,24 +35,20 @@ import xyz.dylanlogan.ancientwarfare.structure.town.WorldTownGenerator;
 import xyz.dylanlogan.ancientwarfare.structure.world_gen.WorldGenTickHandler;
 import xyz.dylanlogan.ancientwarfare.structure.world_gen.WorldStructureGenerator;
 
-@Mod
-        (
-                name = "Ancient Warfare Structures",
-                modid = "AncientWarfareStructure",
-                version = Tags.VERSION,
-                dependencies = "required-after:AncientWarfare"
-        )
+@Mod(
+    name = "Ancient Warfare Structures",
+    modid = "AncientWarfareStructure",
+    version = Tags.VERSION,
+    dependencies = "required-after:AncientWarfare")
 
 public class AncientWarfareStructures {
 
     @Instance(value = "AncientWarfareStructure")
     public static AncientWarfareStructures instance;
 
-    @SidedProxy
-            (
-                    clientSide = "xyz.dylanlogan.ancientwarfare.structure.proxy.ClientProxyStructures",
-                    serverSide = "xyz.dylanlogan.ancientwarfare.core.proxy.CommonProxy"
-            )
+    @SidedProxy(
+        clientSide = "xyz.dylanlogan.ancientwarfare.structure.proxy.ClientProxyStructures",
+        serverSide = "xyz.dylanlogan.ancientwarfare.core.proxy.CommonProxy")
     public static CommonProxyBase proxy;
 
     public static AWStructureStatics statics;
@@ -64,8 +61,12 @@ public class AncientWarfareStructures {
         /**
          * Forge/FML registry
          */
-        FMLCommonHandler.instance().bus().register(this);
-        FMLCommonHandler.instance().bus().register(WorldGenTickHandler.INSTANCE);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(this);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(WorldGenTickHandler.INSTANCE);
         if (AWStructureStatics.enableStructureGeneration)
             GameRegistry.registerWorldGenerator(WorldStructureGenerator.INSTANCE, 1);
         if (AWStructureStatics.enableTownGeneration)
@@ -80,16 +81,22 @@ public class AncientWarfareStructures {
         NetworkHandler.registerContainer(NetworkHandler.GUI_BUILDER, ContainerStructureSelection.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_SPAWNER, ContainerSpawnerPlacer.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_SPAWNER_ADVANCED, ContainerSpawnerAdvanced.class);
-        NetworkHandler.registerContainer(NetworkHandler.GUI_SPAWNER_ADVANCED_BLOCK, ContainerSpawnerAdvancedBlock.class);
-        NetworkHandler.registerContainer(NetworkHandler.GUI_SPAWNER_ADVANCED_INVENTORY, ContainerSpawnerAdvancedInventoryItem.class);
-        NetworkHandler.registerContainer(NetworkHandler.GUI_SPAWNER_ADVANCED_BLOCK_INVENTORY, ContainerSpawnerAdvancedInventoryBlock.class);
+        NetworkHandler
+            .registerContainer(NetworkHandler.GUI_SPAWNER_ADVANCED_BLOCK, ContainerSpawnerAdvancedBlock.class);
+        NetworkHandler.registerContainer(
+            NetworkHandler.GUI_SPAWNER_ADVANCED_INVENTORY,
+            ContainerSpawnerAdvancedInventoryItem.class);
+        NetworkHandler.registerContainer(
+            NetworkHandler.GUI_SPAWNER_ADVANCED_BLOCK_INVENTORY,
+            ContainerSpawnerAdvancedInventoryBlock.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_GATE_CONTROL, ContainerGateControl.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_DRAFTING_STATION, ContainerDraftingStation.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_SOUND_BLOCK, ContainerSoundBlock.class);
         AWStructuresItemLoader.load();
         AWStructuresBlockLoader.load();
         proxy.registerClient();
-        String path = evt.getModConfigurationDirectory().getAbsolutePath();
+        String path = evt.getModConfigurationDirectory()
+            .getAbsolutePath();
         TemplateLoader.INSTANCE.initializeAndExportDefaults(path);
     }
 
@@ -101,7 +108,8 @@ public class AncientWarfareStructures {
 
     @EventHandler
     public void postInit(FMLPostInitializationEvent evt) {
-        statics.loadPostInitValues();//needs to be called prior to worldgen biome loading, as biome aliases are loaded in this stage
+        statics.loadPostInitValues();// needs to be called prior to worldgen biome loading, as biome aliases are loaded
+                                     // in this stage
         StructurePluginManager.INSTANCE.loadPlugins();
         WorldGenStructureManager.INSTANCE.loadBiomeList();
         TemplateLoader.INSTANCE.loadTemplates();
@@ -121,7 +129,7 @@ public class AncientWarfareStructures {
     }
 
     @EventHandler
-    public void serverStop(FMLServerStoppingEvent evt){
+    public void serverStop(FMLServerStoppingEvent evt) {
         WorldGenTickHandler.INSTANCE.finalTick();
     }
 

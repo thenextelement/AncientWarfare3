@@ -1,14 +1,21 @@
 package xyz.dylanlogan.ancientwarfare.nei_plugin;
 
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+
+import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.inventory.Container;
+import net.minecraft.item.ItemStack;
+import net.minecraftforge.oredict.OreDictionary;
+
 import codechicken.nei.PositionedStack;
 import codechicken.nei.api.API;
 import codechicken.nei.recipe.DefaultOverlayHandler;
 import codechicken.nei.recipe.RecipeInfo;
 import codechicken.nei.recipe.TemplateRecipeHandler;
-import net.minecraft.client.gui.inventory.GuiContainer;
-import net.minecraft.inventory.Container;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.oredict.OreDictionary;
 import xyz.dylanlogan.ancientwarfare.automation.gui.GuiWarehouseCraftingStation;
 import xyz.dylanlogan.ancientwarfare.automation.gui.GuiWorksiteAutoCrafting;
 import xyz.dylanlogan.ancientwarfare.core.api.AWBlocks;
@@ -18,28 +25,22 @@ import xyz.dylanlogan.ancientwarfare.core.gui.crafting.GuiEngineeringStation;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IResearchRecipe;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 
-import java.awt.*;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-
 public class AWNeiRecipeHandler extends TemplateRecipeHandler {
 
     public AWNeiRecipeHandler() {
         API.registerRecipeHandler(this);
         API.registerUsageHandler(this);
         register(GuiEngineeringStation.class, new DefaultOverlayHandler(37, 2));
-        if(ModuleStatus.automationLoaded){
+        if (ModuleStatus.automationLoaded) {
             register(GuiWarehouseCraftingStation.class, new DefaultOverlayHandler(37, 2));
             register(GuiWorksiteAutoCrafting.class, new DefaultOverlayHandler(37, 2));
         }
-        if(ModuleStatus.structuresLoaded){
+        if (ModuleStatus.structuresLoaded) {
             API.hideItem(new ItemStack(AWBlocks.gateProxy));
         }
     }
 
-    private void register(Class<? extends GuiContainer> cl, DefaultOverlayHandler handler){
+    private void register(Class<? extends GuiContainer> cl, DefaultOverlayHandler handler) {
         API.registerGuiOverlay(cl, "awcrafting", handler.offsetx, handler.offsety);
         API.registerGuiOverlayHandler(cl, handler, "awcrafting");
         API.registerGuiOverlayHandler(cl, handler, "crafting");
@@ -75,7 +76,7 @@ public class AWNeiRecipeHandler extends TemplateRecipeHandler {
     public List<Class<? extends GuiContainer>> getRecipeTransferRectGuis() {
         LinkedList<Class<? extends GuiContainer>> list = new LinkedList<Class<? extends GuiContainer>>();
         list.add(GuiEngineeringStation.class);
-        if(ModuleStatus.automationLoaded){
+        if (ModuleStatus.automationLoaded) {
             list.add(GuiWarehouseCraftingStation.class);
             list.add(GuiWorksiteAutoCrafting.class);
         }
@@ -130,7 +131,11 @@ public class AWNeiRecipeHandler extends TemplateRecipeHandler {
         private final PositionedStack result;
 
         public AWCachedRecipe(IResearchRecipe recipe) {
-            result = new PositionedStack(recipe.getRecipeOutput().copy(), 119, 24);
+            result = new PositionedStack(
+                recipe.getRecipeOutput()
+                    .copy(),
+                119,
+                24);
             ingredients = new ArrayList<PositionedStack>();
             setIngredients(recipe.getRecipeWidth(), recipe.getRecipeHeight(), recipe.getInputs());
         }

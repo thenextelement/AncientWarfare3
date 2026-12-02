@@ -1,5 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.worksite;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.passive.*;
@@ -11,15 +14,13 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.InventorySided;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RelativeSide;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RotationType;
 import xyz.dylanlogan.ancientwarfare.core.inventory.ItemSlotFilter;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class WorkSiteAnimalFarm extends TileWorksiteBoundedInventory {
 
@@ -50,6 +51,7 @@ public class WorkSiteAnimalFarm extends TileWorksiteBoundedInventory {
         this.shouldCountResources = true;
 
         this.inventory = new InventorySided(this, RotationType.FOUR_WAY, TOP_LENGTH + FRONT_LENGTH + BOTTOM_LENGTH) {
+
             @Override
             public void markDirty() {
                 super.markDirty();
@@ -61,9 +63,10 @@ public class WorkSiteAnimalFarm extends TileWorksiteBoundedInventory {
         int[] frontIndices = helper.getIndiceArrayForSpread(FRONT_LENGTH);
         int[] bottomIndices = helper.getIndiceArrayForSpread(BOTTOM_LENGTH);
         this.inventory.setAccessibleSideDefault(RelativeSide.TOP, RelativeSide.TOP, topIndices);
-        this.inventory.setAccessibleSideDefault(RelativeSide.FRONT, RelativeSide.FRONT, frontIndices);//feed
-        this.inventory.setAccessibleSideDefault(RelativeSide.BOTTOM, RelativeSide.BOTTOM, bottomIndices);//buckets/shears
+        this.inventory.setAccessibleSideDefault(RelativeSide.FRONT, RelativeSide.FRONT, frontIndices);// feed
+        this.inventory.setAccessibleSideDefault(RelativeSide.BOTTOM, RelativeSide.BOTTOM, bottomIndices);// buckets/shears
         ItemSlotFilter filter = new ItemSlotFilter() {
+
             @Override
             public boolean apply(ItemStack stack) {
                 return stack == null || isFood(stack.getItem());
@@ -72,6 +75,7 @@ public class WorkSiteAnimalFarm extends TileWorksiteBoundedInventory {
         inventory.setFilterForSlots(filter, frontIndices);
 
         filter = new ItemSlotFilter() {
+
             @Override
             public boolean apply(ItemStack stack) {
                 return stack == null || isTool(stack.getItem());
@@ -80,11 +84,11 @@ public class WorkSiteAnimalFarm extends TileWorksiteBoundedInventory {
         inventory.setFilterForSlots(filter, bottomIndices);
     }
 
-    private boolean isFood(Item item){
+    private boolean isFood(Item item) {
         return item == Items.wheat_seeds || item == Items.wheat || item == Items.carrot;
     }
 
-    private boolean isTool(Item item){
+    private boolean isTool(Item item) {
         return item == Items.bucket || item instanceof ItemShears;
     }
 
@@ -95,12 +99,11 @@ public class WorkSiteAnimalFarm extends TileWorksiteBoundedInventory {
 
     @Override
     protected boolean hasWorksiteWork() {
-        return !entitiesToCull.isEmpty()
-                || (carrotCount > 0 && !pigsToBreed.isEmpty())
-                || (seedCount > 0 && !chickensToBreed.isEmpty())
-                || (wheatCount > 0 && (!cowsToBreed.isEmpty() || !sheepToBreed.isEmpty()))
-                || (bucketCount > 0 && cowsToMilk > 0)
-                || (shears != null && !sheepToShear.isEmpty());
+        return !entitiesToCull.isEmpty() || (carrotCount > 0 && !pigsToBreed.isEmpty())
+            || (seedCount > 0 && !chickensToBreed.isEmpty())
+            || (wheatCount > 0 && (!cowsToBreed.isEmpty() || !sheepToBreed.isEmpty()))
+            || (bucketCount > 0 && cowsToMilk > 0)
+            || (shears != null && !sheepToShear.isEmpty());
     }
 
     @Override
@@ -153,12 +156,13 @@ public class WorkSiteAnimalFarm extends TileWorksiteBoundedInventory {
                 shears = stack;
             }
         }
-//  AWLog.logDebug("counting animal farm resources.."+wheatCount+","+seedCount+","+carrotCount+","+bucketCount+","+shears);
+        // AWLog.logDebug("counting animal farm
+        // resources.."+wheatCount+","+seedCount+","+carrotCount+","+bucketCount+","+shears);
     }
 
     @SuppressWarnings("unchecked")
     private void rescan() {
-//  AWLog.logDebug("rescanning animal farm");
+        // AWLog.logDebug("rescanning animal farm");
         pigsToBreed.clear();
         cowsToBreed.clear();
         cowsToMilk = 0;
@@ -203,13 +207,14 @@ public class WorkSiteAnimalFarm extends TileWorksiteBoundedInventory {
             age = animal1.getGrowingAge();
             if (age != 0 || animal1.isInLove()) {
                 continue;
-            }//unbreedable first-target, skip
-            while (i + 1 < animals.size())//loop through remaining animals to find a breeding partner
+            } // unbreedable first-target, skip
+            while (i + 1 < animals.size())// loop through remaining animals to find a breeding partner
             {
                 i++;
                 animal2 = animals.get(i);
                 age = animal2.getGrowingAge();
-                if (age == 0 && !animal2.isInLove())//found a second breedable animal, add breeding pair, exit to outer loop
+                if (age == 0 && !animal2.isInLove())// found a second breedable animal, add breeding pair, exit to outer
+                                                    // loop
                 {
                     breedingPair = new EntityPair(animal1, animal2);
                     targets.add(breedingPair);
@@ -227,8 +232,11 @@ public class WorkSiteAnimalFarm extends TileWorksiteBoundedInventory {
 
         if (grownCount > maxCount) {
             for (int i = 0, cullCount = grownCount - maxCount; i < animals.size() && cullCount > 0; i++) {
-                if (animals.get(i).getGrowingAge() >= 0) {
-                    entitiesToCull.add(animals.get(i).getEntityId());
+                if (animals.get(i)
+                    .getGrowingAge() >= 0) {
+                    entitiesToCull.add(
+                        animals.get(i)
+                            .getEntityId());
                     cullCount--;
                 }
             }
@@ -262,33 +270,49 @@ public class WorkSiteAnimalFarm extends TileWorksiteBoundedInventory {
 
     @Override
     protected boolean processWork() {
-//  AWLog.logDebug("processing animal farm work!");
+        // AWLog.logDebug("processing animal farm work!");
 
         if (!cowsToBreed.isEmpty() && wheatCount >= 2) {
             if (tryBreeding(cowsToBreed)) {
                 wheatCount -= 2;
-                InventoryTools.removeItems(inventory, inventory.getAccessDirectionFor(RelativeSide.FRONT), new ItemStack(Items.wheat), 2);
+                InventoryTools.removeItems(
+                    inventory,
+                    inventory.getAccessDirectionFor(RelativeSide.FRONT),
+                    new ItemStack(Items.wheat),
+                    2);
                 return true;
             }
         }
         if (!sheepToBreed.isEmpty() && wheatCount >= 2) {
             if (tryBreeding(sheepToBreed)) {
                 wheatCount -= 2;
-                InventoryTools.removeItems(inventory, inventory.getAccessDirectionFor(RelativeSide.FRONT), new ItemStack(Items.wheat), 2);
+                InventoryTools.removeItems(
+                    inventory,
+                    inventory.getAccessDirectionFor(RelativeSide.FRONT),
+                    new ItemStack(Items.wheat),
+                    2);
                 return true;
             }
         }
         if (!chickensToBreed.isEmpty() && seedCount >= 2) {
             if (tryBreeding(chickensToBreed)) {
                 seedCount -= 2;
-                InventoryTools.removeItems(inventory, inventory.getAccessDirectionFor(RelativeSide.FRONT), new ItemStack(Items.wheat_seeds), 2);
+                InventoryTools.removeItems(
+                    inventory,
+                    inventory.getAccessDirectionFor(RelativeSide.FRONT),
+                    new ItemStack(Items.wheat_seeds),
+                    2);
                 return true;
             }
         }
         if (!pigsToBreed.isEmpty() && carrotCount >= 2) {
             if (tryBreeding(pigsToBreed)) {
                 carrotCount -= 2;
-                InventoryTools.removeItems(inventory, inventory.getAccessDirectionFor(RelativeSide.FRONT), new ItemStack(Items.carrot), 2);
+                InventoryTools.removeItems(
+                    inventory,
+                    inventory.getAccessDirectionFor(RelativeSide.FRONT),
+                    new ItemStack(Items.carrot),
+                    2);
                 return true;
             }
         }
@@ -296,7 +320,11 @@ public class WorkSiteAnimalFarm extends TileWorksiteBoundedInventory {
             return true;
         }
         if (bucketCount > 0 && tryMilking()) {
-            InventoryTools.removeItems(inventory, inventory.getAccessDirectionFor(RelativeSide.BOTTOM), new ItemStack(Items.bucket), 1);
+            InventoryTools.removeItems(
+                inventory,
+                inventory.getAccessDirectionFor(RelativeSide.BOTTOM),
+                new ItemStack(Items.bucket),
+                1);
             this.addStackToInventory(new ItemStack(Items.milk_bucket), RelativeSide.TOP);
             return true;
         }
@@ -315,8 +343,8 @@ public class WorkSiteAnimalFarm extends TileWorksiteBoundedInventory {
                 return false;
             }
             if (animalA.isEntityAlive() && animalB.isEntityAlive()) {
-                ((EntityAnimal) animalA).func_146082_f(getOwnerAsPlayer());//setInLove(EntityPlayer breeder)
-                ((EntityAnimal) animalB).func_146082_f(getOwnerAsPlayer());//setInLove(EntityPlayer breeder)
+                ((EntityAnimal) animalA).func_146082_f(getOwnerAsPlayer());// setInLove(EntityPlayer breeder)
+                ((EntityAnimal) animalB).func_146082_f(getOwnerAsPlayer());// setInLove(EntityPlayer breeder)
                 return true;
             }
         }
@@ -328,7 +356,7 @@ public class WorkSiteAnimalFarm extends TileWorksiteBoundedInventory {
     }
 
     private boolean tryShearing() {
-        if(shears == null || sheepToShear.isEmpty()) {
+        if (shears == null || sheepToShear.isEmpty()) {
             return false;
         }
         EntitySheep sheep = (EntitySheep) worldObj.getEntityByID(sheepToShear.remove(0));
@@ -393,7 +421,7 @@ public class WorkSiteAnimalFarm extends TileWorksiteBoundedInventory {
                 stack = InventoryTools.mergeItemStack(inventory, stack, inventory.getRawIndices(RelativeSide.TOP));
                 if (stack != null) {
                     item.setEntityItemStack(stack);
-                }else{
+                } else {
                     item.setDead();
                 }
             }

@@ -1,5 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.block_rules;
 
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -7,6 +9,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IBoundedSite;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
@@ -14,8 +17,6 @@ import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.structure.api.IStructureBuilder;
 import xyz.dylanlogan.ancientwarfare.structure.api.TemplateRuleBlock;
 import xyz.dylanlogan.ancientwarfare.structure.block.BlockDataManager;
-
-import java.util.List;
 
 public class TemplateRuleRotable extends TemplateRuleBlock {
 
@@ -36,15 +37,20 @@ public class TemplateRuleRotable extends TemplateRuleBlock {
         }
         this.orientation = o.ordinal();
         if (worksite instanceof IBoundedSite && ((IBoundedSite) worksite).hasWorkBounds()) {
-            p1 = BlockTools.rotateAroundOrigin(((IBoundedSite) worksite).getWorkBoundsMin().offset(-x, -y, -z), turns);
-            p2 = BlockTools.rotateAroundOrigin(((IBoundedSite) worksite).getWorkBoundsMax().offset(-x, -y, -z), turns);
+            p1 = BlockTools.rotateAroundOrigin(
+                ((IBoundedSite) worksite).getWorkBoundsMin()
+                    .offset(-x, -y, -z),
+                turns);
+            p2 = BlockTools.rotateAroundOrigin(
+                ((IBoundedSite) worksite).getWorkBoundsMax()
+                    .offset(-x, -y, -z),
+                turns);
         }
         tag = new NBTTagCompound();
         worksite.writeToNBT(tag);
     }
 
-    public TemplateRuleRotable() {
-    }
+    public TemplateRuleRotable() {}
 
     @Override
     public boolean shouldReuseRule(World world, Block block, int meta, int turns, int x, int y, int z) {
@@ -54,9 +60,9 @@ public class TemplateRuleRotable extends TemplateRuleBlock {
     @Override
     public void handlePlacement(World world, int turns, int x, int y, int z, IStructureBuilder builder) {
         Block block = BlockDataManager.INSTANCE.getBlockForName(blockName);
-        if(world.setBlock(x, y, z, block, meta, 2)) {
+        if (world.setBlock(x, y, z, block, meta, 2)) {
             TileEntity worksite = world.getTileEntity(x, y, z);
-            if(worksite != null) {
+            if (worksite != null) {
                 tag.setInteger("x", x);
                 tag.setInteger("y", y);
                 tag.setInteger("z", z);
@@ -68,8 +74,10 @@ public class TemplateRuleRotable extends TemplateRuleBlock {
                 ((BlockRotationHandler.IRotatableTile) worksite).setPrimaryFacing(o);
                 if (worksite instanceof IBoundedSite && p1 != null && p2 != null) {
                     BlockPosition pos1, pos2;
-                    pos1 = BlockTools.rotateAroundOrigin(p1, turns).offset(x, y, z);
-                    pos2 = BlockTools.rotateAroundOrigin(p2, turns).offset(x, y, z);
+                    pos1 = BlockTools.rotateAroundOrigin(p1, turns)
+                        .offset(x, y, z);
+                    pos2 = BlockTools.rotateAroundOrigin(p2, turns)
+                        .offset(x, y, z);
                     ((IBoundedSite) worksite).setBounds(pos1, pos2);
                 }
                 world.markBlockForUpdate(x, y, z);
@@ -111,7 +119,8 @@ public class TemplateRuleRotable extends TemplateRuleBlock {
 
     @Override
     public void addResources(List<ItemStack> resources) {
-        resources.add(new ItemStack(Item.getItemFromBlock(BlockDataManager.INSTANCE.getBlockForName(blockName)), 1, meta));
+        resources
+            .add(new ItemStack(Item.getItemFromBlock(BlockDataManager.INSTANCE.getBlockForName(blockName)), 1, meta));
     }
 
     @Override

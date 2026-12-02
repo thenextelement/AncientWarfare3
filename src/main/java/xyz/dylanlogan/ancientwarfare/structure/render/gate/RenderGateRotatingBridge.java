@@ -3,10 +3,12 @@ package xyz.dylanlogan.ancientwarfare.structure.render.gate;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.ResourceLocation;
+
+import org.lwjgl.opengl.GL11;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.structure.entity.EntityGate;
 import xyz.dylanlogan.ancientwarfare.structure.model.ModelGateBridge;
-import org.lwjgl.opengl.GL11;
 
 public final class RenderGateRotatingBridge extends Render {
 
@@ -32,7 +34,7 @@ public final class RenderGateRotatingBridge extends Render {
             rx *= -1;
             rz *= -1;
         }
-//  GL11.glRotatef(90, 0, 1, 0);
+        // GL11.glRotatef(90, 0, 1, 0);
         GL11.glTranslatef(0, -0.5f, 0);
         GL11.glRotatef(rx, 1, 0, 0);
         GL11.glRotatef(rz, 0, 0, 1);
@@ -83,6 +85,7 @@ public final class RenderGateRotatingBridge extends Render {
 
     @Override
     protected ResourceLocation getEntityTexture(Entity entity) {
-        return ((EntityGate) entity).getGateType().getTexture();
+        return ((EntityGate) entity).getGateType()
+            .getTexture();
     }
 }

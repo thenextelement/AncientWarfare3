@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.npc.ai.faction;
 
 import net.minecraft.entity.IRangedAttackMob;
 import net.minecraft.util.ChunkCoordinates;
+
 import xyz.dylanlogan.ancientwarfare.npc.ai.AIHelper;
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAIAttack;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
@@ -13,17 +14,18 @@ public class NpcAIFactionRangedAttack extends NpcAIAttack<NpcBase> {
 
     public NpcAIFactionRangedAttack(NpcBase npc) {
         super(npc);
-        this.rangedAttacker = (IRangedAttackMob) npc;//will classcastexception if improperly used..
+        this.rangedAttacker = (IRangedAttackMob) npc;// will classcastexception if improperly used..
         this.moveSpeed = 1.d;
     }
 
     @Override
     protected boolean shouldCloseOnTarget(double dist) {
-        return (dist > attackDistanceSq || !this.npc.getEntitySenses().canSee(this.getTarget()));
+        return (dist > attackDistanceSq || !this.npc.getEntitySenses()
+            .canSee(this.getTarget()));
     }
 
     @Override
-    protected void doAttack(double dist){
+    protected void doAttack(double dist) {
         double homeDist = npc.getDistanceSqFromHome();
         if (homeDist > MIN_RANGE && dist < 8 * 8) {
             npc.addAITask(TASK_MOVE);
@@ -31,11 +33,12 @@ public class NpcAIFactionRangedAttack extends NpcAIAttack<NpcBase> {
             this.moveToPosition(home.posX, home.posY, home.posZ, homeDist);
         } else {
             npc.removeAITask(TASK_MOVE);
-            npc.getNavigator().clearPathEntity();
+            npc.getNavigator()
+                .clearPathEntity();
         }
         if (this.getAttackDelay() <= 0) {
             int val = AIHelper.doQuiverBowThing(npc, getTarget());
-            if(val>0){
+            if (val > 0) {
                 this.setAttackDelay(val);
                 return;
             }

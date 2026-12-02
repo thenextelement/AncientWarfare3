@@ -3,12 +3,14 @@ package xyz.dylanlogan.ancientwarfare.npc.trade;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 
 /**
  * Created by Olivier on 23/03/2015.
  */
 public abstract class POTradeTransferEntry {
+
     private TransferType type = getDefaultType();
     private ItemStack filter;
 
@@ -35,8 +37,7 @@ public abstract class POTradeTransferEntry {
     }
 
     public final void process(IInventory storage, IInventory move, int side) {
-        if (filter != null)
-            type.doTransfer(storage, move, side, filter);
+        if (filter != null) type.doTransfer(storage, move, side, filter);
     }
 
     public final void readFromNBT(NBTTagCompound tag) {
@@ -45,7 +46,6 @@ public abstract class POTradeTransferEntry {
         }
         type = getTypeFrom(tag.getInteger("type"));
     }
-
 
     public final NBTTagCompound writeToNBT(NBTTagCompound tag) {
         if (filter != null) {

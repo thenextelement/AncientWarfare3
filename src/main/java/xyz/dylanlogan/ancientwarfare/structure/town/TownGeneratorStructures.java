@@ -1,6 +1,9 @@
 package xyz.dylanlogan.ancientwarfare.structure.town;
 
+import java.util.*;
+
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.Trig;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
@@ -11,8 +14,6 @@ import xyz.dylanlogan.ancientwarfare.structure.town.TownTemplate.TownStructureEn
 import xyz.dylanlogan.ancientwarfare.structure.world_gen.WorldGenTickHandler;
 import xyz.dylanlogan.ancientwarfare.structure.world_gen.WorldGenTickHandler.StructureGenerationCallbackTicket;
 import xyz.dylanlogan.ancientwarfare.structure.world_gen.WorldStructureGenerator;
-
-import java.util.*;
 
 public class TownGeneratorStructures {
 
@@ -36,6 +37,7 @@ public class TownGeneratorStructures {
         }
 
         WorldGenTickHandler.INSTANCE.addStructureGenCallback(new StructureGenerationCallbackTicket() {
+
             @Override
             public void call() {
                 TownGeneratorStructures.generateLamps(blocks, gen.template.getLamp(), gen);
@@ -45,17 +47,18 @@ public class TownGeneratorStructures {
         });
     }
 
-    private static void generateUniques(List<TownPartBlock> blocks, List<StructureTemplate> templatesToGenerate, TownGenerator gen) {
-        outer:
-        for (TownPartBlock block : blocks) {
-            for (TownPartPlot plot : block.plots)//iterate through plots, gen on the first valid plot for the block, then break to the next block
+    private static void generateUniques(List<TownPartBlock> blocks, List<StructureTemplate> templatesToGenerate,
+        TownGenerator gen) {
+        outer: for (TownPartBlock block : blocks) {
+            for (TownPartPlot plot : block.plots)// iterate through plots, gen on the first valid plot for the block,
+                                                 // then break to the next block
             {
                 if (plot.closed) {
                     continue;
                 }
                 if (!plot.hasRoadBorder()) {
                     continue;
-                }//no borders
+                } // no borders
                 if (templatesToGenerate.isEmpty()) {
                     break outer;
                 }
@@ -66,17 +69,18 @@ public class TownGeneratorStructures {
         }
     }
 
-    private static void generateMains(List<TownPartBlock> blocks, List<StructureTemplate> templatesToGenerate, TownGenerator gen) {
-        outer:
-        for (TownPartBlock block : blocks) {
-            for (TownPartPlot plot : block.plots)//iterate through plots, gen on the first valid plot for the block, then break to the next block
+    private static void generateMains(List<TownPartBlock> blocks, List<StructureTemplate> templatesToGenerate,
+        TownGenerator gen) {
+        outer: for (TownPartBlock block : blocks) {
+            for (TownPartPlot plot : block.plots)// iterate through plots, gen on the first valid plot for the block,
+                                                 // then break to the next block
             {
                 if (plot.closed) {
                     continue;
                 }
                 if (!plot.hasRoadBorder()) {
                     continue;
-                }//no borders
+                } // no borders
                 if (templatesToGenerate.isEmpty()) {
                     break outer;
                 }
@@ -87,9 +91,9 @@ public class TownGeneratorStructures {
         }
     }
 
-    private static void generateHouses(List<TownPartBlock> blocks, List<StructureTemplate> templatesToGenerate, TownGenerator gen) {
-        outer:
-        for (TownPartBlock block : blocks) {
+    private static void generateHouses(List<TownPartBlock> blocks, List<StructureTemplate> templatesToGenerate,
+        TownGenerator gen) {
+        outer: for (TownPartBlock block : blocks) {
             for (TownPartPlot plot : block.plots) {
                 if (templatesToGenerate.isEmpty()) {
                     break outer;
@@ -99,7 +103,8 @@ public class TownGeneratorStructures {
                 }
                 if (gen.template.getInteriorEmtpyPlotChance() > 0) {
                     if (gen.rng.nextInt(100) < gen.template.getInteriorEmtpyPlotChance()) {
-                        plot.skipped = true;//mark skipped, so it is skipped by cosmetic generation as well (do not close, allow expansion onto this plot).
+                        plot.skipped = true;// mark skipped, so it is skipped by cosmetic generation as well (do not
+                                            // close, allow expansion onto this plot).
                         continue;
                     }
                 }
@@ -108,9 +113,9 @@ public class TownGeneratorStructures {
         }
     }
 
-    private static void generateCosmetics(List<TownPartBlock> blocks, List<StructureTemplate> templatesToGenerate, TownGenerator gen) {
-        outer:
-        for (TownPartBlock block : blocks) {
+    private static void generateCosmetics(List<TownPartBlock> blocks, List<StructureTemplate> templatesToGenerate,
+        TownGenerator gen) {
+        outer: for (TownPartBlock block : blocks) {
             for (TownPartPlot plot : block.plots) {
                 if (plot.closed || plot.skipped) {
                     continue;
@@ -123,7 +128,8 @@ public class TownGeneratorStructures {
         }
     }
 
-    private static void generateExteriorStructures(List<TownPartBlock> blocks, List<StructureTemplate> templatesToGenerate, TownGenerator gen) {
+    private static void generateExteriorStructures(List<TownPartBlock> blocks,
+        List<StructureTemplate> templatesToGenerate, TownGenerator gen) {
         float l1 = gen.exteriorBounds.getXSize() / 2.f;
         float l2 = gen.exteriorBounds.getZSize() / 2.f;
         float maxDistance = Trig.getDistance(l1, 0, l2, 0, 0, 0);
@@ -133,8 +139,7 @@ public class TownGeneratorStructures {
         float minMaxDelta = maxDistance - minDistance;
         float plotDistance, distPercent;
 
-        outer:
-        for (TownPartBlock block : blocks) {
+        outer: for (TownPartBlock block : blocks) {
             for (TownPartPlot plot : block.plots) {
                 if (plot.closed) {
                     continue;
@@ -142,7 +147,13 @@ public class TownGeneratorStructures {
                 if (templatesToGenerate.isEmpty()) {
                     break outer;
                 }
-                plotDistance = Trig.getDistance(plot.bb.getCenterX(), 0, plot.bb.getCenterZ(), gen.maximalBounds.getCenterX(), 0, gen.maximalBounds.getCenterZ()) - minDistance;
+                plotDistance = Trig.getDistance(
+                    plot.bb.getCenterX(),
+                    0,
+                    plot.bb.getCenterZ(),
+                    gen.maximalBounds.getCenterX(),
+                    0,
+                    gen.maximalBounds.getCenterZ()) - minDistance;
                 distPercent = plotDistance / minMaxDelta;
                 distPercent = 1.f - distPercent;
                 distPercent *= distPercent;
@@ -153,7 +164,8 @@ public class TownGeneratorStructures {
         }
     }
 
-    public static void generateLamps(List<TownPartBlock> blocks, TownStructureEntry templateToGenerate, final TownGenerator gen) {
+    public static void generateLamps(List<TownPartBlock> blocks, TownStructureEntry templateToGenerate,
+        final TownGenerator gen) {
         if (templateToGenerate == null) {
             return;
         }
@@ -166,7 +178,8 @@ public class TownGeneratorStructures {
         }
     }
 
-    private static void generateLamps(World world, TownPartBlock block, StructureTemplate lamp, List<BlockPosition> doors) {
+    private static void generateLamps(World world, TownPartBlock block, StructureTemplate lamp,
+        List<BlockPosition> doors) {
         Direction xDir = block.quadrant.getXDir();
         Direction zDir = block.quadrant.getZDir();
         int xStart, zStart, xMove, zMove, size, x, z, xBits, zBits;
@@ -177,10 +190,10 @@ public class TownGeneratorStructures {
 
         if (block.bb.getXSize() % size == size - 1) {
             xBits--;
-        }//ensures two lamps are not adjacent near the corner of the road
+        } // ensures two lamps are not adjacent near the corner of the road
         if (block.bb.getZSize() % size == size - 1) {
             zBits--;
-        }//ensures two lamps are not adjacent near the corner of the road
+        } // ensures two lamps are not adjacent near the corner of the road
 
         if (xDir == Direction.WEST) {
             xStart = block.bb.max.x;
@@ -227,7 +240,8 @@ public class TownGeneratorStructures {
         }
     }
 
-    private static void generateLamp(World world, StructureTemplate t, List<BlockPosition> doors, int x, int y, int z, Direction streetSide) {
+    private static void generateLamp(World world, StructureTemplate t, List<BlockPosition> doors, int x, int y, int z,
+        Direction streetSide) {
         if (checkForNeighboringDoor(doors, x, z, streetSide.getOpposite())) {
             return;
         }
@@ -243,7 +257,7 @@ public class TownGeneratorStructures {
                 for (int y1 = minY; y1 <= maxY; y1++) {
                     if (!world.isAirBlock(x1, y1, z1)) {
                         return;
-                    }//skip construction if it would overwrite any non-valid block (should ALL be air)
+                    } // skip construction if it would overwrite any non-valid block (should ALL be air)
                 }
             }
         }
@@ -267,17 +281,19 @@ public class TownGeneratorStructures {
         return false;
     }
 
-//************************************************* UTILITY METHODS *******************************************************//
+    // ************************************************* UTILITY METHODS
+    // *******************************************************//
 
     /**
      * attempt to generate a structure at the given plot
      *
      * @return true if generated
      */
-    private static boolean generateStructureForPlot(TownGenerator gen, TownPartPlot plot, StructureTemplate template, boolean centerLength) {
+    private static boolean generateStructureForPlot(TownGenerator gen, TownPartPlot plot, StructureTemplate template,
+        boolean centerLength) {
         int expansion = gen.template.getTownBuildingWidthExpansion();
-        int face = gen.rng.nextInt(4);//select random face
-        for (int i = 0, f = face; i < 4; i++, f++)//and then iterate until a valid face is found
+        int face = gen.rng.nextInt(4);// select random face
+        for (int i = 0, f = face; i < 4; i++, f++)// and then iterate until a valid face is found
         {
             if (f > 3) {
                 f = 0;
@@ -287,12 +303,13 @@ public class TownGeneratorStructures {
                 break;
             }
         }
-        face = (face + 2) % 4;//reverse face from road edge...
+        face = (face + 2) % 4;// reverse face from road edge...
         int width = face == 0 || face == 2 ? template.xSize : template.zSize;
         int length = face == 0 || face == 2 ? template.zSize : template.xSize;
         if (face == 0 || face == 2) {
             width += expansion;
-        }//temporarily expand the size of the bb by the town-template building expansion size, ensures there is room around buildings
+        } // temporarily expand the size of the bb by the town-template building expansion size, ensures there is room
+          // around buildings
         else {
             length += expansion;
         }
@@ -312,7 +329,7 @@ public class TownGeneratorStructures {
     }
 
     /**
-     * @param gen    the town generator being used
+     * @param gen      the town generator being used
      * @param plot     the pre-expanded plot that will have the structure generated on it
      * @param template the template to be generated
      * @param face     generation orientation for the structure
@@ -320,11 +337,12 @@ public class TownGeneratorStructures {
      * @param length   rotated structure z-dimension
      * @param center   should the structure be centered in plot, or placed along road-edge?
      */
-    private static void generateStructure(TownGenerator gen, TownPartPlot plot, StructureTemplate template, int face, int width, int length, boolean center) {
+    private static void generateStructure(TownGenerator gen, TownPartPlot plot, StructureTemplate template, int face,
+        int width, int length, boolean center) {
         int plotWidth = plot.getWidth();
         int plotLength = plot.getLength();
-        int extraWidth = plotWidth - width;//unused width portion of the plot
-        int extraLength = plotLength - length;//unused length portion of the plot
+        int extraWidth = plotWidth - width;// unused width portion of the plot
+        int extraLength = plotLength - length;// unused length portion of the plot
 
         int wAdj;
         int lAdj;
@@ -337,16 +355,21 @@ public class TownGeneratorStructures {
             lAdj = (face == 1 || face == 3) ? extraLength / 2 : face == 2 ? extraLength : 0;
         }
 
-        //find corners of the bb for the structure
+        // find corners of the bb for the structure
         BlockPosition min = new BlockPosition(plot.bb.min.x + wAdj, gen.townBounds.min.y, plot.bb.min.z + lAdj);
         BlockPosition max = new BlockPosition(min.x + (width - 1), min.y + template.ySize, min.z + (length - 1));
         StructureBB bb = new StructureBB(min, max);
 
-        BlockPosition buildKey = bb.getRLCorner(face, new BlockPosition()).moveRight(face, template.xOffset).moveBack(face, template.zOffset).moveUp(gen.townBounds.min.y - template.yOffset);
+        BlockPosition buildKey = bb.getRLCorner(face, new BlockPosition())
+            .moveRight(face, template.xOffset)
+            .moveBack(face, template.zOffset)
+            .moveUp(gen.townBounds.min.y - template.yOffset);
         bb.offset(0, -template.yOffset, 0);
         gen.structureDoors.add(buildKey.copy());
-        WorldGenTickHandler.INSTANCE.addStructureForGeneration(new StructureBuilder(gen.world, template, face, buildKey, bb));
-//  AWLog.logDebug("added structure to tick handler for generation: "+template.name +" at: "+buildKey+" town bounds: "+gen.townBounds);
+        WorldGenTickHandler.INSTANCE
+            .addStructureForGeneration(new StructureBuilder(gen.world, template, face, buildKey, bb));
+        // AWLog.logDebug("added structure to tick handler for generation: "+template.name +" at: "+buildKey+" town
+        // bounds: "+gen.townBounds);
     }
 
     /**

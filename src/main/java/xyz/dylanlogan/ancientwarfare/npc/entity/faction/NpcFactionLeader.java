@@ -7,6 +7,7 @@ import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.ai.EntityAIWatchClosest2;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.npc.ai.*;
 import xyz.dylanlogan.ancientwarfare.npc.ai.faction.NpcAIFactionCommander;
 
@@ -14,7 +15,7 @@ public abstract class NpcFactionLeader extends NpcFaction {
 
     public NpcFactionLeader(World par1World) {
         super(par1World);
-//  this.setCurrentItemOrArmor(0, new ItemStack(Items.diamond_sword));
+        // this.setCurrentItemOrArmor(0, new ItemStack(Items.diamond_sword));
 
         this.tasks.addTask(0, new EntityAISwimming(this));
         this.tasks.addTask(0, new EntityAIRestrictOpenDoor(this));

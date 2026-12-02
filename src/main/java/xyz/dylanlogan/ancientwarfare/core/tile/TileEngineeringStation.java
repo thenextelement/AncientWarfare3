@@ -10,13 +10,14 @@ import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.IRotatableTile;
 import xyz.dylanlogan.ancientwarfare.core.crafting.AWCraftingManager;
 import xyz.dylanlogan.ancientwarfare.core.inventory.InventoryBasic;
 import xyz.dylanlogan.ancientwarfare.core.item.ItemResearchBook;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 
-public class TileEngineeringStation extends TileEntity implements IRotatableTile,IInvBasic {
+public class TileEngineeringStation extends TileEntity implements IRotatableTile, IInvBasic {
 
     ForgeDirection facing = ForgeDirection.NORTH;
     ItemStack[] matrixShadow;
@@ -28,6 +29,7 @@ public class TileEngineeringStation extends TileEntity implements IRotatableTile
 
     public TileEngineeringStation() {
         Container c = new Container() {
+
             @Override
             public boolean canInteractWith(EntityPlayer var1) {
                 return true;
@@ -80,17 +82,19 @@ public class TileEngineeringStation extends TileEntity implements IRotatableTile
     }
 
     private void onLayoutMatrixChanged() {
-        this.result.setInventorySlotContents(0, AWCraftingManager.INSTANCE.findMatchingRecipe(layoutMatrix, worldObj, getCrafterName()));
+        this.result.setInventorySlotContents(
+            0,
+            AWCraftingManager.INSTANCE.findMatchingRecipe(layoutMatrix, worldObj, getCrafterName()));
     }
 
     @Override
-    public void onInventoryChanged(net.minecraft.inventory.InventoryBasic internal){
+    public void onInventoryChanged(net.minecraft.inventory.InventoryBasic internal) {
         onLayoutMatrixChanged();
         markDirty();
     }
 
     @Override
-    public void setWorldObj(World world){
+    public void setWorldObj(World world) {
         super.setWorldObj(world);
         onLayoutMatrixChanged();
     }
@@ -104,7 +108,9 @@ public class TileEngineeringStation extends TileEntity implements IRotatableTile
 
     @Override
     public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
-        facing = ForgeDirection.getOrientation(pkt.func_148857_g().getInteger("facing"));
+        facing = ForgeDirection.getOrientation(
+            pkt.func_148857_g()
+                .getInteger("facing"));
         this.worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
     }
 
@@ -152,7 +158,7 @@ public class TileEngineeringStation extends TileEntity implements IRotatableTile
         this.worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
     }
 
-    public void onBlockBreak(){
+    public void onBlockBreak() {
         InventoryTools.dropInventoryInWorld(worldObj, bookInventory, xCoord, yCoord, zCoord);
         InventoryTools.dropInventoryInWorld(worldObj, extraSlots, xCoord, yCoord, zCoord);
         InventoryTools.dropInventoryInWorld(worldObj, layoutMatrix, xCoord, yCoord, zCoord);

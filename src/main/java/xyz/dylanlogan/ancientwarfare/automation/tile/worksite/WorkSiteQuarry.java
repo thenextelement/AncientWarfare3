@@ -1,8 +1,11 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.worksite;
 
+import java.util.EnumSet;
+
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.InventorySided;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RelativeSide;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RotationType;
@@ -11,9 +14,8 @@ import xyz.dylanlogan.ancientwarfare.core.upgrade.WorksiteUpgrade;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 
-import java.util.EnumSet;
-
 public final class WorkSiteQuarry extends TileWorksiteBoundedInventory {
+
     private static final int TOP_LENGTH = 27;
     boolean finished;
     private boolean hasDoneInit = false;
@@ -22,7 +24,7 @@ public final class WorkSiteQuarry extends TileWorksiteBoundedInventory {
      * Current position within work bounds.
      * Incremented when work is processed.
      */
-    private int currentX, currentY, currentZ;//position within bounds that is the 'active' position
+    private int currentX, currentY, currentZ;// position within bounds that is the 'active' position
     private int validateX, validateY, validateZ;
 
     public WorkSiteQuarry() {
@@ -42,7 +44,7 @@ public final class WorkSiteQuarry extends TileWorksiteBoundedInventory {
         offsetBounds();
     }
 
-    private void offsetBounds(){
+    private void offsetBounds() {
         BlockPosition pos = getWorkBoundsMax();
         setWorkBoundsMax(pos.moveUp(yCoord - 1 - pos.y));
         pos = getWorkBoundsMin();
@@ -64,20 +66,20 @@ public final class WorkSiteQuarry extends TileWorksiteBoundedInventory {
     @Override
     public EnumSet<WorksiteUpgrade> getValidUpgrades() {
         return EnumSet.of(
-                WorksiteUpgrade.ENCHANTED_TOOLS_1,
-                WorksiteUpgrade.ENCHANTED_TOOLS_2,
-                WorksiteUpgrade.QUARRY_MEDIUM,
-                WorksiteUpgrade.QUARRY_LARGE,
-                WorksiteUpgrade.TOOL_QUALITY_1,
-                WorksiteUpgrade.TOOL_QUALITY_2,
-                WorksiteUpgrade.TOOL_QUALITY_3,
-                WorksiteUpgrade.QUARRY_CHUNK_LOADER
-        );
+            WorksiteUpgrade.ENCHANTED_TOOLS_1,
+            WorksiteUpgrade.ENCHANTED_TOOLS_2,
+            WorksiteUpgrade.QUARRY_MEDIUM,
+            WorksiteUpgrade.QUARRY_LARGE,
+            WorksiteUpgrade.TOOL_QUALITY_1,
+            WorksiteUpgrade.TOOL_QUALITY_2,
+            WorksiteUpgrade.TOOL_QUALITY_3,
+            WorksiteUpgrade.QUARRY_CHUNK_LOADER);
     }
 
     @Override
     public int getBoundsMaxWidth() {
-        return getUpgrades().contains(WorksiteUpgrade.QUARRY_LARGE) ? 64 : getUpgrades().contains(WorksiteUpgrade.QUARRY_MEDIUM) ? 32 : 16;
+        return getUpgrades().contains(WorksiteUpgrade.QUARRY_LARGE) ? 64
+            : getUpgrades().contains(WorksiteUpgrade.QUARRY_MEDIUM) ? 32 : 16;
     }
 
     @Override
@@ -159,7 +161,8 @@ public final class WorkSiteQuarry extends TileWorksiteBoundedInventory {
 
     private void incrementValidationPosition() {
         validateX++;
-        if (validateY >= currentY && validateZ >= currentZ && validateX >= currentX) {//dont let validation pass current position
+        if (validateY >= currentY && validateZ >= currentZ && validateX >= currentX) {// dont let validation pass
+                                                                                      // current position
             validateY = getWorkBoundsMax().y;
             validateX = getWorkBoundsMin().x;
             validateZ = getWorkBoundsMin().z;
@@ -179,9 +182,10 @@ public final class WorkSiteQuarry extends TileWorksiteBoundedInventory {
     }
 
     private boolean canHarvest(int x, int y, int z) {
-        //TODO add block-breaking exclusion list to config
+        // TODO add block-breaking exclusion list to config
         Block block = worldObj.getBlock(x, y, z);
-        if(block.isAir(worldObj, x, y, z) || block.getMaterial().isLiquid()){
+        if (block.isAir(worldObj, x, y, z) || block.getMaterial()
+            .isLiquid()) {
             return false;
         }
         int harvestLevel = block.getHarvestLevel(worldObj.getBlockMetadata(x, y, z));
@@ -196,7 +200,7 @@ public final class WorkSiteQuarry extends TileWorksiteBoundedInventory {
             }
             if (toolLevel < harvestLevel) {
                 return false;
-            }//else is harvestable, check the rest of the checks
+            } // else is harvestable, check the rest of the checks
         }
         return block.getBlockHardness(worldObj, x, y, z) >= 0;
     }
@@ -210,7 +214,7 @@ public final class WorkSiteQuarry extends TileWorksiteBoundedInventory {
         this.validateX = this.currentX;
         this.validateY = this.currentY;
         this.validateZ = this.currentZ;
-        this.worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);//resend work-bounds change
+        this.worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);// resend work-bounds change
     }
 
     @Override
@@ -256,6 +260,5 @@ public final class WorkSiteQuarry extends TileWorksiteBoundedInventory {
     protected boolean hasWorksiteWork() {
         return !finished;
     }
-
 
 }

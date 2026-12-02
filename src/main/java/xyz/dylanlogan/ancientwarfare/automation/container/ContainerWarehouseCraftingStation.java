@@ -8,9 +8,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2.TileWarehouseBase;
 import xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2.TileWarehouseCraftingStation;
-import xyz.dylanlogan.ancientwarfare.core.api.AWItems;
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerTileBase;
 import xyz.dylanlogan.ancientwarfare.core.inventory.ItemQuantityMap;
@@ -28,6 +28,7 @@ public class ContainerWarehouseCraftingStation extends ContainerTileBase<TileWar
         IInventory inventory = tileEntity.layoutMatrix;
 
         Slot slot = new SlotCrafting(player, inventory, tileEntity.result, 0, 3 * 18 + 3 * 18 + 8 + 18, 1 * 18 + 8) {
+
             @Override
             public void onPickupFromSlot(EntityPlayer par1EntityPlayer, ItemStack par2ItemStack) {
                 tileEntity.preItemCrafted();
@@ -38,6 +39,7 @@ public class ContainerWarehouseCraftingStation extends ContainerTileBase<TileWar
         addSlotToContainer(slot);
 
         slot = new Slot(tileEntity.bookInventory, 0, 8, 18 + 8) {
+
             @Override
             public boolean isItemValid(ItemStack par1ItemStack) {
                 return ItemResearchBook.getResearcherName(par1ItemStack) != null;
@@ -81,9 +83,11 @@ public class ContainerWarehouseCraftingStation extends ContainerTileBase<TileWar
             ItemStack slotStack = theSlot.getStack();
             slotStackCopy = slotStack.copy();
             int playerSlotStart = 2 + tileEntity.layoutMatrix.getSizeInventory();
-            if (slotClickedIndex < playerSlotStart)//result slot, book slot
+            if (slotClickedIndex < playerSlotStart)// result slot, book slot
             {
-                if (!this.mergeItemStack(slotStack, playerSlotStart, playerSlotStart + playerSlots, false))//merge into player inventory
+                if (!this.mergeItemStack(slotStack, playerSlotStart, playerSlotStart + playerSlots, false))// merge into
+                                                                                                           // player
+                                                                                                           // inventory
                 {
                     return null;
                 }
@@ -129,7 +133,7 @@ public class ContainerWarehouseCraftingStation extends ContainerTileBase<TileWar
             qty = tag.getInteger("qty");
             if (qty == 0) {
                 itemMap.remove(wrap);
-            } else if(wrap != null){
+            } else if (wrap != null) {
                 itemMap.put(wrap, qty);
             }
         }
@@ -143,9 +147,9 @@ public class ContainerWarehouseCraftingStation extends ContainerTileBase<TileWar
     private void synchItemMaps() {
         /**
          * need to loop through this.itemMap and compare quantities to warehouse.itemMap
-         *    add any changes to change-list
+         * add any changes to change-list
          * need to loop through warehouse.itemMap and find new entries
-         *    add any new entries to change-list
+         * add any new entries to change-list
          */
 
         cache.clear();

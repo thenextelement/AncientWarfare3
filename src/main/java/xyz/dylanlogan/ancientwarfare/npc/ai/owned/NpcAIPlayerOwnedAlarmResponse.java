@@ -1,11 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.npc.ai.owned;
 
-import net.minecraft.inventory.IInventory;
-import net.minecraft.tileentity.TileEntity;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAI;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcPlayerOwned;
-import xyz.dylanlogan.ancientwarfare.npc.tile.TileTownHall;
 
 public class NpcAIPlayerOwnedAlarmResponse extends NpcAI<NpcPlayerOwned> {
 
@@ -19,15 +16,17 @@ public class NpcAIPlayerOwnedAlarmResponse extends NpcAI<NpcPlayerOwned> {
         if (!npc.getIsAIEnabled()) {
             return false;
         }
-        return npc.getUpkeepPoint() != null && npc.getUpkeepDimensionId() == npc.worldObj.provider.dimensionId && npc.isAlarmed;
+        return npc.getUpkeepPoint() != null && npc.getUpkeepDimensionId() == npc.worldObj.provider.dimensionId
+            && npc.isAlarmed;
     }
-    
+
     @Override
     public boolean continueExecuting() {
         if (!npc.getIsAIEnabled()) {
             return false;
         }
-        return npc.getUpkeepPoint() != null && npc.getUpkeepDimensionId() == npc.worldObj.provider.dimensionId && npc.isAlarmed;
+        return npc.getUpkeepPoint() != null && npc.getUpkeepDimensionId() == npc.worldObj.provider.dimensionId
+            && npc.isAlarmed;
     }
 
     /**
@@ -37,7 +36,7 @@ public class NpcAIPlayerOwnedAlarmResponse extends NpcAI<NpcPlayerOwned> {
     public void startExecuting() {
         npc.addAITask(TASK_GO_HOME);
     }
-    
+
     /**
      * Updates the task
      */
@@ -55,7 +54,7 @@ public class NpcAIPlayerOwnedAlarmResponse extends NpcAI<NpcPlayerOwned> {
             npc.removeAITask(TASK_MOVE);
         }
     }
-    
+
     /**
      * Resets the task
      */

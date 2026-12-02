@@ -3,7 +3,6 @@ package xyz.dylanlogan.ancientwarfare.core.interfaces;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
-
 /**
  * should be implemented by items that can receive server-side alternate key-action events
  * the key is determined client-side, so the item need only react to it -- should replace

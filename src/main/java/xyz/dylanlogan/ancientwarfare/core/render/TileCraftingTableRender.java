@@ -6,10 +6,12 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.IItemRenderer;
 import net.minecraftforge.common.util.ForgeDirection;
-import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.IRotatableTile;
-import xyz.dylanlogan.ancientwarfare.core.model.crafting_table.ModelCraftingBase;
+
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
+
+import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.IRotatableTile;
+import xyz.dylanlogan.ancientwarfare.core.model.crafting_table.ModelCraftingBase;
 
 public class TileCraftingTableRender extends TileEntitySpecialRenderer implements IItemRenderer {
 

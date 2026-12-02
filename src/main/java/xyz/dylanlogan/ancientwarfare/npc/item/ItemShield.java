@@ -1,15 +1,17 @@
 package xyz.dylanlogan.ancientwarfare.npc.item;
 
-import com.google.common.collect.Multimap;
+import java.util.UUID;
+
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
-import java.util.UUID;
+import com.google.common.collect.Multimap;
 
 public class ItemShield extends Item {
+
     public static final UUID shieldID = UUID.fromString("CB3F55D3-564C-4F38-A497-9C13A33DB5CF");
     private final int armorValue;
 
@@ -26,11 +28,13 @@ public class ItemShield extends Item {
         return armorValue;
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public Multimap getAttributeModifiers(ItemStack stack) {
         Multimap map = super.getAttributeModifiers(stack);
-        map.put(SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(), new AttributeModifier(shieldID, "Shield modifier", 0.5, 2));
+        map.put(
+            SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(),
+            new AttributeModifier(shieldID, "Shield modifier", 0.5, 2));
         return map;
     }
 

@@ -1,12 +1,18 @@
 package xyz.dylanlogan.ancientwarfare.structure.world_gen;
 
-import cpw.mods.fml.common.IWorldGenerator;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Random;
+
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import cpw.mods.fml.common.IWorldGenerator;
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.gamedata.AWGameData;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
@@ -18,11 +24,6 @@ import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
 import xyz.dylanlogan.ancientwarfare.structure.template.WorldGenStructureManager;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBuilderWorldGen;
-
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Random;
 
 public class WorldStructureGenerator implements IWorldGenerator {
 
@@ -49,7 +50,8 @@ public class WorldStructureGenerator implements IWorldGenerator {
     }
 
     @Override
-    public void generate(Random random, int chunkX, int chunkZ, World world, IChunkProvider chunkGenerator, IChunkProvider chunkProvider) {
+    public void generate(Random random, int chunkX, int chunkZ, World world, IChunkProvider chunkGenerator,
+        IChunkProvider chunkProvider) {
         ChunkCoordinates cc = world.getSpawnPoint();
         float distSq = cc.getDistanceSquared(chunkX * 16, cc.posY, chunkZ * 16);
         if (AWStructureStatics.withinProtectionRange(distSq)) {
@@ -60,7 +62,7 @@ public class WorldStructureGenerator implements IWorldGenerator {
     }
 
     public void generateAt(int chunkX, int chunkZ, World world) {
-        if(world==null){
+        if (world == null) {
             return;
         }
         long t1 = System.currentTimeMillis();
@@ -72,22 +74,30 @@ public class WorldStructureGenerator implements IWorldGenerator {
         if (y <= 0) {
             return;
         }
-        
+
         int face = rng.nextInt(4);
         world.theProfiler.startSection("AWTemplateSelection");
-        StructureTemplate template = WorldGenStructureManager.INSTANCE.selectTemplateForGeneration(world, rng, x, y, z, face);
+        StructureTemplate template = WorldGenStructureManager.INSTANCE
+            .selectTemplateForGeneration(world, rng, x, y, z, face);
         world.theProfiler.endSection();
         AWLog.logDebug("Template selection took: " + (System.currentTimeMillis() - t1) + " ms.");
         if (template == null) {
             return;
         }
         StructureMap map = AWGameData.INSTANCE.getData(world, StructureMap.class);
-        if(map == null){
+        if (map == null) {
             return;
         }
         world.theProfiler.startSection("AWTemplateGeneration");
         if (attemptStructureGenerationAt(world, x, y, z, face, template, map)) {
-            AWLog.log(String.format("Generated structure: %s at %s, %s, %s, time: %sms", template.name, x, y, z, (System.currentTimeMillis() - t1)));
+            AWLog.log(
+                String.format(
+                    "Generated structure: %s at %s, %s, %s, time: %sms",
+                    template.name,
+                    x,
+                    y,
+                    z,
+                    (System.currentTimeMillis() - t1)));
         }
         world.theProfiler.endSection();
     }
@@ -108,12 +118,12 @@ public class WorldStructureGenerator implements IWorldGenerator {
     }
 
     public static void sprinkleSnow(World world, StructureBB bb, int border) {
-        BlockPosition p1 = bb.min.offset(- border, 0, -border);
+        BlockPosition p1 = bb.min.offset(-border, 0, -border);
         BlockPosition p2 = bb.max.offset(border, 0, border);
         for (int x = p1.x; x <= p2.x; x++) {
             for (int z = p1.z; z <= p2.z; z++) {
                 int y = world.getPrecipitationHeight(x, z) - 1;
-                if(p2.y >= y && y > 0 && world.canSnowAtBody(x, y + 1, z, true)) {
+                if (p2.y >= y && y > 0 && world.canSnowAtBody(x, y + 1, z, true)) {
                     Block block = world.getBlock(x, y, z);
                     if (block != Blocks.air && block.isSideSolid(world, x, y, z, ForgeDirection.UP)) {
                         world.setBlock(x, y + 1, z, Blocks.snow_layer);
@@ -138,18 +148,31 @@ public class WorldStructureGenerator implements IWorldGenerator {
         return steps;
     }
 
-    public final boolean attemptStructureGenerationAt(World world, int x, int y, int z, int face, StructureTemplate template, StructureMap map) {
+    public final boolean attemptStructureGenerationAt(World world, int x, int y, int z, int face,
+        StructureTemplate template, StructureMap map) {
         long t1 = System.currentTimeMillis();
         int prevY = y;
-        StructureBB bb = new StructureBB(x, y, z, face, template.xSize, template.ySize, template.zSize, template.xOffset, template.yOffset, template.zOffset);
-        y = template.getValidationSettings().getAdjustedSpawnY(world, x, y, z, face, template, bb);
+        StructureBB bb = new StructureBB(
+            x,
+            y,
+            z,
+            face,
+            template.xSize,
+            template.ySize,
+            template.zSize,
+            template.xOffset,
+            template.yOffset,
+            template.zOffset);
+        y = template.getValidationSettings()
+            .getAdjustedSpawnY(world, x, y, z, face, template, bb);
         bb.min = bb.min.moveUp(y - prevY);
         bb.max = bb.max.moveUp(y - prevY);
         int xs = bb.getXSize();
         int zs = bb.getZSize();
         int size = ((xs > zs ? xs : zs) / 16) + 3;
-        if(map!=null) {
-            Collection<StructureEntry> bbCheckList = map.getEntriesNear(world, x, z, size, true, new ArrayList<StructureEntry>());
+        if (map != null) {
+            Collection<StructureEntry> bbCheckList = map
+                .getEntriesNear(world, x, z, size, true, new ArrayList<StructureEntry>());
             for (StructureEntry entry : bbCheckList) {
                 if (bb.crossWith(entry.getBB())) {
                     return false;
@@ -158,11 +181,16 @@ public class WorldStructureGenerator implements IWorldGenerator {
         }
 
         TownMap townMap = AWGameData.INSTANCE.getPerWorldData(world, TownMap.class);
-        if (townMap!=null && townMap.intersectsWithTown(bb)) {
-            AWLog.logDebug("Skipping structure generation: " + template.name + " at: " + bb + " for intersection with existing town");
+        if (townMap != null && townMap.intersectsWithTown(bb)) {
+            AWLog.logDebug(
+                "Skipping structure generation: " + template.name
+                    + " at: "
+                    + bb
+                    + " for intersection with existing town");
             return false;
         }
-        if (template.getValidationSettings().validatePlacement(world, x, y, z, face, template, bb)) {
+        if (template.getValidationSettings()
+            .validatePlacement(world, x, y, z, face, template, bb)) {
             AWLog.logDebug("Validation took: " + (System.currentTimeMillis() - t1 + " ms"));
             generateStructureAt(world, x, y, z, face, template, map);
             return true;
@@ -170,11 +198,21 @@ public class WorldStructureGenerator implements IWorldGenerator {
         return false;
     }
 
-    private void generateStructureAt(World world, int x, int y, int z, int face, StructureTemplate template, StructureMap map) {
-        if(map!=null) {
-            map.setGeneratedAt(world, x, y, z, face, new StructureEntry(x, y, z, face, template), template.getValidationSettings().isUnique());
+    private void generateStructureAt(World world, int x, int y, int z, int face, StructureTemplate template,
+        StructureMap map) {
+        if (map != null) {
+            map.setGeneratedAt(
+                world,
+                x,
+                y,
+                z,
+                face,
+                new StructureEntry(x, y, z, face, template),
+                template.getValidationSettings()
+                    .isUnique());
         }
-        WorldGenTickHandler.INSTANCE.addStructureForGeneration(new StructureBuilderWorldGen(world, template, face, x, y, z));
+        WorldGenTickHandler.INSTANCE
+            .addStructureForGeneration(new StructureBuilderWorldGen(world, template, face, x, y, z));
     }
 
 }

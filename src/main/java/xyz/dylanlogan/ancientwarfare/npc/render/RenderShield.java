@@ -11,14 +11,16 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.IItemRenderer;
+
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
 public class RenderShield implements IItemRenderer {
 
-    private static final ResourceLocation RES_ITEM_GLINT = new ResourceLocation("textures/misc/enchanted_item_glint.png");
-    public RenderShield() {
-    }
+    private static final ResourceLocation RES_ITEM_GLINT = new ResourceLocation(
+        "textures/misc/enchanted_item_glint.png");
+
+    public RenderShield() {}
 
     @Override
     public boolean handleRenderType(ItemStack item, ItemRenderType type) {
@@ -41,7 +43,8 @@ public class RenderShield implements IItemRenderer {
             return;
         }
         GL11.glPushMatrix();
-        TextureManager texturemanager = Minecraft.getMinecraft().getTextureManager();
+        TextureManager texturemanager = Minecraft.getMinecraft()
+            .getTextureManager();
         texturemanager.bindTexture(texturemanager.getResourceLocation(stack.getItemSpriteNumber()));
         TextureUtil.func_152777_a(false, false, 1.0F);
         GL11.glEnable(GL12.GL_RESCALE_NORMAL);
@@ -62,7 +65,7 @@ public class RenderShield implements IItemRenderer {
         float f3 = iicon.getMaxV();
         ItemRenderer.renderItemIn2D(tessellator, f1, f2, f, f3, iicon.getIconWidth(), iicon.getIconHeight(), 0.0625F);
 
-        if (stack.hasEffect(stack.getItemDamage())){
+        if (stack.hasEffect(stack.getItemDamage())) {
             GL11.glDepthFunc(GL11.GL_EQUAL);
             GL11.glDisable(GL11.GL_LIGHTING);
             texturemanager.bindTexture(RES_ITEM_GLINT);
@@ -74,14 +77,14 @@ public class RenderShield implements IItemRenderer {
             GL11.glPushMatrix();
             float f8 = 0.125F;
             GL11.glScalef(f8, f8, f8);
-            float f9 = (float)(Minecraft.getSystemTime() % 3000L) / 3000.0F * 8.0F;
+            float f9 = (float) (Minecraft.getSystemTime() % 3000L) / 3000.0F * 8.0F;
             GL11.glTranslatef(f9, 0.0F, 0.0F);
             GL11.glRotatef(-50.0F, 0.0F, 0.0F, 1.0F);
             ItemRenderer.renderItemIn2D(tessellator, 0.0F, 0.0F, 1.0F, 1.0F, 256, 256, 0.0625F);
             GL11.glPopMatrix();
             GL11.glPushMatrix();
             GL11.glScalef(f8, f8, f8);
-            f9 = (float)(Minecraft.getSystemTime() % 4873L) / 4873.0F * 8.0F;
+            f9 = (float) (Minecraft.getSystemTime() % 4873L) / 4873.0F * 8.0F;
             GL11.glTranslatef(-f9, 0.0F, 0.0F);
             GL11.glRotatef(10.0F, 0.0F, 0.0F, 1.0F);
             ItemRenderer.renderItemIn2D(tessellator, 0.0F, 0.0F, 1.0F, 1.0F, 256, 256, 0.0625F);
@@ -97,6 +100,5 @@ public class RenderShield implements IItemRenderer {
         TextureUtil.func_147945_b();
         GL11.glPopMatrix();
     }
-
 
 }

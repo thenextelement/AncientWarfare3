@@ -1,19 +1,20 @@
 package xyz.dylanlogan.ancientwarfare.structure.gui;
 
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
+
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.biome.BiomeGenBase;
+
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
 import xyz.dylanlogan.ancientwarfare.structure.block.BlockDataManager;
 import xyz.dylanlogan.ancientwarfare.structure.config.AWStructureStatics;
-
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Set;
 
 public class GuiStructureBlockSelection extends GuiContainerBase {
 
@@ -34,10 +35,12 @@ public class GuiStructureBlockSelection extends GuiContainerBase {
         addGuiElement(label);
 
         Button button = new Button(256 - 8 - 55, 8, 55, 12, "guistrings.done") {
+
             @Override
             protected void onPressed() {
                 setBlocksToValidator();
-                Minecraft.getMinecraft().displayGuiScreen(parent);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(parent);
             }
         };
         addGuiElement(button);
@@ -48,6 +51,7 @@ public class GuiStructureBlockSelection extends GuiContainerBase {
         int totalHeight = 3;
 
         button = new Button(20, totalHeight, 120, 16, "guistrings.auto_fill_biome") {
+
             @Override
             protected void onPressed() {
                 fillFromBiomes();
@@ -57,6 +61,7 @@ public class GuiStructureBlockSelection extends GuiContainerBase {
         totalHeight += 16;
 
         button = new Button(20, totalHeight, 120, 16, "guistrings.auto_fill_vanilla") {
+
             @Override
             protected void onPressed() {
                 addDefaults();
@@ -147,7 +152,8 @@ public class GuiStructureBlockSelection extends GuiContainerBase {
             if (biome == null) {
                 continue;
             }
-            if (whitelist && selectedBiomes.contains(biome.biomeName) || !whitelist && !selectedBiomes.contains(biome.biomeName)) {
+            if (whitelist && selectedBiomes.contains(biome.biomeName)
+                || !whitelist && !selectedBiomes.contains(biome.biomeName)) {
                 biomesToSearch.add(biome);
             }
         }

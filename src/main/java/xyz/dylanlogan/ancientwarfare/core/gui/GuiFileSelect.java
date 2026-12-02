@@ -1,9 +1,10 @@
 package xyz.dylanlogan.ancientwarfare.core.gui;
 
-import net.minecraft.client.Minecraft;
-import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
-
 import java.io.File;
+
+import net.minecraft.client.Minecraft;
+
+import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
 
 public class GuiFileSelect extends GuiContainerBase {
 
@@ -37,6 +38,7 @@ public class GuiFileSelect extends GuiContainerBase {
 
         Button button = new Button(256 - 8 - 55 - 55, 8 + 14, 55, 12, "Accept");
         button.addNewListener(new Listener(Listener.MOUSE_UP) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (widget.isMouseOverElement(evt.mx, evt.my)) {
@@ -49,6 +51,7 @@ public class GuiFileSelect extends GuiContainerBase {
 
         button = new Button(256 - 8 - 55, 8 + 14, 55, 12, "Cancel");
         button.addNewListener(new Listener(Listener.MOUSE_UP) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (widget.isMouseOverElement(evt.mx, evt.my)) {
@@ -61,6 +64,7 @@ public class GuiFileSelect extends GuiContainerBase {
 
         button = new Button(8, 8 + 14, 55, 12, "Back");
         button.addNewListener(new Listener(Listener.MOUSE_UP) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (widget.isMouseOverElement(evt.mx, evt.my)) {
@@ -102,7 +106,7 @@ public class GuiFileSelect extends GuiContainerBase {
         String name = input.getText();
         File selectedFile = new File(currentPath, name);
         if (!allowNewFiles && !selectedFile.exists()) {
-            //TODO throw error, pop up error gui, etc
+            // TODO throw error, pop up error gui, etc
         } else {
             onFileSelected(selectedFile);
         }
@@ -111,7 +115,8 @@ public class GuiFileSelect extends GuiContainerBase {
 
     private void closeWindow() {
         getContainer().setGui(parent);
-        Minecraft.getMinecraft().displayGuiScreen(parent);
+        Minecraft.getMinecraft()
+            .displayGuiScreen(parent);
     }
 
     private void onCancelClicked() {
@@ -134,6 +139,7 @@ public class GuiFileSelect extends GuiContainerBase {
                 if (f.isDirectory() || f.isFile()) {
                     label = new Label(8, totalHeight, f.getName());
                     label.addNewListener(new Listener(Listener.MOUSE_UP) {
+
                         @Override
                         public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                             if (widget.isMouseOverElement(evt.mx, evt.my)) {

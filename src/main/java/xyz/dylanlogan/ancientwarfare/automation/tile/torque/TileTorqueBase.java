@@ -1,7 +1,5 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.torque;
 
-import cofh.api.energy.IEnergyHandler;
-import cpw.mods.fml.common.Optional;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -11,6 +9,9 @@ import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import cofh.api.energy.IEnergyHandler;
+import cpw.mods.fml.common.Optional;
 import xyz.dylanlogan.ancientwarfare.automation.config.AWAutomationStatics;
 import xyz.dylanlogan.ancientwarfare.automation.proxy.RFProxy;
 import xyz.dylanlogan.ancientwarfare.core.api.ModuleStatus;
@@ -22,11 +23,12 @@ import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.network.PacketBlockEvent;
 
 @Optional.Interface(iface = "cofh.api.energy.IEnergyHandler", modid = "CoFHCore", striprefs = true)
-public abstract class TileTorqueBase extends TileEntity implements ITorqueTile, IInteractableTile, IRotatableTile, IEnergyHandler {
+public abstract class TileTorqueBase extends TileEntity
+    implements ITorqueTile, IInteractableTile, IRotatableTile, IEnergyHandler {
 
     public static final int DIRECTION_LENGTH = ForgeDirection.VALID_DIRECTIONS.length;
     /**
-     * The primary facing direction for this tile.  Default to north for uninitialized tiles (null is not a valid value)
+     * The primary facing direction for this tile. Default to north for uninitialized tiles (null is not a valid value)
      */
     protected ForgeDirection orientation = ForgeDirection.NORTH;
 
@@ -36,21 +38,23 @@ public abstract class TileTorqueBase extends TileEntity implements ITorqueTile, 
      */
     protected int networkUpdateTicks;
 
-    private TileEntity[] rfCache;//cannot reference interface directly, but can cast directly...//only used when cofh installed
+    private TileEntity[] rfCache;// cannot reference interface directly, but can cast directly...//only used when cofh
+                                 // installed
     private ITorqueTile[] torqueCache;
 
     /**
      * helper vars to be used by tiles during updating, to cache in/out/loss values<br>
      * IMPORTANT: should NOT be relied upon for calculations, only for use for display purposes<br>
      * E.G. A tile may choose to -not- update these vars.<br>
-     * However, best effort should be made to update these vars accurately.<br><br>
+     * However, best effort should be made to update these vars accurately.<br>
+     * <br>
      * Generated energy should be counted as 'in'<br>
      * Any directly output energy should be counted as 'out'<br>
      * Only direct power loss from transmission efficiency or per-tick loss should be counted for 'loss'
      */
     protected double torqueIn, torqueOut, torqueLoss, prevEnergy;
 
-    //*************************************** COFH RF METHODS ***************************************//
+    // *************************************** COFH RF METHODS ***************************************//
     @Optional.Method(modid = "CoFHCore")
     @Override
     public final int getEnergyStored(ForgeDirection from) {
@@ -84,10 +88,11 @@ public abstract class TileTorqueBase extends TileEntity implements ITorqueTile, 
         if (simulate) {
             return Math.min(maxReceive, (int) (AWAutomationStatics.torqueToRf * getMaxTorqueInput(from)));
         }
-        return (int) (AWAutomationStatics.torqueToRf * addTorque(from, (double) maxReceive * AWAutomationStatics.rfToTorque));
+        return (int) (AWAutomationStatics.torqueToRf
+            * addTorque(from, (double) maxReceive * AWAutomationStatics.rfToTorque));
     }
 
-//*************************************** NEIGHBOR CACHE UPDATING ***************************************//
+    // *************************************** NEIGHBOR CACHE UPDATING ***************************************//
 
     public final ITorqueTile[] getTorqueCache() {
         if (torqueCache == null) {
@@ -180,7 +185,7 @@ public abstract class TileTorqueBase extends TileEntity implements ITorqueTile, 
 
     }
 
-//*************************************** generic stuff ***************************************//
+    // *************************************** generic stuff ***************************************//
 
     @Override
     public final void setPrimaryFacing(ForgeDirection d) {
@@ -200,14 +205,20 @@ public abstract class TileTorqueBase extends TileEntity implements ITorqueTile, 
         ItemStack stack = player.getCurrentEquippedItem();
         if (stack == null) {
             if (!worldObj.isRemote) {
-                player.addChatMessage(new ChatComponentTranslation("guistrings.automation.torque.values", String.format("%.2f", getTotalTorque()), String.format("%.2f", getTorqueIn()), String.format("%.2f",getTorqueOut()), String.format("%.2f",getTorqueLoss())));
+                player.addChatMessage(
+                    new ChatComponentTranslation(
+                        "guistrings.automation.torque.values",
+                        String.format("%.2f", getTotalTorque()),
+                        String.format("%.2f", getTorqueIn()),
+                        String.format("%.2f", getTorqueOut()),
+                        String.format("%.2f", getTorqueLoss())));
             }
             return true;
         }
         return false;
     }
 
-//*************************************** Utility Methods ***************************************//
+    // *************************************** Utility Methods ***************************************//
 
     protected void updateRotation() {
         throw new UnsupportedOperationException();
@@ -308,7 +319,7 @@ public abstract class TileTorqueBase extends TileEntity implements ITorqueTile, 
         return true;
     }
 
-//*************************************** NBT / DATA PACKET ***************************************//
+    // *************************************** NBT / DATA PACKET ***************************************//
 
     @Override
     public void readFromNBT(NBTTagCompound tag) {
@@ -339,10 +350,12 @@ public abstract class TileTorqueBase extends TileEntity implements ITorqueTile, 
 
     @Override
     public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
-        orientation = ForgeDirection.getOrientation(pkt.func_148857_g().getInteger("orientation"));
+        orientation = ForgeDirection.getOrientation(
+            pkt.func_148857_g()
+                .getInteger("orientation"));
         this.invalidateNeighborCache();
         this.worldObj.func_147453_f(xCoord, yCoord, zCoord, getBlockType());
-        this.worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);//uhh..why am i doing this on client?
+        this.worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);// uhh..why am i doing this on client?
     }
 
 }

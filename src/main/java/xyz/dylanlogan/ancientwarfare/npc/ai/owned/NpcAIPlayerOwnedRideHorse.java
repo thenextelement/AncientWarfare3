@@ -4,6 +4,7 @@ import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAIRideHorse;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 
 public class NpcAIPlayerOwnedRideHorse extends NpcAIRideHorse {
+
     private boolean saddled = false;
 
     public NpcAIPlayerOwnedRideHorse(NpcBase npc) {

@@ -1,5 +1,11 @@
 package xyz.dylanlogan.ancientwarfare.npc.render;
 
+import static net.minecraftforge.client.IItemRenderer.ItemRenderType.EQUIPPED;
+import static net.minecraftforge.client.IItemRenderer.ItemRendererHelper.BLOCK_3D;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
@@ -21,21 +27,17 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.IItemRenderer;
 import net.minecraftforge.client.MinecraftForgeClient;
+
+import org.lwjgl.opengl.GL11;
+
 import xyz.dylanlogan.ancientwarfare.core.util.AWTextureManager;
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAI;
 import xyz.dylanlogan.ancientwarfare.npc.config.AWNPCStatics;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
-import org.lwjgl.opengl.GL11;
-
-import java.util.ArrayList;
-import java.util.List;
-
-import static net.minecraftforge.client.IItemRenderer.ItemRenderType.EQUIPPED;
-import static net.minecraftforge.client.IItemRenderer.ItemRendererHelper.BLOCK_3D;
 
 public class RenderNpcBase extends RenderBiped {
 
-    //func_147906_a---drawLabel
+    // func_147906_a---drawLabel
     List<Integer> renderTasks = new ArrayList<Integer>();
 
     public RenderNpcBase() {
@@ -52,7 +54,8 @@ public class RenderNpcBase extends RenderBiped {
             if (AWNPCStatics.renderHostileNames.getBoolean()) {
                 String name = getNameForRender(npc, true);
                 if (AWNPCStatics.renderTeamColors.getBoolean()) {
-                    ScorePlayerTeam playerTeam = player.worldObj.getScoreboard().getTeam(player.getCommandSenderName());
+                    ScorePlayerTeam playerTeam = player.worldObj.getScoreboard()
+                        .getTeam(player.getCommandSenderName());
                     ScorePlayerTeam npcTeam = (ScorePlayerTeam) npc.getTeam();
                     if (npcTeam != null && npcTeam != playerTeam) {
                         name = npcTeam.getColorPrefix() + name + npcTeam.getColorSuffix();
@@ -65,7 +68,8 @@ public class RenderNpcBase extends RenderBiped {
             if (AWNPCStatics.renderFriendlyNames.getBoolean()) {
                 String name = getNameForRender(npc, false);
                 if (AWNPCStatics.renderTeamColors.getBoolean()) {
-                    ScorePlayerTeam playerTeam = player.worldObj.getScoreboard().getTeam(player.getCommandSenderName());
+                    ScorePlayerTeam playerTeam = player.worldObj.getScoreboard()
+                        .getTeam(player.getCommandSenderName());
                     ScorePlayerTeam npcTeam = (ScorePlayerTeam) npc.getTeam();
                     if (npcTeam != null && npcTeam != playerTeam) {
                         name = npcTeam.getColorPrefix() + name + npcTeam.getColorSuffix();
@@ -87,7 +91,8 @@ public class RenderNpcBase extends RenderBiped {
     protected void func_82420_a(EntityLiving par1EntityLiving, ItemStack par2ItemStack) {
         super.func_82420_a(par1EntityLiving, par2ItemStack);
         NpcBase npc = (NpcBase) par1EntityLiving;
-        this.field_82423_g.heldItemLeft = this.field_82425_h.heldItemLeft = this.modelBipedMain.heldItemLeft = npc.getShieldStack() != null ? 1 : 0;
+        this.field_82423_g.heldItemLeft = this.field_82425_h.heldItemLeft = this.modelBipedMain.heldItemLeft = npc
+            .getShieldStack() != null ? 1 : 0;
     }
 
     @Override
@@ -97,12 +102,11 @@ public class RenderNpcBase extends RenderBiped {
         ItemStack itemstack = npc.getShieldStack();
         Item item;
 
-        //TODO clean up this copypasta code
+        // TODO clean up this copypasta code
         float f1;
         if (itemstack != null && itemstack.getItem() != null) {
             item = itemstack.getItem();
             GL11.glPushMatrix();
-
 
             if (this.mainModel.isChild) {
                 f1 = 0.5F;
@@ -111,14 +115,16 @@ public class RenderNpcBase extends RenderBiped {
                 GL11.glScalef(f1, f1, f1);
             }
 
-
             this.modelBipedMain.bipedLeftArm.postRender(0.0625F);
-            GL11.glTranslatef(0, 0.5625F, 0);//translate down to the 'hand'
+            GL11.glTranslatef(0, 0.5625F, 0);// translate down to the 'hand'
 
             IItemRenderer customRenderer = MinecraftForgeClient.getItemRenderer(itemstack, EQUIPPED);
-            boolean is3D = (customRenderer != null && customRenderer.shouldUseRenderHelper(EQUIPPED, itemstack, BLOCK_3D));
+            boolean is3D = (customRenderer != null
+                && customRenderer.shouldUseRenderHelper(EQUIPPED, itemstack, BLOCK_3D));
 
-            if (item instanceof ItemBlock && (is3D || RenderBlocks.renderItemIn3d(Block.getBlockFromItem(item).getRenderType()))) {
+            if (item instanceof ItemBlock && (is3D || RenderBlocks.renderItemIn3d(
+                Block.getBlockFromItem(item)
+                    .getRenderType()))) {
                 f1 = 0.5F;
                 GL11.glTranslatef(0.0625F, 0.0625f, -0.25F);
                 f1 *= 0.75F;
@@ -158,9 +164,12 @@ public class RenderNpcBase extends RenderBiped {
             float f3;
             int i;
 
-            if (itemstack.getItem().requiresMultipleRenderPasses()) {
-                for (i = 0; i < itemstack.getItem().getRenderPasses(itemstack.getItemDamage()); ++i) {
-                    int j = itemstack.getItem().getColorFromItemStack(itemstack, i);
+            if (itemstack.getItem()
+                .requiresMultipleRenderPasses()) {
+                for (i = 0; i < itemstack.getItem()
+                    .getRenderPasses(itemstack.getItemDamage()); ++i) {
+                    int j = itemstack.getItem()
+                        .getColorFromItemStack(itemstack, i);
                     f2 = (float) (j >> 16 & 255) / 255.0F;
                     f3 = (float) (j >> 8 & 255) / 255.0F;
                     float f4 = (float) (j & 255) / 255.0F;
@@ -168,7 +177,8 @@ public class RenderNpcBase extends RenderBiped {
                     this.renderManager.itemRenderer.renderItem(par1EntityLiving, itemstack, i);
                 }
             } else {
-                i = itemstack.getItem().getColorFromItemStack(itemstack, 0);
+                i = itemstack.getItem()
+                    .getColorFromItemStack(itemstack, 0);
                 float f5 = (float) (i >> 16 & 255) / 255.0F;
                 f2 = (float) (i >> 8 & 255) / 255.0F;
                 f3 = (float) (i & 255) / 255.0F;
@@ -185,13 +195,15 @@ public class RenderNpcBase extends RenderBiped {
     }
 
     @Override
-    protected void func_147906_a(Entity p_147906_1_, String p_147906_2_, double p_147906_3_, double p_147906_5_, double p_147906_7_, int p_147906_9_) {
-        //noop to disable vanilla nameplate rendering, custom label rendering handled through custom rendering
+    protected void func_147906_a(Entity p_147906_1_, String p_147906_2_, double p_147906_3_, double p_147906_5_,
+        double p_147906_7_, int p_147906_9_) {
+        // noop to disable vanilla nameplate rendering, custom label rendering handled through custom rendering
     }
 
     private String getNameForRender(NpcBase npc, boolean hostile) {
         String customName = npc.hasCustomNameTag() ? npc.getCustomNameTag() : npc.getCommandSenderName();
-        boolean addHealth = (hostile && AWNPCStatics.renderHostileHealth.getBoolean()) || (!hostile && AWNPCStatics.renderFriendlyHealth.getBoolean());
+        boolean addHealth = (hostile && AWNPCStatics.renderHostileHealth.getBoolean())
+            || (!hostile && AWNPCStatics.renderFriendlyHealth.getBoolean());
         if (addHealth) {
             customName += " " + getHealthForRender(npc);
         }
@@ -205,7 +217,8 @@ public class RenderNpcBase extends RenderBiped {
     private void renderNpcAITasks(NpcBase entity, double x, double y, double z, int renderDistance) {
         double d3 = entity.getDistanceSqToEntity(this.renderManager.livingPlayer);
 
-        if (d3 <= (double) (renderDistance * renderDistance) && this.renderManager.livingPlayer.canEntityBeSeen(entity)) {
+        if (d3 <= (double) (renderDistance * renderDistance)
+            && this.renderManager.livingPlayer.canEntityBeSeen(entity)) {
             float f = 1.6F;
             float f1 = 0.016666668F * f;
             GL11.glPushMatrix();
@@ -239,10 +252,12 @@ public class RenderNpcBase extends RenderBiped {
         }
     }
 
-    private void renderColoredLabel(NpcBase entity, String string, double x, double y, double z, int renderDistance, int color1, int color2) {
+    private void renderColoredLabel(NpcBase entity, String string, double x, double y, double z, int renderDistance,
+        int color1, int color2) {
         double d3 = entity.getDistanceSqToEntity(this.renderManager.livingPlayer);
 
-        if (d3 <= (double) (renderDistance * renderDistance) && this.renderManager.livingPlayer.canEntityBeSeen(entity)) {
+        if (d3 <= (double) (renderDistance * renderDistance)
+            && this.renderManager.livingPlayer.canEntityBeSeen(entity)) {
             FontRenderer fontrenderer = this.getFontRendererFromRenderManager();
             float f = 1.6F;
             float f1 = 0.016666668F * f;
@@ -287,7 +302,8 @@ public class RenderNpcBase extends RenderBiped {
 
     private void renderIcon(String tex, int width, int height, int x, int y) {
         Tessellator tess = Tessellator.instance;
-        AWTextureManager.instance().bindLocationTexture(tex);
+        AWTextureManager.instance()
+            .bindLocationTexture(tex);
         int halfW = width / 2;
         int halfH = height / 2;
         tess.startDrawingQuads();

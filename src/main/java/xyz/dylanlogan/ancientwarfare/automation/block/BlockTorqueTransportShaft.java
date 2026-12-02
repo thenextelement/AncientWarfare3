@@ -4,6 +4,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileTorqueShaft;
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileTorqueShaftHeavy;
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileTorqueShaftLight;
@@ -37,17 +38,17 @@ public class BlockTorqueTransportShaft extends BlockTorqueTransportConduit {
             TileTorqueShaft tile = (TileTorqueShaft) world.getTileEntity(x, y, z);
             ForgeDirection d = tile.getPrimaryFacing();
             int s1 = d.ordinal();
-            if (s1 == 0 || s1 == 1)//up/down
+            if (s1 == 0 || s1 == 1)// up/down
             {
                 y1 = 0;
                 y2 = 1;
             }
-            if (s1 == 2 || s1 == 3)//north/south
+            if (s1 == 2 || s1 == 3)// north/south
             {
                 z1 = 0;
                 z2 = 1;
             }
-            if (s1 == 4 || s1 == 5)//east/west
+            if (s1 == 4 || s1 == 5)// east/west
             {
                 x1 = 0;
                 x2 = 1;

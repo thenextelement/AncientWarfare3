@@ -1,19 +1,20 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.build.validation;
 
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.util.List;
+import java.util.Set;
+
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
 import xyz.dylanlogan.ancientwarfare.structure.block.BlockDataManager;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
 import xyz.dylanlogan.ancientwarfare.structure.world_gen.WorldStructureGenerator;
-
-import java.io.BufferedWriter;
-import java.io.IOException;
-import java.util.List;
-import java.util.Set;
 
 public class StructureValidatorIsland extends StructureValidator {
 
@@ -45,7 +46,7 @@ public class StructureValidatorIsland extends StructureValidator {
 
     @Override
     protected void setDefaultSettings(StructureTemplate template) {
-//  this.validTargetBlocks.addAll(WorldStructureGenerator.defaultTargetBlocks);
+        // this.validTargetBlocks.addAll(WorldStructureGenerator.defaultTargetBlocks);
         this.minWaterDepth = template.yOffset / 2;
         this.maxWaterDepth = template.yOffset;
     }
@@ -63,7 +64,8 @@ public class StructureValidatorIsland extends StructureValidator {
     }
 
     @Override
-    public boolean validatePlacement(World world, int x, int y, int z, int face, StructureTemplate template, StructureBB bb) {
+    public boolean validatePlacement(World world, int x, int y, int z, int face, StructureTemplate template,
+        StructureBB bb) {
         int minY = y - maxWaterDepth;
         int maxY = y - minWaterDepth;
         return validateBorderBlocks(world, template, bb, minY, maxY, true);

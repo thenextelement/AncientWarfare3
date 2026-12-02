@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.core.gui.elements;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.ResourceLocation;
+
 import xyz.dylanlogan.ancientwarfare.core.util.RenderTools;
 
 public class TexturedRectangleLive extends GuiElement {
@@ -10,14 +11,15 @@ public class TexturedRectangleLive extends GuiElement {
     int tx, ty, u, v, uw, vh;
     float u1, v1, u2, v2;
 
-    public TexturedRectangleLive(int topLeftX, int topLeftY, int width, int height, int tx, int ty, int u, int v, int uw, int vh, ResourceLocation tex) {
+    public TexturedRectangleLive(int topLeftX, int topLeftY, int width, int height, int tx, int ty, int u, int v,
+        int uw, int vh, ResourceLocation tex) {
         super(topLeftX, topLeftY, width, height);
-        this.tx = tx;//texture X size
-        this.ty = ty;//texture Y size
-        this.u = u;//start position in texture X axis
-        this.v = v;//start position in texture Y axis
-        this.uw = uw;//width of used texture
-        this.vh = vh;//height of used texture
+        this.tx = tx;// texture X size
+        this.ty = ty;// texture Y size
+        this.u = u;// start position in texture X axis
+        this.v = v;// start position in texture Y axis
+        this.uw = uw;// width of used texture
+        this.vh = vh;// height of used texture
 
         float perX = 1.f / ((float) tx);
         float perY = 1.f / ((float) ty);

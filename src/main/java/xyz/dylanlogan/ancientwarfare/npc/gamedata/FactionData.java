@@ -1,13 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.npc.gamedata;
 
+import java.util.HashMap;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.WorldSavedData;
 import net.minecraftforge.common.util.Constants;
-import xyz.dylanlogan.ancientwarfare.npc.faction.FactionEntry;
 
-import java.util.HashMap;
+import xyz.dylanlogan.ancientwarfare.npc.faction.FactionEntry;
 
 public class FactionData extends WorldSavedData {
 
@@ -31,21 +32,24 @@ public class FactionData extends WorldSavedData {
 
     public int getStandingFor(String playerName, String faction) {
         if (playerFactionEntries.containsKey(playerName)) {
-            return playerFactionEntries.get(playerName).getStandingFor(faction);
+            return playerFactionEntries.get(playerName)
+                .getStandingFor(faction);
         }
         return 0;
     }
 
     public void adjustStandingFor(String playerName, String faction, int adjustment) {
         if (playerFactionEntries.containsKey(playerName)) {
-            playerFactionEntries.get(playerName).adjustStandingFor(faction, adjustment);
+            playerFactionEntries.get(playerName)
+                .adjustStandingFor(faction, adjustment);
             markDirty();
         }
     }
 
     public void setStandingFor(String playerName, String faction, int setting) {
         if (playerFactionEntries.containsKey(playerName)) {
-            playerFactionEntries.get(playerName).setStandingFor(faction, setting);
+            playerFactionEntries.get(playerName)
+                .setStandingFor(faction, setting);
             markDirty();
         }
     }

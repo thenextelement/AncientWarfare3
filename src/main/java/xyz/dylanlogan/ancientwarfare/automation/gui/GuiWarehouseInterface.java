@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.automation.gui;
 
 import net.minecraft.item.ItemStack;
+
 import xyz.dylanlogan.ancientwarfare.automation.container.ContainerWarehouseInterface;
 import xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2.WarehouseInterfaceFilter;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
@@ -51,6 +52,7 @@ public class GuiWarehouseInterface extends GuiContainerBase<ContainerWarehouseIn
 
         if (getContainer().filters.size() < 9) {
             button = new Button(8, totalHeight, 95, 12, "guistrings.automation.new_filter") {
+
                 @Override
                 protected void onPressed() {
                     WarehouseInterfaceFilter filter = new WarehouseInterfaceFilter();
@@ -67,8 +69,8 @@ public class GuiWarehouseInterface extends GuiContainerBase<ContainerWarehouseIn
         area.setAreaSize(totalHeight);
     }
 
-
     private class FilterRemoveButton extends Button {
+
         WarehouseInterfaceFilter filter;
 
         public FilterRemoveButton(int topLeftX, int topLeftY, WarehouseInterfaceFilter filter) {
@@ -85,6 +87,7 @@ public class GuiWarehouseInterface extends GuiContainerBase<ContainerWarehouseIn
     }
 
     private class FilterQuantityInput extends NumberInput {
+
         WarehouseInterfaceFilter filter;
 
         public FilterQuantityInput(int topLeftX, int topLeftY, WarehouseInterfaceFilter filter) {
@@ -102,6 +105,7 @@ public class GuiWarehouseInterface extends GuiContainerBase<ContainerWarehouseIn
     }
 
     private class FilterItemSlot extends ItemSlot {
+
         WarehouseInterfaceFilter filter;
 
         public FilterItemSlot(int topLeftX, int topLeftY, WarehouseInterfaceFilter filter, ITooltipRenderer render) {

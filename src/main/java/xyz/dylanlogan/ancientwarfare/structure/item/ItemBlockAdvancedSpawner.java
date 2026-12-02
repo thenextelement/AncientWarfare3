@@ -1,7 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.structure.item;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
@@ -12,14 +12,15 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IItemKeyInterface;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.structure.tile.SpawnerSettings;
 import xyz.dylanlogan.ancientwarfare.structure.tile.SpawnerSettings.EntitySpawnGroup;
 import xyz.dylanlogan.ancientwarfare.structure.tile.SpawnerSettings.EntitySpawnSettings;
 import xyz.dylanlogan.ancientwarfare.structure.tile.TileAdvancedSpawner;
-
-import java.util.List;
 
 public class ItemBlockAdvancedSpawner extends ItemBlock implements IItemKeyInterface {
 
@@ -28,8 +29,10 @@ public class ItemBlockAdvancedSpawner extends ItemBlock implements IItemKeyInter
     }
 
     @Override
-    public boolean placeBlockAt(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hitX, float hitY, float hitZ, int metadata) {
-        if (!stack.hasTagCompound() || !stack.getTagCompound().hasKey("spawnerSettings")) {
+    public boolean placeBlockAt(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side,
+        float hitX, float hitY, float hitZ, int metadata) {
+        if (!stack.hasTagCompound() || !stack.getTagCompound()
+            .hasKey("spawnerSettings")) {
             SpawnerSettings settings = SpawnerSettings.getDefaultSettings();
             NBTTagCompound defaultTag = new NBTTagCompound();
             settings.writeToNBT(defaultTag);
@@ -41,7 +44,9 @@ public class ItemBlockAdvancedSpawner extends ItemBlock implements IItemKeyInter
             if (te instanceof TileAdvancedSpawner) {
                 TileAdvancedSpawner tile = (TileAdvancedSpawner) te;
                 SpawnerSettings settings = new SpawnerSettings();
-                settings.readFromNBT(stack.getTagCompound().getCompoundTag("spawnerSettings"));
+                settings.readFromNBT(
+                    stack.getTagCompound()
+                        .getCompoundTag("spawnerSettings"));
                 tile.setSettings(settings);
             }
         }
@@ -62,30 +67,49 @@ public class ItemBlockAdvancedSpawner extends ItemBlock implements IItemKeyInter
         }
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     @SideOnly(Side.CLIENT)
     public void addInformation(ItemStack par1ItemStack, EntityPlayer par2EntityPlayer, List par3List, boolean par4) {
         List<String> list = (List<String>) par3List;
-        if (!par1ItemStack.hasTagCompound() || !par1ItemStack.getTagCompound().hasKey("spawnerSettings")) {
+        if (!par1ItemStack.hasTagCompound() || !par1ItemStack.getTagCompound()
+            .hasKey("spawnerSettings")) {
             list.add(StatCollector.translateToLocal("guistrings.corrupt_item"));
             return;
         }
         SpawnerSettings tooltipSettings = new SpawnerSettings();
-        tooltipSettings.readFromNBT(par1ItemStack.getTagCompound().getCompoundTag("spawnerSettings"));
+        tooltipSettings.readFromNBT(
+            par1ItemStack.getTagCompound()
+                .getCompoundTag("spawnerSettings"));
         List<EntitySpawnGroup> groups = tooltipSettings.getSpawnGroups();
         list.add(StatCollector.translateToLocal("guistrings.spawner.group_count") + ": " + groups.size());
         EntitySpawnGroup group;
         for (int i = 0; i < groups.size(); i++) {
             group = groups.get(i);
-            list.add(StatCollector.translateToLocal("guistrings.spawner.group_number") + ": " + (i + 1) + " " + StatCollector.translateToLocal("guistrings.spawner.group_weight") + ": " + group.getWeight());
+            list.add(
+                StatCollector.translateToLocal("guistrings.spawner.group_number") + ": "
+                    + (i + 1)
+                    + " "
+                    + StatCollector.translateToLocal("guistrings.spawner.group_weight")
+                    + ": "
+                    + group.getWeight());
             for (EntitySpawnSettings set : group.getEntitiesToSpawn()) {
-                list.add("  " + StatCollector.translateToLocal("guistrings.spawner.entity_type") + ": " + StatCollector.translateToLocal(set.getEntityName()) + " " + set.getSpawnMin() + " to " + set.getSpawnMax() + " (" + (set.getSpawnTotal() < 0 ? "infinite" : set.getSpawnTotal()) + " total)");
+                list.add(
+                    "  " + StatCollector.translateToLocal("guistrings.spawner.entity_type")
+                        + ": "
+                        + StatCollector.translateToLocal(set.getEntityName())
+                        + " "
+                        + set.getSpawnMin()
+                        + " to "
+                        + set.getSpawnMax()
+                        + " ("
+                        + (set.getSpawnTotal() < 0 ? "infinite" : set.getSpawnTotal())
+                        + " total)");
             }
         }
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     @SideOnly(Side.CLIENT)
     public void getSubItems(Item item, CreativeTabs creativeTab, List stackList) {

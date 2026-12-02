@@ -14,7 +14,8 @@ public class NpcAIAttackMeleeLongRange extends NpcAIAttack<NpcBase> {
 
     @Override
     protected boolean shouldCloseOnTarget(double distanceToEntity) {
-        double attackDistance = (double) ((this.npc.width * this.npc.width * 4.0F) + (getTarget().width * getTarget().width * 4.0F));
+        double attackDistance = (double) ((this.npc.width * this.npc.width * 4.0F)
+            + (getTarget().width * getTarget().width * 4.0F));
         return (distanceToEntity > attackDistance);
     }
 
@@ -24,7 +25,7 @@ public class NpcAIAttackMeleeLongRange extends NpcAIAttack<NpcBase> {
         if (getAttackDelay() <= 0) {
             npc.swingItem();
             npc.attackEntityAsMob(getTarget());
-            this.setAttackDelay(MAX_DELAY);//TODO set attack delay from npc-attributes?
+            this.setAttackDelay(MAX_DELAY);// TODO set attack delay from npc-attributes?
             npc.addExperience(AWNPCStatics.npcXpFromAttack);
         }
     }

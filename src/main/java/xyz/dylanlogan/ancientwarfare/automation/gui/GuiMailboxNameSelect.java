@@ -1,19 +1,21 @@
 package xyz.dylanlogan.ancientwarfare.automation.gui;
 
+import java.util.List;
+
 import net.minecraft.client.Minecraft;
+
+import org.lwjgl.input.Mouse;
+
 import xyz.dylanlogan.ancientwarfare.automation.container.ContainerMailbox;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Button;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.CompositeScrolled;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Text;
-import org.lwjgl.input.Mouse;
-
-import java.util.List;
 
 public class GuiMailboxNameSelect extends GuiContainerBase<ContainerMailbox> {
 
     private final GuiMailboxInventory parent;
-    private final boolean name;//true if setting mailbox name, false for setting target name
+    private final boolean name;// true if setting mailbox name, false for setting target name
     private final boolean privateBox;
 
     private Text nameInputArea;
@@ -32,6 +34,7 @@ public class GuiMailboxNameSelect extends GuiContainerBase<ContainerMailbox> {
         addGuiElement(nameInputArea);
 
         Button addNameButton = new Button(8, 22, 55, 12, "guistrings.automation.add_mailbox") {
+
             @Override
             protected void onPressed() {
                 String name = nameInputArea.getText();
@@ -43,6 +46,7 @@ public class GuiMailboxNameSelect extends GuiContainerBase<ContainerMailbox> {
         addGuiElement(addNameButton);
 
         Button selectButton = new Button(256 - 8 - 55, 8, 55, 12, "guistrings.automation.select_mailbox") {
+
             @Override
             protected void onPressed() {
                 if (name) {
@@ -56,6 +60,7 @@ public class GuiMailboxNameSelect extends GuiContainerBase<ContainerMailbox> {
         addGuiElement(selectButton);
 
         Button deleteNameButton = new Button(8 + 55, 22, 55, 12, "guistrings.automation.delete_mailbox") {
+
             @Override
             protected void onPressed() {
                 String name = nameInputArea.getText();
@@ -82,6 +87,7 @@ public class GuiMailboxNameSelect extends GuiContainerBase<ContainerMailbox> {
                 continue;
             }
             button = new Button(8, totalHeight, 240 - 24 - 14, 12, name) {
+
                 @Override
                 protected void onPressed() {
                     nameInputArea.setText(text);
@@ -99,7 +105,8 @@ public class GuiMailboxNameSelect extends GuiContainerBase<ContainerMailbox> {
         getContainer().setGui(parent);
         int x = Mouse.getX();
         int y = Mouse.getY();
-        Minecraft.getMinecraft().displayGuiScreen(parent);
+        Minecraft.getMinecraft()
+            .displayGuiScreen(parent);
         Mouse.setCursorPosition(x, y);
         return false;
     }

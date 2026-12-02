@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.automation;
 
-import xyz.dylanlogan.ancientwarfare.Tags;
+import net.minecraftforge.common.ForgeChunkManager;
+
 import cpw.mods.fml.client.event.ConfigChangedEvent.OnConfigChangedEvent;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
@@ -11,7 +12,7 @@ import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.common.ForgeChunkManager;
+import xyz.dylanlogan.ancientwarfare.Tags;
 import xyz.dylanlogan.ancientwarfare.automation.block.AWAutomationBlockLoader;
 import xyz.dylanlogan.ancientwarfare.automation.chunkloader.AWChunkLoader;
 import xyz.dylanlogan.ancientwarfare.automation.config.AWAutomationStatics;
@@ -26,23 +27,19 @@ import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.proxy.CommonProxyBase;
 
-@Mod
-        (
-                name = "Ancient Warfare Automation",
-                modid = "AncientWarfareAutomation",
-                version = Tags.VERSION,
-                dependencies = "required-after:AncientWarfare;after:CoFHCore;after:BuildCraft|Core"
-        )
+@Mod(
+    name = "Ancient Warfare Automation",
+    modid = "AncientWarfareAutomation",
+    version = Tags.VERSION,
+    dependencies = "required-after:AncientWarfare;after:CoFHCore;after:BuildCraft|Core")
 public class AncientWarfareAutomation {
 
     @Instance(value = "AncientWarfareAutomation")
     public static AncientWarfareAutomation instance;
 
-    @SidedProxy
-            (
-                    clientSide = "xyz.dylanlogan.ancientwarfare.automation.proxy.ClientProxyAutomation",
-                    serverSide = "xyz.dylanlogan.ancientwarfare.core.proxy.CommonProxy"
-            )
+    @SidedProxy(
+        clientSide = "xyz.dylanlogan.ancientwarfare.automation.proxy.ClientProxyAutomation",
+        serverSide = "xyz.dylanlogan.ancientwarfare.core.proxy.CommonProxy")
     public static CommonProxyBase proxy;
 
     public static AWAutomationStatics statics;
@@ -79,23 +76,29 @@ public class AncientWarfareAutomation {
         /**
          * register containers
          */
-        NetworkHandler.registerContainer(NetworkHandler.GUI_WORKSITE_INVENTORY_SIDE_ADJUST, ContainerWorksiteInventorySideSelection.class);
-        NetworkHandler.registerContainer(NetworkHandler.GUI_WORKSITE_ANIMAL_CONTROL, ContainerWorksiteAnimalControl.class);
+        NetworkHandler.registerContainer(
+            NetworkHandler.GUI_WORKSITE_INVENTORY_SIDE_ADJUST,
+            ContainerWorksiteInventorySideSelection.class);
+        NetworkHandler
+            .registerContainer(NetworkHandler.GUI_WORKSITE_ANIMAL_CONTROL, ContainerWorksiteAnimalControl.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_WORKSITE_AUTO_CRAFT, ContainerWorksiteAutoCrafting.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_WORKSITE_FISH_CONTROL, ContainerWorksiteFishControl.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_MAILBOX_INVENTORY, ContainerMailbox.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_WAREHOUSE_CONTROL, ContainerWarehouseControl.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_WAREHOUSE_STORAGE, ContainerWarehouseStorage.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_WAREHOUSE_OUTPUT, ContainerWarehouseInterface.class);
-        NetworkHandler.registerContainer(NetworkHandler.GUI_WAREHOUSE_CRAFTING, ContainerWarehouseCraftingStation.class);
+        NetworkHandler
+            .registerContainer(NetworkHandler.GUI_WAREHOUSE_CRAFTING, ContainerWarehouseCraftingStation.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_WORKSITE_QUARRY, ContainerWorksiteQuarry.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_WORKSITE_TREE_FARM, ContainerWorksiteTreeFarm.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_WORKSITE_CROP_FARM, ContainerWorksiteCropFarm.class);
-        NetworkHandler.registerContainer(NetworkHandler.GUI_WORKSITE_MUSHROOM_FARM, ContainerWorksiteMushroomFarm.class);
+        NetworkHandler
+            .registerContainer(NetworkHandler.GUI_WORKSITE_MUSHROOM_FARM, ContainerWorksiteMushroomFarm.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_WORKSITE_ANIMAL_FARM, ContainerWorksiteAnimalFarm.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_WORKSITE_REED_FARM, ContainerWorksiteReedFarm.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_WORKSITE_FISH_FARM, ContainerWorksiteFishFarm.class);
-        NetworkHandler.registerContainer(NetworkHandler.GUI_TORQUE_GENERATOR_STERLING, ContainerTorqueGeneratorSterling.class);
+        NetworkHandler
+            .registerContainer(NetworkHandler.GUI_TORQUE_GENERATOR_STERLING, ContainerTorqueGeneratorSterling.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_CHUNK_LOADER_DELUXE, ContainerChunkLoaderDeluxe.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_WAREHOUSE_STOCK, ContainerWarehouseStockViewer.class);
         NetworkHandler.registerContainer(NetworkHandler.GUI_WORKSITE_BOUNDS, ContainerWorksiteBoundsAdjust.class);
@@ -103,8 +106,12 @@ public class AncientWarfareAutomation {
         /**
          * register tick-handlers
          */
-        FMLCommonHandler.instance().bus().register(MailboxTicker.INSTANCE);
-        FMLCommonHandler.instance().bus().register(this);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(MailboxTicker.INSTANCE);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(this);
 
         ForgeChunkManager.setForcedChunkLoadingCallback(this, AWChunkLoader.INSTANCE);
     }

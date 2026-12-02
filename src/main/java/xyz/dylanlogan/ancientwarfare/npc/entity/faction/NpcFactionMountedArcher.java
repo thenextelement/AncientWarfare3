@@ -12,6 +12,7 @@ import net.minecraft.entity.ai.EntityAIWatchClosest2;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.npc.ai.*;
 import xyz.dylanlogan.ancientwarfare.npc.ai.faction.NpcAIFactionArcherStayAtHome;
 import xyz.dylanlogan.ancientwarfare.npc.ai.faction.NpcAIFactionRangedAttack;
@@ -22,11 +23,12 @@ public abstract class NpcFactionMountedArcher extends NpcFactionMounted implemen
 
     public NpcFactionMountedArcher(World par1World) {
         super(par1World);
-//  this.setCurrentItemOrArmor(0, new ItemStack(Items.bow));
+        // this.setCurrentItemOrArmor(0, new ItemStack(Items.bow));
         IEntitySelector selector = new IEntitySelector() {
+
             @Override
             public boolean isEntityApplicable(Entity entity) {
-//      if(!canEntityBeSeen(entity)){return false;}
+                // if(!canEntityBeSeen(entity)){return false;}
                 if (!isHostileTowards(entity)) {
                     return false;
                 }
@@ -48,8 +50,8 @@ public abstract class NpcFactionMountedArcher extends NpcFactionMounted implemen
         this.tasks.addTask(1, new NpcAIFollowPlayer(this));
         this.tasks.addTask(2, new NpcAIFactionArcherStayAtHome(this));
         this.tasks.addTask(3, new NpcAIFactionRangedAttack(this));
-//  this.tasks.addTask(2, new NpcAIMoveHome(this, 50.f, 5.f, 30.f, 5.f)); 
-//  this.tasks.addTask(3, new EntityAIArrowAttack(this, 1.0D, 20, 60, 15.0F));
+        // this.tasks.addTask(2, new NpcAIMoveHome(this, 50.f, 5.f, 30.f, 5.f));
+        // this.tasks.addTask(3, new EntityAIArrowAttack(this, 1.0D, 20, 60, 15.0F));
 
         this.tasks.addTask(101, new EntityAIWatchClosest2(this, EntityPlayer.class, 3.0F, 1.0F));
         this.tasks.addTask(102, new NpcAIWander(this));

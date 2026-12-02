@@ -1,9 +1,12 @@
 package xyz.dylanlogan.ancientwarfare.automation.item;
 
+import java.util.HashSet;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.api.AWItems;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IWorkSite;
 import xyz.dylanlogan.ancientwarfare.core.item.ItemBase;
@@ -11,8 +14,6 @@ import xyz.dylanlogan.ancientwarfare.core.upgrade.WorksiteUpgrade;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
-
-import java.util.HashSet;
 
 public class ItemWorksiteUpgrade extends ItemBase {
 
@@ -23,7 +24,8 @@ public class ItemWorksiteUpgrade extends ItemBase {
 
     public static WorksiteUpgrade getUpgrade(ItemStack stack) {
         if (stack == null || stack.getItem() != AWItems.worksiteUpgrade || stack.getItem() == null) {
-            throw new RuntimeException("Cannot retrieve worksite upgrade type for: " + stack + ".  Null stack, or item, or mismatched item!");
+            throw new RuntimeException(
+                "Cannot retrieve worksite upgrade type for: " + stack + ".  Null stack, or item, or mismatched item!");
         }
         return WorksiteUpgrade.values()[stack.getItemDamage()];
     }
@@ -34,7 +36,7 @@ public class ItemWorksiteUpgrade extends ItemBase {
 
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
-        if(world.isRemote){
+        if (world.isRemote) {
             return stack;
         }
         BlockPosition pos = BlockTools.getBlockClickedOn(player, world, false);
@@ -43,7 +45,8 @@ public class ItemWorksiteUpgrade extends ItemBase {
             if (te instanceof IWorkSite) {
                 IWorkSite ws = (IWorkSite) te;
                 WorksiteUpgrade upgrade = getUpgrade(stack);
-                if (!ws.getValidUpgrades().contains(upgrade)) {
+                if (!ws.getValidUpgrades()
+                    .contains(upgrade)) {
                     return stack;
                 }
                 HashSet<WorksiteUpgrade> wsug = new HashSet<WorksiteUpgrade>(ws.getUpgrades());
@@ -52,7 +55,7 @@ public class ItemWorksiteUpgrade extends ItemBase {
                 }
                 for (WorksiteUpgrade ug : wsug) {
                     if (ug.exclusive(upgrade)) {
-                        return stack;//exclusive upgrade present, exit early
+                        return stack;// exclusive upgrade present, exit early
                     }
                 }
                 for (WorksiteUpgrade ug : wsug) {

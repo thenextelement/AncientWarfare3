@@ -1,9 +1,10 @@
 package xyz.dylanlogan.ancientwarfare.automation.proxy;
 
-import cofh.api.energy.IEnergyConnection;
-import cofh.api.energy.IEnergyHandler;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import cofh.api.energy.IEnergyConnection;
+import cofh.api.energy.IEnergyHandler;
 import xyz.dylanlogan.ancientwarfare.automation.config.AWAutomationStatics;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITorque.ITorqueTile;
 
@@ -22,7 +23,12 @@ public class RFProxyActual extends RFProxy {
     public double transferPower(ITorqueTile generator, ForgeDirection from, TileEntity target) {
         if (target instanceof IEnergyHandler) {
             IEnergyHandler h = (IEnergyHandler) target;
-            return generator.drainTorque(from, (h.receiveEnergy(from.getOpposite(), (int) (generator.getMaxTorqueOutput(from) * AWAutomationStatics.torqueToRf), false) * AWAutomationStatics.rfToTorque));
+            return generator.drainTorque(
+                from,
+                (h.receiveEnergy(
+                    from.getOpposite(),
+                    (int) (generator.getMaxTorqueOutput(from) * AWAutomationStatics.torqueToRf),
+                    false) * AWAutomationStatics.rfToTorque));
         }
         return 0;
     }

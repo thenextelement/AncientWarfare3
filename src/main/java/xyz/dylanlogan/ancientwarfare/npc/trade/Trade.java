@@ -1,24 +1,26 @@
 package xyz.dylanlogan.ancientwarfare.npc.trade;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.common.util.Constants;
-import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 
-import java.util.ArrayList;
-import java.util.List;
+import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 
 /**
  * Created by Olivier on 12/05/2015.
  */
 public abstract class Trade {
+
     protected ItemStack[] input = new ItemStack[size()];
     protected ItemStack[] output = new ItemStack[size()];
 
-    public int size(){
+    public int size() {
         return 9;
     }
 
@@ -66,20 +68,25 @@ public abstract class Trade {
             if (inputStack == null) {
                 continue;
             }
-            ItemStack result = InventoryTools.removeItems(player.inventory, -1, inputStack, inputStack.stackSize);//remove from trade grid
-            if(result!=null && storage!=null)
-                InventoryTools.mergeItemStack(storage, result, -1);//merge into storage
+            ItemStack result = InventoryTools.removeItems(player.inventory, -1, inputStack, inputStack.stackSize);// remove
+                                                                                                                  // from
+                                                                                                                  // trade
+                                                                                                                  // grid
+            if (result != null && storage != null) InventoryTools.mergeItemStack(storage, result, -1);// merge into
+                                                                                                      // storage
         }
         for (ItemStack outputStack : output) {
             if (outputStack == null) {
                 continue;
             }
-            if(storage!=null)
-                outputStack = InventoryTools.removeItems(storage, -1, outputStack, outputStack.stackSize);//remove from storage
-            else
-                outputStack = outputStack.copy();
-            outputStack = InventoryTools.mergeItemStack(player.inventory, outputStack, -1);//merge into player inventory, drop any unused portion on next line
-            if (outputStack != null && !player.worldObj.isRemote) {//only drop into world if on server!
+            if (storage != null)
+                outputStack = InventoryTools.removeItems(storage, -1, outputStack, outputStack.stackSize);// remove from
+                                                                                                          // storage
+            else outputStack = outputStack.copy();
+            outputStack = InventoryTools.mergeItemStack(player.inventory, outputStack, -1);// merge into player
+                                                                                           // inventory, drop any unused
+                                                                                           // portion on next line
+            if (outputStack != null && !player.worldObj.isRemote) {// only drop into world if on server!
                 InventoryTools.dropItemInWorld(player.worldObj, outputStack, player.posX, player.posY, player.posZ);
             }
         }

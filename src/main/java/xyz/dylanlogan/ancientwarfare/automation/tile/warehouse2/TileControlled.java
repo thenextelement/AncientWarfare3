@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2;
 
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.core.util.WorldTools;
@@ -48,8 +49,8 @@ public abstract class TileControlled extends TileEntity implements IControlledTi
         BlockPosition max = pos.offset(16, 4, 16);
         for (TileEntity te : WorldTools.getTileEntitiesInArea(worldObj, min.x, min.y, min.z, max.x, max.y, max.z)) {
             if (te instanceof IControllerTile) {
-                if (isValidController((IControllerTile)te)) {
-                    ((IControllerTile)te).addControlledTile(this);
+                if (isValidController((IControllerTile) te)) {
+                    ((IControllerTile) te).addControlledTile(this);
                     break;
                 }
             }
@@ -57,7 +58,10 @@ public abstract class TileControlled extends TileEntity implements IControlledTi
     }
 
     protected boolean isValidController(IControllerTile tile) {
-        return tile instanceof TileWarehouseBase && BlockTools.isPositionWithinBounds(getPosition(), ((TileWarehouseBase) tile).getWorkBoundsMin(), ((TileWarehouseBase) tile).getWorkBoundsMax());
+        return tile instanceof TileWarehouseBase && BlockTools.isPositionWithinBounds(
+            getPosition(),
+            ((TileWarehouseBase) tile).getWorkBoundsMin(),
+            ((TileWarehouseBase) tile).getWorkBoundsMax());
     }
 
     @Override
@@ -112,13 +116,15 @@ public abstract class TileControlled extends TileEntity implements IControlledTi
 
     @Override
     public final boolean equals(Object obj) {
-        if (this == obj)
-            return true;
-        return obj instanceof TileControlled && this.worldObj == ((TileControlled) obj).getWorldObj() && this.getPosition().equals(((TileControlled) obj).getPosition());
+        if (this == obj) return true;
+        return obj instanceof TileControlled && this.worldObj == ((TileControlled) obj).getWorldObj()
+            && this.getPosition()
+                .equals(((TileControlled) obj).getPosition());
     }
 
     @Override
     public final int hashCode() {
-        return this.getPosition().hashCode();
+        return this.getPosition()
+            .hashCode();
     }
 }

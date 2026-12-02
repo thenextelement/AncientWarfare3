@@ -1,13 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.core.gui.options;
 
-import cpw.mods.fml.client.IModGuiFactory;
-import cpw.mods.fml.client.config.GuiConfig;
+import java.util.Set;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
+
+import cpw.mods.fml.client.IModGuiFactory;
+import cpw.mods.fml.client.config.GuiConfig;
 import xyz.dylanlogan.ancientwarfare.core.AncientWarfareCore;
 import xyz.dylanlogan.ancientwarfare.core.config.ConfigManager;
-
-import java.util.Set;
 
 public class OptionsGuiFactory implements IModGuiFactory {
 
@@ -16,32 +17,40 @@ public class OptionsGuiFactory implements IModGuiFactory {
     }
 
     @Override
-    public void initialize(Minecraft minecraftInstance) {
-    }
+    public void initialize(Minecraft minecraftInstance) {}
 
     @Override
     public Class<? extends GuiScreen> mainConfigGuiClass() {
-//  AWLog.logDebug("CALL TO RETRIEVE MAIN CONFIG GUI CLASS!!!");
+        // AWLog.logDebug("CALL TO RETRIEVE MAIN CONFIG GUI CLASS!!!");
         return OptionsGui.class;
     }
 
     @Override
     public Set<RuntimeOptionCategoryElement> runtimeGuiCategories() {
-//  AWLog.logDebug("CALL TO RETRIEVE MAIN CONFIG RUNTIME CATEGORIES!!!");
+        // AWLog.logDebug("CALL TO RETRIEVE MAIN CONFIG RUNTIME CATEGORIES!!!");
         // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public RuntimeOptionGuiHandler getHandlerFor(RuntimeOptionCategoryElement element) {
-//  AWLog.logDebug("CALL TO RETRIEVE HANDLER FOR CONFIG RUNTIME CATEGORIES!!!");
+        // AWLog.logDebug("CALL TO RETRIEVE HANDLER FOR CONFIG RUNTIME CATEGORIES!!!");
         // TODO Auto-generated method stub
         return null;
     }
 
     public static final class OptionsGui extends GuiConfig {
+
         public OptionsGui(GuiScreen parentScreen) {
-            super(parentScreen, ConfigManager.getConfigElements(), AncientWarfareCore.modID, "AWConfig", false, false, "awconfig.mod_name", "awconfig.config_name");
+            super(
+                parentScreen,
+                ConfigManager.getConfigElements(),
+                AncientWarfareCore.modID,
+                "AWConfig",
+                false,
+                false,
+                "awconfig.mod_name",
+                "awconfig.config_name");
         }
     }
 

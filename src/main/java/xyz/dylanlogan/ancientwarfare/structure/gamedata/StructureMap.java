@@ -1,14 +1,15 @@
 package xyz.dylanlogan.ancientwarfare.structure.gamedata;
 
+import java.util.*;
+
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldSavedData;
 import net.minecraftforge.common.util.Constants;
-import xyz.dylanlogan.ancientwarfare.structure.world_gen.StructureEntry;
 
-import java.util.*;
+import xyz.dylanlogan.ancientwarfare.structure.world_gen.StructureEntry;
 
 public class StructureMap extends WorldSavedData {
 
@@ -32,13 +33,15 @@ public class StructureMap extends WorldSavedData {
         nbttagcompound.setTag("map", mapTag);
     }
 
-    public Collection<StructureEntry> getEntriesNear(World world, int worldX, int worldZ, int chunkRadius, boolean expandBySize, Collection<StructureEntry> list) {
+    public Collection<StructureEntry> getEntriesNear(World world, int worldX, int worldZ, int chunkRadius,
+        boolean expandBySize, Collection<StructureEntry> list) {
         int cx = worldX >> 4;
         int cz = worldZ >> 4;
         return map.getEntriesNear(world.provider.dimensionId, cx, cz, chunkRadius, expandBySize, list);
     }
 
-    public void setGeneratedAt(World world, int worldX, int worldY, int worldZ, int face, StructureEntry entry, boolean unique) {
+    public void setGeneratedAt(World world, int worldX, int worldY, int worldZ, int face, StructureEntry entry,
+        boolean unique) {
         int cx = worldX >> 4;
         int cz = worldZ >> 4;
         map.setGeneratedAt(world.provider.dimensionId, cx, cz, entry, unique);
@@ -50,12 +53,15 @@ public class StructureMap extends WorldSavedData {
     }
 
     private class StructureDimensionMap {
+
         private HashMap<Integer, StructureWorldMap> mapsByDimension = new HashMap<Integer, StructureWorldMap>();
         Set<String> generatedUniques = new HashSet<String>();
 
-        public Collection<StructureEntry> getEntriesNear(int dimension, int chunkX, int chunkZ, int chunkRadius, boolean expandBySize, Collection<StructureEntry> list) {
+        public Collection<StructureEntry> getEntriesNear(int dimension, int chunkX, int chunkZ, int chunkRadius,
+            boolean expandBySize, Collection<StructureEntry> list) {
             if (mapsByDimension.containsKey(dimension)) {
-                return mapsByDimension.get(dimension).getEntriesNear(chunkX, chunkZ, chunkRadius, expandBySize, list);
+                return mapsByDimension.get(dimension)
+                    .getEntriesNear(chunkX, chunkZ, chunkRadius, expandBySize, list);
             }
             return Collections.emptyList();
         }
@@ -64,7 +70,8 @@ public class StructureMap extends WorldSavedData {
             if (!this.mapsByDimension.containsKey(dimension)) {
                 this.mapsByDimension.put(dimension, new StructureWorldMap());
             }
-            this.mapsByDimension.get(dimension).setGeneratedAt(chunkX, chunkZ, entry);
+            this.mapsByDimension.get(dimension)
+                .setGeneratedAt(chunkX, chunkZ, entry);
             if (unique) {
                 generatedUniques.add(entry.name);
             }
@@ -82,7 +89,8 @@ public class StructureMap extends WorldSavedData {
                 if (!this.mapsByDimension.containsKey(dim)) {
                     this.mapsByDimension.put(dim, new StructureWorldMap());
                 }
-                this.mapsByDimension.get(dim).readFromNBT(dimensionTag.getCompoundTag("data"));
+                this.mapsByDimension.get(dim)
+                    .readFromNBT(dimensionTag.getCompoundTag("data"));
             }
 
             for (int i = 0; i < uniquesList.tagCount(); i++) {
@@ -99,7 +107,8 @@ public class StructureMap extends WorldSavedData {
                 dimensionTag = new NBTTagCompound();
                 dimensionData = new NBTTagCompound();
                 dimensionTag.setInteger("dim", dim);
-                mapsByDimension.get(dim).writeToNBT(dimensionData);
+                mapsByDimension.get(dim)
+                    .writeToNBT(dimensionData);
                 dimensionTag.setTag("data", dimensionData);
                 dimensionsList.appendTag(dimensionTag);
             }
@@ -110,7 +119,7 @@ public class StructureMap extends WorldSavedData {
             nbttagcompound.setTag("dimensions", dimensionsList);
             nbttagcompound.setTag("uniques", uniquesList);
         }
-    }//end structure dimension map
+    }// end structure dimension map
 
     private class StructureWorldMap {
 
@@ -118,7 +127,8 @@ public class StructureMap extends WorldSavedData {
         private int largestGeneratedX;
         private int largestGeneratedZ;
 
-        public Collection<StructureEntry> getEntriesNear(int chunkX, int chunkZ, int chunkRadius, boolean expandBySize, Collection<StructureEntry> list) {
+        public Collection<StructureEntry> getEntriesNear(int chunkX, int chunkZ, int chunkRadius, boolean expandBySize,
+            Collection<StructureEntry> list) {
             StructureEntry entry;
             int crx = chunkRadius;
             int crz = chunkRadius;
@@ -129,7 +139,8 @@ public class StructureMap extends WorldSavedData {
             for (int x = chunkX - crx; x <= chunkX + crx; x++) {
                 if (worldMap.containsKey(x)) {
                     for (int z = chunkZ - crz; z <= chunkZ + crz; z++) {
-                        entry = worldMap.get(x).get(z);
+                        entry = worldMap.get(x)
+                            .get(z);
                         if (entry != null) {
                             list.add(entry);
                         }
@@ -143,7 +154,8 @@ public class StructureMap extends WorldSavedData {
             if (!this.worldMap.containsKey(chunkX)) {
                 this.worldMap.put(chunkX, new HashMap<Integer, StructureEntry>());
             }
-            this.worldMap.get(chunkX).put(chunkZ, entry);
+            this.worldMap.get(chunkX)
+                .put(chunkZ, entry);
             int x = entry.bb.getXSize();
             int z = entry.bb.getZSize();
             if (x > largestGeneratedX) {
@@ -168,7 +180,8 @@ public class StructureMap extends WorldSavedData {
                 if (!this.worldMap.containsKey(x)) {
                     this.worldMap.put(x, new HashMap<Integer, StructureEntry>());
                 }
-                this.worldMap.get(x).put(z, entry);
+                this.worldMap.get(x)
+                    .put(z, entry);
             }
             this.largestGeneratedX = nbttagcompound.getInteger("largestX");
             this.largestGeneratedZ = nbttagcompound.getInteger("largestZ");
@@ -178,11 +191,14 @@ public class StructureMap extends WorldSavedData {
             NBTTagList entryList = new NBTTagList();
             NBTTagCompound entryTag;
             for (Integer x : this.worldMap.keySet()) {
-                for (Integer z : this.worldMap.get(x).keySet()) {
+                for (Integer z : this.worldMap.get(x)
+                    .keySet()) {
                     entryTag = new NBTTagCompound();
                     entryTag.setInteger("x", x);
                     entryTag.setInteger("z", z);
-                    this.worldMap.get(x).get(z).writeToNBT(entryTag);
+                    this.worldMap.get(x)
+                        .get(z)
+                        .writeToNBT(entryTag);
                     entryList.appendTag(entryTag);
                 }
             }
@@ -190,6 +206,6 @@ public class StructureMap extends WorldSavedData {
             nbttagcompound.setInteger("largestZ", largestGeneratedZ);
             nbttagcompound.setTag("entries", entryList);
         }
-    }//end structure X Map
+    }// end structure X Map
 
 }

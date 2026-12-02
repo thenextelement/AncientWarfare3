@@ -1,9 +1,10 @@
 package xyz.dylanlogan.ancientwarfare.core.inventory;
 
-import com.google.common.base.Predicate;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
+
+import com.google.common.base.Predicate;
 
 public class SlotFiltered extends Slot {
 

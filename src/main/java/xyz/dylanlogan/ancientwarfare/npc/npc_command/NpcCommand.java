@@ -1,27 +1,29 @@
 package xyz.dylanlogan.ancientwarfare.npc.npc_command;
 
+import java.util.List;
+import java.util.UUID;
+
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.WorldTools;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcPlayerOwned;
 import xyz.dylanlogan.ancientwarfare.npc.item.ItemCommandBaton;
 import xyz.dylanlogan.ancientwarfare.npc.network.PacketNpcCommand;
 
-import java.util.List;
-import java.util.UUID;
-
 public class NpcCommand {
 
     public static enum CommandType {
+
         MOVE,
-        ATTACK,//attack click on entity
-        ATTACK_AREA,//attack click on block
-        GUARD,//attack click on friendly player or npc
+        ATTACK, // attack click on entity
+        ATTACK_AREA, // attack click on block
+        GUARD, // attack click on friendly player or npc
         SET_HOME,
         SET_UPKEEP,
         CLEAR_HOME,
@@ -65,6 +67,7 @@ public class NpcCommand {
     }
 
     public static final class Command {
+
         public CommandType type;
         public int x, y, z;
         public boolean blockTarget;
@@ -72,8 +75,7 @@ public class NpcCommand {
         UUID entityID;
         Entity entity;
 
-        public Command() {
-        }
+        public Command() {}
 
         public Command(NBTTagCompound tag) {
             readFromNBT(tag);
@@ -163,6 +165,5 @@ public class NpcCommand {
         }
 
     }
-
 
 }

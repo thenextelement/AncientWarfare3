@@ -9,13 +9,14 @@ import net.minecraft.world.World;
  * The basic signature needed from QuiverBow
  */
 public class _WeaponBase extends Item {
-    public boolean isMobUsable(){
+
+    public boolean isMobUsable() {
         return true;
     }
 
-    public void doSingleFire(ItemStack held, World worldObj, Entity entityLiving){}
+    public void doSingleFire(ItemStack held, World worldObj, Entity entityLiving) {}
 
-    public int getMaxCooldown(){
+    public int getMaxCooldown() {
         return 0;
     }
 }

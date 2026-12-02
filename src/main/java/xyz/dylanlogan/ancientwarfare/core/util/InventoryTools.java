@@ -1,5 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.core.util;
 
+import java.util.*;
+
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.inventory.IInventory;
@@ -11,10 +13,9 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.Constants;
 import net.minecraftforge.oredict.OreDictionary;
+
 import xyz.dylanlogan.ancientwarfare.core.inventory.ItemQuantityMap;
 import xyz.dylanlogan.ancientwarfare.core.inventory.ItemQuantityMap.ItemHashEntry;
-
-import java.util.*;
 
 public class InventoryTools {
 
@@ -69,10 +70,11 @@ public class InventoryTools {
             }
         }
 
-        return emptySlots >= itemQuantities.keySet().size();
+        return emptySlots >= itemQuantities.keySet()
+            .size();
     }
 
-    public static void updateCursorItem(EntityPlayerMP player, ItemStack stack, boolean shiftClick){
+    public static void updateCursorItem(EntityPlayerMP player, ItemStack stack, boolean shiftClick) {
         if (stack.stackSize > 0) {
             if (shiftClick) {
                 stack = mergeItemStack(player.inventory, stack, -1);
@@ -87,7 +89,7 @@ public class InventoryTools {
     /**
      * Attempt to merge stack into inventory via the given side, or general all-sides merge if side <0<br>
      * Resorts to default general merge if inventory is not a sided inventory.<br>
-     * Double-pass merging.  First pass attempts to merge with partial stacks.  Second pass will place
+     * Double-pass merging. First pass attempts to merge with partial stacks. Second pass will place
      * into empty slots if available.
      *
      * @param inventory the inventory to merge into, must not be null
@@ -117,7 +119,7 @@ public class InventoryTools {
                 inventory.setInventorySlotContents(index, slotStack);
                 inventory.markDirty();
             }
-            if (stack.stackSize <= 0)//merged stack fully;
+            if (stack.stackSize <= 0)// merged stack fully;
             {
                 return null;
             }
@@ -128,17 +130,17 @@ public class InventoryTools {
                 if (slotStack == null && inventory.isItemValidForSlot(index, stack)) {
                     inventory.setInventorySlotContents(index, stack);
                     inventory.markDirty();
-                    return null;//successful merge
+                    return null;// successful merge
                 }
             }
         } else {
-            return null;//successful merge
+            return null;// successful merge
         }
-        return stack;//partial or unsuccessful merge
+        return stack;// partial or unsuccessful merge
     }
 
     /**
-     * Attempts to remove filter * quantity from inventory.  Returns removed item in return stack, or null if
+     * Attempts to remove filter * quantity from inventory. Returns removed item in return stack, or null if
      * no items were removed.<br>
      * Will only remove and return up to filter.getMaxStackSize() items, regardless of how many are requested.
      *
@@ -188,26 +190,31 @@ public class InventoryTools {
     /**
      * Apply the "container" system, for crafting purposes
      *
-     * @param craft the inventory where craft occurred
-     * @param storage the inventory where the result, a "container item" may be dropped into
-     * @param index the craft slot where the item got consumed
+     * @param craft     the inventory where craft occurred
+     * @param storage   the inventory where the result, a "container item" may be dropped into
+     * @param index     the craft slot where the item got consumed
      * @param itemStack the item consumed
      * @return null, or the item to drop/manage differently
      */
-    public static ItemStack getConsumedItem(IInventory craft, IInventory storage, int index, ItemStack itemStack){
-        if (itemStack.getItem().hasContainerItem(itemStack))
-        {
-            ItemStack container = itemStack.getItem().getContainerItem(itemStack);
-            if (container == null || (container.isItemStackDamageable() && container.getItemDamage() > container.getMaxDamage()))//Container is invalid
+    public static ItemStack getConsumedItem(IInventory craft, IInventory storage, int index, ItemStack itemStack) {
+        if (itemStack.getItem()
+            .hasContainerItem(itemStack)) {
+            ItemStack container = itemStack.getItem()
+                .getContainerItem(itemStack);
+            if (container == null
+                || (container.isItemStackDamageable() && container.getItemDamage() > container.getMaxDamage()))// Container
+                                                                                                               // is
+                                                                                                               // invalid
             {
                 return null;
             }
-            if (itemStack.getItem().doesContainerItemLeaveCraftingGrid(itemStack) || craft.getStackInSlot(index) != null)//Need to use storage space
+            if (itemStack.getItem()
+                .doesContainerItemLeaveCraftingGrid(itemStack) || craft.getStackInSlot(index) != null)// Need to use
+                                                                                                      // storage space
             {
-                return InventoryTools.mergeItemStack(storage, container, -1);//Merge into storage inventory, return any unmerged
-            }
-            else
-            {
+                return InventoryTools.mergeItemStack(storage, container, -1);// Merge into storage inventory, return any
+                                                                             // unmerged
+            } else {
                 craft.setInventorySlotContents(index, container);
             }
         }
@@ -215,7 +222,8 @@ public class InventoryTools {
     }
 
     /**
-     * Move up to the specified quantity of filter stack from 'from' into 'to', using the designated sides (or general all sides merge if side<0 or from/to are not sided inventories)
+     * Move up to the specified quantity of filter stack from 'from' into 'to', using the designated sides (or general
+     * all sides merge if side<0 or from/to are not sided inventories)
      *
      * @param from     the inventory to withdraw items from
      * @param to       the inventory to deposit items into
@@ -224,12 +232,14 @@ public class InventoryTools {
      * @param fromSide the side of 'from' inventory to withdraw out of
      * @param toSide   the side of 'to' inventory to deposit into
      */
-    public static int transferItems(IInventory from, IInventory to, ItemStack filter, int quantity, int fromSide, int toSide) {
+    public static int transferItems(IInventory from, IInventory to, ItemStack filter, int quantity, int fromSide,
+        int toSide) {
         return transferItems(from, to, filter, quantity, fromSide, toSide, false, false);
     }
 
     /**
-     * Move up to the specified quantity of filter stack from 'from' into 'to', using the designated sides (or general all sides merge if side<0 or from/to are not sided inventories)
+     * Move up to the specified quantity of filter stack from 'from' into 'to', using the designated sides (or general
+     * all sides merge if side<0 or from/to are not sided inventories)
      *
      * @param from         the inventory to withdraw items from
      * @param to           the inventory to deposit items into
@@ -240,7 +250,8 @@ public class InventoryTools {
      * @param ignoreDamage ignore item-damage when looking for items to move
      * @param ignoreNBT    ignore item-tag when looking for items to move
      */
-    public static int transferItems(IInventory from, IInventory to, ItemStack filter, int quantity, int fromSide, int toSide, boolean ignoreDamage, boolean ignoreNBT) {
+    public static int transferItems(IInventory from, IInventory to, ItemStack filter, int quantity, int fromSide,
+        int toSide, boolean ignoreDamage, boolean ignoreNBT) {
         int moved = 0;
         int[] fromIndices = getSlotsForSide(from, fromSide);
         ItemStack s1, s2;
@@ -252,18 +263,19 @@ public class InventoryTools {
                 continue;
             }
             stackSize = s1.stackSize;
-            if (s1.stackSize > toMove)//move partial stack
+            if (s1.stackSize > toMove)// move partial stack
             {
                 s2 = s1.copy();
                 s2.stackSize = toMove;
                 s1.stackSize -= toMove;
                 stackSize = s2.stackSize;
                 s2 = mergeItemStack(to, s2, toSide);
-                if (s2 != null)//partial merge, destination full, break out
+                if (s2 != null)// partial merge, destination full, break out
                 {
                     moved += stackSize - s2.stackSize;
                     toMove -= stackSize - s2.stackSize;
-                    mergeItemStack(from, s2, fromSide);//put back the remainder of the partial stack that was copied out
+                    mergeItemStack(from, s2, fromSide);// put back the remainder of the partial stack that was copied
+                                                       // out
                     from.markDirty();
                     break;
                 } else {
@@ -273,7 +285,7 @@ public class InventoryTools {
                 }
             } else {
                 s1 = mergeItemStack(to, s1, toSide);
-                if (s1 != null)//destination inventory was full, break out
+                if (s1 != null)// destination inventory was full, break out
                 {
                     moved += stackSize - s1.stackSize;
                     toMove -= stackSize - s1.stackSize;
@@ -346,10 +358,16 @@ public class InventoryTools {
         if (stack1 == stack2) {
             return true;
         }
-        return OreDictionary.itemMatches(stack1, stack2, stack1 != null && (stack1.isItemStackDamageable() || stack1.getItemDamage() != OreDictionary.WILDCARD_VALUE)) && ItemStack.areItemStackTagsEqual(stack1, stack2);
+        return OreDictionary.itemMatches(
+            stack1,
+            stack2,
+            stack1 != null
+                && (stack1.isItemStackDamageable() || stack1.getItemDamage() != OreDictionary.WILDCARD_VALUE))
+            && ItemStack.areItemStackTagsEqual(stack1, stack2);
     }
 
-    public static boolean doItemStacksMatch(ItemStack stack1, ItemStack stack2, boolean ignoreDamage, boolean ignoreNBT) {
+    public static boolean doItemStacksMatch(ItemStack stack1, ItemStack stack2, boolean ignoreDamage,
+        boolean ignoreNBT) {
         if (!ignoreDamage && !ignoreNBT) {
             return doItemStacksMatch(stack1, stack2);
         }
@@ -369,9 +387,11 @@ public class InventoryTools {
     }
 
     /**
-     * @param useOreDictionary -- NOTE: this setting overrides damage/nbt match if set to true, and uses oredict id comparison
+     * @param useOreDictionary -- NOTE: this setting overrides damage/nbt match if set to true, and uses oredict id
+     *                         comparison
      */
-    public static boolean doItemStacksMatch(ItemStack stack1, ItemStack stack2, boolean matchDamage, boolean matchNBT, boolean useOreDictionary) {
+    public static boolean doItemStacksMatch(ItemStack stack1, ItemStack stack2, boolean matchDamage, boolean matchNBT,
+        boolean useOreDictionary) {
         if (!useOreDictionary) {
             return doItemStacksMatch(stack1, stack2, !matchDamage, !matchNBT);
         } else {
@@ -452,7 +472,7 @@ public class InventoryTools {
             itemList.appendTag(itemTag);
         }
         tag.setTag("itemList", itemList);
-        return tag;//TODO clean up all references to this to use single-line semantics
+        return tag;// TODO clean up all references to this to use single-line semantics
     }
 
     /**
@@ -548,14 +568,15 @@ public class InventoryTools {
      * This particular method is on average 1/2 as fast as compactStackList, and also uses more memory.
      */
     public static void compactStackList2(List<ItemStack> in, List<ItemStack> out) {
-//  ItemStack inStack;
+        // ItemStack inStack;
         int transfer = 0;
         int tmax;
         ItemStack copy;
         for (ItemStack inStack : in) {
             tmax = inStack.stackSize;
             for (ItemStack outStack : out) {
-                if (!InventoryTools.doItemStacksMatch(inStack, outStack) || outStack.stackSize >= outStack.getMaxStackSize()) {
+                if (!InventoryTools.doItemStacksMatch(inStack, outStack)
+                    || outStack.stackSize >= outStack.getMaxStackSize()) {
                     continue;
                 }
                 transfer = outStack.getMaxStackSize() - outStack.stackSize;
@@ -579,7 +600,7 @@ public class InventoryTools {
     /**
      * Compacts in input item-stack list.<br>
      * This particular method wraps an ItemQuantityMap, and has much better speed than the other two methods,
-     * but does use more memory in the process.  On average 2x faster than compactStackList and 4x+ faster than
+     * but does use more memory in the process. On average 2x faster than compactStackList and 4x+ faster than
      * compacctStackList2
      */
     public static List<ItemStack> compactStackList3(List<ItemStack> in) {
@@ -591,7 +612,7 @@ public class InventoryTools {
     }
 
     /**
-     * Item-stack comparator.  Configurable in constructor to sort by localized or unlocalized name, as well as
+     * Item-stack comparator. Configurable in constructor to sort by localized or unlocalized name, as well as
      * sort-order (regular or reverse).
      *
      * 
@@ -599,21 +620,25 @@ public class InventoryTools {
     public static final class ComparatorItemStack implements Comparator<ItemStack> {
 
         public static enum SortType {
-            QUANTITY("sort_type_quantity"){
+
+            QUANTITY("sort_type_quantity") {
+
                 @Override
-                public int compare(ItemStack o1, ItemStack o2){
+                public int compare(ItemStack o1, ItemStack o2) {
                     int r = o1.stackSize - o2.stackSize;
-                    if(r == 0){
+                    if (r == 0) {
                         return super.compare(o1, o2);
                     }
                     return r;
                 }
             },
-            NAME("sort_type_name"){
+            NAME("sort_type_name") {
+
                 @Override
-                public int compare(ItemStack o1, ItemStack o2){
-                    int r = o1.getDisplayName().compareTo(o2.getDisplayName());
-                    if(r == 0){//if they have the same name, compare damage/tags
+                public int compare(ItemStack o1, ItemStack o2) {
+                    int r = o1.getDisplayName()
+                        .compareTo(o2.getDisplayName());
+                    if (r == 0) {// if they have the same name, compare damage/tags
                         return super.compare(o1, o2);
                     }
                     return r;
@@ -628,12 +653,9 @@ public class InventoryTools {
             }
 
             public SortType next() {
-                if(this == QUANTITY)
-                    return NAME;
-                else if(this == NAME)
-                    return DAMAGE;
-                else
-                    return QUANTITY;
+                if (this == QUANTITY) return NAME;
+                else if (this == NAME) return DAMAGE;
+                else return QUANTITY;
             }
 
             @Override
@@ -641,15 +663,16 @@ public class InventoryTools {
                 return name;
             }
 
-            public int compare(ItemStack o1, ItemStack o2){
+            public int compare(ItemStack o1, ItemStack o2) {
                 if (o1.getItemDamage() != o2.getItemDamage()) {
                     return o1.getItemDamage() - o2.getItemDamage();
                 } else {
-                    if (o1.hasTagCompound()){
-                        if(o2.hasTagCompound())
-                            return o1.getTagCompound().hashCode() - o2.getTagCompound().hashCode();
-                        else
-                            return 1;
+                    if (o1.hasTagCompound()) {
+                        if (o2.hasTagCompound()) return o1.getTagCompound()
+                            .hashCode()
+                            - o2.getTagCompound()
+                                .hashCode();
+                        else return 1;
                     } else if (o2.hasTagCompound()) {
                         return -1;
                     }
@@ -659,7 +682,9 @@ public class InventoryTools {
         }
 
         public static enum SortOrder {
-            ASCENDING(-1), DESCENDING(1);
+
+            ASCENDING(-1),
+            DESCENDING(1);
 
             SortOrder(int mult) {
                 this.mult = mult;
@@ -698,9 +723,9 @@ public class InventoryTools {
         @Override
         public int compare(ItemStack o1, ItemStack o2) {
             int val;
-            if(!textInput.isEmpty()) {
+            if (!textInput.isEmpty()) {
                 val = compareViaTextInput(o1, o2);
-            }else{
+            } else {
                 val = sortType.compare(o1, o2);
             }
             return val * sortOrder.mult;
@@ -708,15 +733,16 @@ public class InventoryTools {
 
         private int compareViaTextInput(ItemStack o1, ItemStack o2) {
             String input = textInput.toLowerCase(Locale.ENGLISH);
-            String n1 = o1.getDisplayName().toLowerCase(Locale.ENGLISH), n2 = o2.getDisplayName().toLowerCase(Locale.ENGLISH);
-            if (n1.startsWith(input)){
-                if(!n2.startsWith(input))
-                    return 1;
+            String n1 = o1.getDisplayName()
+                .toLowerCase(Locale.ENGLISH),
+                n2 = o2.getDisplayName()
+                    .toLowerCase(Locale.ENGLISH);
+            if (n1.startsWith(input)) {
+                if (!n2.startsWith(input)) return 1;
             } else if (n2.startsWith(input)) {
                 return -1;
-            } else if (n1.contains(input)){
-                if(!n2.contains(input))
-                    return 1;
+            } else if (n1.contains(input)) {
+                if (!n2.contains(input)) return 1;
             } else if (n2.contains(input)) {
                 return -1;
             }
@@ -735,7 +761,8 @@ public class InventoryTools {
         return new IndexHelper().getIndiceArrayForSpread(inventory.getSizeInventory());
     }
 
-    public static class IndexHelper{
+    public static class IndexHelper {
+
         private int previousLength;
 
         public int[] getIndiceArrayForSpread(int length) {

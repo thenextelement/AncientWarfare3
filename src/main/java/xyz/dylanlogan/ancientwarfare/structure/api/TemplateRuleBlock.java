@@ -1,15 +1,17 @@
 package xyz.dylanlogan.ancientwarfare.structure.api;
 
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
-import xyz.dylanlogan.ancientwarfare.structure.api.TemplateParsingException.TemplateRuleParsingException;
 
-import java.util.List;
+import xyz.dylanlogan.ancientwarfare.structure.api.TemplateParsingException.TemplateRuleParsingException;
 
 public abstract class TemplateRuleBlock extends TemplateRule {
 
     /**
      * Called by reflection
+     * 
      * @param world
      * @param x
      * @param y
@@ -21,6 +23,7 @@ public abstract class TemplateRuleBlock extends TemplateRule {
     public TemplateRuleBlock(World world, int x, int y, int z, Block block, int meta, int turns) {
 
     }
+
     /**
      * Called by reflection
      */
@@ -31,7 +34,8 @@ public abstract class TemplateRuleBlock extends TemplateRule {
     /**
      * should this rule be re-used in the template for the passed in block/meta parameters?
      * common things to check are simple block ID / meta combinations.
-     * keep in mind you must rotate the passed in meta if you wish to compare it with the meta stored in your rule (you did normalize to north-oriented on construction, right?)
+     * keep in mind you must rotate the passed in meta if you wish to compare it with the meta stored in your rule (you
+     * did normalize to north-oriented on construction, right?)
      * more complex blocks may check the tile-entity for specific data
      *
      * @param meta  -- pure meta as from world.getblockMetaData

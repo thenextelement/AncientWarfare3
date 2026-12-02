@@ -1,12 +1,12 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.build.validation;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
 import net.minecraftforge.common.util.Constants;
-
-import java.util.HashSet;
-import java.util.Set;
 
 public class StructureValidationProperty {
 
@@ -32,23 +32,23 @@ public class StructureValidationProperty {
     public StructureValidationProperty(String regName, Object defaultValue) {
         this.regName = regName;
         this.data = defaultValue;
-        if(data == null){
+        if (data == null) {
             dataType = DATA_TYPE_UNKNOWN;
-        }else if (Integer.class.isInstance(data)) {
+        } else if (Integer.class.isInstance(data)) {
             dataType = DATA_TYPE_INT;
-        }else if (Byte.class.isInstance(data)) {
+        } else if (Byte.class.isInstance(data)) {
             dataType = DATA_TYPE_BYTE;
-        }else if (Float.class.isInstance(data)) {
+        } else if (Float.class.isInstance(data)) {
             dataType = DATA_TYPE_FLOAT;
-        }else if (Boolean.class.isInstance(data)) {
+        } else if (Boolean.class.isInstance(data)) {
             dataType = DATA_TYPE_BOOLEAN;
-        }else if (String.class.isInstance(data)) {
+        } else if (String.class.isInstance(data)) {
             dataType = DATA_TYPE_STRING;
-        }else if (Set.class.isInstance(data)) {
+        } else if (Set.class.isInstance(data)) {
             dataType = DATA_TYPE_STRING_SET;
-        }else if (int[].class.isAssignableFrom(data.getClass())) {
+        } else if (int[].class.isAssignableFrom(data.getClass())) {
             dataType = DATA_TYPE_INT_ARRAY;
-        }else {
+        } else {
             dataType = DATA_TYPE_UNKNOWN;
         }
     }
@@ -66,49 +66,49 @@ public class StructureValidationProperty {
             case DATA_TYPE_UNKNOWN: {
                 data = value;
             }
-            break;
+                break;
             case DATA_TYPE_INT: {
                 if (Integer.class.isInstance(value)) {
                     data = value;
                 }
             }
-            break;
+                break;
             case DATA_TYPE_BYTE: {
                 if (Byte.class.isInstance(value)) {
                     data = value;
                 }
             }
-            break;
+                break;
             case DATA_TYPE_FLOAT: {
                 if (Float.class.isInstance(value)) {
                     data = value;
                 }
             }
-            break;
+                break;
             case DATA_TYPE_BOOLEAN: {
                 if (Boolean.class.isInstance(value)) {
                     data = value;
                 }
             }
-            break;
+                break;
             case DATA_TYPE_STRING: {
                 if (String.class.isInstance(value)) {
                     data = value;
                 }
             }
-            break;
+                break;
             case DATA_TYPE_STRING_SET: {
                 if (Set.class.isInstance(value)) {
                     data = value;
                 }
             }
-            break;
+                break;
             case DATA_TYPE_INT_ARRAY: {
                 if (int[].class.isAssignableFrom(value.getClass())) {
                     data = value;
                 }
             }
-            break;
+                break;
         }
     }
 
@@ -149,7 +149,7 @@ public class StructureValidationProperty {
 
     @SuppressWarnings("unchecked")
     public Set<String> getDataStringSet() {
-        if(dataType == DATA_TYPE_STRING_SET) {
+        if (dataType == DATA_TYPE_STRING_SET) {
             return (Set<String>) data;
         }
         return new HashSet<String>();
@@ -160,27 +160,27 @@ public class StructureValidationProperty {
             case DATA_TYPE_INT: {
                 data = tag.getInteger(regName);
             }
-            break;
+                break;
             case DATA_TYPE_INT_ARRAY: {
                 data = tag.getIntArray(regName);
             }
-            break;
+                break;
             case DATA_TYPE_BYTE: {
                 data = tag.getByte(regName);
             }
-            break;
+                break;
             case DATA_TYPE_FLOAT: {
                 data = tag.getFloat(regName);
             }
-            break;
+                break;
             case DATA_TYPE_BOOLEAN: {
                 data = tag.getBoolean(regName);
             }
-            break;
+                break;
             case DATA_TYPE_STRING: {
                 data = tag.getString(regName);
             }
-            break;
+                break;
             case DATA_TYPE_STRING_SET: {
                 Set<String> data = new HashSet<String>();
                 NBTTagList names = tag.getTagList(regName, Constants.NBT.TAG_STRING);
@@ -189,7 +189,7 @@ public class StructureValidationProperty {
                 }
                 this.data = data;
             }
-            break;
+                break;
         }
     }
 
@@ -199,27 +199,27 @@ public class StructureValidationProperty {
             case DATA_TYPE_INT: {
                 tag.setInteger(regName, getDataInt());
             }
-            break;
+                break;
             case DATA_TYPE_INT_ARRAY: {
                 tag.setIntArray(regName, getDataIntArray());
             }
-            break;
+                break;
             case DATA_TYPE_BYTE: {
                 tag.setByte(regName, (Byte) data);
             }
-            break;
+                break;
             case DATA_TYPE_FLOAT: {
                 tag.setFloat(regName, getDataFloat());
             }
-            break;
+                break;
             case DATA_TYPE_BOOLEAN: {
                 tag.setBoolean(regName, getDataBoolean());
             }
-            break;
+                break;
             case DATA_TYPE_STRING: {
                 tag.setString(regName, getDataString());
             }
-            break;
+                break;
             case DATA_TYPE_STRING_SET: {
                 NBTTagList names = new NBTTagList();
                 Set<String> data = getDataStringSet();
@@ -228,16 +228,16 @@ public class StructureValidationProperty {
                 }
                 tag.setTag(regName, names);
             }
-            break;
+                break;
         }
     }
 
     public StructureValidationProperty copy() {
         Object copy = data;
-        if(copy != null){
-            if(dataType == DATA_TYPE_STRING_SET) {
+        if (copy != null) {
+            if (dataType == DATA_TYPE_STRING_SET) {
                 copy = new HashSet<String>(getDataStringSet());
-            }else if(dataType == DATA_TYPE_INT_ARRAY){
+            } else if (dataType == DATA_TYPE_INT_ARRAY) {
                 int[] temp = getDataIntArray();
                 copy = new int[temp.length];
                 System.arraycopy(temp, 0, copy, 0, temp.length);

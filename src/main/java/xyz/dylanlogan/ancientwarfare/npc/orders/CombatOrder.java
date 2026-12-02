@@ -5,6 +5,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.INBTSerialable;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.OrderingList;
@@ -58,8 +59,11 @@ public class CombatOrder extends OrderingList<BlockPosition> implements INBTSeri
     public static CombatOrder getCombatOrder(ItemStack stack) {
         if (stack != null && stack.getItem() instanceof ItemCombatOrder) {
             CombatOrder order = new CombatOrder();
-            if (stack.hasTagCompound() && stack.getTagCompound().hasKey("orders")) {
-                order.readFromNBT(stack.getTagCompound().getCompoundTag("orders"));
+            if (stack.hasTagCompound() && stack.getTagCompound()
+                .hasKey("orders")) {
+                order.readFromNBT(
+                    stack.getTagCompound()
+                        .getCompoundTag("orders"));
             }
             return order;
         }
@@ -71,6 +75,5 @@ public class CombatOrder extends OrderingList<BlockPosition> implements INBTSeri
             stack.setTagInfo("orders", writeToNBT(new NBTTagCompound()));
         }
     }
-
 
 }

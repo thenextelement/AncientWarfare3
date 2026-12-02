@@ -1,13 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.automation.container;
 
+import java.util.HashMap;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.worksite.TileWorksiteBoundedInventory;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.InventorySided;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RelativeSide;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerTileBase;
-
-import java.util.HashMap;
 
 public class ContainerWorksiteInventorySideSelection extends ContainerTileBase<TileWorksiteBoundedInventory> {
 
@@ -31,7 +32,7 @@ public class ContainerWorksiteInventorySideSelection extends ContainerTileBase<T
     public void handlePacketData(NBTTagCompound tag) {
         handleAccessMapTag(tag);
         if (tag.hasKey("closeGUI")) {
-            tileEntity.onBlockClicked(player);//hack to open the worksites GUI
+            tileEntity.onBlockClicked(player);// hack to open the worksites GUI
         }
         refreshGui();
     }
@@ -54,8 +55,7 @@ public class ContainerWorksiteInventorySideSelection extends ContainerTileBase<T
                 iSide = RelativeSide.values()[rMap2[i]];
                 sideMap.put(rSide, iSide);
             }
-        }
-        else if (tag.hasKey("accessChange")) {
+        } else if (tag.hasKey("accessChange")) {
             NBTTagCompound slotTag = tag.getCompoundTag("accessChange");
             RelativeSide base = RelativeSide.values()[slotTag.getInteger("baseSide")];
             RelativeSide access = RelativeSide.values()[slotTag.getInteger("accessSide")];
@@ -73,7 +73,8 @@ public class ContainerWorksiteInventorySideSelection extends ContainerTileBase<T
         int index = 0;
         for (RelativeSide rSide : sideMap.keySet()) {
             rMap[index] = rSide.ordinal();
-            iMap[index] = sideMap.get(rSide).ordinal();
+            iMap[index] = sideMap.get(rSide)
+                .ordinal();
             index++;
         }
         NBTTagCompound accessTag = new NBTTagCompound();

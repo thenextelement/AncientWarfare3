@@ -1,26 +1,27 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.worksite;
 
+import java.util.ArrayList;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.*;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.core.crafting.AWCraftingManager;
 import xyz.dylanlogan.ancientwarfare.core.inventory.InventoryBasic;
 import xyz.dylanlogan.ancientwarfare.core.item.ItemResearchBook;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 
-import java.util.ArrayList;
-
 public class TileAutoCrafting extends TileWorksiteBase implements ISidedInventory, IInvBasic {
 
     public InventoryBasic bookSlot;
     public InventoryBasic outputInventory;
     public InventoryBasic resourceInventory;
-    public InventoryBasic outputSlot;//the templated output slot, non-pullable
-    public InventoryCrafting craftMatrix;//the 3x3 recipe template/matrix
+    public InventoryBasic outputSlot;// the templated output slot, non-pullable
+    public InventoryCrafting craftMatrix;// the 3x3 recipe template/matrix
 
     private boolean canCraftLastCheck = false;
     private boolean canHoldLastCheck = false;
@@ -30,6 +31,7 @@ public class TileAutoCrafting extends TileWorksiteBase implements ISidedInventor
 
     public TileAutoCrafting() {
         Container dummy = new Container() {
+
             @Override
             public boolean canInteractWith(EntityPlayer var1) {
                 return true;
@@ -59,7 +61,7 @@ public class TileAutoCrafting extends TileWorksiteBase implements ISidedInventor
     private boolean canCraft() {
         if (outputSlot.getStackInSlot(0) == null) {
             return false;
-        }//no output stack, don't even bother checking
+        } // no output stack, don't even bother checking
         ArrayList<ItemStack> compactedCraft = new ArrayList<ItemStack>();
         ItemStack stack1, stack2;
         boolean found;
@@ -105,7 +107,8 @@ public class TileAutoCrafting extends TileWorksiteBase implements ISidedInventor
     }
 
     private void craftItem() {
-        ItemStack stack = this.outputSlot.getStackInSlot(0).copy();
+        ItemStack stack = this.outputSlot.getStackInSlot(0)
+            .copy();
         useResources();
         stack = InventoryTools.mergeItemStack(outputInventory, stack, -1);
         if (stack != null) {
@@ -120,7 +123,7 @@ public class TileAutoCrafting extends TileWorksiteBase implements ISidedInventor
             if (stack1 == null) {
                 continue;
             }
-            if(InventoryTools.removeItems(resourceInventory, -1, stack1, 1) != null) {
+            if (InventoryTools.removeItems(resourceInventory, -1, stack1, 1) != null) {
                 stack1 = InventoryTools.getConsumedItem(craftMatrix, resourceInventory, i, stack1);
                 if (stack1 != null) {
                     InventoryTools.dropItemInWorld(worldObj, stack1, xCoord, yCoord, zCoord);
@@ -155,14 +158,16 @@ public class TileAutoCrafting extends TileWorksiteBase implements ISidedInventor
     }
 
     @Override
-    public void setWorldObj(World world){
+    public void setWorldObj(World world) {
         super.setWorldObj(world);
         onLayoutMatrixChanged();
     }
 
     /** ***********************************INVENTORY METHODS*********************************************** */
     private void onLayoutMatrixChanged() {
-        this.outputSlot.setInventorySlotContents(0, AWCraftingManager.INSTANCE.findMatchingRecipe(craftMatrix, worldObj, getCrafterName()));
+        this.outputSlot.setInventorySlotContents(
+            0,
+            AWCraftingManager.INSTANCE.findMatchingRecipe(craftMatrix, worldObj, getCrafterName()));
     }
 
     @Override
@@ -173,7 +178,7 @@ public class TileAutoCrafting extends TileWorksiteBase implements ISidedInventor
     @Override
     public ItemStack getStackInSlot(int slotIndex) {
         if (slotIndex >= resourceInventory.getSizeInventory()) {
-            return outputInventory.getStackInSlot(slotIndex-resourceInventory.getSizeInventory());
+            return outputInventory.getStackInSlot(slotIndex - resourceInventory.getSizeInventory());
         }
         return resourceInventory.getStackInSlot(slotIndex);
     }
@@ -197,16 +202,15 @@ public class TileAutoCrafting extends TileWorksiteBase implements ISidedInventor
     @Override
     public void setInventorySlotContents(int var1, ItemStack var2) {
         if (var1 >= resourceInventory.getSizeInventory()) {
-            outputInventory.setInventorySlotContents(var1-resourceInventory.getSizeInventory(), var2);
+            outputInventory.setInventorySlotContents(var1 - resourceInventory.getSizeInventory(), var2);
             return;
         }
         resourceInventory.setInventorySlotContents(var1, var2);
     }
 
     @Override
-    public void onInventoryChanged(net.minecraft.inventory.InventoryBasic internal){
-        if(internal == bookSlot)
-            onLayoutMatrixChanged();
+    public void onInventoryChanged(net.minecraft.inventory.InventoryBasic internal) {
+        if (internal == bookSlot) onLayoutMatrixChanged();
         markDirty();
     }
 
@@ -258,12 +262,12 @@ public class TileAutoCrafting extends TileWorksiteBase implements ISidedInventor
 
     @Override
     public boolean canInsertItem(int slot, ItemStack var2, int side) {
-        return ForgeDirection.getOrientation(side) == ForgeDirection.UP;//top, insert only
+        return ForgeDirection.getOrientation(side) == ForgeDirection.UP;// top, insert only
     }
 
     @Override
     public boolean canExtractItem(int slot, ItemStack var2, int side) {
-        return ForgeDirection.getOrientation(side) == ForgeDirection.DOWN;//bottom, extract only
+        return ForgeDirection.getOrientation(side) == ForgeDirection.DOWN;// bottom, extract only
     }
 
     @Override

@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.modeler.gui;
 
 import net.minecraft.client.Minecraft;
+
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Button;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Label;
@@ -21,18 +22,21 @@ public class GuiPrimitiveSelection extends GuiContainerBase {
         addGuiElement(label);
 
         Button button = new Button(8, 24, 60, 12, "Box") {
+
             @Override
             protected void onPressed() {
                 ModelPiece piece = parent.getModelPiece();
                 Primitive p = new PrimitiveBox(piece, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0);
                 onPrimitiveCreated(p);
                 getContainer().setGui(parent);
-                Minecraft.getMinecraft().displayGuiScreen(parent);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(parent);
             }
         };
         addGuiElement(button);
 
         button = new Button(8 + 60, 24, 60, 12, "Triangle") {
+
             @Override
             protected void onPressed() {
                 ModelPiece piece = parent.getModelPiece();
@@ -40,12 +44,14 @@ public class GuiPrimitiveSelection extends GuiContainerBase {
                 p.setBounds(0, 0, 0, 1, 1, 0, 1, 0, 0);
                 onPrimitiveCreated(p);
                 getContainer().setGui(parent);
-                Minecraft.getMinecraft().displayGuiScreen(parent);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(parent);
             }
         };
         addGuiElement(button);
 
         button = new Button(8 + 60 + 60, 24, 60, 12, "Quad") {
+
             @Override
             protected void onPressed() {
                 ModelPiece piece = parent.getModelPiece();
@@ -53,16 +59,19 @@ public class GuiPrimitiveSelection extends GuiContainerBase {
                 p.setBounds(0, 0, 1, 1);
                 onPrimitiveCreated(p);
                 getContainer().setGui(parent);
-                Minecraft.getMinecraft().displayGuiScreen(parent);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(parent);
             }
         };
         addGuiElement(button);
 
         button = new Button(8 + 60 + 60 + 60, 24, 60, 12, "Cancel") {
+
             @Override
             protected void onPressed() {
                 getContainer().setGui(parent);
-                Minecraft.getMinecraft().displayGuiScreen(parent);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(parent);
             }
         };
         addGuiElement(button);

@@ -1,10 +1,10 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.worksite;
 
-import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+
+import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 
 public abstract class TileWorksiteBlockBased extends TileWorksiteBoundedInventory {
 

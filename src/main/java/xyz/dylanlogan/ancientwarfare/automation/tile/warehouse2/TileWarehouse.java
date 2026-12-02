@@ -1,12 +1,13 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
-import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 
-import java.util.ArrayList;
-import java.util.List;
+import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 
 public class TileWarehouse extends TileWarehouseBase {
 
@@ -18,13 +19,13 @@ public class TileWarehouse extends TileWarehouseBase {
     public void handleSlotClick(EntityPlayer player, ItemStack filter, boolean shiftClick) {
         if (filter == null) {
             tryAddItem(player, player.inventory.getItemStack());
-        }else if (player.inventory.getItemStack() == null) {
+        } else if (player.inventory.getItemStack() == null) {
             tryGetItem(player, filter, shiftClick);
         }
     }
 
     private void tryAddItem(EntityPlayer player, ItemStack cursorStack) {
-        if(cursorStack==null){
+        if (cursorStack == null) {
             return;
         }
         List<IWarehouseStorageTile> destinations = new ArrayList<IWarehouseStorageTile>();
@@ -44,7 +45,7 @@ public class TileWarehouse extends TileWarehouseBase {
             player.inventory.setItemStack(null);
         }
         if (stackSize != cursorStack.stackSize) {
-            ((EntityPlayerMP)player).updateHeldItem();
+            ((EntityPlayerMP) player).updateHeldItem();
         }
     }
 
@@ -69,7 +70,7 @@ public class TileWarehouse extends TileWarehouseBase {
                 break;
             }
         }
-        InventoryTools.updateCursorItem((EntityPlayerMP)player, newCursorStack, shiftClick);
+        InventoryTools.updateCursorItem((EntityPlayerMP) player, newCursorStack, shiftClick);
     }
 
 }

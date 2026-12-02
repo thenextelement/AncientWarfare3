@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.automation.gui;
 
 import net.minecraft.item.ItemStack;
+
 import xyz.dylanlogan.ancientwarfare.automation.container.ContainerWarehouseStockViewer;
 import xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2.TileWarehouseStockViewer.WarehouseStockFilter;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
@@ -21,7 +22,7 @@ public class GuiWarehouseStockViewer extends GuiContainerBase<ContainerWarehouse
 
     @Override
     public void initElements() {
-        area = new CompositeScrolled(this, 0, 0, 178, 80);//240-8-8-4-4*18
+        area = new CompositeScrolled(this, 0, 0, 178, 80);// 240-8-8-4-4*18
         addGuiElement(area);
     }
 
@@ -46,10 +47,15 @@ public class GuiWarehouseStockViewer extends GuiContainerBase<ContainerWarehouse
             area.addGuiElement(button);
 
             text = String.valueOf(filter.getQuantity());
-            label = new Label(178 - 16 - 12 - 2 - fontRendererObj.getStringWidth(text), totalHeight + 4, String.valueOf(filter.getQuantity()));
+            label = new Label(
+                178 - 16 - 12 - 2 - fontRendererObj.getStringWidth(text),
+                totalHeight + 4,
+                String.valueOf(filter.getQuantity()));
             area.addGuiElement(label);
 
-            text = filter.getFilterItem() == null ? "Empty Filter" : filter.getFilterItem().getDisplayName();
+            text = filter.getFilterItem() == null ? "Empty Filter"
+                : filter.getFilterItem()
+                    .getDisplayName();
             label = new Label(8 + 20, totalHeight + 4, text);
             area.addGuiElement(label);
 
@@ -57,6 +63,7 @@ public class GuiWarehouseStockViewer extends GuiContainerBase<ContainerWarehouse
         }
         if (getContainer().filters.size() < 4) {
             button = new Button(8, totalHeight + 4, 178 - 16 - 8, 12, "guistrings.automation.new_filter") {
+
                 @Override
                 protected void onPressed() {
                     getContainer().filters.add(new WarehouseStockFilter(null, 0));
@@ -72,6 +79,7 @@ public class GuiWarehouseStockViewer extends GuiContainerBase<ContainerWarehouse
     }
 
     private class FilterRemoveButton extends Button {
+
         WarehouseStockFilter filter;
 
         public FilterRemoveButton(int topLeftX, int topLeftY, WarehouseStockFilter filter) {
@@ -88,6 +96,7 @@ public class GuiWarehouseStockViewer extends GuiContainerBase<ContainerWarehouse
     }
 
     private class FilterItemSlot extends ItemSlot {
+
         WarehouseStockFilter filter;
 
         public FilterItemSlot(int topLeftX, int topLeftY, WarehouseStockFilter filter, ITooltipRenderer render) {

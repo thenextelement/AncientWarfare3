@@ -1,19 +1,19 @@
 package xyz.dylanlogan.ancientwarfare.core.command;
 
+import java.util.List;
+
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.command.WrongUsageException;
 import net.minecraft.server.MinecraftServer;
+
 import xyz.dylanlogan.ancientwarfare.core.research.ResearchGoal;
 import xyz.dylanlogan.ancientwarfare.core.research.ResearchTracker;
-
-import java.util.List;
 
 public class CommandResearch extends CommandBase {
 
     @Override
-    public int getRequiredPermissionLevel()
-    {
+    public int getRequiredPermissionLevel() {
         return 2;
     }
 
@@ -70,7 +70,12 @@ public class CommandResearch extends CommandBase {
     @SuppressWarnings("rawtypes")
     @Override
     public List addTabCompletionOptions(ICommandSender sender, String[] text) {
-        return text.length == 1 ? getListOfStringsMatchingLastWord(text, "add", "remove", "fill", "clear") : text.length == 2 ? getListOfStringsMatchingLastWord(text, MinecraftServer.getServer().getAllUsernames()) : null;
+        return text.length == 1 ? getListOfStringsMatchingLastWord(text, "add", "remove", "fill", "clear")
+            : text.length == 2 ? getListOfStringsMatchingLastWord(
+                text,
+                MinecraftServer.getServer()
+                    .getAllUsernames())
+                : null;
     }
 
     @Override

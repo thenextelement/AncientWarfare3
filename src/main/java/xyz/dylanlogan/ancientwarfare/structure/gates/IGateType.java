@@ -4,6 +4,7 @@ import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.structure.entity.EntityGate;
 
@@ -67,7 +68,7 @@ public interface IGateType {
 
     /**
      * a callback from the spawning item for validation of a chosen
-     * pair of spawning points.  This is where the gate can reject
+     * pair of spawning points. This is where the gate can reject
      * a starting position/setup if the points are not placed correctly.
      */
     public boolean arePointsValidPair(BlockPosition pos1, BlockPosition pos2);

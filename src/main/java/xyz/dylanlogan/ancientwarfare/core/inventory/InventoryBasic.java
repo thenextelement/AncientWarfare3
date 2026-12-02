@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.core.inventory;
 
 import net.minecraft.inventory.IInvBasic;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.INBTSerialable;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 

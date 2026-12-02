@@ -1,13 +1,10 @@
 package xyz.dylanlogan.ancientwarfare.structure.render.gate;
 
-import net.minecraft.client.renderer.entity.Render;
-import net.minecraft.entity.Entity;
-import net.minecraft.util.ResourceLocation;
+import org.lwjgl.opengl.GL11;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.structure.entity.EntityGate;
-import xyz.dylanlogan.ancientwarfare.structure.model.ModelGateBasic;
-import org.lwjgl.opengl.GL11;
 
 public final class RenderGateDouble extends RenderGateBasic {
 
@@ -26,7 +23,8 @@ public final class RenderGateDouble extends RenderGateBasic {
     }
 
     @Override
-    protected void postRender(EntityGate gate, int x, float width, int y, float height, boolean wideOnXAxis, float axisRotation, float frame) {
+    protected void postRender(EntityGate gate, int x, float width, int y, float height, boolean wideOnXAxis,
+        float axisRotation, float frame) {
         float move;
         boolean render = false;
         if (x < width * 0.5f) {
@@ -46,7 +44,8 @@ public final class RenderGateDouble extends RenderGateBasic {
             GL11.glPushMatrix();
             GL11.glTranslatef(wallTx, 0, wallTz);
             model.setModelRotation(axisRotation);
-            if (gate.getGateType().getModelType() == 0) {
+            if (gate.getGateType()
+                .getModelType() == 0) {
                 model.renderSolidWall();
             } else {
                 model.renderBars();

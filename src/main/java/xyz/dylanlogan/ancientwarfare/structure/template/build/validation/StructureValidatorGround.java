@@ -1,9 +1,12 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.build.validation;
 
+import java.util.Set;
+
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.structure.block.BlockDataManager;
@@ -11,8 +14,6 @@ import xyz.dylanlogan.ancientwarfare.structure.config.AWStructureStatics;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
 import xyz.dylanlogan.ancientwarfare.structure.world_gen.WorldStructureGenerator;
-
-import java.util.Set;
 
 public class StructureValidatorGround extends StructureValidator {
 
@@ -26,14 +27,24 @@ public class StructureValidatorGround extends StructureValidator {
         Set<String> validTargetBlocks = getTargetBlocks();
         String name = BlockDataManager.INSTANCE.getNameForBlock(block);
         if (block == null || !validTargetBlocks.contains(name)) {
-            AWLog.logDebug("Rejecting due to target block mismatch of: " + name + " at: " + x + "," + y + "," + z + " Valid blocks are: " + validTargetBlocks);
+            AWLog.logDebug(
+                "Rejecting due to target block mismatch of: " + name
+                    + " at: "
+                    + x
+                    + ","
+                    + y
+                    + ","
+                    + z
+                    + " Valid blocks are: "
+                    + validTargetBlocks);
             return false;
         }
         return true;
     }
 
     @Override
-    public boolean validatePlacement(World world, int x, int y, int z, int face, StructureTemplate template, StructureBB bb) {
+    public boolean validatePlacement(World world, int x, int y, int z, int face, StructureTemplate template,
+        StructureBB bb) {
         int minY = getMinY(template, bb);
         int maxY = getMaxY(template, bb);
         return validateBorderBlocks(world, template, bb, minY, maxY, false);
@@ -70,23 +81,26 @@ public class StructureValidatorGround extends StructureValidator {
         }
         int y = bb.min.y + template.yOffset + step - 1;
         Block block = world.getBlock(x, y, z);
-        if (block != null && block != Blocks.air && block != Blocks.flowing_water && block != Blocks.water && !AWStructureStatics.skippableBlocksContains(block)) {
+        if (block != null && block != Blocks.air
+            && block != Blocks.flowing_water
+            && block != Blocks.water
+            && !AWStructureStatics.skippableBlocksContains(block)) {
             world.setBlock(x, y, z, fillBlock);
         }
 
         int skipCount = 0;
-        for (int y1 = y + 1; y1 < world.getHeight(); y1++)//lazy clear block handling
+        for (int y1 = y + 1; y1 < world.getHeight(); y1++)// lazy clear block handling
         {
             block = world.getBlock(x, y1, z);
             if (block == Blocks.air) {
                 skipCount++;
-                if (skipCount >= 10)//exit out if 10 blocks are found that are not clearable
+                if (skipCount >= 10)// exit out if 10 blocks are found that are not clearable
                 {
                     break;
                 }
                 continue;
             }
-            skipCount = 0;//if we didn't skip this block, reset skipped count
+            skipCount = 0;// if we didn't skip this block, reset skipped count
             if (AWStructureStatics.skippableBlocksContains(block)) {
                 world.setBlockToAir(x, y1, z);
             }

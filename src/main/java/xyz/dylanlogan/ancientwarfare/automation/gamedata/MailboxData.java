@@ -1,17 +1,18 @@
 package xyz.dylanlogan.ancientwarfare.automation.gamedata;
 
+import java.util.*;
+
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldSavedData;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.TileMailbox;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RelativeSide;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 import xyz.dylanlogan.ancientwarfare.core.util.Trig;
-
-import java.util.*;
 
 public class MailboxData extends WorldSavedData {
 
@@ -57,20 +58,20 @@ public class MailboxData extends WorldSavedData {
 
     public boolean addMailbox(String owner, String name) {
         MailboxSet set = owner == null ? publicMailboxes : getOrCreatePrivateMailbox(owner);
-//  AWLog.logDebug("creating mailbox of name: "+name+" for owner: "+owner + " in set: "+set);
+        // AWLog.logDebug("creating mailbox of name: "+name+" for owner: "+owner + " in set: "+set);
         return set.addMailbox(name);
     }
 
     public boolean deleteMailbox(String owner, String name) {
         MailboxSet set = owner == null ? publicMailboxes : getOrCreatePrivateMailbox(owner);
-//  AWLog.logDebug("deleting mailbox of name: "+name+" for owner: "+owner + " in set: "+set);
+        // AWLog.logDebug("deleting mailbox of name: "+name+" for owner: "+owner + " in set: "+set);
         return set.deleteMailbox(name);
     }
 
     public void addDeliverableItem(String owner, String name, ItemStack item, int dim, int x, int y, int z) {
         MailboxSet set = owner == null ? publicMailboxes : getOrCreatePrivateMailbox(owner);
         MailboxEntry entry = set.getOrCreateMailbox(name);
-//  AWLog.logDebug("adding deliverable item to: "+set.owningPlayerName +" :: "+entry+ " of: "+item);
+        // AWLog.logDebug("adding deliverable item to: "+set.owningPlayerName +" :: "+entry+ " of: "+item);
         entry.addDeliverableItem(item, dim, x, y, z);
         markDirty();
     }
@@ -101,7 +102,8 @@ public class MailboxData extends WorldSavedData {
         return names;
     }
 
-    public List<DeliverableItem> getDeliverableItems(String owner, String name, List<DeliverableItem> items, World world, int x, int y, int z) {
+    public List<DeliverableItem> getDeliverableItems(String owner, String name, List<DeliverableItem> items,
+        World world, int x, int y, int z) {
         MailboxSet set = owner == null ? publicMailboxes : getOrCreatePrivateMailbox(owner);
         return set.getDeliverableItems(name, items, world, x, y, z);
     }
@@ -125,8 +127,7 @@ public class MailboxData extends WorldSavedData {
             this.owningPlayerName = name;
         }
 
-        private MailboxSet() {
-        }//nbt constructor
+        private MailboxSet() {}// nbt constructor
 
         private boolean addMailbox(String name) {
             if (mailboxes.containsKey(name)) {
@@ -188,27 +189,32 @@ public class MailboxData extends WorldSavedData {
             return this.mailboxes.get(name);
         }
 
-        private List<DeliverableItem> getDeliverableItems(String name, List<DeliverableItem> items, World world, int x, int y, int z) {
+        private List<DeliverableItem> getDeliverableItems(String name, List<DeliverableItem> items, World world, int x,
+            int y, int z) {
             if (this.mailboxes.containsKey(name)) {
-                return this.mailboxes.get(name).getDeliverableItems(items, world, x, y, z);
+                return this.mailboxes.get(name)
+                    .getDeliverableItems(items, world, x, y, z);
             }
             return Collections.emptyList();
         }
 
         private void removeDeliverableItem(String name, DeliverableItem item) {
             if (this.mailboxes.containsKey(name)) {
-                this.mailboxes.get(name).removeDeliverableItem(item);
+                this.mailboxes.get(name)
+                    .removeDeliverableItem(item);
             }
         }
 
         private void addReceiver(String name, TileMailbox box) {
             if (this.mailboxes.containsKey(name)) {
-                this.mailboxes.get(name).addReceiver(box);
+                this.mailboxes.get(name)
+                    .addReceiver(box);
             }
         }
     }
 
     public final class MailboxEntry {
+
         private String mailboxName;
         private List<DeliverableItem> incomingItems = new ArrayList<DeliverableItem>();
         private List<TileMailbox> receivers = new ArrayList<TileMailbox>();
@@ -217,8 +223,7 @@ public class MailboxData extends WorldSavedData {
             this.mailboxName = name;
         }
 
-        private MailboxEntry() {
-        }//nbt-constructor
+        private MailboxEntry() {}// nbt-constructor
 
         private void addReceiver(TileMailbox tile) {
             this.receivers.add(tile);
@@ -229,11 +234,12 @@ public class MailboxData extends WorldSavedData {
             markDirty();
         }
 
-        private List<DeliverableItem> getDeliverableItems(List<DeliverableItem> items, World world, int x, int y, int z) {
+        private List<DeliverableItem> getDeliverableItems(List<DeliverableItem> items, World world, int x, int y,
+            int z) {
             int dim = world.provider.dimensionId;
             int time = 0;
-            int timePerBlock = 10;//set time from config for per-block time
-            int timeForDimension = 100;//set time from config for cross-dimensional items
+            int timePerBlock = 10;// set time from config for per-block time
+            int timeForDimension = 100;// set time from config for cross-dimensional items
             for (DeliverableItem item : this.incomingItems) {
                 if (dim != item.originDimension) {
                     time = timeForDimension;
@@ -286,8 +292,8 @@ public class MailboxData extends WorldSavedData {
 
             int dim;
             int time = 0;
-            int timePerBlock = 10;//set time from config for per-block time
-            int timeForDimension = 100;//set time from config for cross-dimensional items
+            int timePerBlock = 10;// set time from config for per-block time
+            int timeForDimension = 100;// set time from config for cross-dimensional items
             int x, y, z;
             Iterator<DeliverableItem> it;
             DeliverableItem item;
@@ -305,9 +311,12 @@ public class MailboxData extends WorldSavedData {
                         float dist = Trig.getDistance(item.x, item.y, item.z, x, y, z);
                         time = (int) (dist * (float) timePerBlock);
                     }
-                    if (item.deliveryTime >= time)//find if item is deliverable to this box
+                    if (item.deliveryTime >= time)// find if item is deliverable to this box
                     {
-                        stack = InventoryTools.mergeItemStack(box.inventory, item.item, box.inventory.getAccessDirectionFor(RelativeSide.TOP));
+                        stack = InventoryTools.mergeItemStack(
+                            box.inventory,
+                            item.item,
+                            box.inventory.getAccessDirectionFor(RelativeSide.TOP));
                         if (stack == null) {
                             it.remove();
                         }
@@ -325,9 +334,10 @@ public class MailboxData extends WorldSavedData {
     }
 
     public final class DeliverableItem {
+
         int originDimension, x, y, z;
         public ItemStack item;
-        int deliveryTime;//system milis at which this stack is deliverable
+        int deliveryTime;// system milis at which this stack is deliverable
 
         private DeliverableItem(ItemStack item, int dim, int x, int y, int z) {
             this.item = item;
@@ -337,8 +347,7 @@ public class MailboxData extends WorldSavedData {
             this.z = z;
         }
 
-        private DeliverableItem() {
-        }
+        private DeliverableItem() {}
 
         private void readFromNBT(NBTTagCompound tag) {
             item = ItemStack.loadItemStackFromNBT(tag.getCompoundTag("item"));

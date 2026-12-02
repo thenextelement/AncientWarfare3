@@ -5,7 +5,7 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
-import net.minecraftforge.common.DimensionManager;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.INBTSerialable;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.npc.block.BlockTownHall;
@@ -58,7 +58,7 @@ public class UpkeepOrder implements INBTSerialable {
     }
 
     public Block getBlock() {
-        return upkeepPosition == null ?  null : upkeepPosition.get(upkeepDimension);
+        return upkeepPosition == null ? null : upkeepPosition.get(upkeepDimension);
     }
 
     public final int getUpkeepAmount() {
@@ -66,9 +66,9 @@ public class UpkeepOrder implements INBTSerialable {
     }
 
     public boolean addUpkeepPosition(World world, BlockPosition pos) {
-        if(pos != null && world.getTileEntity(pos.x, pos.y, pos.z) instanceof IInventory) {
-            if (!AWNPCStatics.npcAllowUpkeepAnyInventory && (!(world.getBlock(pos.x, pos.y, pos.z) instanceof BlockTownHall)))
-                return false;
+        if (pos != null && world.getTileEntity(pos.x, pos.y, pos.z) instanceof IInventory) {
+            if (!AWNPCStatics.npcAllowUpkeepAnyInventory
+                && (!(world.getBlock(pos.x, pos.y, pos.z) instanceof BlockTownHall))) return false;
             upkeepPosition = pos;
             upkeepDimension = world.provider.dimensionId;
             blockSide = 0;
@@ -107,8 +107,11 @@ public class UpkeepOrder implements INBTSerialable {
     public static UpkeepOrder getUpkeepOrder(ItemStack stack) {
         if (stack != null && stack.getItem() instanceof ItemUpkeepOrder) {
             UpkeepOrder order = new UpkeepOrder();
-            if (stack.hasTagCompound() && stack.getTagCompound().hasKey("orders")) {
-                order.readFromNBT(stack.getTagCompound().getCompoundTag("orders"));
+            if (stack.hasTagCompound() && stack.getTagCompound()
+                .hasKey("orders")) {
+                order.readFromNBT(
+                    stack.getTagCompound()
+                        .getCompoundTag("orders"));
             }
             return order;
         }

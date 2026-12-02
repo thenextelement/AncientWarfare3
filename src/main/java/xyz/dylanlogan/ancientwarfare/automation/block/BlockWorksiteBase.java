@@ -1,7 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.automation.block;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import java.lang.reflect.Constructor;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -13,6 +13,9 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import xyz.dylanlogan.ancientwarfare.automation.item.AWAutomationItemLoader;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.IRotatableBlock;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.IRotatableTile;
@@ -23,8 +26,6 @@ import xyz.dylanlogan.ancientwarfare.core.interfaces.IInteractableTile;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IOwnable;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IWorkSite;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
-
-import java.lang.reflect.Constructor;
 
 public class BlockWorksiteBase extends Block implements IRotatableBlock {
 
@@ -58,14 +59,14 @@ public class BlockWorksiteBase extends Block implements IRotatableBlock {
     public BlockWorksiteBase setTileEntity(Class<? extends TileEntity> clzz) {
         try {
             tile = clzz.getConstructor();
-        } catch (Exception e) {
-        }
+        } catch (Exception e) {}
         return this;
     }
 
     /**
      * made into a generic method so that farm blocks are easier to setup
-     * returned tiles must implement IWorksite (for team reference) and IInteractableTile (for interaction callback) if they wish to receive onBlockActivated calls<br>
+     * returned tiles must implement IWorksite (for team reference) and IInteractableTile (for interaction callback) if
+     * they wish to receive onBlockActivated calls<br>
      * returned tiles must implement IBoundedTile if they want workbounds set from ItemBlockWorksite<br>
      * returned tiles must implement IOwnable if they want owner-name set from ItemBlockWorksite<br>
      */
@@ -73,8 +74,7 @@ public class BlockWorksiteBase extends Block implements IRotatableBlock {
     public TileEntity createTileEntity(World world, int metadata) {
         try {
             return tile.newInstance();
-        } catch (Exception e) {
-        }
+        } catch (Exception e) {}
         return null;
     }
 
@@ -100,22 +100,25 @@ public class BlockWorksiteBase extends Block implements IRotatableBlock {
     public IIcon getIcon(IBlockAccess world, int x, int y, int z, int side) {
         TileEntity te = world.getTileEntity(x, y, z);
         if (te instanceof IRotatableTile) {
-            return getIcon(side, ((IRotatableTile) te).getPrimaryFacing().ordinal());
+            return getIcon(
+                side,
+                ((IRotatableTile) te).getPrimaryFacing()
+                    .ordinal());
         }
         return super.getIcon(world, x, y, z, side);
     }
 
     @Override
-    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ) {
+    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX,
+        float hitY, float hitZ) {
         TileEntity te = world.getTileEntity(x, y, z);
         if (te instanceof IInteractableTile) {
             boolean canClick = false;
-            if(te instanceof IOwnable && ((IOwnable) te).isOwner(player)){
+            if (te instanceof IOwnable && ((IOwnable) te).isOwner(player)) {
                 canClick = true;
-            }else if(te instanceof IWorkSite) {
+            } else if (te instanceof IWorkSite) {
                 Team t1 = ((IWorkSite) te).getTeam();
-                if(player.getTeam() == t1)
-                    canClick = true;
+                if (player.getTeam() == t1) canClick = true;
             }
             if (canClick) {
                 return ((IInteractableTile) te).onBlockClicked(player);
@@ -139,9 +142,10 @@ public class BlockWorksiteBase extends Block implements IRotatableBlock {
         if (axis == ForgeDirection.DOWN || axis == ForgeDirection.UP) {
             TileEntity te = worldObj.getTileEntity(x, y, z);
             if (te instanceof IRotatableTile) {
-                if(!worldObj.isRemote) {
-                    ForgeDirection o = ((IRotatableTile) te).getPrimaryFacing().getRotation(axis);
-                    ((IRotatableTile) te).setPrimaryFacing(o);//twb will send update packets / etc
+                if (!worldObj.isRemote) {
+                    ForgeDirection o = ((IRotatableTile) te).getPrimaryFacing()
+                        .getRotation(axis);
+                    ((IRotatableTile) te).setPrimaryFacing(o);// twb will send update packets / etc
                 }
                 return true;
             }
@@ -151,7 +155,7 @@ public class BlockWorksiteBase extends Block implements IRotatableBlock {
 
     @Override
     public final ForgeDirection[] getValidRotations(World worldObj, int x, int y, int z) {
-        return new ForgeDirection[]{ForgeDirection.DOWN, ForgeDirection.UP};
+        return new ForgeDirection[] { ForgeDirection.DOWN, ForgeDirection.UP };
     }
 
     @Override

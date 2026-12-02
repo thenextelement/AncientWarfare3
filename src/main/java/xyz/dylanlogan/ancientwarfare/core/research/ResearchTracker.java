@@ -1,24 +1,26 @@
 package xyz.dylanlogan.ancientwarfare.core.research;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.PlayerEvent;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
+
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.PlayerEvent;
 import xyz.dylanlogan.ancientwarfare.core.gamedata.AWGameData;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.network.PacketResearchInit;
 import xyz.dylanlogan.ancientwarfare.core.network.PacketResearchStart;
 import xyz.dylanlogan.ancientwarfare.core.network.PacketResearchUpdate;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Set;
-
 public final class ResearchTracker {
 
     public static final ResearchTracker INSTANCE = new ResearchTracker();
     private final ResearchData clientData;
+
     private ResearchTracker() {
         clientData = new ResearchData("AWResearchData");
     }

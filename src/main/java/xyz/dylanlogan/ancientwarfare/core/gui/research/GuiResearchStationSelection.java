@@ -3,6 +3,9 @@ package xyz.dylanlogan.ancientwarfare.core.gui.research;
 import net.minecraft.client.Minecraft;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
+
+import org.lwjgl.input.Mouse;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerResearchStation;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
@@ -10,7 +13,6 @@ import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.network.PacketResearchUpdate;
 import xyz.dylanlogan.ancientwarfare.core.research.ResearchGoal;
 import xyz.dylanlogan.ancientwarfare.core.research.ResearchTracker;
-import org.lwjgl.input.Mouse;
 
 public class GuiResearchStationSelection extends GuiContainerBase<ContainerResearchStation> {
 
@@ -61,7 +63,8 @@ public class GuiResearchStationSelection extends GuiContainerBase<ContainerResea
         totalHeight = 8;
 
         if (getContainer().researcherName != null) {
-            for (Integer g : ResearchTracker.INSTANCE.getResearchableGoals(player.worldObj, getContainer().researcherName)) {
+            for (Integer g : ResearchTracker.INSTANCE
+                .getResearchableGoals(player.worldObj, getContainer().researcherName)) {
                 totalHeight = addSelectableGoal(totalHeight, g);
             }
         }
@@ -107,9 +110,14 @@ public class GuiResearchStationSelection extends GuiContainerBase<ContainerResea
         return totalHeight + 12;
     }
 
-    private Tooltip createGoal(Label label, ResearchGoal g){
+    private Tooltip createGoal(Label label, ResearchGoal g) {
         Tooltip selectableGoalTooltip = new Tooltip(110, 75);
-        selectableGoalTooltip.addTooltipElement(new Label(0, 0, StatCollector.translateToLocalFormatted("guistrings.research.research_time", g.getTotalResearchTime())));
+        selectableGoalTooltip.addTooltipElement(
+            new Label(
+                0,
+                0,
+                StatCollector
+                    .translateToLocalFormatted("guistrings.research.research_time", g.getTotalResearchTime())));
         selectableGoalTooltip.addTooltipElement(new Label(0, 10, "guistrings.research.resources_needed"));
         int x = 0, y = 0;
         for (ItemStack stack : g.getResources()) {
@@ -129,11 +137,13 @@ public class GuiResearchStationSelection extends GuiContainerBase<ContainerResea
         parent.refreshGui();
         getContainer().setGui(parent);
         getContainer().addSlots();
-        Minecraft.getMinecraft().displayGuiScreen(parent);
+        Minecraft.getMinecraft()
+            .displayGuiScreen(parent);
         return false;
     }
 
     private class GoalButton extends Button {
+
         final ResearchGoal goal;
         final boolean add;
 
@@ -145,7 +155,11 @@ public class GuiResearchStationSelection extends GuiContainerBase<ContainerResea
 
         @Override
         protected void onPressed() {
-            PacketResearchUpdate pkt = new PacketResearchUpdate(getContainer().researcherName, goal.getId(), add, false);
+            PacketResearchUpdate pkt = new PacketResearchUpdate(
+                getContainer().researcherName,
+                goal.getId(),
+                add,
+                false);
             NetworkHandler.sendToServer(pkt);
         }
     }

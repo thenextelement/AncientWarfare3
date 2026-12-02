@@ -3,6 +3,7 @@ package xyz.dylanlogan.ancientwarfare.npc.container;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.npc.orders.RoutingOrder;
 

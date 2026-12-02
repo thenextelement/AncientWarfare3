@@ -1,18 +1,23 @@
 package xyz.dylanlogan.ancientwarfare.npc.ai;
 
 import net.minecraft.entity.EntityLivingBase;
+
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 
-public abstract class NpcAIAttack<T extends NpcBase> extends NpcAI<T>{
+public abstract class NpcAIAttack<T extends NpcBase> extends NpcAI<T> {
+
     private EntityLivingBase target;
     private int attackDelay = 35;
+
     public NpcAIAttack(T npc) {
         super(npc);
     }
 
     @Override
     public final boolean shouldExecute() {
-        return npc.getIsAIEnabled() && npc.getAttackTarget() != null && npc.getAttackTarget().isEntityAlive();
+        return npc.getIsAIEnabled() && npc.getAttackTarget() != null
+            && npc.getAttackTarget()
+                .isEntityAlive();
     }
 
     @Override
@@ -28,7 +33,6 @@ public abstract class NpcAIAttack<T extends NpcBase> extends NpcAI<T>{
         npc.addAITask(TASK_ATTACK);
     }
 
-
     @Override
     public final void resetTask() {
         target = null;
@@ -39,29 +43,31 @@ public abstract class NpcAIAttack<T extends NpcBase> extends NpcAI<T>{
 
     @Override
     public final void updateTask() {
-        npc.getLookHelper().setLookPositionWithEntity(target, 30.f, 30.f);
+        npc.getLookHelper()
+            .setLookPositionWithEntity(target, 30.f, 30.f);
         double distanceToEntity = this.npc.getDistanceSq(target.posX, target.boundingBox.minY, target.posZ);
-        if(shouldCloseOnTarget(distanceToEntity)){
+        if (shouldCloseOnTarget(distanceToEntity)) {
             npc.addAITask(TASK_MOVE);
             moveToEntity(target, distanceToEntity);
-        }else{
+        } else {
             attackDelay--;
             doAttack(distanceToEntity);
         }
     }
 
     protected abstract boolean shouldCloseOnTarget(double distanceToEntity);
+
     protected abstract void doAttack(double distanceToEntity);
 
-    public final EntityLivingBase getTarget(){
+    public final EntityLivingBase getTarget() {
         return target;
     }
 
-    public final void setAttackDelay(int value){
+    public final void setAttackDelay(int value) {
         attackDelay = value;
     }
 
-    public final int getAttackDelay(){
+    public final int getAttackDelay() {
         return attackDelay;
     }
 }

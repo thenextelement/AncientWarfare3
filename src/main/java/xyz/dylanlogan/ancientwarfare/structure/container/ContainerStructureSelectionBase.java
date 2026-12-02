@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.structure.container;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 
 public class ContainerStructureSelectionBase extends ContainerBase {

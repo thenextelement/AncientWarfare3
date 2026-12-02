@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.npc.ai.faction;
 
 import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAIRideHorse;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 
@@ -39,7 +40,7 @@ public class NpcAIFactionRideHorse extends NpcAIRideHorse {
             horse.setHorseType(0);
             horse.setGrowingAge(0);
             horse.onSpawnWithEgg(null);
-        }while (horse.getHorseType()!=0 || horse.isChild());
+        } while (horse.getHorseType() != 0 || horse.isChild());
         horse.setHorseTamed(true);
         this.horse = horse;
         npc.worldObj.spawnEntityInWorld(horse);

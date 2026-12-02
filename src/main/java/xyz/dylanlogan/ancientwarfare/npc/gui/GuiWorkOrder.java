@@ -1,15 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.npc.gui;
 
+import java.util.List;
+import java.util.Locale;
+
 import net.minecraft.item.ItemStack;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IWidgetSelection;
 import xyz.dylanlogan.ancientwarfare.npc.container.ContainerWorkOrder;
 import xyz.dylanlogan.ancientwarfare.npc.orders.WorkOrder.WorkEntry;
-
-import java.util.List;
-import java.util.Locale;
 
 public class GuiWorkOrder extends GuiContainerBase<ContainerWorkOrder> {
 
@@ -26,6 +27,7 @@ public class GuiWorkOrder extends GuiContainerBase<ContainerWorkOrder> {
         area = new CompositeScrolled(this, 0, 40, xSize, ySize - 40);
         addGuiElement(area);
         routeButton = new Button(8, 8, 100, 12, "") {
+
             @Override
             protected void onPressed() {
                 getContainer().wo.togglePriority();
@@ -35,6 +37,7 @@ public class GuiWorkOrder extends GuiContainerBase<ContainerWorkOrder> {
         };
         addGuiElement(routeButton);
         shiftButton = new Button(8, 24, 100, 12, "") {
+
             @Override
             protected void onPressed() {
                 getContainer().wo.toggleShift();
@@ -48,7 +51,9 @@ public class GuiWorkOrder extends GuiContainerBase<ContainerWorkOrder> {
     @Override
     public void setupElements() {
         area.clearElements();
-        String type = getContainer().wo.getPriorityType().name().toLowerCase(Locale.ENGLISH);
+        String type = getContainer().wo.getPriorityType()
+            .name()
+            .toLowerCase(Locale.ENGLISH);
         routeButton.setText("guistrings.npc.work_priority." + type);
         type = getContainer().wo.isNightShift() ? "night" : "day";
         shiftButton.setText("guistrings.npc.work_shift." + type);
@@ -59,10 +64,15 @@ public class GuiWorkOrder extends GuiContainerBase<ContainerWorkOrder> {
             GuiElement element = new ItemSlot(8, totalHeight + 2, new ItemStack(entry.getBlock()), this);
             area.addGuiElement(element);
 
-            element = new Label(8 + 20, totalHeight, entry.getPosition().toString());
+            element = new Label(
+                8 + 20,
+                totalHeight,
+                entry.getPosition()
+                    .toString());
             area.addGuiElement(element);
 
             element = new IndexedButton(8 + 20 + 20, totalHeight + 10, 12, 12, "+", index) {
+
                 @Override
                 protected void onPressed() {
                     getContainer().wo.increment(index);
@@ -73,6 +83,7 @@ public class GuiWorkOrder extends GuiContainerBase<ContainerWorkOrder> {
             area.addGuiElement(element);
 
             element = new IndexedButton(8 + 20 + 12 + 20, totalHeight + 10, 12, 12, "-", index) {
+
                 @Override
                 protected void onPressed() {
                     getContainer().wo.decrement(index);
@@ -82,7 +93,14 @@ public class GuiWorkOrder extends GuiContainerBase<ContainerWorkOrder> {
             };
             area.addGuiElement(element);
 
-            element = new IndexedButton(8 + 20 + 12 + 12 + 20, totalHeight + 10, 60, 12, "guistrings.npc.remove_work_point", index) {
+            element = new IndexedButton(
+                8 + 20 + 12 + 12 + 20,
+                totalHeight + 10,
+                60,
+                12,
+                "guistrings.npc.remove_work_point",
+                index) {
+
                 @Override
                 protected void onPressed() {
                     getContainer().wo.remove(index);
@@ -95,7 +113,14 @@ public class GuiWorkOrder extends GuiContainerBase<ContainerWorkOrder> {
             element = new Label(8 + 20 + 12 + 12 + 60 + 40 + 20, totalHeight, "guistrings.npc.work_length");
             area.addGuiElement(element);
 
-            element = new WorkEntryNumberInput(8 + 20 + 12 + 12 + 60 + 40 + 20, totalHeight + 10, 60, entry.getWorkLength() / 1200, this, entry) {
+            element = new WorkEntryNumberInput(
+                8 + 20 + 12 + 12 + 60 + 40 + 20,
+                totalHeight + 10,
+                60,
+                entry.getWorkLength() / 1200,
+                this,
+                entry) {
+
                 @Override
                 public void onValueUpdated(float value) {
                     int ticks = (int) (value * 1200.f);
@@ -124,8 +149,8 @@ public class GuiWorkOrder extends GuiContainerBase<ContainerWorkOrder> {
 
         final WorkEntry entry;
 
-        public WorkEntryNumberInput(int topLeftX, int topLeftY, int width,
-                                    float defaultText, IWidgetSelection selector, WorkEntry e) {
+        public WorkEntryNumberInput(int topLeftX, int topLeftY, int width, float defaultText, IWidgetSelection selector,
+            WorkEntry e) {
             super(topLeftX, topLeftY, width, defaultText, selector);
             this.entry = e;
         }
@@ -133,6 +158,7 @@ public class GuiWorkOrder extends GuiContainerBase<ContainerWorkOrder> {
     }
 
     private class IndexedButton extends Button {
+
         final int index;
 
         public IndexedButton(int topLeftX, int topLeftY, int width, int height, String text, int index) {

@@ -1,15 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.core.gui.elements;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
 import net.minecraft.client.Minecraft;
+
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase.ActivationEvent;
 import xyz.dylanlogan.ancientwarfare.core.gui.Listener;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITabCallback;
 import xyz.dylanlogan.ancientwarfare.core.util.RenderTools;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
 
 /**
  * Composite Tabbed Area <br>
@@ -36,6 +37,7 @@ public class CompositeTabbed extends Composite implements ITabCallback {
     @Override
     protected void addDefaultListeners() {
         this.addNewListener(new Listener(Listener.ALL_EVENTS) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if ((evt.type & Listener.KEY_TYPES) != 0) {
@@ -64,7 +66,7 @@ public class CompositeTabbed extends Composite implements ITabCallback {
     }
 
     public void addTab(String tabName, boolean top) {
-        int w = 3;//offset by starting border
+        int w = 3;// offset by starting border
         for (Tab t : tabs.values()) {
             if (t.top == top) {
                 w += t.width;
@@ -87,9 +89,11 @@ public class CompositeTabbed extends Composite implements ITabCallback {
     @Override
     public void addGuiElement(GuiElement element) {
         if (this.currentTab != null) {
-            this.tabElements.get(currentTab).add(element);
+            this.tabElements.get(currentTab)
+                .add(element);
         } else {
-            throw new IllegalArgumentException("cannot add elements to a null tab, you must create at least one tab first");
+            throw new IllegalArgumentException(
+                "cannot add elements to a null tab, you must create at least one tab first");
         }
     }
 
@@ -97,14 +101,16 @@ public class CompositeTabbed extends Composite implements ITabCallback {
         if (!tabs.containsKey(tabName)) {
             throw new IllegalArgumentException("cannot add elements to a null tab, you must create the tab first");
         }
-        this.tabElements.get(tabs.get(tabName)).add(element);
+        this.tabElements.get(tabs.get(tabName))
+            .add(element);
     }
 
     public void removeGuiElement(String tabName, GuiElement element) {
         if (!tabs.containsKey(tabName)) {
             throw new IllegalArgumentException("cannot remove elements from a null tab, you must create the tab first");
         }
-        this.tabElements.get(tabs.get(tabName)).remove(element);
+        this.tabElements.get(tabs.get(tabName))
+            .remove(element);
     }
 
     public void removeTab(String tabName) {
@@ -118,7 +124,9 @@ public class CompositeTabbed extends Composite implements ITabCallback {
             if (tabs.isEmpty()) {
                 this.currentTab = null;
             } else {
-                this.currentTab = tabs.values().iterator().next();
+                this.currentTab = tabs.values()
+                    .iterator()
+                    .next();
             }
         }
     }

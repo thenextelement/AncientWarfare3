@@ -1,14 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.core.gui.elements;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import net.minecraft.client.Minecraft;
-import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase.ActivationEvent;
-import xyz.dylanlogan.ancientwarfare.core.gui.Listener;
-import xyz.dylanlogan.ancientwarfare.core.interfaces.IWidgetSelection;
+
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 
-import java.util.HashSet;
-import java.util.Set;
+import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase.ActivationEvent;
+import xyz.dylanlogan.ancientwarfare.core.gui.Listener;
+import xyz.dylanlogan.ancientwarfare.core.interfaces.IWidgetSelection;
 
 /**
  * Text input field
@@ -44,6 +46,7 @@ public class Text extends GuiElement {
 
     protected void addDefaultListeners() {
         this.addNewListener(new Listener(Listener.MOUSE_UP) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (enabled && visible && isMouseOverElement(evt.mx, evt.my)) {
@@ -61,6 +64,7 @@ public class Text extends GuiElement {
         });
 
         this.addNewListener(new Listener(Listener.KEY_DOWN) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (enabled && visible && selected) {
@@ -108,7 +112,7 @@ public class Text extends GuiElement {
                     cursorIndex = 0;
                 }
             }
-            break;
+                break;
             case Keyboard.KEY_RIGHT: {
                 handled = true;
                 cursorIndex++;
@@ -116,37 +120,37 @@ public class Text extends GuiElement {
                     cursorIndex = text.length();
                 }
             }
-            break;
+                break;
             case Keyboard.KEY_RETURN: {
                 handled = true;
                 onEnterPressed();
             }
-            break;
+                break;
             case Keyboard.KEY_BACK: {
                 handled = true;
                 handleBackspaceAction();
             }
-            break;
+                break;
             case Keyboard.KEY_DELETE: {
                 handled = true;
                 handleDeleteAction();
             }
-            break;
+                break;
             case Keyboard.KEY_HOME: {
                 handled = true;
                 cursorIndex = 0;
             }
-            break;
+                break;
             case Keyboard.KEY_END: {
                 handled = true;
                 cursorIndex = text.length();
             }
-            break;
+                break;
             case Keyboard.KEY_ESCAPE: {
                 this.selected = false;
                 this.selector.onWidgetDeselected(this);
             }
-            break;
+                break;
         }
         if (!handled) {
             handleCharacter(ch);
@@ -192,7 +196,7 @@ public class Text extends GuiElement {
     }
 
     protected void handleCharacter(char ch) {
-        if (isAllowedCharacter(ch))//is allowed character
+        if (isAllowedCharacter(ch))// is allowed character
         {
             String newText = "";
             for (int i = 0; i <= text.length(); i++) {
@@ -210,23 +214,21 @@ public class Text extends GuiElement {
         }
     }
 
-    protected static char[] allowedChars = new char[]
-            {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
-                    'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
-            };
+    protected static char[] allowedChars = new char[] { 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
+        'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I',
+        'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', };
 
-    protected static char[] allowedCharSymbols = new char[]
-            {' ', '!', '#', '$', '%', '^', '&', '*', '(', ')', '_', '-', '+', '=',
-                    '{', '}', '[', ']', ':', ';', '"', '\'', ',', '<', '.', '>', '/', '?'};
+    protected static char[] allowedCharSymbols = new char[] { ' ', '!', '#', '$', '%', '^', '&', '*', '(', ')', '_',
+        '-', '+', '=', '{', '}', '[', ']', ':', ';', '"', '\'', ',', '<', '.', '>', '/', '?' };
 
-    protected static char[] allowedNums = new char[]{'1', '2', '3', '4', '5', '6', '7', '8', '9', '0'};
-    protected static char[] allowedNumSymbols = new char[]{'.', '-'};
+    protected static char[] allowedNums = new char[] { '1', '2', '3', '4', '5', '6', '7', '8', '9', '0' };
+    protected static char[] allowedNumSymbols = new char[] { '.', '-' };
 
     @Override
     public void render(int mouseX, int mouseY, float partialTick) {
         GL11.glDisable(GL11.GL_LIGHTING);
         GL11.glDisable(GL11.GL_TEXTURE_2D);
-        GL11.glColor4f(0.9f, 0.9f, 0.9f, 1.f);//lt-grey, for outline box
+        GL11.glColor4f(0.9f, 0.9f, 0.9f, 1.f);// lt-grey, for outline box
 
         GL11.glBegin(GL11.GL_QUADS);
         GL11.glVertex2f(renderX, renderY);
@@ -235,7 +237,7 @@ public class Text extends GuiElement {
         GL11.glVertex2f(renderX + width, renderY);
         GL11.glEnd();
 
-        GL11.glColor4f(0.0f, 0.0f, 0.0f, 1.f);//black, for the input box
+        GL11.glColor4f(0.0f, 0.0f, 0.0f, 1.f);// black, for the input box
         GL11.glBegin(GL11.GL_QUADS);
         GL11.glVertex2f(renderX + 1, renderY + 1);
         GL11.glVertex2f(renderX + 1, renderY + height - 1);
@@ -292,8 +294,7 @@ public class Text extends GuiElement {
 
         Set<Character> validChars = new HashSet<Character>();
 
-        public TextValidator() {
-        }
+        public TextValidator() {}
 
         public TextValidator(char[] chars) {
             for (char ch : chars) {

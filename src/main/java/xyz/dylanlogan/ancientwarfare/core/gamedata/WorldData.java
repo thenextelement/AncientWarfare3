@@ -33,5 +33,4 @@ public class WorldData extends WorldSavedData {
         tag.setTag("AWWorldData", this.dataTag);
     }
 
-
 }

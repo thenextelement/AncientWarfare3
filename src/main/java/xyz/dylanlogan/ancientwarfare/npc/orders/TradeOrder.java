@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.npc.orders;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.INBTSerialable;
 import xyz.dylanlogan.ancientwarfare.npc.item.ItemTradeOrder;
 import xyz.dylanlogan.ancientwarfare.npc.trade.POTradeRestockData;
@@ -14,14 +15,16 @@ public class TradeOrder implements INBTSerialable {
     private POTradeRestockData restockEntry = new POTradeRestockData();
     private TradeList tradeList = new TradeList();
 
-    public TradeOrder() {
-    }
+    public TradeOrder() {}
 
     public static TradeOrder getTradeOrder(ItemStack stack) {
         if (stack != null && stack.getItem() instanceof ItemTradeOrder) {
             TradeOrder order = new TradeOrder();
-            if (stack.hasTagCompound() && stack.getTagCompound().hasKey("orders")) {
-                order.readFromNBT(stack.getTagCompound().getCompoundTag("orders"));
+            if (stack.hasTagCompound() && stack.getTagCompound()
+                .hasKey("orders")) {
+                order.readFromNBT(
+                    stack.getTagCompound()
+                        .getCompoundTag("orders"));
             }
             return order;
         }

@@ -1,9 +1,15 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+
 import xyz.dylanlogan.ancientwarfare.automation.container.ContainerWarehouseControl;
 import xyz.dylanlogan.ancientwarfare.automation.container.ContainerWarehouseCraftingStation;
 import xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2.TileWarehouseInterface.InterfaceEmptyRequest;
@@ -14,11 +20,6 @@ import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 import xyz.dylanlogan.ancientwarfare.core.util.WorldTools;
-
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
 
 public abstract class TileWarehouseBase extends TileWorksiteBounded implements IControllerTile {
 
@@ -79,8 +80,7 @@ public abstract class TileWarehouseBase extends TileWorksiteBounded implements I
         }
         this.stockViewers.clear();
         for (IWarehouseStorageTile i : storageTiles) {
-            if (i instanceof IControlledTile)
-                ((IControlledTile) i).setController(null);
+            if (i instanceof IControlledTile) ((IControlledTile) i).setController(null);
         }
         this.storageTiles.clear();
 
@@ -255,11 +255,9 @@ public abstract class TileWarehouseBase extends TileWorksiteBounded implements I
 
     private void scanForInitialTiles() {
         BlockPosition max = getWorkBoundsMax();
-        if(max == null)
-            return;
+        if (max == null) return;
         BlockPosition min = getWorkBoundsMin();
-        if(min == null)
-            return;
+        if (min == null) return;
         List<TileEntity> tiles = WorldTools.getTileEntitiesInArea(worldObj, min.x, min.y, min.z, max.x, max.y, max.z);
         for (TileEntity te : tiles) {
             if (te instanceof IControlledTile && ((IControlledTile) te).getController() == null) {
@@ -340,10 +338,12 @@ public abstract class TileWarehouseBase extends TileWorksiteBounded implements I
         if (!interfaceTiles.contains(tile)) {
             interfaceTiles.add(tile);
             tile.setController(this);
-            if (!tile.getEmptyRequests().isEmpty()) {
+            if (!tile.getEmptyRequests()
+                .isEmpty()) {
                 interfacesToEmpty.add(tile);
             }
-            if (!tile.getFillRequests().isEmpty()) {
+            if (!tile.getFillRequests()
+                .isEmpty()) {
                 interfacesToFill.add(tile);
             }
         }
@@ -361,15 +361,18 @@ public abstract class TileWarehouseBase extends TileWorksiteBounded implements I
         }
         interfacesToFill.remove(tile);
         interfacesToEmpty.remove(tile);
-        if (!tile.getEmptyRequests().isEmpty()) {
+        if (!tile.getEmptyRequests()
+            .isEmpty()) {
             interfacesToEmpty.add(tile);
         }
-        if (!tile.getFillRequests().isEmpty()) {
+        if (!tile.getFillRequests()
+            .isEmpty()) {
             interfacesToFill.add(tile);
         }
     }
 
-    public final void onStorageFilterChanged(IWarehouseStorageTile tile, List<WarehouseStorageFilter> oldFilters, List<WarehouseStorageFilter> newFilters) {
+    public final void onStorageFilterChanged(IWarehouseStorageTile tile, List<WarehouseStorageFilter> oldFilters,
+        List<WarehouseStorageFilter> newFilters) {
         if (worldObj.isRemote) {
             return;
         }
@@ -431,7 +434,7 @@ public abstract class TileWarehouseBase extends TileWorksiteBounded implements I
 
     @Override
     public final boolean shouldRenderInPass(int pass) {
-        return pass == 1;//it is for the TESR (for bounds rendering), block renders as per normal
+        return pass == 1;// it is for the TESR (for bounds rendering), block renders as per normal
     }
 
     public int getCountOf(ItemStack layoutStack) {

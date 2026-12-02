@@ -1,11 +1,25 @@
 package xyz.dylanlogan.ancientwarfare.core.gui.elements;
 
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.imageio.ImageIO;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
+
+import org.lwjgl.input.Mouse;
+import org.lwjgl.opengl.GL11;
+import org.lwjgl.util.glu.GLU;
+
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase.ActivationEvent;
 import xyz.dylanlogan.ancientwarfare.core.gui.Listener;
@@ -15,17 +29,6 @@ import xyz.dylanlogan.ancientwarfare.core.model.ModelPiece;
 import xyz.dylanlogan.ancientwarfare.core.model.Primitive;
 import xyz.dylanlogan.ancientwarfare.core.util.AWTextureManager;
 import xyz.dylanlogan.ancientwarfare.core.util.Trig;
-import org.lwjgl.input.Mouse;
-import org.lwjgl.opengl.GL11;
-import org.lwjgl.util.glu.GLU;
-
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * renders a model into its display area
@@ -77,6 +80,7 @@ public class ModelWidget extends GuiElement {
     public ModelWidget(int topLeftX, int topLeftY, int width, int height) {
         super(topLeftX, topLeftY, width, height);
         this.addNewListener(new Listener(Listener.MOUSE_UP) {
+
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (isMouseOverElement(evt.mx, evt.my)) {
                     if (selectable && downX == evt.mx && downY == evt.my) {
@@ -92,6 +96,7 @@ public class ModelWidget extends GuiElement {
             ;
         });
         this.addNewListener(new Listener(Listener.MOUSE_DOWN) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (isMouseOverElement(evt.mx, evt.my)) {
@@ -106,6 +111,7 @@ public class ModelWidget extends GuiElement {
             }
         });
         this.addNewListener(new Listener(Listener.MOUSE_MOVED) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (dragging && isMouseOverElement(evt.mx, evt.my)) {
@@ -119,6 +125,7 @@ public class ModelWidget extends GuiElement {
             }
         });
         this.addNewListener(new Listener(Listener.MOUSE_WHEEL) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (isMouseOverElement(evt.mx, evt.my)) {
@@ -222,7 +229,7 @@ public class ModelWidget extends GuiElement {
         }
 
         resetViewport();
-        GL11.glDisable(GL11.GL_DEPTH_TEST);//re-disable for rendering of the rest of widgets
+        GL11.glDisable(GL11.GL_DEPTH_TEST);// re-disable for rendering of the rest of widgets
         GL11.glDisable(GL11.GL_LIGHTING);
     }
 
@@ -237,7 +244,8 @@ public class ModelWidget extends GuiElement {
 
     private void enableModelLighting() {
         EntityPlayer player = Minecraft.getMinecraft().thePlayer;
-        int bright = player.worldObj.getLightBrightnessForSkyBlocks((int) player.posX, (int) player.posY, (int) player.posZ, 0);
+        int bright = player.worldObj
+            .getLightBrightnessForSkyBlocks((int) player.posX, (int) player.posY, (int) player.posZ, 0);
 
         int var11 = bright % 65536;
         int var12 = bright / 65536;
@@ -346,7 +354,7 @@ public class ModelWidget extends GuiElement {
         GL11.glEnable(GL11.GL_TEXTURE_2D);
         int color = (r << 14) | (g << 7) | b;
 
-//  AWLog.logDebug("picked color: "+color+" rgb: "+r+","+g+","+b);
+        // AWLog.logDebug("picked color: "+color+" rgb: "+r+","+g+","+b);
 
         GL11.glClearColor(.2f, .2f, .2f, 1.f);
         GL11.glClear(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT);
@@ -440,7 +448,8 @@ public class ModelWidget extends GuiElement {
         if (selectedPiece != null) {
             ModelPiece copy = selectedPiece.copy();
             if (copy.getParent() != null) {
-                copy.getParent().addChild(copy);
+                copy.getParent()
+                    .addChild(copy);
             }
             model.addPiece(copy);
             selectedPiece = copy;
@@ -458,8 +467,10 @@ public class ModelWidget extends GuiElement {
     }
 
     public void copyPrimitive() {
-        Primitive p = this.getSelectedPrimitive().copy();
-        this.getSelectedPiece().addPrimitive(p);
+        Primitive p = this.getSelectedPrimitive()
+            .copy();
+        this.getSelectedPiece()
+            .addPrimitive(p);
         this.selectedPrimitive = p;
         this.onSelection(selectedPiece, selectedPrimitive);
     }
@@ -469,7 +480,8 @@ public class ModelWidget extends GuiElement {
      * pass null for a base piece
      */
     public void swapPieceParent(ModelPiece newParent) {
-        this.getSelectedPiece().setParent(newParent);
+        this.getSelectedPiece()
+            .setParent(newParent);
     }
 
     /**
@@ -504,7 +516,9 @@ public class ModelWidget extends GuiElement {
     public void loadTexture(File file) {
         try {
             BufferedImage image = ImageIO.read(file);
-            this.setTexture(AWTextureManager.instance().loadImageBasedTexture(file.getAbsolutePath(), image));
+            this.setTexture(
+                AWTextureManager.instance()
+                    .loadImageBasedTexture(file.getAbsolutePath(), image));
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -526,7 +540,7 @@ public class ModelWidget extends GuiElement {
      * implementations should override to provide a callback for piece selection
      */
     protected void onSelection(ModelPiece piece, Primitive primitive) {
-        //NOOP in base widget, implementation must be provided via anonymous inner-class overrides
+        // NOOP in base widget, implementation must be provided via anonymous inner-class overrides
     }
 
     public void clearPieceParent() {

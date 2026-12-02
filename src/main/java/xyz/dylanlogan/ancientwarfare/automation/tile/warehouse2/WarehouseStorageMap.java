@@ -1,9 +1,10 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2;
 
-import net.minecraft.item.ItemStack;
-import xyz.dylanlogan.ancientwarfare.core.inventory.ItemQuantityMap.ItemHashEntry;
-
 import java.util.*;
+
+import net.minecraft.item.ItemStack;
+
+import xyz.dylanlogan.ancientwarfare.core.inventory.ItemQuantityMap.ItemHashEntry;
 
 public class WarehouseStorageMap {
 
@@ -18,7 +19,8 @@ public class WarehouseStorageMap {
         removeTileFilters(tile, tile.getFilters());
     }
 
-    public final void updateTileFilters(IWarehouseStorageTile tile, List<WarehouseStorageFilter> oldFilters, List<WarehouseStorageFilter> newFilters) {
+    public final void updateTileFilters(IWarehouseStorageTile tile, List<WarehouseStorageFilter> oldFilters,
+        List<WarehouseStorageFilter> newFilters) {
         removeTileFilters(tile, oldFilters);
         addTileFilters(tile, newFilters);
     }

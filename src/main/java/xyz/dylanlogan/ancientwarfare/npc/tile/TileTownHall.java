@@ -1,5 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.npc.tile;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
@@ -8,6 +11,7 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IInteractableTile;
 import xyz.dylanlogan.ancientwarfare.core.inventory.InventoryBasic;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
@@ -19,13 +23,10 @@ import xyz.dylanlogan.ancientwarfare.npc.container.ContainerTownHall;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcPlayerOwned;
 import xyz.dylanlogan.ancientwarfare.npc.item.ItemNpcSpawner;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class TileTownHall extends TileOwned implements IInventory, IInteractableTile {
 
     public boolean alarmActive = false;
-    
+
     private int broadcastRange = 80;
     private int updateDelayTicks = 0;
 
@@ -35,7 +36,7 @@ public class TileTownHall extends TileOwned implements IInventory, IInteractable
 
     private List<ContainerTownHall> viewers = new ArrayList<ContainerTownHall>();
 
-    public TileTownHall(){
+    public TileTownHall() {
         super("owner");
     }
 
@@ -85,7 +86,7 @@ public class TileTownHall extends TileOwned implements IInventory, IInteractable
     }
 
     public void handleNpcDeath(NpcPlayerOwned npc, DamageSource source) {
-        boolean canRes = true;//TODO set canRes  based on distance from town-hall?
+        boolean canRes = true;// TODO set canRes based on distance from town-hall?
         NpcDeathEntry entry = new NpcDeathEntry(npc, source, canRes);
         deathNotices.add(entry);
         informViewers();
@@ -93,7 +94,13 @@ public class TileTownHall extends TileOwned implements IInventory, IInteractable
 
     @SuppressWarnings("unchecked")
     private List<NpcPlayerOwned> getNpcsInArea() {
-        AxisAlignedBB bb = AxisAlignedBB.getBoundingBox(xCoord - broadcastRange, yCoord - broadcastRange / 2, zCoord - broadcastRange, xCoord + broadcastRange + 1, yCoord + broadcastRange / 2 + 1, zCoord + broadcastRange + 1);
+        AxisAlignedBB bb = AxisAlignedBB.getBoundingBox(
+            xCoord - broadcastRange,
+            yCoord - broadcastRange / 2,
+            zCoord - broadcastRange,
+            xCoord + broadcastRange + 1,
+            yCoord + broadcastRange / 2 + 1,
+            zCoord + broadcastRange + 1);
         return worldObj.getEntitiesWithinAABB(NpcPlayerOwned.class, bb);
     }
 
@@ -107,11 +114,10 @@ public class TileTownHall extends TileOwned implements IInventory, IInteractable
             entry = new NpcDeathEntry(entryList.getCompoundTagAt(i));
             deathNotices.add(entry);
         }
-        if(tag.hasKey("range")){
+        if (tag.hasKey("range")) {
             setRange(tag.getInteger("range"));
         }
-        if (tag.hasKey("alarmActive"))
-            alarmActive = (tag.getBoolean("alarmActive"));
+        if (tag.hasKey("alarmActive")) alarmActive = (tag.getBoolean("alarmActive"));
     }
 
     @Override
@@ -140,8 +146,7 @@ public class TileTownHall extends TileOwned implements IInventory, IInteractable
     @Override
     public ItemStack decrStackSize(int var1, int var2) {
         ItemStack stack = inventory.decrStackSize(var1, var2);
-        if(stack!=null)
-            markDirty();
+        if (stack != null) markDirty();
         return stack;
     }
 
@@ -177,12 +182,10 @@ public class TileTownHall extends TileOwned implements IInventory, IInteractable
     }
 
     @Override
-    public void openInventory() {
-    }
+    public void openInventory() {}
 
     @Override
-    public void closeInventory() {
-    }
+    public void closeInventory() {}
 
     @Override
     public boolean isItemValidForSlot(int var1, ItemStack var2) {
@@ -190,6 +193,7 @@ public class TileTownHall extends TileOwned implements IInventory, IInteractable
     }
 
     public static class NpcDeathEntry {
+
         public ItemStack stackToSpawn;
         public String npcType;
         public String npcName;
@@ -242,14 +246,14 @@ public class TileTownHall extends TileOwned implements IInventory, IInteractable
         return deathNotices;
     }
 
-    public int getRange(){
+    public int getRange() {
         return broadcastRange;
     }
 
-    public void setRange(int val){
-        if(val < AWNPCStatics.townMaxRange){
+    public void setRange(int val) {
+        if (val < AWNPCStatics.townMaxRange) {
             broadcastRange = val;
-        }else{
+        } else {
             broadcastRange = AWNPCStatics.townMaxRange;
         }
     }

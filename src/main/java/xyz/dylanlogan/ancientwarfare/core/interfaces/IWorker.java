@@ -10,7 +10,7 @@ import xyz.dylanlogan.ancientwarfare.core.interfaces.IWorkSite.WorkType;
 public interface IWorker {
 
     /**
-     * get worker effectiveness.  base == 1.  higher values are more effective at most work-types
+     * get worker effectiveness. base == 1. higher values are more effective at most work-types
      *
      * @param type the type of work to perform
      */

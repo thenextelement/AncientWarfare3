@@ -1,12 +1,13 @@
 package xyz.dylanlogan.ancientwarfare.npc.faction;
 
+import java.util.HashMap;
+
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.npc.AncientWarfareNPC;
 import xyz.dylanlogan.ancientwarfare.npc.config.AWNPCStatics;
-
-import java.util.HashMap;
 
 public final class FactionEntry {
 
@@ -77,6 +78,7 @@ public final class FactionEntry {
     }
 
     private static class FactionStanding {
+
         int standing;
 
         private FactionStanding(int standing) {

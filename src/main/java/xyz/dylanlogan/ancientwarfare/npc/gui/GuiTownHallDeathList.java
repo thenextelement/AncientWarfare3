@@ -1,7 +1,10 @@
 package xyz.dylanlogan.ancientwarfare.npc.gui;
 
+import java.util.List;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.StatCollector;
+
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Button;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.CompositeScrolled;
@@ -9,8 +12,6 @@ import xyz.dylanlogan.ancientwarfare.core.gui.elements.Label;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Line;
 import xyz.dylanlogan.ancientwarfare.npc.container.ContainerTownHall;
 import xyz.dylanlogan.ancientwarfare.npc.tile.TileTownHall.NpcDeathEntry;
-
-import java.util.List;
 
 public class GuiTownHallDeathList extends GuiContainerBase<ContainerTownHall> {
 
@@ -27,6 +28,7 @@ public class GuiTownHallDeathList extends GuiContainerBase<ContainerTownHall> {
         area = new CompositeScrolled(this, 0, 40, xSize, ySize - 40);
         addGuiElement(area);
         Button button = new Button(8, 8, 55, 12, "guistrings.npc.clear_death_list") {
+
             @Override
             protected void onPressed() {
                 getContainer().clearList();
@@ -38,7 +40,8 @@ public class GuiTownHallDeathList extends GuiContainerBase<ContainerTownHall> {
     @Override
     public void setupElements() {
         area.clearElements();
-        List<NpcDeathEntry> deathList = parent.getContainer().getDeathList();
+        List<NpcDeathEntry> deathList = parent.getContainer()
+            .getDeathList();
         int totalHeight = 8;
 
         Label label;
@@ -50,7 +53,11 @@ public class GuiTownHallDeathList extends GuiContainerBase<ContainerTownHall> {
             totalHeight += 12;
 
             labelText = StatCollector.translateToLocal("guistrings.npc.npc_type");
-            label = new Label(8, totalHeight, labelText + ": " + StatCollector.translateToLocal("entity.AncientWarfareNpc." + entry.npcType + ".name"));
+            label = new Label(
+                8,
+                totalHeight,
+                labelText + ": "
+                    + StatCollector.translateToLocal("entity.AncientWarfareNpc." + entry.npcType + ".name"));
             area.addGuiElement(label);
             totalHeight += 12;
 
@@ -79,8 +86,10 @@ public class GuiTownHallDeathList extends GuiContainerBase<ContainerTownHall> {
 
     @Override
     protected boolean onGuiCloseRequested() {
-        Minecraft.getMinecraft().displayGuiScreen(parent);
-        parent.getContainer().addSlots();
+        Minecraft.getMinecraft()
+            .displayGuiScreen(parent);
+        parent.getContainer()
+            .addSlots();
         parent.refreshGui();
         return false;
     }

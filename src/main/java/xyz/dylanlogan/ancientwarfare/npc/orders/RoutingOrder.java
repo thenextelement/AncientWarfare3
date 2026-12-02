@@ -1,30 +1,30 @@
 package xyz.dylanlogan.ancientwarfare.npc.orders;
 
+import java.util.List;
+
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.INBTSerialable;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 import xyz.dylanlogan.ancientwarfare.core.util.OrderingList;
 import xyz.dylanlogan.ancientwarfare.npc.item.ItemRoutingOrder;
 
-import java.util.List;
-
 public class RoutingOrder extends OrderingList<RoutingOrder.RoutePoint> implements INBTSerialable {
 
     int routeDimension;
 
-    public RoutingOrder() {
-    }
+    public RoutingOrder() {}
 
     public void addRoutePoint(int side, int x, int y, int z) {
         add(new RoutePoint(side, x, y, z));
     }
 
-    private boolean check(int index){
+    private boolean check(int index) {
         return index >= 0 && index < size();
     }
 
@@ -74,8 +74,11 @@ public class RoutingOrder extends OrderingList<RoutingOrder.RoutePoint> implemen
     public static RoutingOrder getRoutingOrder(ItemStack stack) {
         if (stack != null && stack.getItem() instanceof ItemRoutingOrder) {
             RoutingOrder order = new RoutingOrder();
-            if (stack.hasTagCompound() && stack.getTagCompound().hasKey("orders")) {
-                order.readFromNBT(stack.getTagCompound().getCompoundTag("orders"));
+            if (stack.hasTagCompound() && stack.getTagCompound()
+                .hasKey("orders")) {
+                order.readFromNBT(
+                    stack.getTagCompound()
+                        .getCompoundTag("orders"));
             }
             return order;
         }
@@ -89,6 +92,7 @@ public class RoutingOrder extends OrderingList<RoutingOrder.RoutePoint> implemen
     }
 
     public static class RoutePoint {
+
         boolean ignoreDamage, ignoreTag;
         RouteType routeType = RouteType.FILL_TARGET_TO;
         BlockPosition target = new BlockPosition();
@@ -132,7 +136,7 @@ public class RoutingOrder extends OrderingList<RoutingOrder.RoutePoint> implemen
             return filters[slot];
         }
 
-        public int getFilterSize(){
+        public int getFilterSize() {
             return filters.length;
         }
 
@@ -275,8 +279,8 @@ public class RoutingOrder extends OrderingList<RoutingOrder.RoutePoint> implemen
             for (int i = 0; i < filterList.tagCount(); i++) {
                 itemTag = filterList.getCompoundTagAt(i);
                 slot = itemTag.getInteger("slot");
-                if(slot >= filters.length){
-                    ItemStack[] temp = new ItemStack[slot+1];
+                if (slot >= filters.length) {
+                    ItemStack[] temp = new ItemStack[slot + 1];
                     System.arraycopy(filters, 0, temp, 0, filters.length);
                     filters = temp;
                 }
@@ -307,6 +311,7 @@ public class RoutingOrder extends OrderingList<RoutingOrder.RoutePoint> implemen
     }
 
     public enum RouteType {
+
         /**
          * fill target up to the specified quantity from couriers inventory
          */
@@ -364,7 +369,8 @@ public class RoutingOrder extends OrderingList<RoutingOrder.RoutePoint> implemen
     }
 
     /**
-     * do the routing action for the courier at the given route-point.  position/distance is not checked, should check in AI before calling<br>
+     * do the routing action for the courier at the given route-point. position/distance is not checked, should check in
+     * AI before calling<br>
      * returns the number of stacks processed for determining the length the courier should 'work' at the point
      */
     public int handleRouteAction(RoutePoint p, IInventory npc, IInventory target) {
@@ -391,7 +397,6 @@ public class RoutingOrder extends OrderingList<RoutingOrder.RoutePoint> implemen
                 return 0;
         }
     }
-
 
     public List<RoutePoint> getEntries() {
         return points;

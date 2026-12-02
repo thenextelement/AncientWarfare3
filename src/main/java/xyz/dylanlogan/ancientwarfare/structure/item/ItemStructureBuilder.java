@@ -1,11 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.structure.item;
 
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IItemKeyInterface;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
@@ -18,9 +21,6 @@ import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplateManager
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBuilder;
 
-import java.util.List;
-
-
 public class ItemStructureBuilder extends Item implements IItemKeyInterface, IBoxRenderer {
 
     public ItemStructureBuilder(String itemName) {
@@ -30,7 +30,7 @@ public class ItemStructureBuilder extends Item implements IItemKeyInterface, IBo
         this.setTextureName("ancientwarfare:structure/" + itemName);
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean par4) {
         String structure = "guistrings.structure.no_selection";
@@ -38,7 +38,9 @@ public class ItemStructureBuilder extends Item implements IItemKeyInterface, IBo
         if (viewSettings.hasName()) {
             structure = viewSettings.name;
         }
-        list.add(StatCollector.translateToLocal("guistrings.current_structure") + " " + StatCollector.translateToLocal(structure));
+        list.add(
+            StatCollector.translateToLocal("guistrings.current_structure") + " "
+                + StatCollector.translateToLocal(structure));
     }
 
     @Override
@@ -66,8 +68,14 @@ public class ItemStructureBuilder extends Item implements IItemKeyInterface, IBo
             BlockPosition bpHit = BlockTools.getBlockClickedOn(player, player.worldObj, true);
             if (bpHit == null) {
                 return;
-            }//no hit position, clicked on air
-            StructureBuilder builder = new StructureBuilder(player.worldObj, template, BlockTools.getPlayerFacingFromYaw(player.rotationYaw), bpHit.x, bpHit.y, bpHit.z);
+            } // no hit position, clicked on air
+            StructureBuilder builder = new StructureBuilder(
+                player.worldObj,
+                template,
+                BlockTools.getPlayerFacingFromYaw(player.rotationYaw),
+                bpHit.x,
+                bpHit.y,
+                bpHit.z);
             builder.instantConstruction();
             if (!player.capabilities.isCreativeMode) {
                 int slot = player.inventory.currentItem;
@@ -97,7 +105,8 @@ public class ItemStructureBuilder extends Item implements IItemKeyInterface, IBo
             return;
         }
         String name = settings.name();
-        StructureTemplateClient structure = StructureTemplateManagerClient.instance().getClientTemplate(name);
+        StructureTemplateClient structure = StructureTemplateManagerClient.instance()
+            .getClientTemplate(name);
         if (structure == null) {
             return;
         }
@@ -106,7 +115,17 @@ public class ItemStructureBuilder extends Item implements IItemKeyInterface, IBo
         if (hit == null) {
             return;
         }
-        StructureBB bb = new StructureBB(hit.x, hit.y, hit.z, face, structure.xSize, structure.ySize, structure.zSize, structure.xOffset, structure.yOffset, structure.zOffset);
+        StructureBB bb = new StructureBB(
+            hit.x,
+            hit.y,
+            hit.z,
+            face,
+            structure.xSize,
+            structure.ySize,
+            structure.zSize,
+            structure.xOffset,
+            structure.yOffset,
+            structure.zOffset);
         Util.renderBoundingBox(player, bb.min, bb.max, delta);
     }
 }

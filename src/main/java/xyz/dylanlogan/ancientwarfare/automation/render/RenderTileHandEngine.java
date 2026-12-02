@@ -6,12 +6,14 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.IItemRenderer;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import org.lwjgl.opengl.GL11;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileTorqueBase;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITorque;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelBaseAW;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelLoader;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelPiece;
-import org.lwjgl.opengl.GL11;
 
 public class RenderTileHandEngine extends TileEntitySpecialRenderer implements IItemRenderer {
 
@@ -21,7 +23,8 @@ public class RenderTileHandEngine extends TileEntitySpecialRenderer implements I
 
     public RenderTileHandEngine() {
         ModelLoader loader = new ModelLoader();
-        model = loader.loadModel(getClass().getResourceAsStream("/assets/ancientwarfare/models/automation/hand_engine.m2f"));
+        model = loader
+            .loadModel(getClass().getResourceAsStream("/assets/ancientwarfare/models/automation/hand_engine.m2f"));
         outputGear = model.getPiece("outputGear");
         inputGear = model.getPiece("inputGear");
         texture = new ResourceLocation("ancientwarfare", "textures/model/automation/hand_engine.png");
@@ -35,8 +38,15 @@ public class RenderTileHandEngine extends TileEntitySpecialRenderer implements I
 
         TileTorqueBase handEngine = (TileTorqueBase) te;
         float outRotation = -handEngine.getClientOutputRotation(handEngine.getPrimaryFacing(), delta);
-        float inRotation = -handEngine.getClientOutputRotation(ForgeDirection.UP, delta);//top side, not technically an 'output' rotation, but i'm lazy and not making a new method for it
-        renderModel(inRotation, outRotation, ((TileTorqueBase) te).getPrimaryFacing().ordinal());
+        float inRotation = -handEngine.getClientOutputRotation(ForgeDirection.UP, delta);// top side, not technically an
+                                                                                         // 'output' rotation, but i'm
+                                                                                         // lazy and not making a new
+                                                                                         // method for it
+        renderModel(
+            inRotation,
+            outRotation,
+            ((TileTorqueBase) te).getPrimaryFacing()
+                .ordinal());
         GL11.glPopMatrix();
     }
 
@@ -44,8 +54,7 @@ public class RenderTileHandEngine extends TileEntitySpecialRenderer implements I
         float[] rot = ITorque.forgeDiretctionToRotationMatrix[face];
         if (rot[0] != 0) {
             GL11.glRotatef(rot[0], 1, 0, 0);
-        }
-        else if (rot[1] != 0) {
+        } else if (rot[1] != 0) {
             GL11.glRotatef(rot[1], 0, 1, 0);
         }
         outputGear.setRotation(0, 0, outR);

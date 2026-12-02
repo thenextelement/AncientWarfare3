@@ -12,6 +12,7 @@ import net.minecraft.entity.ai.EntityAIWatchClosest2;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.npc.ai.*;
 import xyz.dylanlogan.ancientwarfare.npc.ai.faction.NpcAIFactionArcherStayAtHome;
 import xyz.dylanlogan.ancientwarfare.npc.ai.faction.NpcAIFactionRangedAttack;
@@ -22,6 +23,7 @@ public abstract class NpcFactionArcher extends NpcFaction implements IRangedAtta
     public NpcFactionArcher(World par1World) {
         super(par1World);
         IEntitySelector selector = new IEntitySelector() {
+
             @Override
             public boolean isEntityApplicable(Entity entity) {
                 if (!isHostileTowards(entity)) {
@@ -42,7 +44,7 @@ public abstract class NpcFactionArcher extends NpcFaction implements IRangedAtta
         this.tasks.addTask(0, new EntityAIRestrictOpenDoor(this));
         this.tasks.addTask(0, new NpcAIDoor(this, true));
         this.tasks.addTask(1, new NpcAIFollowPlayer(this));
-//  this.tasks.addTask(2, new NpcAIMoveHome(this, 50.f, 5.f, 30.f, 5.f)); 
+        // this.tasks.addTask(2, new NpcAIMoveHome(this, 50.f, 5.f, 30.f, 5.f));
         this.tasks.addTask(2, new NpcAIFactionArcherStayAtHome(this));
         this.tasks.addTask(3, new NpcAIFactionRangedAttack(this));
 

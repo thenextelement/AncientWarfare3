@@ -13,5 +13,4 @@ public class NpcCustom_1Trader extends NpcFactionTrader {
         return "custom_1.trader";
     }
 
-
 }

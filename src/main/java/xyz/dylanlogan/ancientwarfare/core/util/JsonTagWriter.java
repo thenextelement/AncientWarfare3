@@ -1,13 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.core.util;
 
+import java.util.Set;
+
 import net.minecraft.nbt.*;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.util.Json.JsonAbstract;
 import xyz.dylanlogan.ancientwarfare.core.util.Json.JsonArray;
 import xyz.dylanlogan.ancientwarfare.core.util.Json.JsonObject;
 import xyz.dylanlogan.ancientwarfare.core.util.Json.JsonValue;
-
-import java.util.Set;
 
 public class JsonTagWriter {
 
@@ -72,57 +73,57 @@ public class JsonTagWriter {
         JsonAbstract value = null;
         object.writeValue("id", new JsonValue(typeId));
         switch (id) {
-            case 1://byte
+            case 1:// byte
             {
                 value = new JsonValue(String.valueOf(((NBTTagByte) tag).func_150290_f()));
                 break;
             }
-            case 2://short
+            case 2:// short
             {
                 value = new JsonValue(String.valueOf(((NBTTagShort) tag).func_150289_e()));
                 break;
             }
-            case 3://int
+            case 3:// int
             {
                 value = new JsonValue(String.valueOf(((NBTTagInt) tag).func_150287_d()));
                 break;
             }
-            case 4://long
+            case 4:// long
             {
                 value = new JsonValue(String.valueOf(((NBTTagLong) tag).func_150291_c()));
                 break;
             }
-            case 5://float
+            case 5:// float
             {
                 value = new JsonValue(String.valueOf(((NBTTagFloat) tag).func_150288_h()));
                 break;
             }
-            case 6://double
+            case 6:// double
             {
                 value = new JsonValue(String.valueOf(((NBTTagDouble) tag).func_150286_g()));
                 break;
             }
-            case 7://byte array
+            case 7:// byte array
             {
                 value = getJsonValueForByteArray((NBTTagByteArray) tag);
                 break;
             }
-            case 8://string
+            case 8:// string
             {
                 value = new JsonValue(((NBTTagString) tag).func_150285_a_());
                 break;
             }
-            case 9://list
+            case 9:// list
             {
                 value = getJsonValueForListTag((NBTTagList) tag);
                 break;
             }
-            case 10://compound
+            case 10:// compound
             {
                 value = getJsonValueForCompoundTag((NBTTagCompound) tag);
                 break;
             }
-            case 11://int array
+            case 11:// int array
             {
                 value = getJsonValueForIntArray((NBTTagIntArray) tag);
                 break;
@@ -141,8 +142,8 @@ public class JsonTagWriter {
         tag.setInteger("fooInt", 1);
         tag.setString("fooString", "stringData");
         tag.setShort("fooShort", (short) 1);
-        tag.setByteArray("fooByteArray", new byte[]{0, 1, 0, 1});
-        tag.setIntArray("fooIntArray", new int[]{0, 1, 0, 1, 0, 1});
+        tag.setByteArray("fooByteArray", new byte[] { 0, 1, 0, 1 });
+        tag.setIntArray("fooIntArray", new int[] { 0, 1, 0, 1, 0, 1 });
 
         NBTTagList list = new NBTTagList();
         list.appendTag(new NBTTagString("listString1"));
@@ -163,7 +164,7 @@ public class JsonTagWriter {
         tag = JsonTagReader.getTagFrom(o);
         AWLog.logDebug("post tag: " + tag);
 
-        Integer.parseInt("foo");//crash
+        Integer.parseInt("foo");// crash
     }
 
 }

@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.automation.proxy;
 
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.core.api.ModuleStatus;
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITorque.ITorqueTile;
@@ -13,7 +14,8 @@ public class RFProxy {
     public static void loadInstance() {
         if (ModuleStatus.redstoneFluxEnabled) {
             try {
-                instance = (RFProxy) Class.forName("xyz.dylanlogan.ancientwarfare.automation.proxy.RFProxyActual").newInstance();
+                instance = (RFProxy) Class.forName("xyz.dylanlogan.ancientwarfare.automation.proxy.RFProxyActual")
+                    .newInstance();
                 AWLog.log("RF Compatability loaded successfully");
             } catch (Exception e) {
                 e.printStackTrace();

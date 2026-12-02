@@ -64,6 +64,7 @@ public class NumberInput extends Text {
         super.addDefaultListeners();
 
         this.addNewListener(new Listener(Listener.MOUSE_WHEEL) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (isMouseOverElement(evt.mx, evt.my)) {
@@ -97,7 +98,7 @@ public class NumberInput extends Text {
     }
 
     public NumberInput setValue(float val) {
-        if(value == val){
+        if (value == val) {
             return this;
         }
         if (!allowNeg && val < 0) {
@@ -120,7 +121,7 @@ public class NumberInput extends Text {
         } else if (ch == '-') {
             allowed = allowNeg;
         }
-        if (allowed)//is allowed character
+        if (allowed)// is allowed character
         {
             String newText = "";
             for (int i = 0; i <= text.length(); i++) {
@@ -142,7 +143,8 @@ public class NumberInput extends Text {
     }
 
     /**
-     * anonymous classes should implement this for a callback for when value is updated/changed via user input (either manual, mouse,or keyboard)
+     * anonymous classes should implement this for a callback for when value is updated/changed via user input (either
+     * manual, mouse,or keyboard)
      */
     public void onValueUpdated(float value) {
 

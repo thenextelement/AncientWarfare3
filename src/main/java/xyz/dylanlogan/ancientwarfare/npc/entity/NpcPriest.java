@@ -7,6 +7,7 @@ import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.ai.EntityAIWatchClosest2;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.npc.ai.*;
 import xyz.dylanlogan.ancientwarfare.npc.ai.owned.*;
 
@@ -28,7 +29,7 @@ public class NpcPriest extends NpcPlayerOwned {
         this.tasks.addTask(6, new NpcAIMoveHome(this, 50F, 8F, 30F, 3F));
         this.tasks.addTask(7, new NpcAIPlayerOwnedPriest(this));
 
-        //post-100 -- used by delayed shared tasks (look at random stuff, wander)
+        // post-100 -- used by delayed shared tasks (look at random stuff, wander)
         this.tasks.addTask(101, new EntityAIWatchClosest2(this, EntityPlayer.class, 3.0F, 1.0F));
         this.tasks.addTask(102, new NpcAIWander(this));
         this.tasks.addTask(103, new EntityAIWatchClosest(this, EntityLiving.class, 8.0F));

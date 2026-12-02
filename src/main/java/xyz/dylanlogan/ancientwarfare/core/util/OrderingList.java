@@ -8,9 +8,10 @@ import java.util.ArrayList;
  * Adds moving objects up/down in the list.
  */
 public class OrderingList<T> {
+
     protected final ArrayList<T> points = new ArrayList<T>();
 
-    public final void increment(int index){
+    public final void increment(int index) {
         if (index >= 1 && index < points.size()) {
             T entry = points.remove(index);
             points.add(index - 1, entry);
@@ -24,9 +25,8 @@ public class OrderingList<T> {
         }
     }
 
-    public final void add(T point){
-        if(point!=null)
-            points.add(point);
+    public final void add(T point) {
+        if (point != null) points.add(point);
     }
 
     public final T get(int index) {
@@ -48,7 +48,7 @@ public class OrderingList<T> {
         return points.size();
     }
 
-    public final boolean isEmpty(){
+    public final boolean isEmpty() {
         return points.isEmpty();
     }
 }

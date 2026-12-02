@@ -1,5 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.structure.tile;
 
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -9,20 +11,20 @@ import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ISinger;
 import xyz.dylanlogan.ancientwarfare.core.util.SongPlayData;
 
-import java.util.List;
+public class TileSoundBlock extends TileEntity implements ISinger {
 
-public class TileSoundBlock extends TileEntity implements ISinger{
-
-    private boolean playing = false;//if currently playing a tune.
+    private boolean playing = false;// if currently playing a tune.
     private boolean redstoneInteraction = false;
-    private int currentDelay;//the current cooldown delay.  if not playing, this delay will be incremented before attempting to start next song
-    private int tuneIndex = -1;//the index of the song being played / to play, incremented/updated on songStart()
-    private int playerCheckDelay;//used to not check for players -every- tick. checks every 10 ticks
+    private int currentDelay;// the current cooldown delay. if not playing, this delay will be incremented before
+                             // attempting to start next song
+    private int tuneIndex = -1;// the index of the song being played / to play, incremented/updated on songStart()
+    private int playerCheckDelay;// used to not check for players -every- tick. checks every 10 ticks
     private int playerRange = 20;
-    private int playTime;//tracking current play time.  when this exceeds length, cooldown delay is triggered
+    private int playTime;// tracking current play time. when this exceeds length, cooldown delay is triggered
     private SongPlayData tuneData;
     private Block blockCache;
 
@@ -44,7 +46,9 @@ public class TileSoundBlock extends TileEntity implements ISinger{
                 if (tuneData.getPlayOnPlayerEntry()) {
                     if (playerCheckDelay-- <= 0) {
                         playerCheckDelay = 20;
-                        AxisAlignedBB aabb = AxisAlignedBB.getBoundingBox(xCoord, yCoord, zCoord, xCoord + 1, yCoord + 1, zCoord + 1).expand(playerRange, playerRange, playerRange);
+                        AxisAlignedBB aabb = AxisAlignedBB
+                            .getBoundingBox(xCoord, yCoord, zCoord, xCoord + 1, yCoord + 1, zCoord + 1)
+                            .expand(playerRange, playerRange, playerRange);
                         @SuppressWarnings("unchecked")
                         List<EntityPlayer> list = worldObj.getEntitiesWithinAABB(EntityPlayer.class, aabb);
                         if (list != null && !list.isEmpty()) {
@@ -78,7 +82,8 @@ public class TileSoundBlock extends TileEntity implements ISinger{
             return;
         }
         playing = true;
-        playTime = tuneData.get(tuneIndex).play(worldObj, xCoord, yCoord, zCoord);
+        playTime = tuneData.get(tuneIndex)
+            .play(worldObj, xCoord, yCoord, zCoord);
     }
 
     private void endSong() {
@@ -92,26 +97,26 @@ public class TileSoundBlock extends TileEntity implements ISinger{
     }
 
     @Override
-    public Packet getDescriptionPacket(){
+    public Packet getDescriptionPacket() {
         return new S35PacketUpdateTileEntity(xCoord, yCoord, zCoord, 0, cacheToNBT(new NBTTagCompound()));
     }
 
     @Override
-    public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt){
-        if(worldObj.isRemote && pkt.func_148853_f() == 0){
+    public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
+        if (worldObj.isRemote && pkt.func_148853_f() == 0) {
             cacheFromNBT(pkt.func_148857_g());
         }
     }
 
-    private void cacheFromNBT(NBTTagCompound tag){
+    private void cacheFromNBT(NBTTagCompound tag) {
         String id = tag.getString("block");
-        if(!id.isEmpty()){
+        if (!id.isEmpty()) {
             blockCache = Block.getBlockFromName(id);
         }
     }
 
-    private NBTTagCompound cacheToNBT(NBTTagCompound tag){
-        if(blockCache!=null){
+    private NBTTagCompound cacheToNBT(NBTTagCompound tag) {
+        if (blockCache != null) {
             tag.setString("block", Block.blockRegistry.getNameForObject(blockCache));
         }
         return tag;
@@ -149,19 +154,19 @@ public class TileSoundBlock extends TileEntity implements ISinger{
         this.redstoneInteraction = redstoneInteraction;
     }
 
-    public void setPlayerRange(int value){
+    public void setPlayerRange(int value) {
         playerRange = value;
     }
 
-    public int getPlayerRange(){
+    public int getPlayerRange() {
         return playerRange;
     }
 
-    public Block getBlockCache(){
+    public Block getBlockCache() {
         return blockCache;
     }
 
-    public void setBlockCache(ItemStack itemStack){
+    public void setBlockCache(ItemStack itemStack) {
         blockCache = Block.getBlockFromItem(itemStack.getItem());
         worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
         worldObj.notifyBlockChange(xCoord, yCoord, zCoord, this.blockType);

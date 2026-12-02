@@ -4,10 +4,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
+
+import org.lwjgl.opengl.GL11;
+
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase.ActivationEvent;
 import xyz.dylanlogan.ancientwarfare.core.gui.Listener;
 import xyz.dylanlogan.ancientwarfare.core.util.RenderTools;
-import org.lwjgl.opengl.GL11;
 
 public class Button extends GuiElement {
 
@@ -20,10 +22,13 @@ public class Button extends GuiElement {
         super(topLeftX, topLeftY, width, height);
         this.setText(text);
         this.addNewListener(new Listener(Listener.MOUSE_UP) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (pressed && enabled && visible && isMouseOverElement(evt.mx, evt.my)) {
-                    Minecraft.getMinecraft().getSoundHandler().playSound(PositionedSoundRecord.func_147674_a(new ResourceLocation("gui.button.press"), 1.0F));
+                    Minecraft.getMinecraft()
+                        .getSoundHandler()
+                        .playSound(PositionedSoundRecord.func_147674_a(new ResourceLocation("gui.button.press"), 1.0F));
                     onPressed();
                 }
                 pressed = false;
@@ -31,6 +36,7 @@ public class Button extends GuiElement {
             }
         });
         this.addNewListener(new Listener(Listener.MOUSE_DOWN) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (enabled && visible && isMouseOverElement(evt.mx, evt.my)) {
@@ -44,7 +50,7 @@ public class Button extends GuiElement {
     public final void setText(String text) {
         this.text = StatCollector.translateToLocal(text);
         int tw = Minecraft.getMinecraft().fontRenderer.getStringWidth(this.text);
-        if(tw > width){
+        if (tw > width) {
             width = tw;
         }
         textX = (width - tw) / 2;
@@ -58,11 +64,22 @@ public class Button extends GuiElement {
             int textureSize = 256;
             int startX = 0;
             int startY = enabled ? isMouseOverElement(mouseX, mouseY) ? 80 : 40 : 0;
-            int textColor = startY == 80 ? 0xa0a0a0ff : 0xffffffff;//grey or white
+            int textColor = startY == 80 ? 0xa0a0a0ff : 0xffffffff;// grey or white
             int usedWidth = 256;
             int usedHeight = 40;
-            RenderTools.renderQuarteredTexture(textureSize, textureSize, startX, startY, usedWidth, usedHeight, renderX, renderY, width, height);
-            Minecraft.getMinecraft().fontRenderer.drawStringWithShadow(text, renderX + textX, renderY + textY, textColor);
+            RenderTools.renderQuarteredTexture(
+                textureSize,
+                textureSize,
+                startX,
+                startY,
+                usedWidth,
+                usedHeight,
+                renderX,
+                renderY,
+                width,
+                height);
+            Minecraft.getMinecraft().fontRenderer
+                .drawStringWithShadow(text, renderX + textX, renderY + textY, textColor);
             GL11.glColor4f(1.f, 1.f, 1.f, 1.f);
         }
     }

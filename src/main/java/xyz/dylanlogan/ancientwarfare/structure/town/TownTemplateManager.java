@@ -1,11 +1,12 @@
 package xyz.dylanlogan.ancientwarfare.structure.town;
 
-import net.minecraft.world.World;
-import xyz.dylanlogan.ancientwarfare.structure.config.AWStructureStatics;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+
+import net.minecraft.world.World;
+
+import xyz.dylanlogan.ancientwarfare.structure.config.AWStructureStatics;
 
 public class TownTemplateManager {
 
@@ -35,7 +36,6 @@ public class TownTemplateManager {
         int min = Math.min(width, length);
         int templateMinimumSize;
 
-
         String biomeName = AWStructureStatics.getBiomeName(world.getBiomeGenForCoords(x, z));
         int totalWeight = 0;
         for (TownTemplate t : templates.values()) {
@@ -60,7 +60,8 @@ public class TownTemplateManager {
     }
 
     private boolean isBiomeValid(String biome, TownTemplate t) {
-        boolean contains = t.getBiomeList().contains(biome);
+        boolean contains = t.getBiomeList()
+            .contains(biome);
         boolean wl = t.isBiomeWhiteList();
         return (wl && contains) || (!wl && !contains);
     }

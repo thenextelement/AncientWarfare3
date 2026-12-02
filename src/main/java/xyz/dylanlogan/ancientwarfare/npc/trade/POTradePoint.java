@@ -1,12 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.npc.trade;
 
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 
 public final class POTradePoint {
+
     protected BlockPosition position = new BlockPosition();
     protected int delay;
-    protected boolean shouldUpkeep;//if the npc should refill upkeep at this stop
+    protected boolean shouldUpkeep;// if the npc should refill upkeep at this stop
 
     public BlockPosition getPosition() {
         return position;

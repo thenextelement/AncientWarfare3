@@ -1,19 +1,20 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.ChunkCoordIntPair;
 import net.minecraftforge.common.ForgeChunkManager;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.automation.container.ContainerChunkLoaderDeluxe;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IInteractableTile;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
-
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
 
 public class TileChunkLoaderDeluxe extends TileChunkLoaderSimple implements IInteractableTile {
 
@@ -72,8 +73,8 @@ public class TileChunkLoaderDeluxe extends TileChunkLoaderSimple implements IInt
         for (ChunkCoordIntPair ccip : ccipSet) {
             ForgeChunkManager.forceChunk(this.chunkTicket, ccip);
         }
-//  AWLog.logDebug("ticket now has chunks: "+tk.getChunkList());
-//  AWLog.logDebug("total forced chunks are: "+ForgeChunkManager.getPersistentChunksFor(worldObj));
+        // AWLog.logDebug("ticket now has chunks: "+tk.getChunkList());
+        // AWLog.logDebug("total forced chunks are: "+ForgeChunkManager.getPersistentChunksFor(worldObj));
     }
 
     @Override

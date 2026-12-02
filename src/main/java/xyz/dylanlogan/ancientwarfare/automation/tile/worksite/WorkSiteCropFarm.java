@@ -1,6 +1,9 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.worksite;
 
-import cpw.mods.fml.common.Loader;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCrops;
 import net.minecraft.block.BlockStem;
@@ -15,6 +18,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.EnumPlantType;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import cpw.mods.fml.common.Loader;
 import xyz.dylanlogan.ancientwarfare.api.IAncientWarfareFarmable;
 import xyz.dylanlogan.ancientwarfare.api.IAncientWarfarePlantable;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RelativeSide;
@@ -22,10 +27,6 @@ import xyz.dylanlogan.ancientwarfare.core.inventory.ItemSlotFilter;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
-
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
 
 public class WorkSiteCropFarm extends TileWorksiteUserBlocks {
 
@@ -49,10 +50,11 @@ public class WorkSiteCropFarm extends TileWorksiteUserBlocks {
         int[] frontIndices = helper.getIndiceArrayForSpread(FRONT_LENGTH);
         int[] bottomIndices = helper.getIndiceArrayForSpread(BOTTOM_LENGTH);
         this.inventory.setAccessibleSideDefault(RelativeSide.TOP, RelativeSide.TOP, topIndices);
-        this.inventory.setAccessibleSideDefault(RelativeSide.FRONT, RelativeSide.FRONT, frontIndices);//plantables
-        this.inventory.setAccessibleSideDefault(RelativeSide.BOTTOM, RelativeSide.BOTTOM, bottomIndices);//bonemeal
+        this.inventory.setAccessibleSideDefault(RelativeSide.FRONT, RelativeSide.FRONT, frontIndices);// plantables
+        this.inventory.setAccessibleSideDefault(RelativeSide.BOTTOM, RelativeSide.BOTTOM, bottomIndices);// bonemeal
 
         ItemSlotFilter filter = new ItemSlotFilter() {
+
             @Override
             public boolean apply(ItemStack stack) {
                 return stack == null || isPlantable(stack);
@@ -61,6 +63,7 @@ public class WorkSiteCropFarm extends TileWorksiteUserBlocks {
         this.inventory.setFilterForSlots(filter, frontIndices);
 
         filter = new ItemSlotFilter() {
+
             @Override
             public boolean apply(ItemStack stack) {
                 return stack == null || isBonemeal(stack);
@@ -71,7 +74,7 @@ public class WorkSiteCropFarm extends TileWorksiteUserBlocks {
 
     private boolean isPlantable(ItemStack stack) {
         Item item = stack.getItem();
-        if(item instanceof IAncientWarfarePlantable) {
+        if (item instanceof IAncientWarfarePlantable) {
             return ((IAncientWarfarePlantable) item).isPlantable(stack);
         }
         return item instanceof IPlantable;
@@ -79,16 +82,16 @@ public class WorkSiteCropFarm extends TileWorksiteUserBlocks {
 
     @Override
     protected boolean isFarmable(Block block, int x, int y, int z) {
-        if(block instanceof IAncientWarfareFarmable && ((IAncientWarfareFarmable)block).isMature(worldObj, x, y, z)) {
+        if (block instanceof IAncientWarfareFarmable && ((IAncientWarfareFarmable) block).isMature(worldObj, x, y, z)) {
             return true;
         }
-        if(super.isFarmable(block, x, y, z)){
+        if (super.isFarmable(block, x, y, z)) {
             return ((IPlantable) block).getPlantType(worldObj, x, y, z) == EnumPlantType.Crop;
         }
         return block instanceof BlockCrops || block instanceof BlockStem;
     }
 
-    private boolean isTillable(Block block){
+    private boolean isTillable(Block block) {
         return block == Blocks.grass || block == Blocks.dirt;
     }
 
@@ -110,17 +113,16 @@ public class WorkSiteCropFarm extends TileWorksiteUserBlocks {
             if (stack == null) {
                 continue;
             }
-            if (i < TOP_LENGTH + FRONT_LENGTH){
-                if(isPlantable(stack))
-                    plantableCount += stack.stackSize;
-            }else if(isBonemeal(stack)){
+            if (i < TOP_LENGTH + FRONT_LENGTH) {
+                if (isPlantable(stack)) plantableCount += stack.stackSize;
+            } else if (isBonemeal(stack)) {
                 bonemealCount += stack.stackSize;
             }
         }
     }
 
     @Override
-    protected int[] getIndicesForPickup(){
+    protected int[] getIndicesForPickup() {
         return inventory.getRawIndicesCombined(RelativeSide.BOTTOM, RelativeSide.FRONT, RelativeSide.TOP);
     }
 
@@ -155,14 +157,15 @@ public class WorkSiteCropFarm extends TileWorksiteUserBlocks {
             } else {
                 blocksToFertilize.add(position);
             }
-        } else if (block instanceof IGrowable && ((IGrowable) block).func_149851_a(worldObj, position.x, position.y, position.z, worldObj.isRemote)) {
-            blocksToFertilize.add(position);
-        } else if (isFarmable(block, position.x, position.y, position.z)) {
-            blocksToHarvest.add(position);
-        }
+        } else if (block instanceof IGrowable
+            && ((IGrowable) block).func_149851_a(worldObj, position.x, position.y, position.z, worldObj.isRemote)) {
+                blocksToFertilize.add(position);
+            } else if (isFarmable(block, position.x, position.y, position.z)) {
+                blocksToHarvest.add(position);
+            }
     }
 
-    private boolean melonOrPumpkin(Block block){
+    private boolean melonOrPumpkin(Block block) {
         return block.getMaterial() == Material.gourd;
     }
 
@@ -188,15 +191,24 @@ public class WorkSiteCropFarm extends TileWorksiteUserBlocks {
                 block = worldObj.getBlock(position.x, position.y, position.z);
                 if (melonOrPumpkin(block)) {
                     return harvestBlock(position.x, position.y, position.z, RelativeSide.FRONT, RelativeSide.TOP);
-                }
-                else if (block instanceof IGrowable) {
-                    if (!((IGrowable) block).func_149851_a(worldObj, position.x, position.y, position.z, worldObj.isRemote) && !(block instanceof BlockStem)) {
-                        if(Loader.isModLoaded("AgriCraft")){
-                            if(!(block instanceof IAncientWarfareFarmable)) {//Not using the API
+                } else if (block instanceof IGrowable) {
+                    if (!((IGrowable) block)
+                        .func_149851_a(worldObj, position.x, position.y, position.z, worldObj.isRemote)
+                        && !(block instanceof BlockStem)) {
+                        if (Loader.isModLoaded("AgriCraft")) {
+                            if (!(block instanceof IAncientWarfareFarmable)) {// Not using the API
                                 Class<? extends Block> c = block.getClass();
-                                if ("com.InfinityRaider.AgriCraft.blocks.BlockCrop".equals(c.getName())) {//A crop from AgriCraft
-                                    try {//Use the harvest method, hopefully dropping stuff
-                                        c.getDeclaredMethod("harvest", World.class, int.class, int.class, int.class, EntityPlayer.class).invoke(block, worldObj, position.x, position.y, position.z, null);
+                                if ("com.InfinityRaider.AgriCraft.blocks.BlockCrop".equals(c.getName())) {// A crop from
+                                                                                                          // AgriCraft
+                                    try {// Use the harvest method, hopefully dropping stuff
+                                        c.getDeclaredMethod(
+                                            "harvest",
+                                            World.class,
+                                            int.class,
+                                            int.class,
+                                            int.class,
+                                            EntityPlayer.class)
+                                            .invoke(block, worldObj, position.x, position.y, position.z, null);
                                         return true;
                                     } catch (Throwable ignored) {
                                         return false;
@@ -206,7 +218,7 @@ public class WorkSiteCropFarm extends TileWorksiteUserBlocks {
                         }
                         return harvestBlock(position.x, position.y, position.z, RelativeSide.FRONT, RelativeSide.TOP);
                     }
-                }else if(isFarmable(block, position.x, position.y, position.z)){
+                } else if (isFarmable(block, position.x, position.y, position.z)) {
                     return harvestBlock(position.x, position.y, position.z, RelativeSide.FRONT, RelativeSide.TOP);
                 }
             }
@@ -222,7 +234,7 @@ public class WorkSiteCropFarm extends TileWorksiteUserBlocks {
                             continue;
                         }
                         if (isPlantable(stack)) {
-                            if(tryPlace(stack, position.x, position.y, position.z, ForgeDirection.UP)) {
+                            if (tryPlace(stack, position.x, position.y, position.z, ForgeDirection.UP)) {
                                 plantableCount--;
                                 if (stack.stackSize <= 0) {
                                     setInventorySlotContents(i, null);
@@ -247,23 +259,30 @@ public class WorkSiteCropFarm extends TileWorksiteUserBlocks {
                             continue;
                         }
                         if (isBonemeal(stack)) {
-                            if(ItemDye.applyBonemeal(stack, worldObj, position.x, position.y, position.z, getOwnerAsPlayer())){
+                            if (ItemDye.applyBonemeal(
+                                stack,
+                                worldObj,
+                                position.x,
+                                position.y,
+                                position.z,
+                                getOwnerAsPlayer())) {
                                 bonemealCount--;
                                 if (stack.stackSize <= 0) {
                                     setInventorySlotContents(i, null);
                                 }
                             }
                             block = worldObj.getBlock(position.x, position.y, position.z);
-                            if(block instanceof IAncientWarfareFarmable) {
+                            if (block instanceof IAncientWarfareFarmable) {
                                 IAncientWarfareFarmable farmable = (IAncientWarfareFarmable) block;
-                                if(farmable.isMature(worldObj, position.x, position.y, position.z)) {
+                                if (farmable.isMature(worldObj, position.x, position.y, position.z)) {
                                     blocksToHarvest.add(position);
-                                } else if(farmable.func_149851_a(worldObj, position.x, position.y, position.z, worldObj.isRemote)) {
-                                    blocksToFertilize.add(position);
-                                }
-                            }
-                            else if (block instanceof IGrowable) {
-                                if (((IGrowable) block).func_149851_a(worldObj, position.x, position.y, position.z, worldObj.isRemote)) {
+                                } else if (farmable
+                                    .func_149851_a(worldObj, position.x, position.y, position.z, worldObj.isRemote)) {
+                                        blocksToFertilize.add(position);
+                                    }
+                            } else if (block instanceof IGrowable) {
+                                if (((IGrowable) block)
+                                    .func_149851_a(worldObj, position.x, position.y, position.z, worldObj.isRemote)) {
                                     blocksToFertilize.add(position);
                                 } else if (isFarmable(block, position.x, position.y, position.z)) {
                                     blocksToHarvest.add(position);
@@ -297,11 +316,11 @@ public class WorkSiteCropFarm extends TileWorksiteUserBlocks {
         return hasToPlant() || hasToFertilize() || !blocksToTill.isEmpty() || !blocksToHarvest.isEmpty();
     }
 
-    private boolean hasToPlant(){
+    private boolean hasToPlant() {
         return (plantableCount > 0 && !blocksToPlant.isEmpty());
     }
 
-    private boolean hasToFertilize(){
+    private boolean hasToFertilize() {
         return (bonemealCount > 0 && !blocksToFertilize.isEmpty());
     }
 }

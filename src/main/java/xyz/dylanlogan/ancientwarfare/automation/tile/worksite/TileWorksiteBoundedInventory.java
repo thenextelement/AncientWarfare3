@@ -1,19 +1,20 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.worksite;
 
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.AxisAlignedBB;
+
 import xyz.dylanlogan.ancientwarfare.api.IAncientWarfareFarmable;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.InventorySided;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RelativeSide;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
-
-import java.util.List;
 
 /**
  * abstract base class for worksite based tile-entities (or at least a template to copy from)
@@ -34,7 +35,7 @@ public abstract class TileWorksiteBoundedInventory extends TileWorksiteBounded i
     }
 
     public void openAltGui(EntityPlayer player) {
-        //noop, must be implemented by individual tiles, if they have an alt-control gui
+        // noop, must be implemented by individual tiles, if they have an alt-control gui
     }
 
     /**
@@ -55,7 +56,7 @@ public abstract class TileWorksiteBoundedInventory extends TileWorksiteBounded i
         int[] combinedIndices = inventory.getRawIndicesCombined(relativeSides);
         Block block = worldObj.getBlock(x, y, z);
         List<ItemStack> stacks;
-        if(block instanceof IAncientWarfareFarmable) {
+        if (block instanceof IAncientWarfareFarmable) {
             stacks = ((IAncientWarfareFarmable) block).doHarvest(worldObj, x, y, z, getFortune());
         } else {
             int meta = worldObj.getBlockMetadata(x, y, z);
@@ -72,8 +73,10 @@ public abstract class TileWorksiteBoundedInventory extends TileWorksiteBounded i
             }
         }
         for (ItemStack stack : stacks) {
-            stack = InventoryTools.mergeItemStack(inventory, stack, combinedIndices);//was already validated that items would fit via canInventoryHold call
-            if (stack != null)//but just in case, drop into world anyway if not null..
+            stack = InventoryTools.mergeItemStack(inventory, stack, combinedIndices);// was already validated that items
+                                                                                     // would fit via canInventoryHold
+                                                                                     // call
+            if (stack != null)// but just in case, drop into world anyway if not null..
             {
                 InventoryTools.dropItemInWorld(worldObj, stack, xCoord, yCoord, zCoord);
             }
@@ -82,7 +85,7 @@ public abstract class TileWorksiteBoundedInventory extends TileWorksiteBounded i
     }
 
     @SuppressWarnings("unchecked")
-    protected <T> List<T> getEntitiesWithinBounds(Class<T> clazz){
+    protected <T> List<T> getEntitiesWithinBounds(Class<T> clazz) {
         BlockPosition p1 = getWorkBoundsMin();
         BlockPosition p2 = getWorkBoundsMax();
         AxisAlignedBB bb = AxisAlignedBB.getBoundingBox(p1.x, p1.y, p1.z, p2.x + 1, p2.y + 1, p2.z + 1);

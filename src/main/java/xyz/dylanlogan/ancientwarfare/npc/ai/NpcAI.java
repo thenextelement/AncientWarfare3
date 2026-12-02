@@ -8,6 +8,7 @@ import net.minecraft.pathfinding.PathEntity;
 import net.minecraft.pathfinding.PathPoint;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.Vec3;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 
@@ -17,6 +18,7 @@ import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
  * 
  */
 public abstract class NpcAI<T extends NpcBase> extends EntityAIBase {
+
     /**
      * used during npc-ai task-rendering to determine how many bits to loop through
      * of the task bitfield -- needs to be increased if more task types / bits are added
@@ -48,12 +50,12 @@ public abstract class NpcAI<T extends NpcBase> extends EntityAIBase {
     private double maxPFDist;
     private double maxPFDistSq;
 
-
     protected T npc;
 
     public NpcAI(T npc) {
         this.npc = npc;
-        maxPFDist = npc.getEntityAttribute(SharedMonsterAttributes.followRange).getBaseValue() * 0.90d;
+        maxPFDist = npc.getEntityAttribute(SharedMonsterAttributes.followRange)
+            .getBaseValue() * 0.90d;
 
         maxPFDistSq = maxPFDist * maxPFDist;
     }
@@ -75,16 +77,17 @@ public abstract class NpcAI<T extends NpcBase> extends EntityAIBase {
         if (moveRetryDelay <= 0) {
             if (sqDist > maxPFDistSq) {
                 moveLongDistance(x, y, z);
-                moveRetryDelay = 60;//3 second delay between PF attempts, give the entity time to get a bit closer to target
+                moveRetryDelay = 60;// 3 second delay between PF attempts, give the entity time to get a bit closer to
+                                    // target
             } else {
                 setPath(x, y, z);
-                moveRetryDelay = 10;//base .5 second retry delay
+                moveRetryDelay = 10;// base .5 second retry delay
                 if (sqDist > 256) {
                     moveRetryDelay += 10;
-                }//add .5 seconds if distance>16
+                } // add .5 seconds if distance>16
                 if (sqDist > 1024) {
                     moveRetryDelay += 20;
-                }//add another 1 second if distance>32 (delay will be 2 seconds total at this point)
+                } // add another 1 second if distance>32 (delay will be 2 seconds total at this point)
             }
         }
     }
@@ -92,7 +95,7 @@ public abstract class NpcAI<T extends NpcBase> extends EntityAIBase {
     protected final void moveLongDistance(double x, double y, double z) {
         Vec3 vec = Vec3.createVectorHelper(x - npc.posX, y - npc.posY, z - npc.posZ);
 
-        //normalize vector to a -1 <-> 1 value range
+        // normalize vector to a -1 <-> 1 value range
         double w = Math.sqrt(vec.xCoord * vec.xCoord + vec.yCoord * vec.yCoord + vec.zCoord * vec.zCoord);
         if (w != 0) {
             vec.xCoord /= w;
@@ -100,47 +103,54 @@ public abstract class NpcAI<T extends NpcBase> extends EntityAIBase {
             vec.zCoord /= w;
         }
 
-        //then mult by PF distance to find the proper vector for our PF length
+        // then mult by PF distance to find the proper vector for our PF length
         vec.xCoord *= maxPFDist;
         vec.yCoord *= maxPFDist;
         vec.zCoord *= maxPFDist;
 
-        //finally re-offset by npc position to get an actual target position
+        // finally re-offset by npc position to get an actual target position
         vec.xCoord += npc.posX;
         vec.yCoord += npc.posY;
         vec.zCoord += npc.posZ;
 
-        //move npc towards the calculated partial target
+        // move npc towards the calculated partial target
         setPath(vec.xCoord, vec.yCoord, vec.zCoord);
     }
 
-    protected final void returnHome(){
+    protected final void returnHome() {
         ChunkCoordinates cc = npc.getHomePosition();
         setPath(cc.posX, cc.posY, cc.posZ);
     }
 
-    protected final void setPath(double x, double y, double z){
-        PathEntity pathEntity = trimPath(npc.getNavigator().getPathToXYZ(x, y, z));
-        npc.getNavigator().setPath(pathEntity, moveSpeed);
+    protected final void setPath(double x, double y, double z) {
+        PathEntity pathEntity = trimPath(
+            npc.getNavigator()
+                .getPathToXYZ(x, y, z));
+        npc.getNavigator()
+            .setPath(pathEntity, moveSpeed);
     }
 
-    protected PathEntity trimPath(PathEntity pathEntity){
-        if(pathEntity!=null){
+    protected PathEntity trimPath(PathEntity pathEntity) {
+        if (pathEntity != null) {
             int index = pathEntity.getCurrentPathIndex();
             PathPoint pathpoint = pathEntity.getPathPointFromIndex(index);
-            if(npc.getBlockPathWeight(pathpoint.xCoord, pathpoint.yCoord, pathpoint.zCoord) >= 0) {
+            if (npc.getBlockPathWeight(pathpoint.xCoord, pathpoint.yCoord, pathpoint.zCoord) >= 0) {
 
-                for (int i = index + 1; i < pathEntity.getCurrentPathLength() ; i++){
+                for (int i = index + 1; i < pathEntity.getCurrentPathLength(); i++) {
                     pathpoint = pathEntity.getPathPointFromIndex(i);
-                    if (npc.getBlockPathWeight(pathpoint.xCoord, pathpoint.yCoord, pathpoint.zCoord)<0){
+                    if (npc.getBlockPathWeight(pathpoint.xCoord, pathpoint.yCoord, pathpoint.zCoord) < 0) {
                         pathEntity.setCurrentPathLength(i - 1);
                         break;
                     }
                 }
-            }else{
-                Vec3 vec = RandomPositionGenerator.findRandomTargetBlockAwayFrom(npc, MIN_RANGE, MIN_RANGE, Vec3.createVectorHelper(npc.posX, npc.posY, npc.posZ));
-                if(vec!=null)
-                    return npc.getNavigator().getPathToXYZ(vec.xCoord, vec.yCoord, vec.zCoord);
+            } else {
+                Vec3 vec = RandomPositionGenerator.findRandomTargetBlockAwayFrom(
+                    npc,
+                    MIN_RANGE,
+                    MIN_RANGE,
+                    Vec3.createVectorHelper(npc.posX, npc.posY, npc.posZ));
+                if (vec != null) return npc.getNavigator()
+                    .getPathToXYZ(vec.xCoord, vec.yCoord, vec.zCoord);
             }
         }
         return pathEntity;

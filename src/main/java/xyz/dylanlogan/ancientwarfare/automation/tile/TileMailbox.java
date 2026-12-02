@@ -1,10 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.automation.gamedata.MailboxData;
 import xyz.dylanlogan.ancientwarfare.automation.gamedata.MailboxData.DeliverableItem;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.IRotatableTile;
@@ -15,12 +19,9 @@ import xyz.dylanlogan.ancientwarfare.core.gamedata.AWGameData;
 import xyz.dylanlogan.ancientwarfare.core.tile.TileOwned;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class TileMailbox extends TileOwned implements ISidedInventory, IRotatableTile {
 
-    private boolean autoExport;//TODO : should automatically try and export from output side
+    private boolean autoExport;// TODO : should automatically try and export from output side
     private boolean privateBox;
 
     public InventorySided inventory;
@@ -31,8 +32,8 @@ public class TileMailbox extends TileOwned implements ISidedInventory, IRotatabl
     public TileMailbox() {
         inventory = new InventorySided(this, RotationType.FOUR_WAY, 36);
         InventoryTools.IndexHelper helper = new InventoryTools.IndexHelper();
-        int[] topIndices = helper.getIndiceArrayForSpread(inventory.getSizeInventory()/2);
-        int[] bottomIndices = helper.getIndiceArrayForSpread(inventory.getSizeInventory()/2);
+        int[] topIndices = helper.getIndiceArrayForSpread(inventory.getSizeInventory() / 2);
+        int[] bottomIndices = helper.getIndiceArrayForSpread(inventory.getSizeInventory() / 2);
         inventory.setAccessibleSideDefault(RelativeSide.TOP, RelativeSide.TOP, topIndices);
         inventory.setAccessibleSideDefault(RelativeSide.BOTTOM, RelativeSide.BOTTOM, bottomIndices);
     }
@@ -42,15 +43,22 @@ public class TileMailbox extends TileOwned implements ISidedInventory, IRotatabl
         if (!hasWorldObj() || worldObj.isRemote) {
             return;
         }
-        if (mailboxName != null)//try to receive mail
+        if (mailboxName != null)// try to receive mail
         {
             MailboxData data = AWGameData.INSTANCE.getData(worldObj, MailboxData.class);
 
             List<DeliverableItem> items = new ArrayList<DeliverableItem>();
-            data.getDeliverableItems(privateBox ? getOwnerName() : null, mailboxName, items, worldObj, xCoord, yCoord, zCoord);
+            data.getDeliverableItems(
+                privateBox ? getOwnerName() : null,
+                mailboxName,
+                items,
+                worldObj,
+                xCoord,
+                yCoord,
+                zCoord);
             data.addMailboxReceiver(privateBox ? getOwnerName() : null, mailboxName, this);
 
-            if (destinationName != null)//try to send mail
+            if (destinationName != null)// try to send mail
             {
                 trySendItems(data);
             }
@@ -61,7 +69,7 @@ public class TileMailbox extends TileOwned implements ISidedInventory, IRotatabl
         ItemStack item;
         String owner = privateBox ? getOwnerName() : null;
         int dim = worldObj.provider.dimensionId;
-        for (int k = inventory.getSizeInventory()/2; k < inventory.getSizeInventory(); k++) {
+        for (int k = inventory.getSizeInventory() / 2; k < inventory.getSizeInventory(); k++) {
             item = inventory.getStackInSlot(k);
             if (item != null) {
                 data.addDeliverableItem(owner, destinationName, item, dim, xCoord, yCoord, zCoord);
@@ -118,6 +126,7 @@ public class TileMailbox extends TileOwned implements ISidedInventory, IRotatabl
         }
         privateBox = val;
     }
+
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
@@ -205,12 +214,10 @@ public class TileMailbox extends TileOwned implements ISidedInventory, IRotatabl
     }
 
     @Override
-    public void openInventory() {
-    }
+    public void openInventory() {}
 
     @Override
-    public void closeInventory() {
-    }
+    public void closeInventory() {}
 
     @Override
     public boolean isItemValidForSlot(int p_94041_1_, ItemStack p_94041_2_) {

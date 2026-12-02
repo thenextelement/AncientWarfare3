@@ -1,7 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.automation.block;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import java.util.List;
+
 import net.minecraft.block.material.Material;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Blocks;
@@ -12,14 +12,15 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import xyz.dylanlogan.ancientwarfare.automation.item.AWAutomationItemLoader;
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileConduitHeavy;
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileConduitLight;
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileConduitMedium;
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileTorqueSidedCell;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RotationType;
-
-import java.util.List;
 
 public class BlockTorqueTransportConduit extends BlockTorqueBase {
 
@@ -43,7 +44,7 @@ public class BlockTorqueTransportConduit extends BlockTorqueBase {
         return new TileConduitLight();
     }
 
-    @SuppressWarnings({"rawtypes", "unchecked"})
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     @Override
     public void getSubBlocks(Item item, CreativeTabs tab, List list) {
         list.add(new ItemStack(item, 1, 0));
@@ -88,7 +89,7 @@ public class BlockTorqueTransportConduit extends BlockTorqueBase {
                 return Blocks.iron_block.getIcon(side, 0);
             }
             case 2: {
-                //TODO change this to steel block icon...once I make a steel block...
+                // TODO change this to steel block icon...once I make a steel block...
                 return Blocks.iron_block.getIcon(side, 0);
             }
         }

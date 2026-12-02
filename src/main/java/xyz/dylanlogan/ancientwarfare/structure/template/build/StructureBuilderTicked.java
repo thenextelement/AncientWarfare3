@@ -3,6 +3,7 @@ package xyz.dylanlogan.ancientwarfare.structure.template.build;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.structure.api.TemplateRule;
@@ -22,7 +23,7 @@ public class StructureBuilderTicked extends StructureBuilder {
         clearZ = bb.min.z;
     }
 
-    public StructureBuilderTicked()//nbt-constructor
+    public StructureBuilderTicked()// nbt-constructor
     {
 
     }
@@ -41,15 +42,23 @@ public class StructureBuilderTicked extends StructureBuilder {
         } else if (!this.isFinished()) {
             while (!this.isFinished()) {
                 TemplateRule rule = template.getRuleAt(currentX, currentY, currentZ);
-                if (rule == null || !rule.shouldPlaceOnBuildPass(world, turns, destination.x, destination.y, destination.z, currentPriority)) {
-                    increment();//skip that position, was either air/null rule, or could not be placed on current pass, auto-increment to next
-                } else//place it...
+                if (rule == null || !rule.shouldPlaceOnBuildPass(
+                    world,
+                    turns,
+                    destination.x,
+                    destination.y,
+                    destination.z,
+                    currentPriority)) {
+                    increment();// skip that position, was either air/null rule, or could not be placed on current pass,
+                                // auto-increment to next
+                } else// place it...
                 {
                     this.placeRule(rule);
                     break;
                 }
             }
-            increment();//finally, increment to next position (will trigger isFinished if actually done, has no problems if already finished)
+            increment();// finally, increment to next position (will trigger isFinished if actually done, has no
+                        // problems if already finished)
         }
     }
 
@@ -72,7 +81,7 @@ public class StructureBuilderTicked extends StructureBuilder {
         return true;
     }
 
-    public void setWorld(World world)//should be called on first-update of the TE (after its world is set)
+    public void setWorld(World world)// should be called on first-update of the TE (after its world is set)
     {
         this.world = world;
     }
@@ -81,7 +90,7 @@ public class StructureBuilderTicked extends StructureBuilder {
         return world;
     }
 
-    public void readFromNBT(NBTTagCompound tag)//should be called immediately after construction
+    public void readFromNBT(NBTTagCompound tag)// should be called immediately after construction
     {
         String name = tag.getString("name");
         StructureTemplate template = StructureTemplateManager.INSTANCE.getTemplate(name);
@@ -99,7 +108,9 @@ public class StructureBuilderTicked extends StructureBuilder {
             this.maxPriority = tag.getInteger("maxPriority");
             this.currentPriority = tag.getInteger("currentPriority");
 
-            this.bb = new StructureBB(new BlockPosition(tag.getCompoundTag("bbMin")), new BlockPosition(tag.getCompoundTag("bbMax")));
+            this.bb = new StructureBB(
+                new BlockPosition(tag.getCompoundTag("bbMin")),
+                new BlockPosition(tag.getCompoundTag("bbMax")));
             this.buildOrigin = new BlockPosition(tag.getCompoundTag("buildOrigin"));
             this.incrementDestination();
         } else {

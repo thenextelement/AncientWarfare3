@@ -1,5 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.torque.multiblock;
 
+import java.util.List;
+
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.Packet;
@@ -7,24 +9,24 @@ import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import org.apache.commons.lang3.tuple.Pair;
+
 import xyz.dylanlogan.ancientwarfare.automation.config.AWAutomationStatics;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.network.PacketBlockEvent;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockFinder;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
-import org.apache.commons.lang3.tuple.Pair;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class TileFlywheelStorage extends TileEntity {
 
     public BlockPosition controllerPos;
-    public boolean isControl = false;//set to true if this is the control block for a setup
-    public int setWidth, setHeight, setCube, setType;//validation params, only 'valid' in the control block.  used by rendering
+    public boolean isControl = false;// set to true if this is the control block for a setup
+    public int setWidth, setHeight, setCube, setType;// validation params, only 'valid' in the control block. used by
+                                                     // rendering
     public double storedEnergy, maxEnergyStored, maxRpm = 100;
     public double torqueLoss;
-    public double rotation, prevRotation;//used in rendering
+    public double rotation, prevRotation;// used in rendering
     private int clientEnergy, clientDestEnergy;
     private int networkUpdateTicks = 0;
 
@@ -118,11 +120,11 @@ public class TileFlywheelStorage extends TileEntity {
     public void blockBroken() {
         if (isControl) {
             TileEntity tileEntity;
-            for(int i = -1; i < 3; i++){
-                for(int j = -1; j < setHeight + 1; j++){
-                    for(int k = -1; k < 3; k++){
+            for (int i = -1; i < 3; i++) {
+                for (int j = -1; j < setHeight + 1; j++) {
+                    for (int k = -1; k < 3; k++) {
                         tileEntity = worldObj.getTileEntity(xCoord + i, yCoord + j, zCoord + k);
-                        if(tileEntity instanceof TileFlywheelStorage){
+                        if (tileEntity instanceof TileFlywheelStorage) {
                             ((TileFlywheelStorage) tileEntity).setController(null);
                         }
                     }
@@ -154,10 +156,12 @@ public class TileFlywheelStorage extends TileEntity {
 
     protected boolean validateSetup() {
         BlockFinder finder = new BlockFinder(worldObj, getBlockType(), getBlockMetadata(), 30);
-        Pair<BlockPosition, BlockPosition> corners = finder.cross(new BlockPosition(xCoord, yCoord, zCoord), new BlockPosition(3, worldObj.getActualHeight(), 3));
+        Pair<BlockPosition, BlockPosition> corners = finder
+            .cross(new BlockPosition(xCoord, yCoord, zCoord), new BlockPosition(3, worldObj.getActualHeight(), 3));
         int minX = corners.getLeft().x, minY = corners.getLeft().y, minZ = corners.getLeft().z;
-        int w = corners.getRight().x - minX + 1, h = corners.getRight().y - minY + 1, l = corners.getRight().z - minZ + 1;
-        boolean valid = w == l && (w == 1 || w == 3)  && finder.box(corners);
+        int w = corners.getRight().x - minX + 1, h = corners.getRight().y - minY + 1,
+            l = corners.getRight().z - minZ + 1;
+        boolean valid = w == l && (w == 1 || w == 3) && finder.box(corners);
         if (valid) {
             int cx = w == 1 ? minX : minX + 1;
             int cz = l == 1 ? minZ : minZ + 1;
@@ -180,7 +184,7 @@ public class TileFlywheelStorage extends TileEntity {
                     ((TileFlywheelStorage) te).setController(controllerPos);
                 }
             }
-        }else{
+        } else {
             controllerPos = null;
         }
     }
@@ -314,7 +318,8 @@ public class TileFlywheelStorage extends TileEntity {
 
     @Override
     public AxisAlignedBB getRenderBoundingBox() {
-        return AxisAlignedBB.getBoundingBox(xCoord - 1, yCoord - 1, zCoord - 1, xCoord + 2, yCoord + setHeight, zCoord + 2);
+        return AxisAlignedBB
+            .getBoundingBox(xCoord - 1, yCoord - 1, zCoord - 1, xCoord + 2, yCoord + setHeight, zCoord + 2);
     }
 
 }

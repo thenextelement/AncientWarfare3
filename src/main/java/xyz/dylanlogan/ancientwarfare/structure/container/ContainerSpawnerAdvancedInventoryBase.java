@@ -5,6 +5,7 @@ import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.core.api.AWBlocks;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.inventory.InventoryBasic;
@@ -29,6 +30,7 @@ public class ContainerSpawnerAdvancedInventoryBase extends ContainerBase {
         int slotNum;
 
         ItemSlotFilter filter = new ItemSlotFilter() {
+
             @Override
             public boolean apply(ItemStack stack) {
                 if (stack != null && stack.getItem() instanceof ItemBlock) {
@@ -44,7 +46,7 @@ public class ContainerSpawnerAdvancedInventoryBase extends ContainerBase {
         for (int y = 0; y < 3; y++) {
             yPos = y * 18 + 8;
             for (int x = 0; x < 3; x++) {
-                xPos = x * 18 + 8;//TODO find offset
+                xPos = x * 18 + 8;// TODO find offset
                 slotNum = y * 3 + x;
                 addSlotToContainer(new SlotFiltered(inventory, slotNum, xPos, yPos, filter));
             }
@@ -69,15 +71,15 @@ public class ContainerSpawnerAdvancedInventoryBase extends ContainerBase {
             slotStackCopy = slotStack.copy();
             int playerSlotEnd = playerSlots;
             int storageSlots = playerSlotEnd + 9;
-            if (slotClickedIndex < playerSlotEnd)//player slots...
+            if (slotClickedIndex < playerSlotEnd)// player slots...
             {
-                if (!this.mergeItemStack(slotStack, playerSlotEnd, storageSlots, false))//merge into storage inventory
+                if (!this.mergeItemStack(slotStack, playerSlotEnd, storageSlots, false))// merge into storage inventory
                 {
                     return null;
                 }
-            } else if (slotClickedIndex < storageSlots)//storage slots, merge to player inventory
+            } else if (slotClickedIndex < storageSlots)// storage slots, merge to player inventory
             {
-                if (!this.mergeItemStack(slotStack, 0, playerSlotEnd, true))//merge into player inventory
+                if (!this.mergeItemStack(slotStack, 0, playerSlotEnd, true))// merge into player inventory
                 {
                     return null;
                 }

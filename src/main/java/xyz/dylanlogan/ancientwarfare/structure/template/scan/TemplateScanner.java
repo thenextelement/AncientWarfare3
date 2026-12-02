@@ -1,10 +1,15 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.scan;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.structure.api.TemplateRule;
@@ -14,17 +19,14 @@ import xyz.dylanlogan.ancientwarfare.structure.config.AWStructureStatics;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructurePluginManager;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-
 public final class TemplateScanner {
 
     /**
      * @param turns # of turns for proper orientation
      */
     @SuppressWarnings("unchecked")
-    public static StructureTemplate scan(World world, BlockPosition min, BlockPosition max, BlockPosition key, int turns, String name) {
+    public static StructureTemplate scan(World world, BlockPosition min, BlockPosition max, BlockPosition key,
+        int turns, String name) {
         int xSize = max.x - min.x + 1;
         int ySize = max.y - min.y + 1;
         int zSize = max.z - min.z + 1;
@@ -40,7 +42,6 @@ public final class TemplateScanner {
 
         short[] templateRuleData = new short[xSize * ySize * zSize];
 
-
         HashMap<String, List<TemplateRuleBlock>> pluginBlockRuleMap = new HashMap<String, List<TemplateRuleBlock>>();
         List<TemplateRule> currentRulesAll = new ArrayList<TemplateRule>();
         Block scannedBlock;
@@ -55,11 +56,13 @@ public final class TemplateScanner {
         for (scanY = min.y; scanY <= max.y; scanY++) {
             for (scanZ = min.z; scanZ <= max.z; scanZ++) {
                 for (scanX = min.x; scanX <= max.x; scanX++) {
-                    destination = BlockTools.rotateInArea(new BlockPosition(scanX, scanY, scanZ).sub(min), xSize, zSize, turns);
+                    destination = BlockTools
+                        .rotateInArea(new BlockPosition(scanX, scanY, scanZ).sub(min), xSize, zSize, turns);
 
                     scannedBlock = world.getBlock(scanX, scanY, scanZ);
 
-                    if (scannedBlock != null && !AWStructureStatics.shouldSkipScan(scannedBlock) && !scannedBlock.isAir(world, scanX, scanY, scanZ)) {
+                    if (scannedBlock != null && !AWStructureStatics.shouldSkipScan(scannedBlock)
+                        && !scannedBlock.isAir(world, scanX, scanY, scanZ)) {
                         pluginId = StructurePluginManager.INSTANCE.getPluginNameFor(scannedBlock);
                         if (pluginId != null) {
                             meta = world.getBlockMetadata(scanX, scanY, scanZ);
@@ -77,30 +80,35 @@ public final class TemplateScanner {
                                 }
                             }
                             if (!found) {
-                                scannedBlockRule = StructurePluginManager.INSTANCE.getRuleForBlock(world, scannedBlock, turns, scanX, scanY, scanZ);
-                                if(scannedBlockRule!=null) {
+                                scannedBlockRule = StructurePluginManager.INSTANCE
+                                    .getRuleForBlock(world, scannedBlock, turns, scanX, scanY, scanZ);
+                                if (scannedBlockRule != null) {
                                     scannedBlockRule.ruleNumber = nextRuleID;
                                     nextRuleID++;
                                     pluginBlockRules.add(scannedBlockRule);
                                     currentRulesAll.add(scannedBlockRule);
                                 }
                             }
-                            index = StructureTemplate.getIndex(destination.x, destination.y, destination.z, xOutSize, ySize, zOutSize);
+                            index = StructureTemplate
+                                .getIndex(destination.x, destination.y, destination.z, xOutSize, ySize, zOutSize);
                             templateRuleData[index] = (short) scannedBlockRule.ruleNumber;
                         }
                     }
-                }//end scan x-level for
-            }//end scan z-level for
-        }//end scan y-level for
+                } // end scan x-level for
+            } // end scan z-level for
+        } // end scan y-level for
 
         List<TemplateRuleEntity> scannedEntityRules = new ArrayList<TemplateRuleEntity>();
-        List<Entity> entitiesInAABB = world.getEntitiesWithinAABB(Entity.class, AxisAlignedBB.getBoundingBox(min.x, min.y, min.z, max.x + 1, max.y + 1, max.z + 1));
+        List<Entity> entitiesInAABB = world.getEntitiesWithinAABB(
+            Entity.class,
+            AxisAlignedBB.getBoundingBox(min.x, min.y, min.z, max.x + 1, max.y + 1, max.z + 1));
         nextRuleID = 0;
         for (Entity e : entitiesInAABB) {
             int ex = MathHelper.floor_double(e.posX);
             int ey = MathHelper.floor_double(e.posY);
             int ez = MathHelper.floor_double(e.posZ);
-            TemplateRuleEntity scannedEntityRule = StructurePluginManager.INSTANCE.getRuleForEntity(world, e, turns, ex, ey, ez);
+            TemplateRuleEntity scannedEntityRule = StructurePluginManager.INSTANCE
+                .getRuleForEntity(world, e, turns, ex, ey, ez);
             if (scannedEntityRule != null) {
                 destination = BlockTools.rotateInArea(new BlockPosition(ex, ey, ez).sub(min), xSize, zSize, turns);
                 scannedEntityRule.ruleNumber = nextRuleID;
@@ -111,7 +119,7 @@ public final class TemplateScanner {
         }
 
         TemplateRule[] templateRules = new TemplateRule[currentRulesAll.size() + 1];
-        for (int i = 0; i < currentRulesAll.size(); i++)//offset by 1 -- we want a null rule for 0==air
+        for (int i = 0; i < currentRulesAll.size(); i++)// offset by 1 -- we want a null rule for 0==air
         {
             templateRules[i + 1] = currentRulesAll.get(i);
         }

@@ -1,20 +1,22 @@
 package xyz.dylanlogan.ancientwarfare.core.input;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.InputEvent.KeyInputEvent;
+import java.util.*;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.config.Property;
+
+import org.lwjgl.input.Keyboard;
+
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.InputEvent.KeyInputEvent;
 import xyz.dylanlogan.ancientwarfare.core.AncientWarfareCore;
 import xyz.dylanlogan.ancientwarfare.core.config.AWCoreStatics;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IItemKeyInterface;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IItemKeyInterface.ItemKey;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.network.PacketItemInteraction;
-import org.lwjgl.input.Keyboard;
-
-import java.util.*;
 
 public class InputHandler {
 
@@ -58,25 +60,24 @@ public class InputHandler {
 
     private void updateKeybind(String name) {
         Keybind k = getKeybind(name);
-        if (k != null)//could be null if the keybind was added by a child-mod that is not currently present
+        if (k != null)// could be null if the keybind was added by a child-mod that is not currently present
         {
             reassignKeyCode(k, getKeybindProp(name, k.key).getInt());
         }
     }
 
-    public List<Property> getKeyConfig(String select){
+    public List<Property> getKeyConfig(String select) {
         List<Property> list = new ArrayList<Property>();
-        for(Keybind entry : keybindMap.values()){
-            if(entry.getName().contains(select))
-                list.add(getKeybindProp(entry.getName(), entry.getKeyCode()));
+        for (Keybind entry : keybindMap.values()) {
+            if (entry.getName()
+                .contains(select)) list.add(getKeybindProp(entry.getName(), entry.getKeyCode()));
         }
         return list;
     }
 
-    public Property getKeybindProp(String name){
+    public Property getKeybindProp(String name) {
         Keybind k = getKeybind(name);
-        if (k != null)
-        {
+        if (k != null) {
             return getKeybindProp(name, k.key);
         }
         return null;
@@ -130,7 +131,8 @@ public class InputHandler {
             if (!bindsByKey.containsKey(key)) {
                 bindsByKey.put(key, new HashSet<Keybind>());
             }
-            bindsByKey.get(key).add(k);
+            bindsByKey.get(key)
+                .add(k);
         } else {
             throw new RuntimeException("Attempt to register duplicate keybind: " + name);
         }
@@ -151,13 +153,15 @@ public class InputHandler {
     }
 
     private void reassignKeyCode(Keybind k, int newKey) {
-        bindsByKey.get(k.key).remove(k);
+        bindsByKey.get(k.key)
+            .remove(k);
         k.key = newKey;
 
         if (!bindsByKey.containsKey(newKey)) {
             bindsByKey.put(newKey, new HashSet<Keybind>());
         }
-        bindsByKey.get(newKey).add(k);
+        bindsByKey.get(newKey)
+            .add(k);
     }
 
     public void addInputCallback(String name, InputCallback cb) {
@@ -169,6 +173,7 @@ public class InputHandler {
     }
 
     public static final class Keybind {
+
         List<InputCallback> inputHandlers = new ArrayList<InputCallback>();
 
         private int key;
@@ -222,12 +227,14 @@ public class InputHandler {
     }
 
     public static interface InputCallback {
+
         public void onKeyPressed();
 
         public void onKeyReleased();
     }
 
     private static final class ItemInputCallback implements InputCallback {
+
         private final ItemKey key;
 
         public ItemInputCallback(ItemKey key) {
@@ -250,8 +257,7 @@ public class InputHandler {
         }
 
         @Override
-        public void onKeyReleased() {
-        }
+        public void onKeyReleased() {}
 
     }
 

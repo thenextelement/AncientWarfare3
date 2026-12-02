@@ -1,17 +1,19 @@
 package xyz.dylanlogan.ancientwarfare.structure.gui;
 
-import com.google.common.base.Predicate;
-import com.google.common.collect.Iterators;
-import cpw.mods.fml.common.FMLCommonHandler;
-import cpw.mods.fml.common.ModContainer;
+import java.util.Iterator;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.EntityList;
+
+import com.google.common.base.Predicate;
+import com.google.common.collect.Iterators;
+
+import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.ModContainer;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
 import xyz.dylanlogan.ancientwarfare.structure.config.AWStructureStatics;
 import xyz.dylanlogan.ancientwarfare.structure.tile.SpawnerSettings.EntitySpawnSettings;
-
-import java.util.Iterator;
 
 public class GuiSpawnerAdvancedEntitySelection extends GuiContainerBase {
 
@@ -30,7 +32,8 @@ public class GuiSpawnerAdvancedEntitySelection extends GuiContainerBase {
 
     @Override
     protected boolean onGuiCloseRequested() {
-        Minecraft.getMinecraft().displayGuiScreen(parent);
+        Minecraft.getMinecraft()
+            .displayGuiScreen(parent);
         return false;
     }
 
@@ -43,9 +46,11 @@ public class GuiSpawnerAdvancedEntitySelection extends GuiContainerBase {
         addGuiElement(label);
 
         Button button = new Button(xSize - 8 - 55, 6, 55, 12, "guistrings.done") {
+
             @Override
             protected void onPressed() {
-                Minecraft.getMinecraft().displayGuiScreen(parent);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(parent);
             }
         };
         addGuiElement(button);
@@ -54,12 +59,13 @@ public class GuiSpawnerAdvancedEntitySelection extends GuiContainerBase {
         addGuiElement(selectionLabel);
 
         search = new Text(8, 30, 240, "", this) {
+
             @Override
             protected void handleKeyInput(int keyCode, char ch) {
                 String old = getText();
                 super.handleKeyInput(keyCode, ch);
                 String text = getText();
-                if(!text.equals(old)){
+                if (!text.equals(old)) {
                     refreshGui();
                 }
             }
@@ -71,20 +77,29 @@ public class GuiSpawnerAdvancedEntitySelection extends GuiContainerBase {
     public void setupElements() {
         area.clearElements();
 
-        Iterator itr = Iterators.filter(EntityList.stringToClassMapping.keySet().iterator(), new Predicate<String>() {
-            @Override
-            public boolean apply(String txt) {
-                if(txt == null || txt.isEmpty() || AWStructureStatics.excludedSpawnerEntities.contains(txt)){//skip excluded entities
-                    return false;
+        Iterator itr = Iterators.filter(
+            EntityList.stringToClassMapping.keySet()
+                .iterator(),
+            new Predicate<String>() {
+
+                @Override
+                public boolean apply(String txt) {
+                    if (txt == null || txt.isEmpty() || AWStructureStatics.excludedSpawnerEntities.contains(txt)) {// skip
+                                                                                                                   // excluded
+                                                                                                                   // entities
+                        return false;
+                    }
+                    return (search.getText()
+                        .isEmpty() || txt.contains(search.getText()));
                 }
-                return (search.getText().isEmpty() || txt.contains(search.getText()));
-            }
-        });
+            });
         int totalHeight = 8;
         Button button;
         while (itr.hasNext()) {
-            final String name = itr.next().toString();
+            final String name = itr.next()
+                .toString();
             button = new Button(8, totalHeight, 256 - 8 - 16, 12, "entity." + name + ".name") {
+
                 @Override
                 protected void onPressed() {
                     settings.setEntityToSpawn(name);
@@ -94,16 +109,16 @@ public class GuiSpawnerAdvancedEntitySelection extends GuiContainerBase {
             };
             String mod = "Minecraft";
             String[] temp = name.split("\\.", 2);
-            if(temp.length>1) {
-                ModContainer modContainer = FMLCommonHandler.instance().findContainerFor(temp[0]);
-                if(modContainer!=null)
-                    mod = modContainer.getName();
+            if (temp.length > 1) {
+                ModContainer modContainer = FMLCommonHandler.instance()
+                    .findContainerFor(temp[0]);
+                if (modContainer != null) mod = modContainer.getName();
             }
             Tooltip tip = new Tooltip(50, 20);
             tip.addTooltipElement(new Label(0, 0, mod));
-            if(temp.length>1){
+            if (temp.length > 1) {
                 tip.addTooltipElement(new Label(0, 10, temp[1]));
-            }else{
+            } else {
                 tip.addTooltipElement(new Label(0, 10, name));
             }
             button.setTooltip(tip);

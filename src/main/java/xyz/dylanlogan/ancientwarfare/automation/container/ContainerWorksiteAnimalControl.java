@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.automation.container;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.worksite.WorkSiteAnimalFarm;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerTileBase;
 
@@ -41,7 +42,7 @@ public class ContainerWorksiteAnimalControl extends ContainerTileBase<WorkSiteAn
             tileEntity.maxPigCount = maxPigs;
             tileEntity.maxChickenCount = maxChickens;
             tileEntity.maxSheepCount = maxSheep;
-            tileEntity.markDirty();//mark dirty so it get saved to nbt
+            tileEntity.markDirty();// mark dirty so it get saved to nbt
         }
         refreshGui();
     }

@@ -1,24 +1,26 @@
 package xyz.dylanlogan.ancientwarfare.structure.template;
 
+import java.awt.image.BufferedImage;
+import java.util.HashMap;
+
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.server.MinecraftServer;
+
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.structure.network.PacketStructure;
 import xyz.dylanlogan.ancientwarfare.structure.network.PacketStructureRemove;
 
-import java.awt.image.BufferedImage;
-import java.util.HashMap;
-
 public class StructureTemplateManager {
-    private HashMap<String, StructureTemplateClient> clientTemplates = new HashMap<String, StructureTemplateClient>();//server-side client-templates
-    private HashMap<String, BufferedImage> templateImages = new HashMap<String, BufferedImage>();//server-side images
-    //private HashMap<String,String> imageMD5s = new HashMap<String,String>();
+
+    private HashMap<String, StructureTemplateClient> clientTemplates = new HashMap<String, StructureTemplateClient>();// server-side
+                                                                                                                      // client-templates
+    private HashMap<String, BufferedImage> templateImages = new HashMap<String, BufferedImage>();// server-side images
+    // private HashMap<String,String> imageMD5s = new HashMap<String,String>();
     private HashMap<String, StructureTemplate> loadedTemplates = new HashMap<String, StructureTemplate>();
 
-    private StructureTemplateManager() {
-    }
+    private StructureTemplateManager() {}
 
     public static final StructureTemplateManager INSTANCE = new StructureTemplateManager();
 
@@ -26,7 +28,8 @@ public class StructureTemplateManager {
         if (template.getValidationSettings() == null) {
             return;
         }
-        if (template.getValidationSettings().isWorldGenEnabled()) {
+        if (template.getValidationSettings()
+            .isWorldGenEnabled()) {
             WorldGenStructureManager.INSTANCE.registerWorldGenStructure(template);
         }
         loadedTemplates.put(template.name, template);
@@ -54,8 +57,8 @@ public class StructureTemplateManager {
         pkt.packetData.setTag("structureList", list);
         NetworkHandler.sendToPlayer(player, pkt);
 
-//  PacketStructureImageList pkt2 = new PacketStructureImageList(this.imageMD5s);
-//  NetworkHandler.sendToPlayer(player, pkt2);
+        // PacketStructureImageList pkt2 = new PacketStructureImageList(this.imageMD5s);
+        // NetworkHandler.sendToPlayer(player, pkt2);
     }
 
     public boolean removeTemplate(String name) {

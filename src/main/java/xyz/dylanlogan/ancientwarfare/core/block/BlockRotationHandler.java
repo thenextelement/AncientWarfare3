@@ -1,5 +1,9 @@
 package xyz.dylanlogan.ancientwarfare.core.block;
 
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.Locale;
+
 import net.minecraft.block.Block;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -8,14 +12,11 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.INBTSerialable;
 import xyz.dylanlogan.ancientwarfare.core.inventory.ItemSlotFilter;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
-
-import java.util.EnumSet;
-import java.util.HashMap;
-import java.util.Locale;
 
 public class BlockRotationHandler {
 
@@ -42,7 +43,8 @@ public class BlockRotationHandler {
         ForgeDirection face = BlockTools.getForgeDirectionFromFacing(f);
         if (block.getRotationType() == RotationType.SIX_WAY) {
             if (sideHit == 0 || sideHit == 1) {
-                face = ForgeDirection.getOrientation(sideHit).getOpposite();
+                face = ForgeDirection.getOrientation(sideHit)
+                    .getOpposite();
             }
         }
         if (block.invertFacing()) {
@@ -52,6 +54,7 @@ public class BlockRotationHandler {
     }
 
     public interface IRotatableBlock {
+
         public RotationType getRotationType();
 
         public boolean invertFacing();
@@ -60,18 +63,26 @@ public class BlockRotationHandler {
     }
 
     public interface IRotatableTile {
+
         public ForgeDirection getPrimaryFacing();
 
         public void setPrimaryFacing(ForgeDirection face);
     }
 
     public static enum RotationType {
+
         /**
          * Can have 6 textures / inventories.<br>
          * Top, Bottom, Front, Rear, Left, Right<br>
          * Can only face in one of four-directions - N/S/E/W
          */
-        FOUR_WAY(EnumSet.of(RelativeSide.TOP, RelativeSide.BOTTOM, RelativeSide.LEFT, RelativeSide.RIGHT, RelativeSide.FRONT, RelativeSide.REAR)),
+        FOUR_WAY(EnumSet.of(
+            RelativeSide.TOP,
+            RelativeSide.BOTTOM,
+            RelativeSide.LEFT,
+            RelativeSide.RIGHT,
+            RelativeSide.FRONT,
+            RelativeSide.REAR)),
         /**
          * Can have 3 textures / inventories<br>
          * Top, Bottom, Sides<br>
@@ -81,7 +92,13 @@ public class BlockRotationHandler {
         /**
          * No rotation, can still have relative sides, but FRONT always == NORTH
          */
-        NONE(EnumSet.of(RelativeSide.TOP, RelativeSide.BOTTOM, RelativeSide.LEFT, RelativeSide.RIGHT, RelativeSide.FRONT, RelativeSide.REAR));
+        NONE(EnumSet.of(
+            RelativeSide.TOP,
+            RelativeSide.BOTTOM,
+            RelativeSide.LEFT,
+            RelativeSide.RIGHT,
+            RelativeSide.FRONT,
+            RelativeSide.REAR));
 
         private RotationType(EnumSet<RelativeSide> sides) {
             validSides = sides;
@@ -94,12 +111,13 @@ public class BlockRotationHandler {
         }
     }
 
-//public static enum InventorySide
-//{
-//BOTTOM,TOP,FRONT,REAR,LEFT,RIGHT,NONE;
-//}
+    // public static enum InventorySide
+    // {
+    // BOTTOM,TOP,FRONT,REAR,LEFT,RIGHT,NONE;
+    // }
 
     public static enum RelativeSide {
+
         TOP("guistrings.inventory.side.top"),
         BOTTOM("guistrings.inventory.side.bottom"),
         FRONT("guistrings.inventory.side.front"),
@@ -115,17 +133,17 @@ public class BlockRotationHandler {
         private static final int SOUTH = 3;
         private static final int WEST = 4;
         private static final int EAST = 5;
-        //[side-viewed][block-facing]=relative side viewed
+        // [side-viewed][block-facing]=relative side viewed
         public static final RelativeSide[][] sixWayMap = new RelativeSide[6][6];
-        //[side-viewed][block-facing]=relative side viewed
+        // [side-viewed][block-facing]=relative side viewed
         public static final RelativeSide[][] fourWayMap = new RelativeSide[6][6];
-        //[block_meta][relative_side.ordinal] = mcSide output
+        // [block_meta][relative_side.ordinal] = mcSide output
         public static final int[][] accessMapFourWay = new int[6][6];
 
         static {
-//D,U,N,S,W,E
-//[side-viewed][block-facing]=relative side viewed
-//fourWayMap[X][0-1] SHOULD BE NEVER REFERENCED AS BLOCK CAN NEVER POINT U/D
+            // D,U,N,S,W,E
+            // [side-viewed][block-facing]=relative side viewed
+            // fourWayMap[X][0-1] SHOULD BE NEVER REFERENCED AS BLOCK CAN NEVER POINT U/D
             sixWayMap[DOWN][0] = TOP;
             sixWayMap[DOWN][1] = BOTTOM;
             sixWayMap[DOWN][2] = ANY_SIDE;
@@ -241,7 +259,7 @@ public class BlockRotationHandler {
         }
 
         @Override
-        public String toString(){
+        public String toString() {
             return name().toLowerCase(Locale.ENGLISH);
         }
     }
@@ -257,7 +275,11 @@ public class BlockRotationHandler {
         private HashMap<RelativeSide, RelativeSide> accessMap = new HashMap<RelativeSide, RelativeSide>();
 
         private HashMap<RelativeSide, int[]> slotsByInventorySide = new HashMap<RelativeSide, int[]>();
-        private HashMap<RelativeSide, boolean[]> extractInsertFlags = new HashMap<RelativeSide, boolean[]>();//inventoryside x boolean[2]; [0]=extract, [1]=insert
+        private HashMap<RelativeSide, boolean[]> extractInsertFlags = new HashMap<RelativeSide, boolean[]>();// inventoryside
+                                                                                                             // x
+                                                                                                             // boolean[2];
+                                                                                                             // [0]=extract,
+                                                                                                             // [1]=insert
         public final IRotatableTile te;
         public final RotationType rType;
         private ItemStack[] inventorySlots;
@@ -265,14 +287,15 @@ public class BlockRotationHandler {
 
         public InventorySided(IRotatableTile te, RotationType rType, int inventorySize) {
             if (te == null || rType == null || inventorySize <= 0) {
-                throw new IllegalArgumentException("te and rotation type may not be null, inventory size must be greater than 0");
+                throw new IllegalArgumentException(
+                    "te and rotation type may not be null, inventory size must be greater than 0");
             }
             this.te = te;
             this.rType = rType;
             inventorySlots = new ItemStack[inventorySize];
             filtersByInventorySlot = new ItemSlotFilter[inventorySize];
             for (RelativeSide rSide : rType.getValidSides()) {
-                setAccessibleSideDefault(rSide, RelativeSide.NONE, new int[]{});
+                setAccessibleSideDefault(rSide, RelativeSide.NONE, new int[] {});
             }
         }
 
@@ -295,7 +318,7 @@ public class BlockRotationHandler {
             return slotsByInventorySide.get(side);
         }
 
-        public int[] getRawIndicesCombined(){
+        public int[] getRawIndicesCombined() {
             return getRawIndicesCombined(validSides.toArray(new RelativeSide[validSides.size()]));
         }
 
@@ -327,7 +350,8 @@ public class BlockRotationHandler {
         }
 
         public void remapSideAccess(RelativeSide baseSide, RelativeSide remappedSide) {
-            boolean baseValid = rType.getValidSides().contains(baseSide);
+            boolean baseValid = rType.getValidSides()
+                .contains(baseSide);
             boolean remapValid = baseValid && getValidSides().contains(remappedSide);
             if (baseValid && remapValid) {
                 accessMap.put(baseSide, remappedSide);
@@ -363,7 +387,8 @@ public class BlockRotationHandler {
         }
 
         public RelativeSide getInventorySide(int mcSide) {
-            int meta = te.getPrimaryFacing().ordinal();
+            int meta = te.getPrimaryFacing()
+                .ordinal();
             RelativeSide rSide = RelativeSide.getSideViewed(rType, meta, mcSide);
             rSide = accessMap.get(rSide);
             return rSide;
@@ -377,7 +402,7 @@ public class BlockRotationHandler {
         public int[] getAccessibleSlotsFromSide(int var1) {
             RelativeSide iSide = getInventorySide(var1);
             int[] slots = slotsByInventorySide.get(iSide);
-            return slots == null ? new int[]{} : slots;
+            return slots == null ? new int[] {} : slots;
         }
 
         @Override
@@ -473,12 +498,10 @@ public class BlockRotationHandler {
         }
 
         @Override
-        public void openInventory() {
-        }
+        public void openInventory() {}
 
         @Override
-        public void closeInventory() {
-        }
+        public void closeInventory() {}
 
         @Override
         public boolean isItemValidForSlot(int var1, ItemStack var2) {
@@ -523,15 +546,17 @@ public class BlockRotationHandler {
         }
 
         public int getAccessDirectionFor(RelativeSide blockSide) {
-            return RelativeSide.getMCSideToAccess(rType, te.getPrimaryFacing().ordinal(), blockSide);
+            return RelativeSide.getMCSideToAccess(
+                rType,
+                te.getPrimaryFacing()
+                    .ordinal(),
+                blockSide);
         }
 
         public EnumSet<RelativeSide> getValidSides() {
             return validSides;
         }
 
-
     }
-
 
 }

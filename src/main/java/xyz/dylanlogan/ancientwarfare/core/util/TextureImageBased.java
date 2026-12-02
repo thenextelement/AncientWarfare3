@@ -1,11 +1,11 @@
 package xyz.dylanlogan.ancientwarfare.core.util;
 
+import java.awt.image.BufferedImage;
+
 import net.minecraft.client.renderer.texture.SimpleTexture;
 import net.minecraft.client.renderer.texture.TextureUtil;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.util.ResourceLocation;
-
-import java.awt.image.BufferedImage;
 
 public class TextureImageBased extends SimpleTexture {
 

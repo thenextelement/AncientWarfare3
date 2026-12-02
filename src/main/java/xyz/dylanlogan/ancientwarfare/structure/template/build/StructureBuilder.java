@@ -6,6 +6,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.structure.api.IStructureBuilder;
@@ -21,8 +22,8 @@ public class StructureBuilder implements IStructureBuilder {
     protected int buildFace;
     protected int turns;
     protected int maxPriority = 4;
-    protected int currentPriority;//current build priority...may not be needed anymore?
-    protected int currentX, currentY, currentZ;//coords in template
+    protected int currentPriority;// current build priority...may not be needed anymore?
+    protected int currentX, currentY, currentZ;// coords in template
     protected int destXSize, destYSize, destZSize;
     protected BlockPosition destination;
 
@@ -55,7 +56,8 @@ public class StructureBuilder implements IStructureBuilder {
             destZSize = swap;
         }
         /**
-         * initialize the first target destination so that the structure is ready to start building when called on to build
+         * initialize the first target destination so that the structure is ready to start building when called on to
+         * build
          */
         incrementDestination();
     }
@@ -93,7 +95,8 @@ public class StructureBuilder implements IStructureBuilder {
             if (rule == null) {
                 continue;
             }
-            destination = BlockTools.rotateInArea(rule.getPosition(), template.xSize, template.zSize, turns).offsetBy(bb.min);
+            destination = BlockTools.rotateInArea(rule.getPosition(), template.xSize, template.zSize, turns)
+                .offsetBy(bb.min);
             try {
                 rule.handlePlacement(world, turns, destination.x, destination.y, destination.z, this);
             } catch (StructureBuildingException e) {
@@ -114,37 +117,39 @@ public class StructureBuilder implements IStructureBuilder {
         }
         Chunk chunk = world.getChunkFromBlockCoords(x, z);
         ExtendedBlockStorage stc = chunk.getBlockStorageArray()[y >> 4];
-        if (stc == null)//A block in a void subchunk
+        if (stc == null)// A block in a void subchunk
         {
-            if(block != Blocks.air)//Not changing anything
-                world.setBlock(x, y, z, block, meta, 2);//using flag=2 -- no block update, but still send to clients (should help with issues of things popping off)
-        } else {//unsurprisingly, direct chunk access is 2X faster than going through the world =\
-            int cx = x & 15; //bitwise-and to scrub all bits above 15
-            int cz = z & 15; //bitwise-and to scrub all bits above 15
+            if (block != Blocks.air)// Not changing anything
+                world.setBlock(x, y, z, block, meta, 2);// using flag=2 -- no block update, but still send to clients
+                                                        // (should help with issues of things popping off)
+        } else {// unsurprisingly, direct chunk access is 2X faster than going through the world =\
+            int cx = x & 15; // bitwise-and to scrub all bits above 15
+            int cz = z & 15; // bitwise-and to scrub all bits above 15
             chunk.removeTileEntity(cx, y, cz);
             stc.func_150818_a(cx, y & 15, cz, block);
             stc.setExtBlockMetadata(cx, y & 15, cz, meta);
             if (block.hasTileEntity(meta)) {
                 TileEntity te = block.createTileEntity(world, meta);
-                if(te != null) {
-                    chunk.func_150812_a(cx, y, cz, te);//set TE in chunk data
-                    world.addTileEntity(te);//add TE to world added/loaded TE list
+                if (te != null) {
+                    chunk.func_150812_a(cx, y, cz, te);// set TE in chunk data
+                    world.addTileEntity(te);// add TE to world added/loaded TE list
                 }
             }
             world.markBlockForUpdate(x, y, z);
-            //TODO clean this up to send own list of block-changes, not rely upon vanilla to send changes. (as the client-side of this lags to all hell)
+            // TODO clean this up to send own list of block-changes, not rely upon vanilla to send changes. (as the
+            // client-side of this lags to all hell)
         }
     }
 
     protected void placeCurrentPosition(TemplateRule rule) {
         if (rule == null) {
-            if(currentPriority == 0) {
+            if (currentPriority == 0) {
                 placeAir();
             }
-        }
-        else if (rule.shouldPlaceOnBuildPass(world, turns, destination.x, destination.y, destination.z, currentPriority)) {
-            this.placeRule(rule);
-        }
+        } else if (rule
+            .shouldPlaceOnBuildPass(world, turns, destination.x, destination.y, destination.z, currentPriority)) {
+                this.placeRule(rule);
+            }
     }
 
     protected boolean increment() {
@@ -160,8 +165,10 @@ public class StructureBuilder implements IStructureBuilder {
     }
 
     protected void placeAir() {
-        if (!template.getValidationSettings().isPreserveBlocks()) {
-            template.getValidationSettings().handleClearAction(world, destination.x, destination.y, destination.z, template, bb);
+        if (!template.getValidationSettings()
+            .isPreserveBlocks()) {
+            template.getValidationSettings()
+                .handleClearAction(world, destination.x, destination.y, destination.z, template, bb);
         }
     }
 
@@ -177,7 +184,9 @@ public class StructureBuilder implements IStructureBuilder {
     }
 
     protected void incrementDestination() {
-        destination = BlockTools.rotateInArea(new BlockPosition(currentX, currentY, currentZ), template.xSize, template.zSize, turns).offsetBy(bb.min);
+        destination = BlockTools
+            .rotateInArea(new BlockPosition(currentX, currentY, currentZ), template.xSize, template.zSize, turns)
+            .offsetBy(bb.min);
     }
 
     /**
@@ -211,9 +220,9 @@ public class StructureBuilder implements IStructureBuilder {
 
     public float getPercentDoneWithPass() {
         float max = template.xSize * template.zSize * template.ySize;
-        float current = currentY * (template.xSize * template.zSize);//add layers done
-        current += currentZ * template.xSize;//add rows done
-        current += currentX;//add blocks done
+        float current = currentY * (template.xSize * template.zSize);// add layers done
+        current += currentZ * template.xSize;// add rows done
+        current += currentX;// add blocks done
         return current / max;
     }
 

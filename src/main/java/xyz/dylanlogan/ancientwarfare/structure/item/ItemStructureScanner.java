@@ -1,5 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.structure.item;
 
+import java.io.File;
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -8,6 +11,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.input.InputHandler;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IItemKeyInterface;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
@@ -22,9 +26,6 @@ import xyz.dylanlogan.ancientwarfare.structure.template.load.TemplateLoader;
 import xyz.dylanlogan.ancientwarfare.structure.template.save.TemplateExporter;
 import xyz.dylanlogan.ancientwarfare.structure.template.scan.TemplateScanner;
 
-import java.io.File;
-import java.util.List;
-
 public class ItemStructureScanner extends Item implements IItemKeyInterface, IBoxRenderer {
 
     public ItemStructureScanner(String localizationKey) {
@@ -34,7 +35,7 @@ public class ItemStructureScanner extends Item implements IItemKeyInterface, IBo
         this.setTextureName("ancientwarfare:structure/" + localizationKey);
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public void addInformation(ItemStack par1ItemStack, EntityPlayer par2EntityPlayer, List list, boolean par4) {
         if (par1ItemStack != null) {
@@ -44,7 +45,8 @@ public class ItemStructureScanner extends Item implements IItemKeyInterface, IBo
                 list.add(StatCollector.translateToLocalFormatted("guistrings.structure.scanner.select_first_pos", key));
                 list.add("(1/4)");
             } else if (!viewSettings.hasPos2()) {
-                list.add(StatCollector.translateToLocalFormatted("guistrings.structure.scanner.select_second_pos", key));
+                list.add(
+                    StatCollector.translateToLocalFormatted("guistrings.structure.scanner.select_second_pos", key));
                 list.add("(2/4)");
             } else if (!viewSettings.hasBuildKey()) {
                 list.add(StatCollector.translateToLocalFormatted("guistrings.structure.scanner.select_offset", key));
@@ -58,7 +60,7 @@ public class ItemStructureScanner extends Item implements IItemKeyInterface, IBo
 
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
-        if(world.isRemote){
+        if (world.isRemote) {
             return stack;
         }
         ItemStructureSettings scanSettings = ItemStructureSettings.getSettingsFor(stack);
@@ -77,24 +79,24 @@ public class ItemStructureScanner extends Item implements IItemKeyInterface, IBo
         return stack;
     }
 
-    public static boolean scanStructure(World world, BlockPosition pos1, BlockPosition pos2, BlockPosition key, int face, String name, boolean include, NBTTagCompound tag) {
+    public static boolean scanStructure(World world, BlockPosition pos1, BlockPosition pos2, BlockPosition key,
+        int face, String name, boolean include, NBTTagCompound tag) {
         BlockPosition min = BlockTools.getMin(pos1, pos2);
         BlockPosition max = BlockTools.getMax(pos1, pos2);
-        int turns = (6-face)%4;
+        int turns = (6 - face) % 4;
         StructureTemplate template = TemplateScanner.scan(world, min, max, key, turns, name);
 
         StructureValidationType type = StructureValidationType.getTypeFromName(tag.getString("validationType"));
-        if (type == null)
-            return false;
+        if (type == null) return false;
         StructureValidator validator = type.getValidator();
-        if (validator == null)
-            return false;
+        if (validator == null) return false;
         validator.readFromNBT(tag);
         template.setValidationSettings(validator);
         if (include) {
             StructureTemplateManager.INSTANCE.addTemplate(template);
         }
-        return TemplateExporter.exportTo(template, new File(include ? TemplateLoader.includeDirectory : TemplateLoader.outputDirectory));
+        return TemplateExporter
+            .exportTo(template, new File(include ? TemplateLoader.includeDirectory : TemplateLoader.outputDirectory));
     }
 
     @Override
@@ -104,7 +106,9 @@ public class ItemStructureScanner extends Item implements IItemKeyInterface, IBo
 
     @Override
     public void onKeyAction(EntityPlayer player, ItemStack stack, ItemKey key) {
-        if (!MinecraftServer.getServer().getConfigurationManager().func_152607_e(player.getGameProfile())) {
+        if (!MinecraftServer.getServer()
+            .getConfigurationManager()
+            .func_152607_e(player.getGameProfile())) {
             return;
         }
         BlockPosition hit = BlockTools.getBlockClickedOn(player, player.worldObj, player.isSneaking());

@@ -3,6 +3,7 @@ package xyz.dylanlogan.ancientwarfare.structure.gui;
 import net.minecraft.client.Minecraft;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
@@ -11,8 +12,8 @@ import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplateManager
 
 public class GuiDraftingStation extends GuiContainerBase<ContainerDraftingStation> {
 
-    //right-side column @ X=176
-    //max X size == 352?
+    // right-side column @ X=176
+    // max X size == 352?
     private CompositeScrolled resourceListArea;
     private TexturedRectangle rect;
     private Button stopButton;
@@ -32,18 +33,24 @@ public class GuiDraftingStation extends GuiContainerBase<ContainerDraftingStatio
         addGuiElement(resourceListArea);
 
         Button selectButton = new Button(8, 8, 95, 12, "guistrings.structure.select_structure") {
+
             @Override
             protected void onPressed() {
                 getContainer().removeSlots();
-                Minecraft.getMinecraft().displayGuiScreen(new GuiStructureSelectionDraftingStation(GuiDraftingStation.this));
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(new GuiStructureSelectionDraftingStation(GuiDraftingStation.this));
             }
         };
         addGuiElement(selectButton);
 
-        selectionLabel = new Label(8, 20, getContainer().structureName == null ? "guistrings.structure.no_selection" : getContainer().structureName);
+        selectionLabel = new Label(
+            8,
+            20,
+            getContainer().structureName == null ? "guistrings.structure.no_selection" : getContainer().structureName);
         addGuiElement(selectionLabel);
 
         stopButton = new Button(8, 32, 55, 12, "guistrings.stop") {
+
             @Override
             protected void onPressed() {
                 getContainer().handleStopInput();
@@ -51,6 +58,7 @@ public class GuiDraftingStation extends GuiContainerBase<ContainerDraftingStatio
         };
 
         startButton = new Button(8, 32, 55, 12, "guistrings.start") {
+
             @Override
             protected void onPressed() {
                 getContainer().handleStartInput();
@@ -85,7 +93,9 @@ public class GuiDraftingStation extends GuiContainerBase<ContainerDraftingStatio
             rect.setTexture(null);
             selectionLabel.setText("guistrings.structure.no_selection");
         } else {
-            rect.setTexture(StructureTemplateManagerClient.instance().getImageFor(name));
+            rect.setTexture(
+                StructureTemplateManagerClient.instance()
+                    .getImageFor(name));
             selectionLabel.setText(name);
         }
         if (getContainer().isStarted) {
@@ -94,6 +104,5 @@ public class GuiDraftingStation extends GuiContainerBase<ContainerDraftingStatio
             addGuiElement(startButton);
         }
     }
-
 
 }

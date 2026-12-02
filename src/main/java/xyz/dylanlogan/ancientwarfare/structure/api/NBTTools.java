@@ -1,15 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.structure.api;
 
-import com.google.common.io.ByteArrayDataInput;
-import com.google.common.io.ByteArrayDataOutput;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.*;
-
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.util.*;
+
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.*;
+
+import com.google.common.io.ByteArrayDataInput;
+import com.google.common.io.ByteArrayDataOutput;
 
 public class NBTTools {
 
@@ -160,23 +161,25 @@ public class NBTTools {
         return new int[0];
     }
 
-/**
- * NBT Tag types, by tagID
- * 0-END
- * 1-BYTE
- * 2-SHORT
- * 3-INT
- * 4-LONG
- * 5-FLOAT
- * 6-DOUBLE
- * 7-BYTE-ARRAY
- * 8-STRING
- * 9-TAG-LIST
- * 10-TAG-COMPOUND
- * 11-INT-ARRAY
- */
+    /**
+     * NBT Tag types, by tagID
+     * 0-END
+     * 1-BYTE
+     * 2-SHORT
+     * 3-INT
+     * 4-LONG
+     * 5-FLOAT
+     * 6-DOUBLE
+     * 7-BYTE-ARRAY
+     * 8-STRING
+     * 9-TAG-LIST
+     * 10-TAG-COMPOUND
+     * 11-INT-ARRAY
+     */
 
-/************************************************************ NBT STRING READ ********************************************************************************/
+    /************************************************************
+     * NBT STRING READ
+     ********************************************************************************/
     /**
      * Returns a {@link NBTTagCompound} from the input list of strings.<br>
      * A suitable list of strings may be attained from {@link #getLinesFor(NBTTagCompound)}
@@ -185,7 +188,9 @@ public class NBTTools {
         return parseNBTFromLines(lines);
     }
 
-/************************************************************ NBT STRING WRITE ********************************************************************************/
+    /************************************************************
+     * NBT STRING WRITE
+     ********************************************************************************/
     /**
      * deprecated in favor of {@link #getLinesFor(NBTTagCompound)}
      */
@@ -203,7 +208,9 @@ public class NBTTools {
         return getLinesForNBT(tag);
     }
 
-/************************************************************ NBT STREAM WRITE ********************************************************************************/
+    /************************************************************
+     * NBT STREAM WRITE
+     ********************************************************************************/
 
     /**
      * Writes a compressed NBTTagCompound to the OutputStream
@@ -233,8 +240,9 @@ public class NBTTools {
         }
     }
 
-
-/************************************************************ NBT STREAM READ ********************************************************************************/
+    /************************************************************
+     * NBT STREAM READ
+     ********************************************************************************/
 
     /**
      * Reads a compressed NBTTagCompound from the InputStream
@@ -269,8 +277,10 @@ public class NBTTools {
         return new NBTTagCompound();
     }
 
-
-    /** ******************************************************** NBT PROXY HANDLING ******************************************************************************* */
+    /**
+     * ******************************************************** NBT PROXY HANDLING
+     * *******************************************************************************
+     */
 
     private static NBTTagCompound parseNBTFromLines(List<String> lines) {
         TagCompound tag = parseTagFromLines(lines);
@@ -338,12 +348,13 @@ public class NBTTools {
             it.remove();
             if (open > 0 && open == close) {
                 break;
-            }//exit, found whole tag
+            } // exit, found whole tag
         }
         return linesOut;
     }
 
     private static abstract class TagBase {
+
         abstract int getType();
 
         abstract NBTBase getNBT();
@@ -356,6 +367,7 @@ public class NBTTools {
     }
 
     private static class TagInt extends TagBase {
+
         int data;
 
         @Override
@@ -390,6 +402,7 @@ public class NBTTools {
     }
 
     private static class TagDouble extends TagBase {
+
         double data;
 
         @Override
@@ -424,6 +437,7 @@ public class NBTTools {
     }
 
     private static class TagFloat extends TagBase {
+
         float data;
 
         @Override
@@ -458,6 +472,7 @@ public class NBTTools {
     }
 
     private static class TagByte extends TagBase {
+
         byte data;
 
         @Override
@@ -492,6 +507,7 @@ public class NBTTools {
     }
 
     private static class TagShort extends TagBase {
+
         short data;
 
         @Override
@@ -526,6 +542,7 @@ public class NBTTools {
     }
 
     private static class TagString extends TagBase {
+
         String data;
 
         @Override
@@ -560,6 +577,7 @@ public class NBTTools {
     }
 
     private static class TagByteArray extends TagBase {
+
         byte[] data;
 
         @Override
@@ -594,6 +612,7 @@ public class NBTTools {
     }
 
     private static class TagLong extends TagBase {
+
         long data;
 
         @Override
@@ -628,6 +647,7 @@ public class NBTTools {
     }
 
     private static class TagIntArray extends TagBase {
+
         int[] data;
 
         @Override
@@ -662,6 +682,7 @@ public class NBTTools {
     }
 
     private static class TagList extends TagBase {
+
         List<TagBase> tags = new ArrayList<TagBase>();
 
         @Override
@@ -689,14 +710,14 @@ public class NBTTools {
 
         @Override
         void parseFromLines(List<String> lines) {
-            lines.remove(0);//remove head (the open for this tag)
-            lines.remove(lines.size() - 1);//remove tail (the close for this tag)
+            lines.remove(0);// remove head (the open for this tag)
+            lines.remove(lines.size() - 1);// remove tail (the close for this tag)
             List<String> tagLines;
             int tagType;
             String line;
             while (!lines.isEmpty()) {
                 tagLines = parseNextTag(lines);
-                line = tagLines.get(0);//pull the first line, to query for tag-type
+                line = tagLines.get(0);// pull the first line, to query for tag-type
                 tagType = safeParseInt(line.split("=", -1)[1]);
                 TagBase tag = getTag(tagType);
                 tag.parseFromLines(tagLines);
@@ -721,6 +742,7 @@ public class NBTTools {
     }
 
     private static class TagCompound extends TagBase {
+
         HashMap<String, TagBase> tags = new HashMap<String, TagBase>();
 
         @Override
@@ -732,7 +754,10 @@ public class NBTTools {
         NBTBase getNBT() {
             NBTTagCompound tag = new NBTTagCompound();
             for (String key : this.tags.keySet()) {
-                tag.setTag(key, tags.get(key).getNBT());
+                tag.setTag(
+                    key,
+                    tags.get(key)
+                        .getNBT());
             }
             return tag;
         }
@@ -741,15 +766,16 @@ public class NBTTools {
         void getTagLines(String tagName, List<String> lines) {
             lines.add("TAG=10=" + tagName + "{");
             for (String key : this.tags.keySet()) {
-                tags.get(key).getTagLines(key, lines);
+                tags.get(key)
+                    .getTagLines(key, lines);
             }
             lines.add("}");
         }
 
         @Override
         void parseFromLines(List<String> lines) {
-            lines.remove(0);//remove head (the open for this tag)
-            lines.remove(lines.size() - 1);//remove tail (the close for this tag)
+            lines.remove(0);// remove head (the open for this tag)
+            lines.remove(lines.size() - 1);// remove tail (the close for this tag)
             List<String> tagLines;
             int tagType;
             String tagName;
@@ -757,7 +783,7 @@ public class NBTTools {
             String[] splits;
             while (!lines.isEmpty()) {
                 tagLines = parseNextTag(lines);
-                line = tagLines.get(0);//pull the first line, to query for tag-type
+                line = tagLines.get(0);// pull the first line, to query for tag-type
                 splits = line.split("=", -1);
                 tagType = safeParseInt(splits[1]);
                 tagName = splits[2].split("\\{")[0];

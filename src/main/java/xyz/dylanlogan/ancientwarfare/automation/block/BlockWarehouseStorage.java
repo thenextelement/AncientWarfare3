@@ -1,7 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.automation.block;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -12,14 +12,15 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import xyz.dylanlogan.ancientwarfare.automation.item.AWAutomationItemLoader;
 import xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2.TileWarehouseStorage;
 import xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2.TileWarehouseStorageLarge;
 import xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2.TileWarehouseStorageMedium;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockIconMap;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IInteractableTile;
-
-import java.util.List;
 
 public class BlockWarehouseStorage extends Block {
 
@@ -66,7 +67,7 @@ public class BlockWarehouseStorage extends Block {
         }
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public void getSubBlocks(Item item, CreativeTabs tab, List list) {
         list.add(new ItemStack(item, 1, 0));
@@ -75,7 +76,8 @@ public class BlockWarehouseStorage extends Block {
     }
 
     @Override
-    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int sideHit, float hitX, float hitY, float hitZ) {
+    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int sideHit, float hitX,
+        float hitY, float hitZ) {
         TileEntity te = world.getTileEntity(x, y, z);
         return te instanceof IInteractableTile && ((IInteractableTile) te).onBlockClicked(player);
     }

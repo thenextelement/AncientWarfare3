@@ -14,6 +14,7 @@ public class GuiGateControl extends GuiContainerBase<ContainerGateControl> {
     @Override
     public void initElements() {
         Button button = new Button(8, 8, 55, 12, "guistrings.gate.repack") {
+
             @Override
             protected void onPressed() {
                 getContainer().repackGate();

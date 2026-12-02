@@ -1,15 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.core.network;
 
-import io.netty.buffer.ByteBuf;
-import io.netty.buffer.ByteBufInputStream;
-import io.netty.buffer.ByteBufOutputStream;
+import java.io.IOException;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.nbt.NBTTagCompound;
+
+import io.netty.buffer.ByteBuf;
+import io.netty.buffer.ByteBufInputStream;
+import io.netty.buffer.ByteBufOutputStream;
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
-
-import java.io.IOException;
 
 public class PacketGui extends PacketBase {
 
@@ -59,11 +60,19 @@ public class PacketGui extends PacketBase {
     @Override
     protected void execute(EntityPlayer player) {
         if (packetData.hasKey("openGui")) {
-            NetworkHandler.INSTANCE.openGui(player, packetData.getInteger("id"), packetData.getInteger("x"), packetData.getInteger("y"), packetData.getInteger("z"));
+            NetworkHandler.INSTANCE.openGui(
+                player,
+                packetData.getInteger("id"),
+                packetData.getInteger("x"),
+                packetData.getInteger("y"),
+                packetData.getInteger("z"));
         } else if (player.openContainer instanceof ContainerBase) {
             ((ContainerBase) player.openContainer).onPacketData(packetData);
         } else {
-            AWLog.logError("Invalid target found when processing GUI/Container packet : " + player.openContainer + " packet: " + packetData);
+            AWLog.logError(
+                "Invalid target found when processing GUI/Container packet : " + player.openContainer
+                    + " packet: "
+                    + packetData);
         }
     }
 

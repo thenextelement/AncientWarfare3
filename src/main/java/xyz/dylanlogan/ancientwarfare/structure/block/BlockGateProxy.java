@@ -1,7 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.structure.block;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import java.util.ArrayList;
+import java.util.Random;
+
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
@@ -10,10 +11,10 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import xyz.dylanlogan.ancientwarfare.structure.tile.TEGateProxy;
 
-import java.util.ArrayList;
-import java.util.Random;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import xyz.dylanlogan.ancientwarfare.structure.tile.TEGateProxy;
 
 public final class BlockGateProxy extends BlockContainer {
 
@@ -36,7 +37,7 @@ public final class BlockGateProxy extends BlockContainer {
     }
 
     @Override
-    public void dropBlockAsItemWithChance(World world, int x, int y, int z, int meta, float chance, int fortune){
+    public void dropBlockAsItemWithChance(World world, int x, int y, int z, int meta, float chance, int fortune) {
 
     }
 
@@ -62,7 +63,7 @@ public final class BlockGateProxy extends BlockContainer {
     }
 
     @Override
-    public boolean isNormalCube(IBlockAccess world, int x, int y, int z){
+    public boolean isNormalCube(IBlockAccess world, int x, int y, int z) {
         return true;
     }
 
@@ -74,7 +75,7 @@ public final class BlockGateProxy extends BlockContainer {
     @Override
     public ItemStack getPickBlock(MovingObjectPosition target, World world, int x, int y, int z) {
         TileEntity proxy = world.getTileEntity(x, y, z);
-        if(proxy instanceof TEGateProxy){
+        if (proxy instanceof TEGateProxy) {
             return ((TEGateProxy) proxy).onBlockPicked(target);
         }
         return null;
@@ -86,7 +87,8 @@ public final class BlockGateProxy extends BlockContainer {
     }
 
     @Override
-    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int face, float vecX, float vecY, float vecZ) {
+    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int face, float vecX,
+        float vecY, float vecZ) {
         TileEntity proxy = world.getTileEntity(x, y, z);
         return proxy instanceof TEGateProxy && ((TEGateProxy) proxy).onBlockClicked(player);
     }
@@ -94,9 +96,9 @@ public final class BlockGateProxy extends BlockContainer {
     @Override
     public boolean removedByPlayer(World world, EntityPlayer player, int x, int y, int z) {
         TileEntity proxy = world.getTileEntity(x, y, z);
-        if(proxy instanceof TEGateProxy){
+        if (proxy instanceof TEGateProxy) {
             ((TEGateProxy) proxy).onBlockAttacked(player);
-        }else if(player != null && player.capabilities.isCreativeMode){
+        } else if (player != null && player.capabilities.isCreativeMode) {
             return super.removedByPlayer(world, player, x, y, z);
         }
         return false;
@@ -117,21 +119,21 @@ public final class BlockGateProxy extends BlockContainer {
         return false;
     }
 
-    //Actually "can go through", for mob pathing
+    // Actually "can go through", for mob pathing
     @Override
-    public boolean getBlocksMovement(IBlockAccess world, int x, int y, int z){
+    public boolean getBlocksMovement(IBlockAccess world, int x, int y, int z) {
         TileEntity proxy = world.getTileEntity(x, y, z);
-        if(proxy instanceof TEGateProxy && ((TEGateProxy)proxy).isGateClosed()){
+        if (proxy instanceof TEGateProxy && ((TEGateProxy) proxy).isGateClosed()) {
             return false;
         }
-        //Gate is probably open, Search identical neighbour
-        if(world.getBlock(x - 1, y, z) == this) {
+        // Gate is probably open, Search identical neighbour
+        if (world.getBlock(x - 1, y, z) == this) {
             return world.getBlock(x + 1, y, z) == this;
-        }else if(world.getBlock(x, y, z - 1) == this) {
+        } else if (world.getBlock(x, y, z - 1) == this) {
             return world.getBlock(x, y, z + 1) == this;
-        }else if(world.getBlock(x + 1 , y, z) == this) {
+        } else if (world.getBlock(x + 1, y, z) == this) {
             return world.getBlock(x - 1, y, z) == this;
-        }else if(world.getBlock(x, y, z + 1) == this){
+        } else if (world.getBlock(x, y, z + 1) == this) {
             return world.getBlock(x, y, z - 1) == this;
         }
         return true;

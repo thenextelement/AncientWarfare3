@@ -4,6 +4,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.network.PacketGui;
 import xyz.dylanlogan.ancientwarfare.structure.tile.SpawnerSettings;
@@ -29,7 +30,7 @@ public class ContainerSpawnerAdvancedInventoryBlock extends ContainerSpawnerAdva
     }
 
     @Override
-    public boolean canInteractWith(EntityPlayer var1){
+    public boolean canInteractWith(EntityPlayer var1) {
         return spawner.getDistanceFrom(var1.posX, var1.posY, var1.posZ) <= 64D;
     }
 

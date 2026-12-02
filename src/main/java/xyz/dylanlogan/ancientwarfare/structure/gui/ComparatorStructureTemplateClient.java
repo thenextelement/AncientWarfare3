@@ -1,9 +1,9 @@
 package xyz.dylanlogan.ancientwarfare.structure.gui;
 
-import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplateClient;
-
 import java.util.Comparator;
 import java.util.Locale;
+
+import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplateClient;
 
 public class ComparatorStructureTemplateClient implements Comparator<StructureTemplateClient> {
 
@@ -15,7 +15,7 @@ public class ComparatorStructureTemplateClient implements Comparator<StructureTe
 
     @Override
     public int compare(StructureTemplateClient arg0, StructureTemplateClient arg1) {
-        if(arg0 == arg1){
+        if (arg0 == arg1) {
             return 0;
         }
         if (arg0 == null && arg1 != null) {

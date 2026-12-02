@@ -1,8 +1,9 @@
 package xyz.dylanlogan.ancientwarfare.core.network;
 
-import io.netty.buffer.ByteBuf;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
+
+import io.netty.buffer.ByteBuf;
 
 public class PacketBlockEvent extends PacketBase {
 

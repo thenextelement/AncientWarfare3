@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.automation.block;
 
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.TileChunkLoaderDeluxe;
 
 public class BlockChunkLoaderDeluxe extends BlockChunkLoaderSimple {

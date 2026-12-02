@@ -1,7 +1,5 @@
 package xyz.dylanlogan.ancientwarfare.structure.entity;
 
-import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
-import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
@@ -10,6 +8,9 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.scoreboard.Team;
 import net.minecraft.util.*;
 import net.minecraft.world.World;
+
+import cpw.mods.fml.common.registry.IEntityAdditionalSpawnData;
+import io.netty.buffer.ByteBuf;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IEntityPacketHandler;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.network.PacketEntity;
@@ -28,10 +29,10 @@ public class EntityGate extends Entity implements IEntityAdditionalSpawnData, IE
     public BlockPosition pos1;
     public BlockPosition pos2;
 
-    public float edgePosition;//the bottom/opening edge of the gate (closed should correspond to pos1)
-    public float edgeMax;//the 'fully extended' position of the gate
+    public float edgePosition;// the bottom/opening edge of the gate (closed should correspond to pos1)
+    public float edgeMax;// the 'fully extended' position of the gate
 
-    public float openingSpeed = 0.f;//calculated speed of the opening gate -- used during animation
+    public float openingSpeed = 0.f;// calculated speed of the opening gate -- used during animation
 
     Gate gateType = Gate.getGateByID(0);
 
@@ -58,7 +59,8 @@ public class EntityGate extends Entity implements IEntityAdditionalSpawnData, IE
     }
 
     public Team getTeam() {
-        return worldObj.getScoreboard().getPlayersTeam(ownerName);
+        return worldObj.getScoreboard()
+            .getPlayersTeam(ownerName);
     }
 
     public Gate getGateType() {
@@ -76,7 +78,7 @@ public class EntityGate extends Entity implements IEntityAdditionalSpawnData, IE
     }
 
     @Override
-    public ItemStack getPickedResult(MovingObjectPosition target){
+    public ItemStack getPickedResult(MovingObjectPosition target) {
         return Gate.getItemToConstruct(this.gateType.getGlobalID());
     }
 
@@ -84,7 +86,7 @@ public class EntityGate extends Entity implements IEntityAdditionalSpawnData, IE
         if (worldObj.isRemote || isDead) {
             return;
         }
-        gateType.onGateStartOpen(this);//catch gates that have proxy blocks still in the world
+        gateType.onGateStartOpen(this);// catch gates that have proxy blocks still in the world
         gateType.onGateStartClose(this);//
         ItemStack item = Gate.getItemToConstruct(this.gateType.getGlobalID());
         EntityItem entity = new EntityItem(worldObj, posX, posY + 0.5d, posZ, item);
@@ -96,7 +98,7 @@ public class EntityGate extends Entity implements IEntityAdditionalSpawnData, IE
     public void setDead() {
         super.setDead();
         if (!this.worldObj.isRemote) {
-            //catch gates that have proxy blocks still in the world
+            // catch gates that have proxy blocks still in the world
             gateType.onGateStartOpen(this);
             gateType.onGateStartClose(this);
         }
@@ -119,10 +121,8 @@ public class EntityGate extends Entity implements IEntityAdditionalSpawnData, IE
         int i = MathHelper.floor_double(this.posX);
         int j = MathHelper.floor_double(this.posZ);
         int k = MathHelper.floor_double(this.posY);
-        if(pos1.y > k)
-            k = pos1.y;
-        if(pos2.y > k)
-            k = pos2.y;
+        if (pos1.y > k) k = pos1.y;
+        if (pos2.y > k) k = pos2.y;
         return this.worldObj.getLightBrightnessForSkyBlocks(i, k, j, 0);
     }
 
@@ -136,7 +136,7 @@ public class EntityGate extends Entity implements IEntityAdditionalSpawnData, IE
         super.handleHealthUpdate(par1);
     }
 
-    public boolean isClosed(){
+    public boolean isClosed() {
         return gateStatus == 0 && edgePosition == 0;
     }
 
@@ -184,8 +184,11 @@ public class EntityGate extends Entity implements IEntityAdditionalSpawnData, IE
         if (this.worldObj.isRemote) {
             return true;
         }
-        boolean canInteract = par1EntityPlayer.getCommandSenderName().equals(ownerName) || par1EntityPlayer.getTeam()!=null && par1EntityPlayer.getTeam().isSameTeam(this.getTeam());
-        if(canInteract){
+        boolean canInteract = par1EntityPlayer.getCommandSenderName()
+            .equals(ownerName)
+            || par1EntityPlayer.getTeam() != null && par1EntityPlayer.getTeam()
+                .isSameTeam(this.getTeam());
+        if (canInteract) {
             if (par1EntityPlayer.isSneaking()) {
                 NetworkHandler.INSTANCE.openGui(par1EntityPlayer, NetworkHandler.GUI_GATE_CONTROL, getEntityId(), 0, 0);
             } else {
@@ -205,7 +208,7 @@ public class EntityGate extends Entity implements IEntityAdditionalSpawnData, IE
             this.setOpeningStatus((byte) 1);
         } else if (this.edgePosition == 0 && this.gateType.canActivate(this, true)) {
             this.setOpeningStatus((byte) 1);
-        } else if (this.gateType.canActivate(this, false))//gate is already open/opening, set to closing
+        } else if (this.gateType.canActivate(this, false))// gate is already open/opening, set to closing
         {
             this.setOpeningStatus((byte) -1);
         }
@@ -278,32 +281,38 @@ public class EntityGate extends Entity implements IEntityAdditionalSpawnData, IE
         }
     }
 
-    private boolean isInsensitiveTo(DamageSource source){
-        return source == null || source == DamageSource.anvil || source == DamageSource.cactus || source == DamageSource.drown || source == DamageSource.fall || source == DamageSource.fallingBlock || source == DamageSource.inWall || source == DamageSource.starve;
+    private boolean isInsensitiveTo(DamageSource source) {
+        return source == null || source == DamageSource.anvil
+            || source == DamageSource.cactus
+            || source == DamageSource.drown
+            || source == DamageSource.fall
+            || source == DamageSource.fallingBlock
+            || source == DamageSource.inWall
+            || source == DamageSource.starve;
     }
 
     @Override
     public boolean attackEntityFrom(DamageSource par1DamageSource, float par2) {
-        if(isInsensitiveTo(par1DamageSource) || par2 < 0){
+        if (isInsensitiveTo(par1DamageSource) || par2 < 0) {
             return false;
         }
         if (this.worldObj.isRemote) {
             return true;
         }
-//  if(Config.gatesOnlyDamageByRams)
-//    {
-//    if(par1DamageSource.getEntity()==null || !(par1DamageSource.getEntity() instanceof VehicleBase))  
-//      {
-//      return !this.isDead;
-//      }
-//    VehicleBase vehicle = (VehicleBase) par1DamageSource.getEntity();
-//    if(vehicle.vehicleType.getGlobalVehicleType()!=VehicleRegistry.BATTERING_RAM.getGlobalVehicleType())
-//      {
-//      return !this.isDead;
-//      }
-//    }
-        if(!par1DamageSource.isExplosion()){
-            if(this.hurtInvulTicks > 0) {
+        // if(Config.gatesOnlyDamageByRams)
+        // {
+        // if(par1DamageSource.getEntity()==null || !(par1DamageSource.getEntity() instanceof VehicleBase))
+        // {
+        // return !this.isDead;
+        // }
+        // VehicleBase vehicle = (VehicleBase) par1DamageSource.getEntity();
+        // if(vehicle.vehicleType.getGlobalVehicleType()!=VehicleRegistry.BATTERING_RAM.getGlobalVehicleType())
+        // {
+        // return !this.isDead;
+        // }
+        // }
+        if (!par1DamageSource.isExplosion()) {
+            if (this.hurtInvulTicks > 0) {
                 return false;
             }
             this.hurtInvulTicks = 10;
@@ -318,30 +327,30 @@ public class EntityGate extends Entity implements IEntityAdditionalSpawnData, IE
         return !this.isDead;
     }
 
-//Prevent moving from external means
+    // Prevent moving from external means
     @Override
-    public void travelToDimension(int dimension){
+    public void travelToDimension(int dimension) {
 
     }
 
     @Override
-    public boolean handleWaterMovement(){
+    public boolean handleWaterMovement() {
         return false;
     }
 
     @Override
-    public void moveFlying(float moveX, float moveZ, float factor){
+    public void moveFlying(float moveX, float moveZ, float factor) {
 
     }
 
     @Override
-    public void addVelocity(double moveX, double moveY, double moveZ){
+    public void addVelocity(double moveX, double moveY, double moveZ) {
 
     }
 
-//Interaction, collision handling
+    // Interaction, collision handling
     @Override
-    public AxisAlignedBB getBoundingBox(){
+    public AxisAlignedBB getBoundingBox() {
         return this.boundingBox;
     }
 
@@ -361,28 +370,26 @@ public class EntityGate extends Entity implements IEntityAdditionalSpawnData, IE
     }
 
     @Override
-    public void applyEntityCollision(Entity entity){
+    public void applyEntityCollision(Entity entity) {
         super.applyEntityCollision(entity);
-        if(isInside(entity))
-            entity.addVelocity(0, -gateStatus*0.5, 0);
+        if (isInside(entity)) entity.addVelocity(0, -gateStatus * 0.5, 0);
     }
 
     @Override
     public void onCollideWithPlayer(EntityPlayer entity) {
-        if(isInside(entity))
-            entity.addVelocity(0, -gateStatus*0.5, 0);
+        if (isInside(entity)) entity.addVelocity(0, -gateStatus * 0.5, 0);
     }
 
-    private boolean isInside(Entity entity){
+    private boolean isInside(Entity entity) {
         return gateType instanceof GateRotatingBridge && boundingBox.intersectsWith(entity.boundingBox);
     }
 
     @Override
-    public void mountEntity(Entity mont){
+    public void mountEntity(Entity mont) {
 
     }
 
-//Rendering
+    // Rendering
     public String getTexture() {
         return "textures/models/gate/" + gateType.getTexture();
     }
@@ -392,7 +399,7 @@ public class EntityGate extends Entity implements IEntityAdditionalSpawnData, IE
         return 0.f;
     }
 
-//Data
+    // Data
     @Override
     protected void readEntityFromNBT(NBTTagCompound tag) {
         this.pos1 = new BlockPosition(tag.getCompoundTag("pos1"));

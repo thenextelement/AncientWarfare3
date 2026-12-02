@@ -1,7 +1,13 @@
 package xyz.dylanlogan.ancientwarfare.automation.gui;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
+
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
+
 import xyz.dylanlogan.ancientwarfare.automation.container.ContainerWarehouseControl;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
@@ -12,11 +18,6 @@ import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools.ComparatorItemStack;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools.ComparatorItemStack.SortOrder;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools.ComparatorItemStack.SortType;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Locale;
 
 public class GuiWarehouseControl extends GuiContainerBase<ContainerWarehouseControl> {
 
@@ -35,6 +36,7 @@ public class GuiWarehouseControl extends GuiContainerBase<ContainerWarehouseCont
     @Override
     public void initElements() {
         Button sortChange = new Button(8, 8, 110, 12, "guistrings.automation." + sortType.toString()) {
+
             @Override
             protected void onPressed() {
                 sortType = sortType.next();
@@ -45,11 +47,13 @@ public class GuiWarehouseControl extends GuiContainerBase<ContainerWarehouseCont
         addGuiElement(sortChange);
 
         Checkbox sortOrderBox = new Checkbox(8 + 55 + 55 + 4, 6, 16, 16, "guistrings.automation.descending") {
+
             @Override
             public void onToggled() {
                 super.onToggled();
                 sortOrder = checked() ? SortOrder.ASCENDING : SortOrder.DESCENDING;
-                String name = sortOrder.name().toLowerCase(Locale.ENGLISH);
+                String name = sortOrder.name()
+                    .toLowerCase(Locale.ENGLISH);
                 label = StatCollector.translateToLocal("guistrings.automation." + name);
                 refreshGui();
             }
@@ -57,6 +61,7 @@ public class GuiWarehouseControl extends GuiContainerBase<ContainerWarehouseCont
         addGuiElement(sortOrderBox);
 
         input = new Text(8, 8 + 12 + 4, 178 - 16, "", this) {
+
             @Override
             public void onTextUpdated(String oldText, String newText) {
                 if (!oldText.equals(newText)) {
@@ -69,9 +74,11 @@ public class GuiWarehouseControl extends GuiContainerBase<ContainerWarehouseCont
         area = new CompositeItemSlots(this, 0, 8 + 12 + 4 + 12 + 2, 178, 96, this);
 
         Listener l = new Listener(Listener.MOUSE_DOWN) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
-                if (evt.mButton == 0 && widget.isMouseOverElement(evt.mx, evt.my) && !area.isMouseOverSubElement(evt.mx, evt.my)) {
+                if (evt.mButton == 0 && widget.isMouseOverElement(evt.mx, evt.my)
+                    && !area.isMouseOverSubElement(evt.mx, evt.my)) {
                     getContainer().handleClientRequestSpecific(null, isShiftKeyDown());
                 }
                 return true;
@@ -81,14 +88,26 @@ public class GuiWarehouseControl extends GuiContainerBase<ContainerWarehouseCont
         addGuiElement(area);
 
         Button b = new Button(8, 240 - 8 - 12, 40, 12, "guistrings.automation.adjust_bounds") {
+
             @Override
             protected void onPressed() {
-                NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_WORKSITE_BOUNDS, getContainer().tileEntity.xCoord, getContainer().tileEntity.yCoord, getContainer().tileEntity.zCoord);
+                NetworkHandler.INSTANCE.openGui(
+                    player,
+                    NetworkHandler.GUI_WORKSITE_BOUNDS,
+                    getContainer().tileEntity.xCoord,
+                    getContainer().tileEntity.yCoord,
+                    getContainer().tileEntity.zCoord);
             }
         };
         addGuiElement(b);
 
-        storedLabel = new Label(8 + 40 + 4, 240 - 8 - 11, StatCollector.translateToLocalFormatted("guistrings.warehouse.storage", getContainer().currentStored, getContainer().maxStorage));
+        storedLabel = new Label(
+            8 + 40 + 4,
+            240 - 8 - 11,
+            StatCollector.translateToLocalFormatted(
+                "guistrings.warehouse.storage",
+                getContainer().currentStored,
+                getContainer().maxStorage));
         addGuiElement(storedLabel);
     }
 
@@ -96,7 +115,11 @@ public class GuiWarehouseControl extends GuiContainerBase<ContainerWarehouseCont
     public void setupElements() {
         area.clearElements();
         addInventoryViewElements();
-        storedLabel.setText(StatCollector.translateToLocalFormatted("guistrings.warehouse.storage", getContainer().currentStored, getContainer().maxStorage));
+        storedLabel.setText(
+            StatCollector.translateToLocalFormatted(
+                "guistrings.warehouse.storage",
+                getContainer().currentStored,
+                getContainer().maxStorage));
     }
 
     private void addInventoryViewElements() {
@@ -115,6 +138,7 @@ public class GuiWarehouseControl extends GuiContainerBase<ContainerWarehouseCont
         ItemSlot slot;
         for (ItemStack displayStack : displayStacks) {
             slot = new ItemSlot(4 + x * 18, 3 + y * 18, displayStack, this) {
+
                 @Override
                 public void onSlotClicked(ItemStack stack) {
                     getContainer().handleClientRequestSpecific(getStack(), isShiftKeyDown());

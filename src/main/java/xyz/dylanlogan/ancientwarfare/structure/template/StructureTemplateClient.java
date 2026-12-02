@@ -1,12 +1,12 @@
 package xyz.dylanlogan.ancientwarfare.structure.template;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.common.util.Constants;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class StructureTemplateClient {
 
@@ -23,7 +23,8 @@ public class StructureTemplateClient {
         this.xOffset = template.xOffset;
         this.yOffset = template.yOffset;
         this.zOffset = template.zOffset;
-        this.survival = template.getValidationSettings().isSurvival();
+        this.survival = template.getValidationSettings()
+            .isSurvival();
         if (this.survival) {
             resourceList.addAll(template.getResourceList());
         }
@@ -89,6 +90,5 @@ public class StructureTemplateClient {
         }
         return template;
     }
-
 
 }

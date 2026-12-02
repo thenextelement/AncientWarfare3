@@ -1,12 +1,13 @@
 package xyz.dylanlogan.ancientwarfare.core.block;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.IRotatableBlock;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.IRotatableTile;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RelativeSide;
@@ -35,7 +36,11 @@ public abstract class BlockRotatableTile extends Block implements IRotatableBloc
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(IBlockAccess world, int x, int y, int z, int side) {
         IRotatableTile tile = (IRotatableTile) world.getTileEntity(x, y, z);
-        return iconMap.getIcon(this, tile.getPrimaryFacing().ordinal(), side);
+        return iconMap.getIcon(
+            this,
+            tile.getPrimaryFacing()
+                .ordinal(),
+            side);
     }
 
     @Override

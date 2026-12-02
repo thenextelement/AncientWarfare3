@@ -1,8 +1,9 @@
 package xyz.dylanlogan.ancientwarfare.structure.gates.types;
 
-import cpw.mods.fml.common.ObfuscationReflectionHelper;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
+
+import cpw.mods.fml.common.ObfuscationReflectionHelper;
 import xyz.dylanlogan.ancientwarfare.core.api.AWBlocks;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
@@ -18,7 +19,7 @@ public class GateRotatingBridge extends Gate {
         super(id, tex);
         setName("gateDrawbridge");
         this.moveSpeed = 1.f;
-//  this.texture = "gateBridgeWood1.png";
+        // this.texture = "gateBridgeWood1.png";
         this.canSoldierInteract = false;
         setIcon("gateWoodRotating");
     }
@@ -30,23 +31,30 @@ public class GateRotatingBridge extends Gate {
         }
         BlockPosition min = BlockTools.getMin(gate.pos1, gate.pos2);
         BlockPosition max = BlockTools.getMax(gate.pos1, gate.pos2);
-        if(gate.edgePosition == 0){
+        if (gate.edgePosition == 0) {
             gate.boundingBox.setBounds(min.x, min.y, min.z, max.x + 1, max.y + 1, max.z + 1);
         } else if (gate.edgePosition < gate.edgeMax) {
-            if(!(gate.boundingBox instanceof RotateBoundingBox)) {
+            if (!(gate.boundingBox instanceof RotateBoundingBox)) {
                 try {
-                    ObfuscationReflectionHelper.setPrivateValue(Entity.class, gate, new RotateBoundingBox(gate.gateOrientation, min, max.offset(1, 1, 1)), "boundingBox", "field_70121_D");
+                    ObfuscationReflectionHelper.setPrivateValue(
+                        Entity.class,
+                        gate,
+                        new RotateBoundingBox(gate.gateOrientation, min, max.offset(1, 1, 1)),
+                        "boundingBox",
+                        "field_70121_D");
                 } catch (Exception ignored) {
                     ignored.printStackTrace();
                 }
             }
-            if(gate.boundingBox instanceof RotateBoundingBox){
+            if (gate.boundingBox instanceof RotateBoundingBox) {
                 ((RotateBoundingBox) gate.boundingBox).rotate(gate.getOpeningStatus() * getMoveSpeed());
             }
         } else {
             int heightAdj = max.y - min.y;
-            BlockPosition pos3 = max.moveUp(-heightAdj).moveForward(gate.gateOrientation, heightAdj);
-            max = BlockTools.getMax(min, pos3).offset(1, 1, 1);
+            BlockPosition pos3 = max.moveUp(-heightAdj)
+                .moveForward(gate.gateOrientation, heightAdj);
+            max = BlockTools.getMax(min, pos3)
+                .offset(1, 1, 1);
             min = BlockTools.getMin(min, pos3);
             gate.boundingBox.setBounds(min.x, min.y, min.z, max.x, max.y, max.z);
         }
@@ -60,11 +68,12 @@ public class GateRotatingBridge extends Gate {
         if (!open) {
             return super.canActivate(gate, false);
         } else {
-//    boolean wideOnXAxis = gate.pos1.x!=gate.pos2.x;  
+            // boolean wideOnXAxis = gate.pos1.x!=gate.pos2.x;
             BlockPosition min = BlockTools.getMin(gate.pos1, gate.pos2);
             BlockPosition max = BlockTools.getMax(gate.pos1, gate.pos2);
             int heightAdj = max.y - min.y;
-            BlockPosition pos3 = max.moveUp(-heightAdj).moveForward(gate.gateOrientation, heightAdj);
+            BlockPosition pos3 = max.moveUp(-heightAdj)
+                .moveForward(gate.gateOrientation, heightAdj);
             max = BlockTools.getMax(min, pos3);
             min = BlockTools.getMin(min, pos3);
             Block id;
@@ -100,37 +109,38 @@ public class GateRotatingBridge extends Gate {
         if (gate.worldObj.isRemote) {
             return;
         }
-        BlockPosition min = BlockTools.getMin(gate.pos1, gate.pos2).offset(0, 1, 0);
+        BlockPosition min = BlockTools.getMin(gate.pos1, gate.pos2)
+            .offset(0, 1, 0);
         BlockPosition max = BlockTools.getMax(gate.pos1, gate.pos2);
         removeBetween(gate.worldObj, min, max);
 
-//  int heightAdj = max.y - min.y;
-//  BlockPosition pos3 = max.copy();
-//  pos3.y = min.y;
-//  adjustBounds(pos3, heightAdj, gate.gateOrientation);  
-//  BlockPosition minTemp = min.copy();
-//  min = BlockTools.getMin(min, pos3);    
-//  max = BlockTools.getMax(minTemp, pos3);
-//  for(int x = min.x; x <= max.x; x++)
-//    {
-//    for(int y = min.y; y <=max.y; y++)
-//      {
-//      for(int z = min.z; z<= max.z; z++)
-//        {
-//        id = gate.worldObj.getBlock(x, y, z);
-//        if(id==Blocks.air)
-//          {
-//          gate.worldObj.setBlock(x, y, z, AWStructuresItemLoader.gateProxy);
-//          TileEntity te = gate.worldObj.getTileEntity(x, y, z);
-//          if(te!=null && te instanceof TEGateProxy)
-//            {
-//            TEGateProxy teg = (TEGateProxy)te;
-//            teg.setOwner(gate);
-//            }
-//          }
-//        }
-//      }
-//    }
+        // int heightAdj = max.y - min.y;
+        // BlockPosition pos3 = max.copy();
+        // pos3.y = min.y;
+        // adjustBounds(pos3, heightAdj, gate.gateOrientation);
+        // BlockPosition minTemp = min.copy();
+        // min = BlockTools.getMin(min, pos3);
+        // max = BlockTools.getMax(minTemp, pos3);
+        // for(int x = min.x; x <= max.x; x++)
+        // {
+        // for(int y = min.y; y <=max.y; y++)
+        // {
+        // for(int z = min.z; z<= max.z; z++)
+        // {
+        // id = gate.worldObj.getBlock(x, y, z);
+        // if(id==Blocks.air)
+        // {
+        // gate.worldObj.setBlock(x, y, z, AWStructuresItemLoader.gateProxy);
+        // TileEntity te = gate.worldObj.getTileEntity(x, y, z);
+        // if(te!=null && te instanceof TEGateProxy)
+        // {
+        // TEGateProxy teg = (TEGateProxy)te;
+        // teg.setOwner(gate);
+        // }
+        // }
+        // }
+        // }
+        // }
     }
 
     @Override
@@ -138,7 +148,8 @@ public class GateRotatingBridge extends Gate {
         BlockPosition min = BlockTools.getMin(gate.pos1, gate.pos2);
         BlockPosition max = BlockTools.getMax(gate.pos1, gate.pos2);
         int heightAdj = max.y - min.y;
-        BlockPosition pos3 = max.moveUp(-heightAdj).moveForward(gate.gateOrientation, heightAdj);
+        BlockPosition pos3 = max.moveUp(-heightAdj)
+            .moveForward(gate.gateOrientation, heightAdj);
         max = BlockTools.getMax(min, pos3);
         min = BlockTools.getMin(min, pos3);
         placeBetween(gate, min, max);
@@ -150,7 +161,8 @@ public class GateRotatingBridge extends Gate {
         BlockPosition max = BlockTools.getMax(gate.pos1, gate.pos2);
         boolean widestOnXAxis = gate.pos1.x != gate.pos2.x;
         int heightAdj = max.y - min.y;
-        BlockPosition pos3 = max.moveUp(-heightAdj).moveForward(gate.gateOrientation, heightAdj);
+        BlockPosition pos3 = max.moveUp(-heightAdj)
+            .moveForward(gate.gateOrientation, heightAdj);
         max = BlockTools.getMax(min, pos3);
         min = BlockTools.getMin(min, pos3);
         Block id;
@@ -172,33 +184,33 @@ public class GateRotatingBridge extends Gate {
     @Override
     public void onGateFinishClose(EntityGate gate) {
         super.onGateFinishClose(gate);
-//  boolean widestOnXAxis = gate.pos1.x != gate.pos2.x;
-//  int heightAdj = max.y - min.y;
-//  BlockPosition pos3 = max.copy();
-//  pos3.y = min.y;
-//  adjustBounds(pos3, heightAdj, gate.gateOrientation);  
-//  BlockPosition minTemp = min.copy();
-//  min = BlockTools.getMin(min, pos3);    
-//  max = BlockTools.getMax(minTemp, pos3);
-//  Block id;
-//  for(int x = min.x; x <= max.x; x++)
-//    {
-//    for(int y = min.y; y <=max.y; y++)
-//      {
-//      for(int z = min.z; z<= max.z; z++)
-//        {
-//        if((widestOnXAxis && z==gate.pos1.z) || (!widestOnXAxis && x==gate.pos1.x))
-//          {
-//          continue;
-//          }
-//        id = gate.worldObj.getBlock(x, y, z);
-//        if(id==AWStructuresItemLoader.gateProxy)
-//          {
-//          gate.worldObj.setBlockToAir(x, y, z);
-//          }
-//        }
-//      }
-//    }
+        // boolean widestOnXAxis = gate.pos1.x != gate.pos2.x;
+        // int heightAdj = max.y - min.y;
+        // BlockPosition pos3 = max.copy();
+        // pos3.y = min.y;
+        // adjustBounds(pos3, heightAdj, gate.gateOrientation);
+        // BlockPosition minTemp = min.copy();
+        // min = BlockTools.getMin(min, pos3);
+        // max = BlockTools.getMax(minTemp, pos3);
+        // Block id;
+        // for(int x = min.x; x <= max.x; x++)
+        // {
+        // for(int y = min.y; y <=max.y; y++)
+        // {
+        // for(int z = min.z; z<= max.z; z++)
+        // {
+        // if((widestOnXAxis && z==gate.pos1.z) || (!widestOnXAxis && x==gate.pos1.x))
+        // {
+        // continue;
+        // }
+        // id = gate.worldObj.getBlock(x, y, z);
+        // if(id==AWStructuresItemLoader.gateProxy)
+        // {
+        // gate.worldObj.setBlockToAir(x, y, z);
+        // }
+        // }
+        // }
+        // }
     }
 
 }

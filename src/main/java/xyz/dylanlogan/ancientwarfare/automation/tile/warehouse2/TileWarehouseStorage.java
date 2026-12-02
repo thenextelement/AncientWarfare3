@@ -1,9 +1,15 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.automation.container.ContainerWarehouseStorage;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IInteractableTile;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.INBTSerialable;
@@ -11,11 +17,6 @@ import xyz.dylanlogan.ancientwarfare.core.inventory.InventorySlotlessBasic;
 import xyz.dylanlogan.ancientwarfare.core.inventory.ItemQuantityMap;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
-
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
 
 public class TileWarehouseStorage extends TileControlled implements IWarehouseStorageTile, IInteractableTile {
 
@@ -183,7 +184,7 @@ public class TileWarehouseStorage extends TileControlled implements IWarehouseSt
             player.inventory.setItemStack(null);
         }
         if (stackSize != cursorStack.stackSize) {
-            ((EntityPlayerMP)player).updateHeldItem();
+            ((EntityPlayerMP) player).updateHeldItem();
         }
     }
 
@@ -203,6 +204,6 @@ public class TileWarehouseStorage extends TileControlled implements IWarehouseSt
                 twb.changeCachedQuantity(filter, -toMove);
             }
         }
-        InventoryTools.updateCursorItem((EntityPlayerMP)player, newCursorStack, shiftClick);
+        InventoryTools.updateCursorItem((EntityPlayerMP) player, newCursorStack, shiftClick);
     }
 }

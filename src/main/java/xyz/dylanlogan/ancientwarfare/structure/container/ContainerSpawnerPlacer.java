@@ -3,6 +3,7 @@ package xyz.dylanlogan.ancientwarfare.structure.container;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.structure.item.ItemSpawnerPlacer;
 
@@ -37,7 +38,8 @@ public class ContainerSpawnerPlacer extends ContainerBase {
         if (isInValid(stack)) {
             throw new IllegalArgumentException("Incorrect held item");
         }
-        if (!stack.hasTagCompound() || !stack.getTagCompound().hasKey("spawnerData")) {
+        if (!stack.hasTagCompound() || !stack.getTagCompound()
+            .hasKey("spawnerData")) {
             entityId = "Pig";
             delay = 20;
             minSpawnDelay = 800;
@@ -47,7 +49,8 @@ public class ContainerSpawnerPlacer extends ContainerBase {
             requiredPlayerRange = 16;
             spawnRange = 4;
         } else {
-            NBTTagCompound tag = stack.getTagCompound().getCompoundTag("spawnerData");
+            NBTTagCompound tag = stack.getTagCompound()
+                .getCompoundTag("spawnerData");
             entityId = tag.getString("EntityId");
             delay = tag.getShort("Delay");
             minSpawnDelay = tag.getShort("MinSpawnDelay");

@@ -1,5 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.structure.item;
 
+import java.util.List;
+
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
@@ -11,6 +13,7 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.input.InputHandler;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IItemKeyInterface;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
@@ -18,8 +21,6 @@ import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.structure.entity.EntityGate;
 import xyz.dylanlogan.ancientwarfare.structure.event.IBoxRenderer;
 import xyz.dylanlogan.ancientwarfare.structure.gates.types.Gate;
-
-import java.util.List;
 
 public class ItemGateSpawner extends Item implements IItemKeyInterface, IBoxRenderer {
 
@@ -31,7 +32,8 @@ public class ItemGateSpawner extends Item implements IItemKeyInterface, IBoxRend
 
     @Override
     public IIcon getIconFromDamage(int par1) {
-        return Gate.getGateByID(par1).getIconTexture();
+        return Gate.getGateByID(par1)
+            .getIconTexture();
     }
 
     @Override
@@ -39,12 +41,14 @@ public class ItemGateSpawner extends Item implements IItemKeyInterface, IBoxRend
         Gate.registerIconsForGates(par1IconRegister);
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean par4) {
         NBTTagCompound tag;
-        if (stack.hasTagCompound() && stack.getTagCompound().hasKey("AWGateInfo")) {
-            tag = stack.getTagCompound().getCompoundTag("AWGateInfo");
+        if (stack.hasTagCompound() && stack.getTagCompound()
+            .hasKey("AWGateInfo")) {
+            tag = stack.getTagCompound()
+                .getCompoundTag("AWGateInfo");
         } else {
             tag = new NBTTagCompound();
         }
@@ -57,7 +61,7 @@ public class ItemGateSpawner extends Item implements IItemKeyInterface, IBoxRend
         list.add(StatCollector.translateToLocal("guistrings.gate.clear_item"));
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public void getSubItems(Item item, CreativeTabs tab, List list) {
         Gate g;
@@ -72,7 +76,8 @@ public class ItemGateSpawner extends Item implements IItemKeyInterface, IBoxRend
 
     @Override
     public String getUnlocalizedName(ItemStack par1ItemStack) {
-        return "item." + Gate.getGateByID(par1ItemStack.getItemDamage()).getDisplayName();
+        return "item." + Gate.getGateByID(par1ItemStack.getItemDamage())
+            .getDisplayName();
     }
 
     @Override
@@ -81,8 +86,10 @@ public class ItemGateSpawner extends Item implements IItemKeyInterface, IBoxRend
             return stack;
         }
         NBTTagCompound tag;
-        if (stack.hasTagCompound() && stack.getTagCompound().hasKey("AWGateInfo")) {
-            tag = stack.getTagCompound().getCompoundTag("AWGateInfo");
+        if (stack.hasTagCompound() && stack.getTagCompound()
+            .hasKey("AWGateInfo")) {
+            tag = stack.getTagCompound()
+                .getCompoundTag("AWGateInfo");
         } else {
             tag = new NBTTagCompound();
         }
@@ -94,15 +101,12 @@ public class ItemGateSpawner extends Item implements IItemKeyInterface, IBoxRend
             BlockPosition pos2 = new BlockPosition(tag.getCompoundTag("pos2"));
             BlockPosition avg = BlockTools.getAverageOf(pos1, pos2);
             int max = 10;
-            if(pos1.x - pos2.x > max)
-                max = pos1.x - pos2.x;
-            else if(pos2.x - pos1.x > max)
-                max = pos2.x - pos1.x;
-            if(pos1.z - pos2.z > max)
-                max = pos1.z - pos2.z;
-            else if(pos2.z - pos1.z > max)
-                max = pos2.z - pos1.z;
-            if (player.getDistance(avg.x + 0.5, pos1.y + 0.5, avg.z + 0.5) > max && player.getDistance(avg.x + 0.5, pos2.y + 0.5, avg.z + 0.5) > max) {
+            if (pos1.x - pos2.x > max) max = pos1.x - pos2.x;
+            else if (pos2.x - pos1.x > max) max = pos2.x - pos1.x;
+            if (pos1.z - pos2.z > max) max = pos1.z - pos2.z;
+            else if (pos2.z - pos1.z > max) max = pos2.z - pos1.z;
+            if (player.getDistance(avg.x + 0.5, pos1.y + 0.5, avg.z + 0.5) > max
+                && player.getDistance(avg.x + 0.5, pos2.y + 0.5, avg.z + 0.5) > max) {
                 player.addChatMessage(new ChatComponentTranslation("guistrings.gate.too_far"));
                 return stack;
             }
@@ -158,8 +162,10 @@ public class ItemGateSpawner extends Item implements IItemKeyInterface, IBoxRend
             return;
         }
         NBTTagCompound tag;
-        if (stack.hasTagCompound() && stack.getTagCompound().hasKey("AWGateInfo")) {
-            tag = stack.getTagCompound().getCompoundTag("AWGateInfo");
+        if (stack.hasTagCompound() && stack.getTagCompound()
+            .hasKey("AWGateInfo")) {
+            tag = stack.getTagCompound()
+                .getCompoundTag("AWGateInfo");
         } else {
             tag = new NBTTagCompound();
         }

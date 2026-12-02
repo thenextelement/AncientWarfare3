@@ -1,5 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.npc.entity;
 
+import java.util.Collection;
+
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.ai.EntityAIRestrictOpenDoor;
 import net.minecraft.entity.ai.EntityAISwimming;
@@ -14,6 +16,7 @@ import net.minecraft.item.ItemTool;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IWorkSite;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IWorkSite.WorkType;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IWorker;
@@ -24,8 +27,6 @@ import xyz.dylanlogan.ancientwarfare.npc.ai.*;
 import xyz.dylanlogan.ancientwarfare.npc.ai.owned.*;
 import xyz.dylanlogan.ancientwarfare.npc.item.ItemWorkOrder;
 import xyz.dylanlogan.ancientwarfare.npc.orders.WorkOrder;
-
-import java.util.Collection;
 
 public class NpcWorker extends NpcPlayerOwned implements IWorker {
 
@@ -49,7 +50,7 @@ public class NpcWorker extends NpcPlayerOwned implements IWorker {
         this.tasks.addTask(7, (workRandomAI = new NpcAIPlayerOwnedWorkRandom(this)));
         this.tasks.addTask(8, new NpcAIMoveHome(this, 50F, 3F, 30F, 3F));
 
-        //post-100 -- used by delayed shared tasks (look at random stuff, wander)
+        // post-100 -- used by delayed shared tasks (look at random stuff, wander)
         this.tasks.addTask(101, new EntityAIWatchClosest2(this, EntityPlayer.class, 3.0F, 1.0F));
         this.tasks.addTask(102, new NpcAIWander(this));
         this.tasks.addTask(103, new EntityAIWatchClosest(this, EntityLiving.class, 8.0F));
@@ -89,18 +90,22 @@ public class NpcWorker extends NpcPlayerOwned implements IWorker {
     @Override
     public float getWorkEffectiveness(WorkType type) {
         if (canWorkAt(type)) {
-            float effectiveness = 1.f + this.getLevelingStats().getLevel() * 0.05F;
+            float effectiveness = 1.f + this.getLevelingStats()
+                .getLevel() * 0.05F;
 
             Item item = getHeldItem().getItem();
             if (item instanceof ItemTool) {
-                effectiveness += ((ItemTool) item).func_150913_i().getEfficiencyOnProperMaterial() * 0.05f;
+                effectiveness += ((ItemTool) item).func_150913_i()
+                    .getEfficiencyOnProperMaterial() * 0.05f;
             } else if (item instanceof ItemHoe) {
                 ToolMaterial mat = ToolMaterial.valueOf(((ItemHoe) item).getToolMaterialName());
                 effectiveness += mat.getEfficiencyOnProperMaterial() * 0.05f;
             } else if (item instanceof ItemHammer) {
-                effectiveness += ((ItemHammer) item).getMaterial().getEfficiencyOnProperMaterial() * 0.05f;
+                effectiveness += ((ItemHammer) item).getMaterial()
+                    .getEfficiencyOnProperMaterial() * 0.05f;
             } else if (item instanceof ItemQuill) {
-                effectiveness += ((ItemQuill) item).getMaterial().getEfficiencyOnProperMaterial() * 0.05f;
+                effectiveness += ((ItemQuill) item).getMaterial()
+                    .getEfficiencyOnProperMaterial() * 0.05f;
             }
             return effectiveness;
         }
@@ -110,18 +115,21 @@ public class NpcWorker extends NpcPlayerOwned implements IWorker {
     @Override
     public boolean shouldBeAtHome() {
         WorkOrder order = WorkOrder.getWorkOrder(ordersStack);
-        if(order == null || !order.isNightShift()){
+        if (order == null || !order.isNightShift()) {
             return super.shouldBeAtHome();
-        }else{
+        } else {
             if (getAttackTarget() != null || !hasHome() || worldObj.provider.hasNoSky) {
                 return false;
             }
-            return worldObj.isDaytime() || worldObj.canLightningStrikeAt(MathHelper.floor_double(this.posX), MathHelper.floor_double(this.posY), MathHelper.floor_double(this.posZ));
+            return worldObj.isDaytime() || worldObj.canLightningStrikeAt(
+                MathHelper.floor_double(this.posX),
+                MathHelper.floor_double(this.posY),
+                MathHelper.floor_double(this.posZ));
         }
     }
 
     @Override
-    public double getWorkRangeSq(){
+    public double getWorkRangeSq() {
         return NpcAI.ACTION_RANGE;
     }
 
@@ -141,7 +149,8 @@ public class NpcWorker extends NpcPlayerOwned implements IWorker {
             if (stack.getItem() instanceof ItemHoe) {
                 return WorkType.FARMING;
             } else {
-                Collection<String> tools = stack.getItem().getToolClasses(stack);
+                Collection<String> tools = stack.getItem()
+                    .getToolClasses(stack);
                 if (tools.contains("axe")) {
                     return WorkType.FORESTRY;
                 } else if (tools.contains("pickaxe")) {

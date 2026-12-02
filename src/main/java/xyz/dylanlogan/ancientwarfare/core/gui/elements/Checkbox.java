@@ -4,22 +4,25 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
+
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase.ActivationEvent;
 import xyz.dylanlogan.ancientwarfare.core.gui.Listener;
 import xyz.dylanlogan.ancientwarfare.core.util.RenderTools;
 
 /**
- * Simple checkbox w/ label;<br><br>
+ * Simple checkbox w/ label;<br>
+ * <br>
  * <p/>
  * Inner classes can override the onToggled() method instead of adding a mouse-event listener.<br>
  * <p/>
  * Or, you may add listeners.<br>
  * Either onToggled() or listeners will be called _after_ the internal state
- * has been toggled, so when querying toggled/checked state, you will get the NEW state.<br><br>
+ * has been toggled, so when querying toggled/checked state, you will get the NEW state.<br>
+ * <br>
  * <p/>
  * 12x12 is the minimum supported size.<br>
  * 16x16 is the preferred size.<br>
- * 40x40 is the maximum supported size due to textures/rendering.  Functionality will
+ * 40x40 is the maximum supported size due to textures/rendering. Functionality will
  * work at larger sizes, but it will not render properly
  *
  * 
@@ -37,10 +40,13 @@ public class Checkbox extends GuiElement {
         super(topLeftX, topLeftY, width, height);
         this.label = StatCollector.translateToLocal(label);
         this.addNewListener(new Listener(Listener.MOUSE_UP) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (pressed && visible && enabled && isMouseOverElement(evt.mx, evt.my)) {
-                    Minecraft.getMinecraft().getSoundHandler().playSound(PositionedSoundRecord.func_147674_a(new ResourceLocation("gui.button.press"), 1.0F));
+                    Minecraft.getMinecraft()
+                        .getSoundHandler()
+                        .playSound(PositionedSoundRecord.func_147674_a(new ResourceLocation("gui.button.press"), 1.0F));
                     checked = !checked;
                     onToggled();
                 }
@@ -50,6 +56,7 @@ public class Checkbox extends GuiElement {
         });
 
         this.addNewListener(new Listener(Listener.MOUSE_DOWN) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (enabled && visible && isMouseOverElement(evt.mx, evt.my)) {
@@ -70,7 +77,8 @@ public class Checkbox extends GuiElement {
 
             if (label != null) {
                 int v = (height - 8) / 2;
-                Minecraft.getMinecraft().fontRenderer.drawStringWithShadow(label, renderX + width + 2, renderY + v, 0xffffffff);
+                Minecraft.getMinecraft().fontRenderer
+                    .drawStringWithShadow(label, renderX + width + 2, renderY + v, 0xffffffff);
             }
         }
     }

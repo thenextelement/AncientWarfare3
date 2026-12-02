@@ -24,5 +24,4 @@ public class ContainerWorksiteAnimalFarm extends ContainerWorksiteBase {
         guiHeight = addPlayerSlots(layerY) + 8;
     }
 
-
 }

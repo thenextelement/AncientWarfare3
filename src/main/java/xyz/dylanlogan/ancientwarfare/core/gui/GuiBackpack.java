@@ -11,12 +11,10 @@ public class GuiBackpack extends GuiContainerBase<ContainerBackpack> {
     }
 
     @Override
-    public void initElements() {
-    }
+    public void initElements() {}
 
     @Override
-    public void setupElements() {
-    }
+    public void setupElements() {}
 
     @Override
     public void handleKeyboardInput() {
@@ -25,11 +23,13 @@ public class GuiBackpack extends GuiContainerBase<ContainerBackpack> {
     }
 
     @Override
-    protected boolean checkHotbarKeys(int keyCode)//this code handles whether to allow the backpack to be moved from its slot via the number keys
+    protected boolean checkHotbarKeys(int keyCode)// this code handles whether to allow the backpack to be moved from
+                                                  // its slot via the number keys
     {
         boolean callSuper = true;
         for (int slot = 0; slot < 9; slot++) {
-            if (keyCode == this.mc.gameSettings.keyBindsHotbar[slot].getKeyCode() && slot == getContainer().backpackSlotIndex) {
+            if (keyCode == this.mc.gameSettings.keyBindsHotbar[slot].getKeyCode()
+                && slot == getContainer().backpackSlotIndex) {
                 callSuper = false;
             }
         }

@@ -1,15 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.automation.container;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.ChunkCoordIntPair;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.TileChunkLoaderDeluxe;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerTileBase;
-
-import java.util.HashSet;
-import java.util.Set;
 
 public class ContainerChunkLoaderDeluxe extends ContainerTileBase<TileChunkLoaderDeluxe> {
 
@@ -41,13 +42,12 @@ public class ContainerChunkLoaderDeluxe extends ContainerTileBase<TileChunkLoade
                 ccip = new ChunkCoordIntPair(ccipTag.getInteger("x"), ccipTag.getInteger("z"));
                 ccipSet.add(ccip);
             }
-//    AWLog.logDebug("received forced chunk set of: "+ccipSet);
+            // AWLog.logDebug("received forced chunk set of: "+ccipSet);
             refreshGui();
-        }
-        else if (tag.hasKey("forced")) {
+        } else if (tag.hasKey("forced")) {
             ChunkCoordIntPair ccip = new ChunkCoordIntPair(tag.getInteger("x"), tag.getInteger("z"));
             tileEntity.addOrRemoveChunk(ccip);
-            //should trigger an updateViewers and then a re-send of forced chunk list from tile
+            // should trigger an updateViewers and then a re-send of forced chunk list from tile
         }
     }
 
@@ -70,7 +70,7 @@ public class ContainerChunkLoaderDeluxe extends ContainerTileBase<TileChunkLoade
         sendDataToClient(tag);
     }
 
-    public void force(ChunkCoordIntPair ccip){
+    public void force(ChunkCoordIntPair ccip) {
         NBTTagCompound tag = new NBTTagCompound();
         tag.setBoolean("forced", true);
         tag.setInteger("x", ccip.chunkXPos);

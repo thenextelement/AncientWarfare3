@@ -1,15 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.core.gui.elements;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.renderer.Tessellator;
+
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class Tooltip {
 
@@ -40,7 +41,6 @@ public class Tooltip {
             element.updateGuiPosition(mouseX, mouseY);
         }
 
-
         GL11.glDisable(GL11.GL_DEPTH_TEST);
         GL11.glDisable(GL11.GL_LIGHTING);
         GL11.glDisable(GL12.GL_RESCALE_NORMAL);
@@ -54,10 +54,10 @@ public class Tooltip {
     }
 
     public final void addTooltipElement(GuiElement element) {
-        if(this.width < element.width){
+        if (this.width < element.width) {
             this.width = element.width + 2;
         }
-        if(this.height < element.height){
+        if (this.height < element.height) {
             this.height = element.height + 2;
         }
         this.children.add(element);
@@ -66,16 +66,46 @@ public class Tooltip {
     private void drawBackground(int mouseX, int mouseY) {
         int color1 = -267386864;
         this.drawGradientRect(mouseX - 3, mouseY - 4, mouseX + this.width + 3, mouseY - 3, color1, color1);
-        this.drawGradientRect(mouseX - 3, mouseY + this.height + 3, mouseX + this.width + 3, mouseY + this.height + 4, color1, color1);
-        this.drawGradientRect(mouseX - 3, mouseY - 3, mouseX + this.width + 3, mouseY + this.height + 3, color1, color1);
+        this.drawGradientRect(
+            mouseX - 3,
+            mouseY + this.height + 3,
+            mouseX + this.width + 3,
+            mouseY + this.height + 4,
+            color1,
+            color1);
+        this.drawGradientRect(
+            mouseX - 3,
+            mouseY - 3,
+            mouseX + this.width + 3,
+            mouseY + this.height + 3,
+            color1,
+            color1);
         this.drawGradientRect(mouseX - 4, mouseY - 3, mouseX - 3, mouseY + this.height + 3, color1, color1);
-        this.drawGradientRect(mouseX + this.width + 3, mouseY - 3, mouseX + this.width + 4, mouseY + this.height + 3, color1, color1);
+        this.drawGradientRect(
+            mouseX + this.width + 3,
+            mouseY - 3,
+            mouseX + this.width + 4,
+            mouseY + this.height + 3,
+            color1,
+            color1);
         int color2 = 1347420415;
         int color3 = (color2 & 16711422) >> 1 | color2 & -16777216;
         this.drawGradientRect(mouseX - 3, mouseY - 3 + 1, mouseX - 3 + 1, mouseY + this.height + 3 - 1, color2, color3);
-        this.drawGradientRect(mouseX + this.width + 2, mouseY - 3 + 1, mouseX + this.width + 3, mouseY + this.height + 3 - 1, color2, color3);
+        this.drawGradientRect(
+            mouseX + this.width + 2,
+            mouseY - 3 + 1,
+            mouseX + this.width + 3,
+            mouseY + this.height + 3 - 1,
+            color2,
+            color3);
         this.drawGradientRect(mouseX - 3, mouseY - 3, mouseX + this.width + 3, mouseY - 3 + 1, color2, color2);
-        this.drawGradientRect(mouseX - 3, mouseY + this.height + 2, mouseX + this.width + 3, mouseY + this.height + 3, color3, color3);
+        this.drawGradientRect(
+            mouseX - 3,
+            mouseY + this.height + 2,
+            mouseX + this.width + 3,
+            mouseY + this.height + 3,
+            color3,
+            color3);
     }
 
     private void drawGradientRect(int par1, int par2, int par3, int par4, int par5, int par6) {

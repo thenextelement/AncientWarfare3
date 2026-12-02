@@ -1,7 +1,10 @@
 package xyz.dylanlogan.ancientwarfare.core.gui;
 
+import java.util.*;
+
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.crafting.AWCraftingManager;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
@@ -9,8 +12,6 @@ import xyz.dylanlogan.ancientwarfare.core.interfaces.IResearchRecipe;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITooltipRenderer;
 import xyz.dylanlogan.ancientwarfare.core.research.ResearchGoal;
 import xyz.dylanlogan.ancientwarfare.core.research.ResearchTracker;
-
-import java.util.*;
 
 public class GuiResearchBook extends GuiContainerBase {
 
@@ -33,6 +34,7 @@ public class GuiResearchBook extends GuiContainerBase {
         area = new CompositeScrolled(this, 0, 40, xSize / 2, ySize - 40);
         addGuiElement(area);
         modeBox = new Checkbox(8, 8, 16, 16, "guistrings.research.research_mode") {
+
             @Override
             public void onToggled() {
                 researchMode = checked();
@@ -75,34 +77,45 @@ public class GuiResearchBook extends GuiContainerBase {
             Set<Integer> depIds = selectedRecipe.getNeededResearch();
             boolean canShow = true;
             for (int num : depIds) {
-                if (!ResearchTracker.INSTANCE.hasPlayerCompleted(mc.theWorld, mc.thePlayer.getCommandSenderName(), num)) {
+                if (!ResearchTracker.INSTANCE
+                    .hasPlayerCompleted(mc.theWorld, mc.thePlayer.getCommandSenderName(), num)) {
                     canShow = false;
                     break;
                 }
             }
-            if(canShow){
+            if (canShow) {
                 ItemStack[] ingredients = new ItemStack[selectedRecipe.getRecipeSize()];
-                for(int i = 0; i < ingredients.length; i++){
+                for (int i = 0; i < ingredients.length; i++) {
                     Object object = selectedRecipe.getInputs()[i];
-                    if(object instanceof ItemStack){
+                    if (object instanceof ItemStack) {
                         ingredients[i] = (ItemStack) object;
-                    }else if(object instanceof Iterable){
-                        ingredients[i] = (ItemStack) ((Iterable) object).iterator().next();
+                    } else if (object instanceof Iterable) {
+                        ingredients[i] = (ItemStack) ((Iterable) object).iterator()
+                            .next();
                     }
                 }
-                for(int i = 0; i < selectedRecipe.getRecipeWidth(); i++){
-                    for(int j = 0; j < selectedRecipe.getRecipeHeight(); j++){
-                        detailsArea.addGuiElement(new ItemSlot(9 + 18 * i, totalHeight + 18 * j, ingredients[i + j * selectedRecipe.getRecipeWidth()], this));
+                for (int i = 0; i < selectedRecipe.getRecipeWidth(); i++) {
+                    for (int j = 0; j < selectedRecipe.getRecipeHeight(); j++) {
+                        detailsArea.addGuiElement(
+                            new ItemSlot(
+                                9 + 18 * i,
+                                totalHeight + 18 * j,
+                                ingredients[i + j * selectedRecipe.getRecipeWidth()],
+                                this));
                     }
                 }
-                totalHeight += (selectedRecipe.getRecipeHeight()-1) * 9;
-                detailsArea.addGuiElement(new Label(8 + 18 * (selectedRecipe.getRecipeWidth()+1), totalHeight + 2, "->"));
+                totalHeight += (selectedRecipe.getRecipeHeight() - 1) * 9;
+                detailsArea
+                    .addGuiElement(new Label(8 + 18 * (selectedRecipe.getRecipeWidth() + 1), totalHeight + 2, "->"));
             }
-            detailsArea.addGuiElement(new ItemSlot(9 + 18 * (selectedRecipe.getRecipeWidth()+2), totalHeight, selectedRecipe.getRecipeOutput(), this));
-            if(canShow)
-                totalHeight += (selectedRecipe.getRecipeHeight()+1) * 9;
-            else
-                totalHeight += 20;
+            detailsArea.addGuiElement(
+                new ItemSlot(
+                    9 + 18 * (selectedRecipe.getRecipeWidth() + 2),
+                    totalHeight,
+                    selectedRecipe.getRecipeOutput(),
+                    this));
+            if (canShow) totalHeight += (selectedRecipe.getRecipeHeight() + 1) * 9;
+            else totalHeight += 20;
             detailsArea.addGuiElement(new Label(8, totalHeight, "guistrings.research.research_needed"));
             totalHeight += 14;
             GoalButton button;
@@ -137,11 +150,12 @@ public class GuiResearchBook extends GuiContainerBase {
             List<IResearchRecipe> recipes = AWCraftingManager.INSTANCE.getRecipes();
             List<IResearchRecipe> list = new ArrayList<IResearchRecipe>();
             for (IResearchRecipe recipe : recipes) {
-                if (recipe.getNeededResearch().contains(selectedGoal.getId())) {
+                if (recipe.getNeededResearch()
+                    .contains(selectedGoal.getId())) {
                     list.add(recipe);
                 }
             }
-            if(!list.isEmpty()) {
+            if (!list.isEmpty()) {
                 detailsArea.addGuiElement(new Label(8, totalHeight, "guistrings.research.researched_items"));
                 totalHeight += 14;
                 ItemSlot slot;
@@ -152,7 +166,7 @@ public class GuiResearchBook extends GuiContainerBase {
                 totalHeight += 18 * (1 + list.size() / 9);
             }
             Set<ResearchGoal> deps = selectedGoal.getDependencies();
-            if(!deps.isEmpty()) {
+            if (!deps.isEmpty()) {
                 detailsArea.addGuiElement(new Label(8, totalHeight, "guistrings.research.research_needed"));
                 totalHeight += 14;
                 GoalButton button;
@@ -165,9 +179,10 @@ public class GuiResearchBook extends GuiContainerBase {
         }
     }
 
-    private class RecipeSlot extends ItemSlot{
+    private class RecipeSlot extends ItemSlot {
 
         private final IResearchRecipe researched;
+
         public RecipeSlot(int i, int totalHeight, IResearchRecipe recipe, ITooltipRenderer render) {
             super(8 + (18 * (i % 9)), totalHeight + 18 * (i / 9), recipe.getRecipeOutput(), render);
             setRenderItemQuantity(false);
@@ -182,15 +197,30 @@ public class GuiResearchBook extends GuiContainerBase {
         }
     }
 
-    private Button getRecipeButton(int topLeftX, int topLeftY, IResearchRecipe recipe){
-        return new Button(topLeftX, topLeftY, 160, 12, recipe == null ? "guistrings.no_selection" : recipe.getRecipeOutput().getDisplayName());
+    private Button getRecipeButton(int topLeftX, int topLeftY, IResearchRecipe recipe) {
+        return new Button(
+            topLeftX,
+            topLeftY,
+            160,
+            12,
+            recipe == null ? "guistrings.no_selection"
+                : recipe.getRecipeOutput()
+                    .getDisplayName());
     }
 
     private class RecipeButton extends Button {
+
         final IResearchRecipe recipe;
 
         public RecipeButton(int topLeftX, int topLeftY, IResearchRecipe recipe) {
-            super(topLeftX, topLeftY, 160, 12, recipe == null ? "guistrings.no_selection" : recipe.getRecipeOutput().getDisplayName());
+            super(
+                topLeftX,
+                topLeftY,
+                160,
+                12,
+                recipe == null ? "guistrings.no_selection"
+                    : recipe.getRecipeOutput()
+                        .getDisplayName());
             this.recipe = recipe;
         }
 
@@ -201,11 +231,12 @@ public class GuiResearchBook extends GuiContainerBase {
         }
     }
 
-    private Button getResearchButton(int topLeftX, int topLeftY, ResearchGoal goal){
+    private Button getResearchButton(int topLeftX, int topLeftY, ResearchGoal goal) {
         return new Button(topLeftX, topLeftY, 160, 10, goal == null ? "guistrings.no_selection" : goal.getName());
     }
 
     private class GoalButton extends Button {
+
         final ResearchGoal goal;
 
         public GoalButton(int topLeftX, int topLeftY, ResearchGoal goal) {
@@ -222,6 +253,7 @@ public class GuiResearchBook extends GuiContainerBase {
     }
 
     private class ResearchSorter implements Comparator<ResearchGoal> {
+
         @Override
         public int compare(ResearchGoal arg0, ResearchGoal arg1) {
             String nameA = StatCollector.translateToLocal(arg0.getName());

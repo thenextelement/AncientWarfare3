@@ -3,6 +3,7 @@ package xyz.dylanlogan.ancientwarfare.npc.container;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Slot;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.core.inventory.InventoryBackpack;
 import xyz.dylanlogan.ancientwarfare.core.item.ItemBackpack;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcTrader;
@@ -24,7 +25,8 @@ public class ContainerNpcPlayerOwnedTrade extends ContainerNpcBase<NpcTrader> {
         if (storage != null) {
             for (int i = 0; i < storage.getSizeInventory(); i++) {
                 /**
-                 * add backpack items to slots in container so that they are synchronized to client side inventory/container
+                 * add backpack items to slots in container so that they are synchronized to client side
+                 * inventory/container
                  * --will be used to validate trades on client-side
                  */
                 addSlotToContainer(new Slot(storage, i, 100000, 100000));
@@ -49,8 +51,7 @@ public class ContainerNpcPlayerOwnedTrade extends ContainerNpcBase<NpcTrader> {
         if (tag.hasKey("tradeData")) {
             tradeList = new TradeList();
             tradeList.readFromNBT(tag.getCompoundTag("tradeData"));
-        }
-        else if (tag.hasKey("doTrade")) {
+        } else if (tag.hasKey("doTrade")) {
             tradeList.performTrade(player, storage, tag.getInteger("doTrade"));
         }
         refreshGui();

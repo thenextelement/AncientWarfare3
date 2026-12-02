@@ -1,14 +1,15 @@
 package xyz.dylanlogan.ancientwarfare.automation.container;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2.TileWarehouseStockViewer;
 import xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2.TileWarehouseStockViewer.WarehouseStockFilter;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerTileBase;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.INBTSerialable;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class ContainerWarehouseStockViewer extends ContainerTileBase<TileWarehouseStockViewer> {
 
@@ -18,7 +19,7 @@ public class ContainerWarehouseStockViewer extends ContainerTileBase<TileWarehou
         super(player, x, y, z);
         filters.addAll(tileEntity.getFilters());
         tileEntity.addViewer(this);
-        addPlayerSlots(88);//240-8-4-4*18
+        addPlayerSlots(88);// 240-8-4-4*18
     }
 
     /**

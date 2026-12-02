@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.core.gui.elements;
 
 import net.minecraft.client.Minecraft;
+
 import xyz.dylanlogan.ancientwarfare.core.util.RenderTools;
 
 public class ProgressBar extends GuiElement {
@@ -22,7 +23,6 @@ public class ProgressBar extends GuiElement {
             Minecraft.getMinecraft().renderEngine.bindTexture(widgetTexture2);
             RenderTools.renderQuarteredTexture(256, 256, 0, 0, 256, 40, renderX, renderY, width, height);
 
-
             int width = this.width - 6;
             int y = 234;
             if (red) {
@@ -30,7 +30,7 @@ public class ProgressBar extends GuiElement {
             }
             width = (int) ((float) width * progress);
             Minecraft.getMinecraft().renderEngine.bindTexture(widgetTexture1);
-            //152, 234
+            // 152, 234
             RenderTools.renderQuarteredTexture(256, 256, 152, y, 104, 10, renderX + 3, renderY + 3, width, height - 6);
         }
     }

@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.structure.item;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 
 public class ItemStructureSettings {
@@ -23,8 +24,10 @@ public class ItemStructureSettings {
     public static ItemStructureSettings getSettingsFor(ItemStack stack) {
         ItemStructureSettings settings = new ItemStructureSettings();
         NBTTagCompound tag;
-        if (stack.hasTagCompound() && stack.getTagCompound().hasKey("structData")) {
-            tag = stack.getTagCompound().getCompoundTag("structData");
+        if (stack.hasTagCompound() && stack.getTagCompound()
+            .hasKey("structData")) {
+            tag = stack.getTagCompound()
+                .getCompoundTag("structData");
         } else {
             tag = new NBTTagCompound();
         }
@@ -42,7 +45,8 @@ public class ItemStructureSettings {
         if (tag.hasKey("buildKey")) {
             settings.key = new BlockPosition(tag.getCompoundTag("buildKey"));
             settings.setKeys[2] = true;
-            settings.buildFace = tag.getCompoundTag("buildKey").getInteger("face");
+            settings.buildFace = tag.getCompoundTag("buildKey")
+                .getInteger("face");
         }
         if (tag.hasKey("name")) {
             settings.name = tag.getString("name");

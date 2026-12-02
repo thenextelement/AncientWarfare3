@@ -1,13 +1,15 @@
 package xyz.dylanlogan.ancientwarfare.automation.gui;
 
 import net.minecraft.client.Minecraft;
+
+import org.lwjgl.input.Mouse;
+
 import xyz.dylanlogan.ancientwarfare.automation.container.ContainerMailbox;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Button;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Checkbox;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Label;
-import org.lwjgl.input.Mouse;
 
 public class GuiMailboxInventory extends GuiContainerBase<ContainerMailbox> {
 
@@ -21,42 +23,59 @@ public class GuiMailboxInventory extends GuiContainerBase<ContainerMailbox> {
     @Override
     public void initElements() {
         Button inputNameSelect = new Button(178 - 8 - 75, 8, 75, 12, "guistrings.automation.mailbox_name_select") {
+
             @Override
             protected void onPressed() {
                 getContainer().removeSlots();
                 int x = Mouse.getX();
                 int y = Mouse.getY();
-                Minecraft.getMinecraft().displayGuiScreen(new GuiMailboxNameSelect(GuiMailboxInventory.this, true));
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(new GuiMailboxNameSelect(GuiMailboxInventory.this, true));
                 Mouse.setCursorPosition(x, y);
             }
         };
         addGuiElement(inputNameSelect);
 
-        Button outputNameSelect = new Button(178 - 8 - 75, 8 + 12 + 2 * 18, 75, 12, "guistrings.automation.mailbox_target_select") {
+        Button outputNameSelect = new Button(
+            178 - 8 - 75,
+            8 + 12 + 2 * 18,
+            75,
+            12,
+            "guistrings.automation.mailbox_target_select") {
+
             @Override
             protected void onPressed() {
                 getContainer().removeSlots();
                 int x = Mouse.getX();
                 int y = Mouse.getY();
-                Minecraft.getMinecraft().displayGuiScreen(new GuiMailboxNameSelect(GuiMailboxInventory.this, false));
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(new GuiMailboxNameSelect(GuiMailboxInventory.this, false));
                 Mouse.setCursorPosition(x, y);
             }
         };
         addGuiElement(outputNameSelect);
 
-        Button sideSelectButton = new Button(178 - 8 - 75, ySize - 8 - 12 - 12, 75, 12, "guistrings.inventory.setsides") {
+        Button sideSelectButton = new Button(
+            178 - 8 - 75,
+            ySize - 8 - 12 - 12,
+            75,
+            12,
+            "guistrings.inventory.setsides") {
+
             @Override
             protected void onPressed() {
                 getContainer().removeSlots();
                 int x = Mouse.getX();
                 int y = Mouse.getY();
-                Minecraft.getMinecraft().displayGuiScreen(new GuiMailboxInventorySideSetup(GuiMailboxInventory.this));
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(new GuiMailboxInventorySideSetup(GuiMailboxInventory.this));
                 Mouse.setCursorPosition(x, y);
             }
         };
         addGuiElement(sideSelectButton);
 
         Checkbox export = new Checkbox(8, ySize - 12 - 12 - 8, 12, 12, "guistrings.automation.auto_output") {
+
             @Override
             public void onToggled() {
                 getContainer().handleAutoExportToggle(checked());
@@ -66,6 +85,7 @@ public class GuiMailboxInventory extends GuiContainerBase<ContainerMailbox> {
         addGuiElement(export);
 
         Checkbox privateBox = new Checkbox(8, ySize - 12 - 8, 12, 12, "guistrings.automation.private_mailbox") {
+
             @Override
             public void onToggled() {
                 getContainer().handlePrivateBoxToggle(checked());

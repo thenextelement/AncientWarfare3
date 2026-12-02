@@ -1,13 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.npc.faction;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent;
-import cpw.mods.fml.common.network.FMLNetworkEvent.ClientConnectedToServerEvent;
-import cpw.mods.fml.common.network.FMLNetworkEvent.ClientDisconnectionFromServerEvent;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
+
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent;
+import cpw.mods.fml.common.network.FMLNetworkEvent.ClientConnectedToServerEvent;
+import cpw.mods.fml.common.network.FMLNetworkEvent.ClientDisconnectionFromServerEvent;
 import xyz.dylanlogan.ancientwarfare.core.gamedata.AWGameData;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.npc.gamedata.FactionData;
@@ -67,7 +68,12 @@ public class FactionTracker {
             if (clientEntry != null) {
                 return clientEntry.getStandingFor(factionName);
             } else {
-                throw new RuntimeException("Client side faction data was null while attempting lookup for: " + playerName + " for faction: " + factionName + " for client world: " + world);
+                throw new RuntimeException(
+                    "Client side faction data was null while attempting lookup for: " + playerName
+                        + " for faction: "
+                        + factionName
+                        + " for client world: "
+                        + world);
             }
         } else {
             FactionData data = AWGameData.INSTANCE.getData(world, FactionData.class);

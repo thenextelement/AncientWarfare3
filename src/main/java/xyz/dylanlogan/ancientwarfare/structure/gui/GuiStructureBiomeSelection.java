@@ -1,15 +1,15 @@
 package xyz.dylanlogan.ancientwarfare.structure.gui;
 
+import java.util.Set;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.biome.BiomeGenBase;
+
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.Listener;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
 import xyz.dylanlogan.ancientwarfare.structure.config.AWStructureStatics;
-
-import java.util.HashMap;
-import java.util.Set;
 
 public class GuiStructureBiomeSelection extends GuiContainerBase {
 
@@ -32,6 +32,7 @@ public class GuiStructureBiomeSelection extends GuiContainerBase {
         addGuiElement(new Label(8, 8, StatCollector.translateToLocal("guistrings.select_biomes") + ":"));
 
         whiteList = new Checkbox(8, 20, 16, 16, "guistrings.biome_whitelist") {
+
             @Override
             public void onToggled() {
                 parent.validator.setBiomeWhiteList(checked());
@@ -41,6 +42,7 @@ public class GuiStructureBiomeSelection extends GuiContainerBase {
         addGuiElement(whiteList);
 
         searchBox = new Text(80, 8, 170, "", this) {
+
             @Override
             protected void handleKeyInput(int keyCode, char ch) {
                 String old = getText();
@@ -56,22 +58,25 @@ public class GuiStructureBiomeSelection extends GuiContainerBase {
         this.addGuiElement(area);
 
         Button button = new Button(256 - 8 - 55, 20, 55, 12, "guistrings.done") {
+
             @Override
             protected void onPressed() {
-                Minecraft.getMinecraft().displayGuiScreen(parent);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(parent);
             }
         };
         addGuiElement(button);
 
         listener = new Listener(Listener.MOUSE_UP) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (widget.isMouseOverElement(evt.mx, evt.my)) {
                     Set<String> biomeNames = parent.validator.getBiomeList();
                     if (((BiomeCheck) widget).checked()) {
-                        biomeNames.add(((BiomeCheck)widget).name);
+                        biomeNames.add(((BiomeCheck) widget).name);
                     } else {
-                        biomeNames.remove(((BiomeCheck)widget).name);
+                        biomeNames.remove(((BiomeCheck) widget).name);
                     }
                     parent.validator.setBiomeList(biomeNames);
                 }
@@ -81,7 +86,7 @@ public class GuiStructureBiomeSelection extends GuiContainerBase {
         refreshBiomeList();
     }
 
-    private void refreshBiomeList(){
+    private void refreshBiomeList() {
         int totalHeight = 3;
         Set<String> biomeNames = parent.validator.getBiomeList();
         area.clearElements();
@@ -92,7 +97,7 @@ public class GuiStructureBiomeSelection extends GuiContainerBase {
                 continue;
             }
             name = AWStructureStatics.getBiomeName(biome);
-            if(name.contains(searchBox.getText())) {
+            if (name.contains(searchBox.getText())) {
                 box = new BiomeCheck(totalHeight, name);
                 area.addGuiElement(box);
                 totalHeight += 16;
@@ -111,12 +116,13 @@ public class GuiStructureBiomeSelection extends GuiContainerBase {
         refreshBiomeList();
     }
 
-    private class BiomeCheck extends Checkbox{
+    private class BiomeCheck extends Checkbox {
 
         private final String name;
+
         /**
          * @param topLeftY height of display
-         * @param label text displayed
+         * @param label    text displayed
          */
         public BiomeCheck(int topLeftY, String label) {
             super(8, topLeftY, 16, 16, label);

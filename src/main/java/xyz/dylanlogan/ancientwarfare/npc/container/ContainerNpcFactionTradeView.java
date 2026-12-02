@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.npc.container;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.npc.entity.faction.NpcFactionTrader;
 import xyz.dylanlogan.ancientwarfare.npc.trade.FactionTradeList;
 
@@ -32,8 +33,7 @@ public class ContainerNpcFactionTradeView extends ContainerNpcBase<NpcFactionTra
     public void handlePacketData(NBTTagCompound tag) {
         if (tag.hasKey("tradeData")) {
             tradeList.readFromNBT(tag.getCompoundTag("tradeData"));
-        }
-        else if (tag.hasKey("doTrade")) {
+        } else if (tag.hasKey("doTrade")) {
             tradeList.performTrade(player, tag.getInteger("doTrade"));
         }
         refreshGui();

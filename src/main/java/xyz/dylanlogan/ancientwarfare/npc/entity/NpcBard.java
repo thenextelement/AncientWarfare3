@@ -8,6 +8,7 @@ import net.minecraft.entity.ai.EntityAIWatchClosest2;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ISinger;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.SongPlayData;
@@ -34,7 +35,7 @@ public class NpcBard extends NpcPlayerOwned implements ISinger {
         this.tasks.addTask(7, new NpcAIMoveHome(this, 50F, 3F, 30F, 3F));
         this.tasks.addTask(8, new NpcAISing(this));
 
-        //post-100 -- used by delayed shared tasks (look at random stuff, wander)
+        // post-100 -- used by delayed shared tasks (look at random stuff, wander)
         this.tasks.addTask(101, new EntityAIWatchClosest2(this, EntityPlayer.class, 3.0F, 1.0F));
         this.tasks.addTask(102, new NpcAIWander(this));
         this.tasks.addTask(103, new EntityAIWatchClosest(this, EntityLiving.class, 8.0F));

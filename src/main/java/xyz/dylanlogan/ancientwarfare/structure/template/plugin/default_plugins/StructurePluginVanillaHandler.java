@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins;
 
-import cpw.mods.fml.common.registry.GameData;
+import java.util.HashSet;
+
 import net.minecraft.block.Block;
 import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.item.*;
@@ -8,17 +9,17 @@ import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.entity.monster.EntitySnowman;
 import net.minecraft.entity.passive.*;
 import net.minecraft.init.Blocks;
+
+import cpw.mods.fml.common.registry.GameData;
 import xyz.dylanlogan.ancientwarfare.core.api.AWBlocks;
 import xyz.dylanlogan.ancientwarfare.structure.api.IStructurePluginManager;
-import xyz.dylanlogan.ancientwarfare.structure.entity.EntityGate;
 import xyz.dylanlogan.ancientwarfare.structure.api.StructureContentPlugin;
+import xyz.dylanlogan.ancientwarfare.structure.entity.EntityGate;
 import xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.block_rules.*;
 import xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.entity_rules.TemplateRuleEntityHanging;
 import xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.entity_rules.TemplateRuleEntityLogic;
 import xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.entity_rules.TemplateRuleGates;
 import xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.entity_rules.TemplateRuleVanillaEntity;
-
-import java.util.HashSet;
 
 public class StructurePluginVanillaHandler implements StructureContentPlugin {
 
@@ -49,7 +50,9 @@ public class StructurePluginVanillaHandler implements StructureContentPlugin {
         specialHandledBlocks.add(Blocks.skull);
 
         for (Block block : (Iterable<Block>) GameData.getBlockRegistry()) {
-            if (block != null && GameData.getBlockRegistry().getNameForObject(block).startsWith("minecraft:") && !specialHandledBlocks.contains(block)) {
+            if (block != null && GameData.getBlockRegistry()
+                .getNameForObject(block)
+                .startsWith("minecraft:") && !specialHandledBlocks.contains(block)) {
                 manager.registerBlockHandler("vanillaBlocks", block, TemplateRuleVanillaBlocks.class);
             }
         }

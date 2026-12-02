@@ -3,6 +3,7 @@ package xyz.dylanlogan.ancientwarfare.core.gui.elements;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.util.ResourceLocation;
+
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase.ActivationEvent;
 import xyz.dylanlogan.ancientwarfare.core.gui.Listener;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IScrollableCallback;
@@ -10,19 +11,19 @@ import xyz.dylanlogan.ancientwarfare.core.util.RenderTools;
 
 public class Scrollbar extends GuiElement {
 
-    static final int borderSize = 4;//the border around the scroll bar and handle
+    static final int borderSize = 4;// the border around the scroll bar and handle
 
     int totalAreaSize;
     int viewSize;
     float viewPercent;
 
-    int handleTopMax;//the min that handleTop can move to
-    int handleTop;//the top of the handle, relative to renderY+borderSize
+    int handleTopMax;// the min that handleTop can move to
+    int handleTop;// the top of the handle, relative to renderY+borderSize
     int handleWidth;
     int handleHeight;
 
-    boolean pressed;//is the mouse pressed down while not over the handle?
-    boolean dragging;//is the mouse pressed down while over the handle?
+    boolean pressed;// is the mouse pressed down while not over the handle?
+    boolean dragging;// is the mouse pressed down while over the handle?
     int lastMouseY;
 
     int topIndex;
@@ -46,6 +47,7 @@ public class Scrollbar extends GuiElement {
 
         this.parent = parentCaller;
         this.addNewListener(new Listener(Listener.MOUSE_MOVED) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (dragging) {
@@ -59,6 +61,7 @@ public class Scrollbar extends GuiElement {
         });
 
         this.addNewListener(new Listener(Listener.MOUSE_DOWN) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 dragging = false;
@@ -74,15 +77,21 @@ public class Scrollbar extends GuiElement {
         });
 
         this.addNewListener(new Listener(Listener.MOUSE_UP) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
-                if (enabled && visible && pressed && isMouseOverElement(evt.mx, evt.my) && !isMouseOverHandle(evt.mx, evt.my)) {
+                if (enabled && visible
+                    && pressed
+                    && isMouseOverElement(evt.mx, evt.my)
+                    && !isMouseOverHandle(evt.mx, evt.my)) {
                     if (evt.my < renderY + borderSize + handleTop) {
                         handleTop -= handleHeight;
                     } else {
                         handleTop += handleHeight;
                     }
-                    Minecraft.getMinecraft().getSoundHandler().playSound(PositionedSoundRecord.func_147674_a(new ResourceLocation("gui.button.press"), 1.0F));
+                    Minecraft.getMinecraft()
+                        .getSoundHandler()
+                        .playSound(PositionedSoundRecord.func_147674_a(new ResourceLocation("gui.button.press"), 1.0F));
                     updateHandlePosition();
                 }
                 dragging = false;
@@ -92,6 +101,7 @@ public class Scrollbar extends GuiElement {
         });
 
         this.addNewListener(new Listener(Listener.MOUSE_WHEEL) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (widget.isMouseOverElement(evt.mx, evt.my)) {
@@ -104,7 +114,9 @@ public class Scrollbar extends GuiElement {
     }
 
     protected boolean isMouseOverHandle(int mouseX, int mouseY) {
-        return mouseX >= renderX + borderSize && mouseX < renderX + width - borderSize && mouseY >= renderY + borderSize + handleTop && mouseY < renderY + borderSize + handleTop + handleHeight;
+        return mouseX >= renderX + borderSize && mouseX < renderX + width - borderSize
+            && mouseY >= renderY + borderSize + handleTop
+            && mouseY < renderY + borderSize + handleTop + handleHeight;
     }
 
     /**
@@ -127,14 +139,23 @@ public class Scrollbar extends GuiElement {
         if (visible) {
             Minecraft.getMinecraft().renderEngine.bindTexture(widgetTexture1);
             RenderTools.renderQuarteredTexture(256, 256, 80, 120, 40, 128, renderX, renderY, width, height);
-            RenderTools.renderQuarteredTexture(256, 256, 120, 120, 32, 128, renderX + borderSize, renderY + borderSize + handleTop, handleWidth, handleHeight);
+            RenderTools.renderQuarteredTexture(
+                256,
+                256,
+                120,
+                120,
+                32,
+                128,
+                renderX + borderSize,
+                renderY + borderSize + handleTop,
+                handleWidth,
+                handleHeight);
         }
     }
 
     protected void updateHandlePosition() {
         this.handleHeight = (int) ((float) viewSize * (float) viewPercent);
-        this.handleTopMax = viewSize - handleHeight;
-        ;
+        this.handleTopMax = viewSize - handleHeight;;
         if (this.handleTop > this.handleTopMax) {
             this.handleTop = this.handleTopMax;
         }

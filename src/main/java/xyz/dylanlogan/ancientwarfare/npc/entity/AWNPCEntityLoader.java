@@ -1,9 +1,13 @@
 package xyz.dylanlogan.ancientwarfare.npc.entity;
 
+import java.util.HashMap;
+import java.util.List;
+
 import net.minecraft.entity.Entity;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.api.AWItems;
 import xyz.dylanlogan.ancientwarfare.core.entity.AWEntityRegistry;
 import xyz.dylanlogan.ancientwarfare.core.entity.AWEntityRegistry.EntityDeclaration;
@@ -12,11 +16,8 @@ import xyz.dylanlogan.ancientwarfare.npc.entity.faction.*;
 import xyz.dylanlogan.ancientwarfare.npc.item.AWNpcItemLoader;
 import xyz.dylanlogan.ancientwarfare.npc.item.ItemNpcSpawner;
 
-import java.util.HashMap;
-import java.util.List;
-
-
 public class AWNPCEntityLoader {
+
     private static int nextID = 0;
 
     /**
@@ -91,13 +92,17 @@ public class AWNPCEntityLoader {
         reg = new NpcFactionDeclaration(NpcBanditMountedSoldier.class, AWEntityRegistry.NPC_FACTION_BANDIT_CAVALRY);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_bandit_soldier");
 
-        reg = new NpcFactionDeclaration(NpcBanditMountedArcher.class, AWEntityRegistry.NPC_FACTION_BANDIT_MOUNTED_ARCHER);
+        reg = new NpcFactionDeclaration(
+            NpcBanditMountedArcher.class,
+            AWEntityRegistry.NPC_FACTION_BANDIT_MOUNTED_ARCHER);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_bandit_archer");
 
         reg = new NpcFactionDeclaration(NpcBanditCivilianMale.class, AWEntityRegistry.NPC_FACTION_BANDIT_CIVILIAN_MALE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_bandit_civilian_male");
 
-        reg = new NpcFactionDeclaration(NpcBanditCivilianFemale.class, AWEntityRegistry.NPC_FACTION_BANDIT_CIVILIAN_FEMALE);
+        reg = new NpcFactionDeclaration(
+            NpcBanditCivilianFemale.class,
+            AWEntityRegistry.NPC_FACTION_BANDIT_CIVILIAN_FEMALE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_bandit_civilian_female");
 
         reg = new NpcFactionDeclaration(NpcBanditArcherElite.class, AWEntityRegistry.NPC_FACTION_BANDIT_ARCHER_ELITE);
@@ -136,13 +141,17 @@ public class AWNPCEntityLoader {
         reg = new NpcFactionDeclaration(NpcDesertMountedSoldier.class, AWEntityRegistry.NPC_FACTION_DESERT_CAVALRY);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_desert_soldier");
 
-        reg = new NpcFactionDeclaration(NpcDesertMountedArcher.class, AWEntityRegistry.NPC_FACTION_DESERT_MOUNTED_ARCHER);
+        reg = new NpcFactionDeclaration(
+            NpcDesertMountedArcher.class,
+            AWEntityRegistry.NPC_FACTION_DESERT_MOUNTED_ARCHER);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_desert_archer");
 
         reg = new NpcFactionDeclaration(NpcDesertCivilianMale.class, AWEntityRegistry.NPC_FACTION_DESERT_CIVILIAN_MALE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_desert_civilian_male");
 
-        reg = new NpcFactionDeclaration(NpcDesertCivilianFemale.class, AWEntityRegistry.NPC_FACTION_DESERT_CIVILIAN_FEMALE);
+        reg = new NpcFactionDeclaration(
+            NpcDesertCivilianFemale.class,
+            AWEntityRegistry.NPC_FACTION_DESERT_CIVILIAN_FEMALE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_desert_civilian_female");
 
         reg = new NpcFactionDeclaration(NpcDesertArcherElite.class, AWEntityRegistry.NPC_FACTION_DESERT_ARCHER_ELITE);
@@ -181,13 +190,17 @@ public class AWNPCEntityLoader {
         reg = new NpcFactionDeclaration(NpcNativeMountedSoldier.class, AWEntityRegistry.NPC_FACTION_NATIVE_CAVALRY);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_native_soldier");
 
-        reg = new NpcFactionDeclaration(NpcNativeMountedArcher.class, AWEntityRegistry.NPC_FACTION_NATIVE_MOUNTED_ARCHER);
+        reg = new NpcFactionDeclaration(
+            NpcNativeMountedArcher.class,
+            AWEntityRegistry.NPC_FACTION_NATIVE_MOUNTED_ARCHER);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_native_archer");
 
         reg = new NpcFactionDeclaration(NpcNativeCivilianMale.class, AWEntityRegistry.NPC_FACTION_NATIVE_CIVILIAN_MALE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_native_civilian_male");
 
-        reg = new NpcFactionDeclaration(NpcNativeCivilianFemale.class, AWEntityRegistry.NPC_FACTION_NATIVE_CIVILIAN_FEMALE);
+        reg = new NpcFactionDeclaration(
+            NpcNativeCivilianFemale.class,
+            AWEntityRegistry.NPC_FACTION_NATIVE_CIVILIAN_FEMALE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_native_civilian_female");
 
         reg = new NpcFactionDeclaration(NpcNativeArcherElite.class, AWEntityRegistry.NPC_FACTION_NATIVE_ARCHER_ELITE);
@@ -226,13 +239,17 @@ public class AWNPCEntityLoader {
         reg = new NpcFactionDeclaration(NpcPirateMountedSoldier.class, AWEntityRegistry.NPC_FACTION_PIRATE_CAVALRY);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_pirate_soldier");
 
-        reg = new NpcFactionDeclaration(NpcPirateMountedArcher.class, AWEntityRegistry.NPC_FACTION_PIRATE_MOUNTED_ARCHER);
+        reg = new NpcFactionDeclaration(
+            NpcPirateMountedArcher.class,
+            AWEntityRegistry.NPC_FACTION_PIRATE_MOUNTED_ARCHER);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_pirate_archer");
 
         reg = new NpcFactionDeclaration(NpcPirateCivilianMale.class, AWEntityRegistry.NPC_FACTION_PIRATE_CIVILIAN_MALE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_pirate_civilian_male");
 
-        reg = new NpcFactionDeclaration(NpcPirateCivilianFemale.class, AWEntityRegistry.NPC_FACTION_PIRATE_CIVILIAN_FEMALE);
+        reg = new NpcFactionDeclaration(
+            NpcPirateCivilianFemale.class,
+            AWEntityRegistry.NPC_FACTION_PIRATE_CIVILIAN_FEMALE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_pirate_civilian_female");
 
         reg = new NpcFactionDeclaration(NpcPirateArcherElite.class, AWEntityRegistry.NPC_FACTION_PIRATE_ARCHER_ELITE);
@@ -271,13 +288,17 @@ public class AWNPCEntityLoader {
         reg = new NpcFactionDeclaration(NpcVikingMountedSoldier.class, AWEntityRegistry.NPC_FACTION_VIKING_CAVALRY);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_viking_soldier");
 
-        reg = new NpcFactionDeclaration(NpcVikingMountedArcher.class, AWEntityRegistry.NPC_FACTION_VIKING_MOUNTED_ARCHER);
+        reg = new NpcFactionDeclaration(
+            NpcVikingMountedArcher.class,
+            AWEntityRegistry.NPC_FACTION_VIKING_MOUNTED_ARCHER);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_viking_archer");
 
         reg = new NpcFactionDeclaration(NpcVikingCivilianMale.class, AWEntityRegistry.NPC_FACTION_VIKING_CIVILIAN_MALE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_viking_civilian_male");
 
-        reg = new NpcFactionDeclaration(NpcVikingCivilianFemale.class, AWEntityRegistry.NPC_FACTION_VIKING_CIVILIAN_FEMALE);
+        reg = new NpcFactionDeclaration(
+            NpcVikingCivilianFemale.class,
+            AWEntityRegistry.NPC_FACTION_VIKING_CIVILIAN_FEMALE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_viking_civilian_female");
 
         reg = new NpcFactionDeclaration(NpcVikingArcherElite.class, AWEntityRegistry.NPC_FACTION_VIKING_ARCHER_ELITE);
@@ -316,22 +337,34 @@ public class AWNPCEntityLoader {
         reg = new NpcFactionDeclaration(NpcCustom_1MountedSoldier.class, AWEntityRegistry.NPC_FACTION_CUSTOM_1_CAVALRY);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_1_soldier");
 
-        reg = new NpcFactionDeclaration(NpcCustom_1MountedArcher.class, AWEntityRegistry.NPC_FACTION_CUSTOM_1_MOUNTED_ARCHER);
+        reg = new NpcFactionDeclaration(
+            NpcCustom_1MountedArcher.class,
+            AWEntityRegistry.NPC_FACTION_CUSTOM_1_MOUNTED_ARCHER);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_1_archer");
 
-        reg = new NpcFactionDeclaration(NpcCustom_1CivilianMale.class, AWEntityRegistry.NPC_FACTION_CUSTOM_1_CIVILIAN_MALE);
+        reg = new NpcFactionDeclaration(
+            NpcCustom_1CivilianMale.class,
+            AWEntityRegistry.NPC_FACTION_CUSTOM_1_CIVILIAN_MALE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_1_civilian_male");
 
-        reg = new NpcFactionDeclaration(NpcCustom_1CivilianFemale.class, AWEntityRegistry.NPC_FACTION_CUSTOM_1_CIVILIAN_FEMALE);
+        reg = new NpcFactionDeclaration(
+            NpcCustom_1CivilianFemale.class,
+            AWEntityRegistry.NPC_FACTION_CUSTOM_1_CIVILIAN_FEMALE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_1_civilian_female");
 
-        reg = new NpcFactionDeclaration(NpcCustom_1ArcherElite.class, AWEntityRegistry.NPC_FACTION_CUSTOM_1_ARCHER_ELITE);
+        reg = new NpcFactionDeclaration(
+            NpcCustom_1ArcherElite.class,
+            AWEntityRegistry.NPC_FACTION_CUSTOM_1_ARCHER_ELITE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_1_archer");
 
-        reg = new NpcFactionDeclaration(NpcCustom_1SoldierElite.class, AWEntityRegistry.NPC_FACTION_CUSTOM_1_SOLDIER_ELITE);
+        reg = new NpcFactionDeclaration(
+            NpcCustom_1SoldierElite.class,
+            AWEntityRegistry.NPC_FACTION_CUSTOM_1_SOLDIER_ELITE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_1_soldier");
 
-        reg = new NpcFactionDeclaration(NpcCustom_1LeaderElite.class, AWEntityRegistry.NPC_FACTION_CUSTOM_1_LEADER_ELITE);
+        reg = new NpcFactionDeclaration(
+            NpcCustom_1LeaderElite.class,
+            AWEntityRegistry.NPC_FACTION_CUSTOM_1_LEADER_ELITE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_1_leader");
 
         reg = new NpcFactionDeclaration(NpcCustom_1Bard.class, AWEntityRegistry.NPC_FACTION_CUSTOM_1_BARD);
@@ -361,22 +394,34 @@ public class AWNPCEntityLoader {
         reg = new NpcFactionDeclaration(NpcCustom_2MountedSoldier.class, AWEntityRegistry.NPC_FACTION_CUSTOM_2_CAVALRY);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_2_soldier");
 
-        reg = new NpcFactionDeclaration(NpcCustom_2MountedArcher.class, AWEntityRegistry.NPC_FACTION_CUSTOM_2_MOUNTED_ARCHER);
+        reg = new NpcFactionDeclaration(
+            NpcCustom_2MountedArcher.class,
+            AWEntityRegistry.NPC_FACTION_CUSTOM_2_MOUNTED_ARCHER);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_2_archer");
 
-        reg = new NpcFactionDeclaration(NpcCustom_2CivilianMale.class, AWEntityRegistry.NPC_FACTION_CUSTOM_2_CIVILIAN_MALE);
+        reg = new NpcFactionDeclaration(
+            NpcCustom_2CivilianMale.class,
+            AWEntityRegistry.NPC_FACTION_CUSTOM_2_CIVILIAN_MALE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_2_civilian_male");
 
-        reg = new NpcFactionDeclaration(NpcCustom_2CivilianFemale.class, AWEntityRegistry.NPC_FACTION_CUSTOM_2_CIVILIAN_FEMALE);
+        reg = new NpcFactionDeclaration(
+            NpcCustom_2CivilianFemale.class,
+            AWEntityRegistry.NPC_FACTION_CUSTOM_2_CIVILIAN_FEMALE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_2_civilian_female");
 
-        reg = new NpcFactionDeclaration(NpcCustom_2ArcherElite.class, AWEntityRegistry.NPC_FACTION_CUSTOM_2_ARCHER_ELITE);
+        reg = new NpcFactionDeclaration(
+            NpcCustom_2ArcherElite.class,
+            AWEntityRegistry.NPC_FACTION_CUSTOM_2_ARCHER_ELITE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_2_archer");
 
-        reg = new NpcFactionDeclaration(NpcCustom_2SoldierElite.class, AWEntityRegistry.NPC_FACTION_CUSTOM_2_SOLDIER_ELITE);
+        reg = new NpcFactionDeclaration(
+            NpcCustom_2SoldierElite.class,
+            AWEntityRegistry.NPC_FACTION_CUSTOM_2_SOLDIER_ELITE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_2_soldier");
 
-        reg = new NpcFactionDeclaration(NpcCustom_2LeaderElite.class, AWEntityRegistry.NPC_FACTION_CUSTOM_2_LEADER_ELITE);
+        reg = new NpcFactionDeclaration(
+            NpcCustom_2LeaderElite.class,
+            AWEntityRegistry.NPC_FACTION_CUSTOM_2_LEADER_ELITE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_2_leader");
 
         reg = new NpcFactionDeclaration(NpcCustom_2Bard.class, AWEntityRegistry.NPC_FACTION_CUSTOM_2_BARD);
@@ -407,22 +452,34 @@ public class AWNPCEntityLoader {
         reg = new NpcFactionDeclaration(NpcCustom_3MountedSoldier.class, AWEntityRegistry.NPC_FACTION_CUSTOM_3_CAVALRY);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_3_soldier");
 
-        reg = new NpcFactionDeclaration(NpcCustom_3MountedArcher.class, AWEntityRegistry.NPC_FACTION_CUSTOM_3_MOUNTED_ARCHER);
+        reg = new NpcFactionDeclaration(
+            NpcCustom_3MountedArcher.class,
+            AWEntityRegistry.NPC_FACTION_CUSTOM_3_MOUNTED_ARCHER);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_3_archer");
 
-        reg = new NpcFactionDeclaration(NpcCustom_3CivilianMale.class, AWEntityRegistry.NPC_FACTION_CUSTOM_3_CIVILIAN_MALE);
+        reg = new NpcFactionDeclaration(
+            NpcCustom_3CivilianMale.class,
+            AWEntityRegistry.NPC_FACTION_CUSTOM_3_CIVILIAN_MALE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_3_civilian_male");
 
-        reg = new NpcFactionDeclaration(NpcCustom_3CivilianFemale.class, AWEntityRegistry.NPC_FACTION_CUSTOM_3_CIVILIAN_FEMALE);
+        reg = new NpcFactionDeclaration(
+            NpcCustom_3CivilianFemale.class,
+            AWEntityRegistry.NPC_FACTION_CUSTOM_3_CIVILIAN_FEMALE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_3_civilian_female");
 
-        reg = new NpcFactionDeclaration(NpcCustom_3ArcherElite.class, AWEntityRegistry.NPC_FACTION_CUSTOM_3_ARCHER_ELITE);
+        reg = new NpcFactionDeclaration(
+            NpcCustom_3ArcherElite.class,
+            AWEntityRegistry.NPC_FACTION_CUSTOM_3_ARCHER_ELITE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_3_archer");
 
-        reg = new NpcFactionDeclaration(NpcCustom_3SoldierElite.class, AWEntityRegistry.NPC_FACTION_CUSTOM_3_SOLDIER_ELITE);
+        reg = new NpcFactionDeclaration(
+            NpcCustom_3SoldierElite.class,
+            AWEntityRegistry.NPC_FACTION_CUSTOM_3_SOLDIER_ELITE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_3_soldier");
 
-        reg = new NpcFactionDeclaration(NpcCustom_3LeaderElite.class, AWEntityRegistry.NPC_FACTION_CUSTOM_3_LEADER_ELITE);
+        reg = new NpcFactionDeclaration(
+            NpcCustom_3LeaderElite.class,
+            AWEntityRegistry.NPC_FACTION_CUSTOM_3_LEADER_ELITE);
         addNpcRegistration(reg, "ancientwarfare:npc/spawner_custom_3_leader");
 
         reg = new NpcFactionDeclaration(NpcCustom_3Bard.class, AWEntityRegistry.NPC_FACTION_CUSTOM_3_BARD);
@@ -466,7 +523,8 @@ public class AWNPCEntityLoader {
         if (!npcMap.containsKey(npcType)) {
             throw new IllegalArgumentException("npc type must first be mapped");
         }
-        npcMap.get(npcType).addSubtype(npcSubtype, icon);
+        npcMap.get(npcType)
+            .addSubtype(npcSubtype, icon);
         ((ItemNpcSpawner) AWItems.npcSpawner).addNpcType(npcType + "." + npcSubtype, icon);
     }
 
@@ -484,7 +542,7 @@ public class AWNPCEntityLoader {
     /**
      * used by npc spawner item to get the sub-items
      */
-    @SuppressWarnings({"rawtypes", "unchecked"})
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     public static void getSpawnerSubItems(List list) {
         for (NpcDeclaration dec : npcMap.values()) {
             if (dec.canSpawnBaseEntity) {

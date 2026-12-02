@@ -1,16 +1,17 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.entity_rules;
 
+import java.util.List;
+
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.structure.api.IStructureBuilder;
 import xyz.dylanlogan.ancientwarfare.structure.api.TemplateRuleEntity;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBuildingException.EntityPlacementException;
-
-import java.util.List;
 
 public class TemplateRuleVanillaEntity extends TemplateRuleEntity {
 
@@ -40,7 +41,8 @@ public class TemplateRuleVanillaEntity extends TemplateRuleEntity {
     }
 
     @Override
-    public void handlePlacement(World world, int turns, int x, int y, int z, IStructureBuilder builder) throws EntityPlacementException {
+    public void handlePlacement(World world, int turns, int x, int y, int z, IStructureBuilder builder)
+        throws EntityPlacementException {
         Entity e = EntityList.createEntityByName(mobID, world);
         if (e == null) {
             throw new EntityPlacementException("Could not create entity for type: " + mobID);

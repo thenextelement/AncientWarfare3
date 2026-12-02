@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.structure.gates.types;
 
-import cpw.mods.fml.common.ObfuscationReflectionHelper;
+import java.util.HashMap;
+
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
@@ -9,6 +10,8 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
+
+import cpw.mods.fml.common.ObfuscationReflectionHelper;
 import xyz.dylanlogan.ancientwarfare.core.api.AWBlocks;
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
@@ -19,20 +22,27 @@ import xyz.dylanlogan.ancientwarfare.structure.gates.IGateType;
 import xyz.dylanlogan.ancientwarfare.structure.item.AWStructuresItemLoader;
 import xyz.dylanlogan.ancientwarfare.structure.tile.TEGateProxy;
 
-import java.util.HashMap;
-
 public class Gate implements IGateType {
 
     private static final Gate[] gateTypes = new Gate[16];
 
-    private static final Gate basicWood = new Gate(0, "Wood1.png").setName("gateBasicWood").setIcon("gateWoodBasic");
-    private static final Gate basicIron = new Gate(1, "Iron1.png").setName("gateBasicIron").setIcon("gateIronBasic").setModel(1);
+    private static final Gate basicWood = new Gate(0, "Wood1.png").setName("gateBasicWood")
+        .setIcon("gateWoodBasic");
+    private static final Gate basicIron = new Gate(1, "Iron1.png").setName("gateBasicIron")
+        .setIcon("gateIronBasic")
+        .setModel(1);
 
-    private static final Gate singleWood = new GateSingle(4, "Wood1.png").setName("gateSingleWood").setIcon("gateWoodSingle");
-    private static final Gate singleIron = new GateSingle(5, "Iron1.png").setName("gateSingleIron").setIcon("gateIronSingle").setModel(1);
+    private static final Gate singleWood = new GateSingle(4, "Wood1.png").setName("gateSingleWood")
+        .setIcon("gateWoodSingle");
+    private static final Gate singleIron = new GateSingle(5, "Iron1.png").setName("gateSingleIron")
+        .setIcon("gateIronSingle")
+        .setModel(1);
 
-    private static final Gate doubleWood = new GateDouble(8, "Wood1.png").setName("gateDoubleWood").setIcon("gateWoodDouble");
-    private static final Gate doubleIron = new GateDouble(9, "Iron1.png").setName("gateDoubleIron").setIcon("gateIronDouble").setModel(1);
+    private static final Gate doubleWood = new GateDouble(8, "Wood1.png").setName("gateDoubleWood")
+        .setIcon("gateWoodDouble");
+    private static final Gate doubleIron = new GateDouble(9, "Iron1.png").setName("gateDoubleIron")
+        .setIcon("gateIronDouble")
+        .setModel(1);
 
     private static final Gate rotatingBridge = new GateRotatingBridge(12, "BridgeWood1.png");
 
@@ -57,7 +67,7 @@ public class Gate implements IGateType {
 
     protected boolean canSoldierInteract = true;
 
-    protected float moveSpeed = 0.5f * 0.05f; ///1/2 block / second
+    protected float moveSpeed = 0.5f * 0.05f; /// 1/2 block / second
 
     protected final ItemStack displayStack;
 
@@ -69,25 +79,26 @@ public class Gate implements IGateType {
      */
     public Gate(int id, String textureLocation) {
         this.globalID = id;
-        this.tooltip = "item.gate."+id+".tooltip";
+        this.tooltip = "item.gate." + id + ".tooltip";
         if (id >= 0 && id < gateTypes.length && gateTypes[id] == null) {
             gateTypes[id] = this;
         }
         this.displayStack = new ItemStack(AWStructuresItemLoader.gateSpawner, 1, id);
-        this.textureLocation = new ResourceLocation("ancientwarfare:textures/model/structure/gate/gate" + textureLocation);
+        this.textureLocation = new ResourceLocation(
+            "ancientwarfare:textures/model/structure/gate/gate" + textureLocation);
     }
 
-    protected final Gate setName(String name){
+    protected final Gate setName(String name) {
         displayName = name;
         return this;
     }
 
-    protected final Gate setIcon(String icon){
+    protected final Gate setIcon(String icon) {
         iconTexture = icon;
         return this;
     }
 
-    protected final Gate setModel(int type){
+    protected final Gate setModel(int type) {
         modelType = type;
         return this;
     }
@@ -158,7 +169,8 @@ public class Gate implements IGateType {
     }
 
     public static String getGateNameFor(EntityGate gate) {
-        int id = gate.getGateType().getGlobalID();
+        int id = gate.getGateType()
+            .getGlobalID();
         return getGateNameFor(id);
     }
 
@@ -199,9 +211,10 @@ public class Gate implements IGateType {
         }
         BlockPosition min = BlockTools.getMin(gate.pos1, gate.pos2);
         BlockPosition max = BlockTools.getMax(gate.pos1, gate.pos2);
-        if(!(gate.boundingBox instanceof DualBoundingBox)) {
+        if (!(gate.boundingBox instanceof DualBoundingBox)) {
             try {
-                ObfuscationReflectionHelper.setPrivateValue(Entity.class, gate, new DualBoundingBox(min, max), "boundingBox", "field_70121_D");
+                ObfuscationReflectionHelper
+                    .setPrivateValue(Entity.class, gate, new DualBoundingBox(min, max), "boundingBox", "field_70121_D");
             } catch (Exception ignored) {
 
             }
@@ -262,7 +275,7 @@ public class Gate implements IGateType {
         placeBetween(gate, min, max);
     }
 
-    public final void removeBetween(World world, BlockPosition min, BlockPosition max){
+    public final void removeBetween(World world, BlockPosition min, BlockPosition max) {
         Block id;
         for (int x = min.x; x <= max.x; x++) {
             for (int y = min.y; y <= max.y; y++) {
@@ -276,7 +289,7 @@ public class Gate implements IGateType {
         }
     }
 
-    public final void placeBetween(EntityGate gate, BlockPosition min, BlockPosition max){
+    public final void placeBetween(EntityGate gate, BlockPosition min, BlockPosition max) {
         for (int x = min.x; x <= max.x; x++) {
             for (int y = min.y; y <= max.y; y++) {
                 for (int z = min.z; z <= max.z; z++) {
@@ -298,14 +311,22 @@ public class Gate implements IGateType {
     /**
      * @return a fully setup gate, or null if chosen spawn position is invalid (blocks in the way)
      */
-    public static EntityGate constructGate(World world, BlockPosition pos1, BlockPosition pos2, Gate type, byte facing) {
+    public static EntityGate constructGate(World world, BlockPosition pos1, BlockPosition pos2, Gate type,
+        byte facing) {
         BlockPosition min = BlockTools.getMin(pos1, pos2);
         BlockPosition max = BlockTools.getMax(pos1, pos2);
         for (int x = min.x; x <= max.x; x++) {
             for (int y = min.y; y <= max.y; y++) {
                 for (int z = min.z; z <= max.z; z++) {
                     if (!world.isAirBlock(x, y, z)) {
-                        AWLog.logDebug("could not create gate for non-air block at: " + x + "," + y + "," + z + " block: " + world.getBlock(x, y, z));
+                        AWLog.logDebug(
+                            "could not create gate for non-air block at: " + x
+                                + ","
+                                + y
+                                + ","
+                                + z
+                                + " block: "
+                                + world.getBlock(x, y, z));
                         return null;
                     }
                 }

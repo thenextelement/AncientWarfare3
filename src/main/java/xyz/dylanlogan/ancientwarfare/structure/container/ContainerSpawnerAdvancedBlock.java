@@ -4,6 +4,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.structure.tile.TileAdvancedSpawner;
 
@@ -36,9 +37,11 @@ public class ContainerSpawnerAdvancedBlock extends ContainerSpawnerAdvancedBase 
                 settings.readFromNBT(tag.getCompoundTag("spawnerSettings"));
                 this.refreshGui();
             } else {
-                spawner.getSettings().readFromNBT(tag.getCompoundTag("spawnerSettings"));
+                spawner.getSettings()
+                    .readFromNBT(tag.getCompoundTag("spawnerSettings"));
                 spawner.markDirty();
-                spawner.getWorldObj().markBlockForUpdate(spawner.xCoord, spawner.yCoord, spawner.zCoord);
+                spawner.getWorldObj()
+                    .markBlockForUpdate(spawner.xCoord, spawner.yCoord, spawner.zCoord);
             }
         }
     }

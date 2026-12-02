@@ -1,5 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.npc.item;
 
+import java.util.List;
+
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
@@ -9,11 +11,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
-import java.util.List;
-
 public class ItemBardInstrument extends Item {
 
-    private final String[] instrumentNames = new String[]{"lute", "flute", "harp", "drum"};
+    private final String[] instrumentNames = new String[] { "lute", "flute", "harp", "drum" };
     private final IIcon[] icons = new IIcon[instrumentNames.length];
 
     public ItemBardInstrument(String regName) {
@@ -22,7 +22,7 @@ public class ItemBardInstrument extends Item {
         setHasSubtypes(true);
     }
 
-    @SuppressWarnings({"rawtypes", "unchecked"})
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     @Override
     public void getSubItems(Item item, CreativeTabs tab, List stackList) {
         for (int i = 0; i < instrumentNames.length; i++) {
@@ -52,11 +52,11 @@ public class ItemBardInstrument extends Item {
         if (!world.isRemote) {
             int meta = stack.getItemDamage();
             String s = "note.bd";
-            if(meta == 0){
+            if (meta == 0) {
                 s = "note.bassattack";
-            }else if(meta == 1){
+            } else if (meta == 1) {
                 s = "mob.zombie.unfect";
-            }else if(meta == 2){
+            } else if (meta == 2) {
                 s = "note.harp";
             }
             world.playSoundEffect(player.posX + 0.5, player.posY + 0.5, player.posZ + 0.5, s, 2.0F, 1.0F);

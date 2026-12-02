@@ -1,11 +1,19 @@
 package xyz.dylanlogan.ancientwarfare.structure.template;
 
-import cpw.mods.fml.common.Loader;
-import cpw.mods.fml.common.ModContainer;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
+
+import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.ModContainer;
 import xyz.dylanlogan.ancientwarfare.core.AncientWarfareCore;
 import xyz.dylanlogan.ancientwarfare.core.api.ModuleStatus;
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
@@ -15,13 +23,6 @@ import xyz.dylanlogan.ancientwarfare.structure.api.TemplateParsingException.Temp
 import xyz.dylanlogan.ancientwarfare.structure.template.load.TemplateParser;
 import xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.StructurePluginModDefault;
 import xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.StructurePluginVanillaHandler;
-
-import java.io.BufferedWriter;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
 
 public class StructurePluginManager implements IStructurePluginManager, IStructurePluginLookup {
 
@@ -35,15 +36,15 @@ public class StructurePluginManager implements IStructurePluginManager, IStructu
 
     public static final StructurePluginManager INSTANCE = new StructurePluginManager();
 
-    private StructurePluginManager() {
-    }
+    private StructurePluginManager() {}
 
     public void loadPlugins() {
         this.addPlugin(new StructurePluginVanillaHandler());
 
-        for(ModContainer container : Loader.instance().getActiveModList()) {
-            if(!isDefaultMods(container.getModId())) {
-                if(!MinecraftForge.EVENT_BUS.post(new StructurePluginRegistrationEvent(this, container.getModId()))){
+        for (ModContainer container : Loader.instance()
+            .getActiveModList()) {
+            if (!isDefaultMods(container.getModId())) {
+                if (!MinecraftForge.EVENT_BUS.post(new StructurePluginRegistrationEvent(this, container.getModId()))) {
                     this.addPlugin(new StructurePluginModDefault(container.getModId()));
                 }
             }
@@ -65,51 +66,59 @@ public class StructurePluginManager implements IStructurePluginManager, IStructu
         }
     }
 
-    private boolean isDefaultMods(String modid){
-        return modid.equals("mcp") || modid.equals("FML") || modid.equals("Forge") || modid.startsWith(AncientWarfareCore.modID);
+    private boolean isDefaultMods(String modid) {
+        return modid.equals("mcp") || modid.equals("FML")
+            || modid.equals("Forge")
+            || modid.startsWith(AncientWarfareCore.modID);
     }
 
     private void loadNpcPlugin() {
         try {
-            Class<?> clz = Class.forName("xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.StructurePluginNpcs");
+            Class<?> clz = Class
+                .forName("xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.StructurePluginNpcs");
             if (clz != null) {
-                Object e = clz.getDeclaredConstructor().newInstance();
+                Object e = clz.getDeclaredConstructor()
+                    .newInstance();
                 if (e instanceof StructureContentPlugin) {
                     addPlugin((StructureContentPlugin) e);
                     AWLog.log("Loaded NPC Module Structure Plugin");
                 }
             }
-        }catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
     private void loadVehiclePlugin() {
         try {
-            Class<?> clz = Class.forName("xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.StructurePluginVehicles");
+            Class<?> clz = Class.forName(
+                "xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.StructurePluginVehicles");
             if (clz != null) {
-                Object e = clz.getDeclaredConstructor().newInstance();
+                Object e = clz.getDeclaredConstructor()
+                    .newInstance();
                 if (e instanceof StructureContentPlugin) {
                     addPlugin((StructureContentPlugin) e);
                     AWLog.log("Loaded Vehicle Module Structure Plugin");
                 }
             }
-        }catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
     private void loadAutomationPlugin() {
         try {
-            Class<?> clz = Class.forName("xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.StructurePluginAutomation");
+            Class<?> clz = Class.forName(
+                "xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.StructurePluginAutomation");
             if (clz != null) {
-                Object e = clz.getDeclaredConstructor().newInstance();
+                Object e = clz.getDeclaredConstructor()
+                    .newInstance();
                 if (e instanceof StructureContentPlugin) {
                     addPlugin((StructureContentPlugin) e);
                     AWLog.log("Loaded Automation Module Structure Plugin");
                 }
             }
-        }catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
@@ -135,7 +144,9 @@ public class StructurePluginManager implements IStructurePluginManager, IStructu
         if (clz != null) {
             int meta = world.getBlockMetadata(x, y, z);
             try {
-                return clz.getConstructor(World.class, int.class, int.class, int.class, Block.class, int.class, int.class).newInstance(world, x, y, z, block, meta, turns);
+                return clz
+                    .getConstructor(World.class, int.class, int.class, int.class, Block.class, int.class, int.class)
+                    .newInstance(world, x, y, z, block, meta, turns);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -149,41 +160,59 @@ public class StructurePluginManager implements IStructurePluginManager, IStructu
             Class<? extends TemplateRuleEntity> entityRuleClass = this.entityRules.get(entityClass);
             if (entityRuleClass != null) {
                 try {
-                    return entityRuleClass.getConstructor(World.class, Entity.class, int.class, int.class, int.class, int.class).newInstance(world, entity, turns, x, y, z);
+                    return entityRuleClass
+                        .getConstructor(World.class, Entity.class, int.class, int.class, int.class, int.class)
+                        .newInstance(world, entity, turns, x, y, z);
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
             }
         }
-        return null;//TODO
+        return null;// TODO
     }
 
-    public void registerEntityHandler(String pluginName, Class<? extends Entity> entityClass, Class<? extends TemplateRuleEntity> ruleClass) {
+    public void registerEntityHandler(String pluginName, Class<? extends Entity> entityClass,
+        Class<? extends TemplateRuleEntity> ruleClass) {
         if (ruleByID.containsKey(pluginName)) {
-            if (!ruleByID.get(pluginName).equals(ruleClass)) {
+            if (!ruleByID.get(pluginName)
+                .equals(ruleClass)) {
                 Class<? extends TemplateRule> clz = ruleByID.get(pluginName);
-                throw new IllegalArgumentException("Attempt to overwrite " + clz + " with " + ruleClass + " by " + pluginName + " for entityClass: " + entityClass);
+                throw new IllegalArgumentException(
+                    "Attempt to overwrite " + clz
+                        + " with "
+                        + ruleClass
+                        + " by "
+                        + pluginName
+                        + " for entityClass: "
+                        + entityClass);
             }
-        }else{
+        } else {
             ruleByID.put(pluginName, ruleClass);
         }
         entityRules.put(entityClass, ruleClass);
-        if(!idByRuleClass.containsKey(ruleClass))
-            idByRuleClass.put(ruleClass, pluginName);
+        if (!idByRuleClass.containsKey(ruleClass)) idByRuleClass.put(ruleClass, pluginName);
     }
 
     public void registerBlockHandler(String pluginName, Block block, Class<? extends TemplateRuleBlock> ruleClass) {
         if (ruleByID.containsKey(pluginName)) {
-            if (!ruleByID.get(pluginName).equals(ruleClass)) {
+            if (!ruleByID.get(pluginName)
+                .equals(ruleClass)) {
                 Class<? extends TemplateRule> clz = ruleByID.get(pluginName);
-                throw new IllegalArgumentException("Attempt to overwrite " + clz + " with " + ruleClass + " by " + pluginName + " for block: " + block);
+                throw new IllegalArgumentException(
+                    "Attempt to overwrite " + clz
+                        + " with "
+                        + ruleClass
+                        + " by "
+                        + pluginName
+                        + " for block: "
+                        + block);
             }
-        }else {
+        } else {
             ruleByID.put(pluginName, ruleClass);
         }
-        if(idByRuleClass.containsKey(ruleClass)){
+        if (idByRuleClass.containsKey(ruleClass)) {
             pluginByBlock.put(block, idByRuleClass.get(ruleClass));
-        }else{
+        } else {
             idByRuleClass.put(ruleClass, pluginName);
             pluginByBlock.put(block, pluginName);
         }
@@ -195,7 +224,8 @@ public class StructurePluginManager implements IStructurePluginManager, IStructu
         addPlugin(plugin);
     }
 
-    public static final TemplateRule getRule(List<String> ruleData, String ruleType) throws TemplateRuleParsingException {
+    public static final TemplateRule getRule(List<String> ruleData, String ruleType)
+        throws TemplateRuleParsingException {
         Iterator<String> it = ruleData.iterator();
         String name = null;
         int ruleNumber = -1;
@@ -228,20 +258,36 @@ public class StructurePluginManager implements IStructurePluginManager, IStructu
         }
         Class<? extends TemplateRule> clz = INSTANCE.getRuleByName(name);
         if (clz == null) {
-            throw new TemplateRuleParsingException("Not enough data to create template rule.\n" +
-                    "Missing plugin for name: " + name + "\n" +
-                    "name: " + name + "\n" +
-                    "number:" + ruleNumber + "\n" +
-                    "ruleDataPackage.size:" + ruleDataPackage.size() + "\n");
+            throw new TemplateRuleParsingException(
+                "Not enough data to create template rule.\n" + "Missing plugin for name: "
+                    + name
+                    + "\n"
+                    + "name: "
+                    + name
+                    + "\n"
+                    + "number:"
+                    + ruleNumber
+                    + "\n"
+                    + "ruleDataPackage.size:"
+                    + ruleDataPackage.size()
+                    + "\n");
         } else if (name == null || ruleNumber < 0 || ruleDataPackage.isEmpty()) {
-            throw new TemplateRuleParsingException("Not enough data to create template rule.\n" +
-                    "name: " + name + "\n" +
-                    "number:" + ruleNumber + "\n" +
-                    "ruleDataPackage.size:" + ruleDataPackage.size() + "\n" +
-                    "ruleClass: " + clz);
+            throw new TemplateRuleParsingException(
+                "Not enough data to create template rule.\n" + "name: "
+                    + name
+                    + "\n"
+                    + "number:"
+                    + ruleNumber
+                    + "\n"
+                    + "ruleDataPackage.size:"
+                    + ruleDataPackage.size()
+                    + "\n"
+                    + "ruleClass: "
+                    + clz);
         }
         try {
-            TemplateRule rule = clz.getConstructor().newInstance();
+            TemplateRule rule = clz.getConstructor()
+                .newInstance();
             rule.parseRule(ruleNumber, ruleDataPackage);
             return rule;
         } catch (Exception e) {

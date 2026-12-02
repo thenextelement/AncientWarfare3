@@ -1,17 +1,18 @@
 package xyz.dylanlogan.ancientwarfare.core.container;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWCoreStatics;
 import xyz.dylanlogan.ancientwarfare.core.item.ItemResearchBook;
 import xyz.dylanlogan.ancientwarfare.core.research.ResearchTracker;
 import xyz.dylanlogan.ancientwarfare.core.tile.TileResearchStation;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class ContainerResearchStation extends ContainerTileBase<TileResearchStation> {
 
@@ -35,6 +36,7 @@ public class ContainerResearchStation extends ContainerTileBase<TileResearchStat
 
         int slotNum = 0;
         Slot slot = new Slot(tileEntity, slotNum, 8, 18 + 4) {
+
             @Override
             public boolean isItemValid(ItemStack par1ItemStack) {
                 return ItemResearchBook.getResearcherName(par1ItemStack) != null;
@@ -46,7 +48,7 @@ public class ContainerResearchStation extends ContainerTileBase<TileResearchStat
         for (int y1 = 0; y1 < 3; y1++) {
             y2 = y1 * 18 + yBase;
             for (int x1 = 0; x1 < 3; x1++) {
-                x2 = x1 * 18 + 8 + 18;//x1*18 + 8 + 3*18;
+                x2 = x1 * 18 + 8 + 18;// x1*18 + 8 + 3*18;
                 slotNum++;
                 slot = new Slot(tileEntity, slotNum, x2, y2);
                 addSlotToContainer(slot);
@@ -66,15 +68,16 @@ public class ContainerResearchStation extends ContainerTileBase<TileResearchStat
 
             int playerSlotStart = tileEntity.getSizeInventory();
             int playerSlotEnd = playerSlotStart + playerSlots;
-            if (slotClickedIndex < playerSlotStart)//book , storage slot
+            if (slotClickedIndex < playerSlotStart)// book , storage slot
             {
-                if (!this.mergeItemStack(slotStack, playerSlotStart, playerSlotEnd, false))//merge into player inventory
+                if (!this.mergeItemStack(slotStack, playerSlotStart, playerSlotEnd, false))// merge into player
+                                                                                           // inventory
                 {
                     return null;
                 }
-            } else if (slotClickedIndex < playerSlotEnd)//player slots, merge into storage
+            } else if (slotClickedIndex < playerSlotEnd)// player slots, merge into storage
             {
-                if (!this.mergeItemStack(slotStack, 1, playerSlotStart, false))//merge into storage
+                if (!this.mergeItemStack(slotStack, 1, playerSlotStart, false))// merge into storage
                 {
                     return null;
                 }
@@ -119,8 +122,7 @@ public class ContainerResearchStation extends ContainerTileBase<TileResearchStat
     public void handlePacketData(NBTTagCompound tag) {
         if (tag.hasKey("researcherName")) {
             researcherName = tag.getString("researcherName");
-        }
-        else if (tag.hasKey("clearResearcher")) {
+        } else if (tag.hasKey("clearResearcher")) {
             researcherName = null;
         }
         if (tag.hasKey("currentGoal")) {
@@ -153,7 +155,7 @@ public class ContainerResearchStation extends ContainerTileBase<TileResearchStat
         if (tag.hasKey("inventorySide")) {
             tileEntity.inventorySide = ForgeDirection.getOrientation(tag.getInteger("inventorySide"));
         }
-        if(!player.worldObj.isRemote){
+        if (!player.worldObj.isRemote) {
             tileEntity.markDirty();
         }
         this.refreshGui();
@@ -165,7 +167,8 @@ public class ContainerResearchStation extends ContainerTileBase<TileResearchStat
         if (player.worldObj.isRemote) {
             return;
         }
-        tileEntity.addTorque(ForgeDirection.UNKNOWN, AWCoreStatics.researchPerTick);//do research whenever the GUI is open
+        tileEntity.addTorque(ForgeDirection.UNKNOWN, AWCoreStatics.researchPerTick);// do research whenever the GUI is
+                                                                                    // open
         NBTTagCompound tag = null;
         String name = tileEntity.getCrafterName();
         /**
@@ -187,7 +190,7 @@ public class ContainerResearchStation extends ContainerTileBase<TileResearchStat
             tag.setInteger("currentGoal", currentGoal);
             progress = ResearchTracker.INSTANCE.getProgress(player.worldObj, researcherName);
             tag.setInteger("progress", progress);
-        }else {
+        } else {
             int g = ResearchTracker.INSTANCE.getCurrentGoal(player.worldObj, researcherName);
             if (g != currentGoal) {
                 tag = new NBTTagCompound();
@@ -253,7 +256,7 @@ public class ContainerResearchStation extends ContainerTileBase<TileResearchStat
     }
 
     public void onSidePressed() {
-        int o = (tileEntity.inventorySide.ordinal() + 1)% ForgeDirection.VALID_DIRECTIONS.length;
+        int o = (tileEntity.inventorySide.ordinal() + 1) % ForgeDirection.VALID_DIRECTIONS.length;
         NBTTagCompound tag = new NBTTagCompound();
         tag.setInteger("inventorySide", o);
         sendDataToServer(tag);
@@ -261,7 +264,7 @@ public class ContainerResearchStation extends ContainerTileBase<TileResearchStat
     }
 
     public void onDirPressed() {
-        int o = (tileEntity.inventoryDirection.ordinal() + 1)% ForgeDirection.VALID_DIRECTIONS.length;
+        int o = (tileEntity.inventoryDirection.ordinal() + 1) % ForgeDirection.VALID_DIRECTIONS.length;
         NBTTagCompound tag = new NBTTagCompound();
         tag.setInteger("inventoryDirection", o);
         sendDataToServer(tag);

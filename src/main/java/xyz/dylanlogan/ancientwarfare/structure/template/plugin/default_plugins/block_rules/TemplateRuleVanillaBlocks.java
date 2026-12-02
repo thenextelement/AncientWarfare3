@@ -1,15 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.block_rules;
 
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.structure.api.IStructureBuilder;
 import xyz.dylanlogan.ancientwarfare.structure.api.TemplateRuleBlock;
 import xyz.dylanlogan.ancientwarfare.structure.block.BlockDataManager;
-
-import java.util.List;
 
 public class TemplateRuleVanillaBlocks extends TemplateRuleBlock {
 
@@ -19,7 +20,8 @@ public class TemplateRuleVanillaBlocks extends TemplateRuleBlock {
     public int buildPass = 0;
 
     /**
-     * constructor for dynamic construction.  passed world and coords so that the rule can handle its own logic internally
+     * constructor for dynamic construction. passed world and coords so that the rule can handle its own logic
+     * internally
      */
     public TemplateRuleVanillaBlocks(World world, int x, int y, int z, Block block, int meta, int turns) {
         super(world, x, y, z, block, meta, turns);
@@ -41,7 +43,8 @@ public class TemplateRuleVanillaBlocks extends TemplateRuleBlock {
 
     @Override
     public boolean shouldReuseRule(World world, Block block, int meta, int turns, int x, int y, int z) {
-        return block != null && block == this.block && BlockDataManager.INSTANCE.getRotatedMeta(block, meta, turns) == this.meta;
+        return block != null && block == this.block
+            && BlockDataManager.INSTANCE.getRotatedMeta(block, meta, turns) == this.meta;
     }
 
     @Override
@@ -52,7 +55,8 @@ public class TemplateRuleVanillaBlocks extends TemplateRuleBlock {
 
         ItemStack stack = BlockDataManager.INSTANCE.getInventoryStackForBlock(block, meta);
         if (stack != null && stack.getItem() == null) {
-            throw new IllegalArgumentException("Could not create item for block: " + block + " (lookup name: " + blockName + ") meta: " + meta);
+            throw new IllegalArgumentException(
+                "Could not create item for block: " + block + " (lookup name: " + blockName + ") meta: " + meta);
         }
         if (stack != null) {
             resources.add(stack);

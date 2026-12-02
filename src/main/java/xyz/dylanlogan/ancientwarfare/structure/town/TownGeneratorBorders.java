@@ -6,6 +6,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.Chunk;
+
 import xyz.dylanlogan.ancientwarfare.structure.config.AWStructureStatics;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
 import xyz.dylanlogan.ancientwarfare.structure.world_gen.WorldStructureGenerator;
@@ -28,7 +29,15 @@ public class TownGeneratorBorders {
         for (int px = minX; px <= maxX; px++) {
             for (int pz = max.min.z; pz <= max.max.z; pz++) {
                 step = WorldStructureGenerator.getStepNumber(px, pz, eminx, emaxx, eminz, emaxz);
-                handleBorderBlock(world, px, pz, fillBase - step, levelBase + step, getFillBlock(world, px, pz, false, Blocks.dirt), getFillBlock(world, px, pz, true, Blocks.grass), true);
+                handleBorderBlock(
+                    world,
+                    px,
+                    pz,
+                    fillBase - step,
+                    levelBase + step,
+                    getFillBlock(world, px, pz, false, Blocks.dirt),
+                    getFillBlock(world, px, pz, true, Blocks.grass),
+                    true);
             }
         }
 
@@ -37,7 +46,15 @@ public class TownGeneratorBorders {
         for (int px = minX; px <= maxX; px++) {
             for (int pz = max.min.z; pz <= max.max.z; pz++) {
                 step = WorldStructureGenerator.getStepNumber(px, pz, eminx, emaxx, eminz, emaxz);
-                handleBorderBlock(world, px, pz, fillBase - step, levelBase + step, getFillBlock(world, px, pz, false, Blocks.dirt), getFillBlock(world, px, pz, true, Blocks.grass), true);
+                handleBorderBlock(
+                    world,
+                    px,
+                    pz,
+                    fillBase - step,
+                    levelBase + step,
+                    getFillBlock(world, px, pz, false, Blocks.dirt),
+                    getFillBlock(world, px, pz, true, Blocks.grass),
+                    true);
             }
         }
 
@@ -46,7 +63,15 @@ public class TownGeneratorBorders {
         for (int pz = minZ; pz <= maxZ; pz++) {
             for (int px = max.min.x; px <= max.max.x; px++) {
                 step = WorldStructureGenerator.getStepNumber(px, pz, eminx, emaxx, eminz, emaxz);
-                handleBorderBlock(world, px, pz, fillBase - step, levelBase + step, getFillBlock(world, px, pz, false, Blocks.dirt), getFillBlock(world, px, pz, true, Blocks.grass), true);
+                handleBorderBlock(
+                    world,
+                    px,
+                    pz,
+                    fillBase - step,
+                    levelBase + step,
+                    getFillBlock(world, px, pz, false, Blocks.dirt),
+                    getFillBlock(world, px, pz, true, Blocks.grass),
+                    true);
             }
         }
 
@@ -55,7 +80,15 @@ public class TownGeneratorBorders {
         for (int pz = minZ; pz <= maxZ; pz++) {
             for (int px = max.min.x; px <= max.max.x; px++) {
                 step = WorldStructureGenerator.getStepNumber(px, pz, eminx, emaxx, eminz, emaxz);
-                handleBorderBlock(world, px, pz, fillBase - step, levelBase + step, getFillBlock(world, px, pz, false, Blocks.dirt), getFillBlock(world, px, pz, true, Blocks.grass), true);
+                handleBorderBlock(
+                    world,
+                    px,
+                    pz,
+                    fillBase - step,
+                    levelBase + step,
+                    getFillBlock(world, px, pz, false, Blocks.dirt),
+                    getFillBlock(world, px, pz, true, Blocks.grass),
+                    true);
             }
         }
     }
@@ -68,13 +101,22 @@ public class TownGeneratorBorders {
         int desiredTopBlockHeight = walls.min.y - 1;
         for (int x = minX; x <= maxX; x++) {
             for (int z = minZ; z <= maxZ; z++) {
-                handleBorderBlock(world, x, z, desiredTopBlockHeight, desiredTopBlockHeight, getFillBlock(world, x, z, false, Blocks.grass), getFillBlock(world, x, z, true, Blocks.grass), false);
+                handleBorderBlock(
+                    world,
+                    x,
+                    z,
+                    desiredTopBlockHeight,
+                    desiredTopBlockHeight,
+                    getFillBlock(world, x, z, false, Blocks.grass),
+                    getFillBlock(world, x, z, true, Blocks.grass),
+                    false);
                 world.setBlock(x, desiredTopBlockHeight - 5, z, Blocks.cobblestone);
             }
         }
     }
 
-    private static void handleBorderBlock(World world, int x, int z, int fillLevel, int cutLevel, Block fillBlock, Block topBlock, boolean skippables) {
+    private static void handleBorderBlock(World world, int x, int z, int fillLevel, int cutLevel, Block fillBlock,
+        Block topBlock, boolean skippables) {
         int y = getTopFilledHeight(world.getChunkFromBlockCoords(x, z), x & 15, z & 15, skippables);
         if (y >= cutLevel) {
             for (int py = world.getActualHeight(); py > cutLevel; py--) {
@@ -95,7 +137,9 @@ public class TownGeneratorBorders {
         Block block;
         for (int y = maxY; y > 0; y--) {
             block = chunk.getBlock(xInChunk, y, zInChunk);
-            if (block == null || block == Blocks.air || (skippables && AWStructureStatics.skippableBlocksContains(block)) || block.getMaterial() == Material.water) {
+            if (block == null || block == Blocks.air
+                || (skippables && AWStructureStatics.skippableBlocksContains(block))
+                || block.getMaterial() == Material.water) {
                 continue;
             }
             return y;

@@ -1,11 +1,11 @@
 package xyz.dylanlogan.ancientwarfare.core.util;
 
-import net.minecraft.nbt.NBTBase;
-
 import java.io.IOException;
 import java.io.Reader;
 import java.io.StringReader;
 import java.util.*;
+
+import net.minecraft.nbt.NBTBase;
 
 public class Json {
 
@@ -15,41 +15,43 @@ public class Json {
     public static String getTagType(NBTBase tag) {
         byte id = tag.getId();
         switch (id) {
-            case 1://byte
+            case 1:// byte
                 return "pb";
-            case 2://short
+            case 2:// short
                 return "ps";
-            case 3://int
+            case 3:// int
                 return "pi";
-            case 4://long
+            case 4:// long
                 return "pl";
-            case 5://float
+            case 5:// float
                 return "pf";
-            case 6://double
+            case 6:// double
                 return "pd";
-            case 7://array byte
+            case 7:// array byte
                 return "ab";
-            case 8://string
+            case 8:// string
                 return "ss";
-            case 9://list
+            case 9:// list
                 return "ls";
-            case 10://compound
+            case 10:// compound
                 return "ct";
-            case 11://array int
+            case 11:// array int
                 return "ai";
         }
         return null;
     }
 
     /**
-     * Return a string representing the input JsonObject.  This string should be suitable for reading back through the parseJson method (and/or most other JSON parsers)
+     * Return a string representing the input JsonObject. This string should be suitable for reading back through the
+     * parseJson method (and/or most other JSON parsers)
      */
     public static String getJsonData(JsonObject json) {
         return "JSON:{" + json.getJsonString() + "}";
     }
 
     /**
-     * Parse a single-line string representing a json formatted object prefixed with JSON: and wrapped in brackets {}<br>
+     * Parse a single-line string representing a json formatted object prefixed with JSON: and wrapped in brackets
+     * {}<br>
      * Returns a JsonObject representing the contents of the input string
      */
     public static JsonObject parseJson(String data) {
@@ -75,7 +77,7 @@ public class Json {
     }
 
     /**
-     * Internal helper for parsing of Json raw data, basically  to allow use of instance variables from a static method.
+     * Internal helper for parsing of Json raw data, basically to allow use of instance variables from a static method.
      *
      * 
      */
@@ -110,8 +112,8 @@ public class Json {
             if (atEnd) {
                 return;
             }
-            charIndex++;//will be 0 at first iteration
-            if (charIndex >= bufferEnd)//refresh buffer, will be 0 at first iteration, causing initial buffer load
+            charIndex++;// will be 0 at first iteration
+            if (charIndex >= bufferEnd)// refresh buffer, will be 0 at first iteration, causing initial buffer load
             {
                 if (readEnd) {
                     atEnd = true;
@@ -136,7 +138,7 @@ public class Json {
             rawChar = readBuffer[index];
             currentChar = readBuffer[index];
 
-            //test if char at index == '\', if so, examine the NEXT char, if it was an escaped char
+            // test if char at index == '\', if so, examine the NEXT char, if it was an escaped char
         }
 
         private void skipBlanks() throws IOException {
@@ -165,10 +167,10 @@ public class Json {
             readRawChar();
             skipBlanks();
             if (rawChar == '}') {
-                readRawChar();//read to next char
-                skipBlanks();//advance to next valid character
+                readRawChar();// read to next char
+                skipBlanks();// advance to next valid character
                 return object;
-            }//end was detected with nothing intervening
+            } // end was detected with nothing intervening
 
             String name;
             JsonAbstract value;
@@ -180,18 +182,19 @@ public class Json {
                 if (rawChar != ':') {
                     throw throwUnexpectedException("Did not find name separator : while parsing object");
                 }
-                readRawChar();//pull the next valid char, should be starter for array or object, quote for value start, or a digit for a value
+                readRawChar();// pull the next valid char, should be starter for array or object, quote for value start,
+                              // or a digit for a value
                 skipBlanks();
-                value = readAbstract();//parse the next object in
-                object.writeAbstract(name, value);//add it to object map
-                skipBlanks();//advance to next valid character
+                value = readAbstract();// parse the next object in
+                object.writeAbstract(name, value);// add it to object map
+                skipBlanks();// advance to next valid character
                 if (rawChar == ',') {
                     readRawChar();
                     skipBlanks();
                 }
             }
-            readRawChar();//read to next char
-            skipBlanks();//advance to next valid character
+            readRawChar();// read to next char
+            skipBlanks();// advance to next valid character
             return object;
         }
 
@@ -204,25 +207,25 @@ public class Json {
             }
             JsonArray array = new JsonArray();
             readRawChar();
-            skipBlanks();//advance to next valid char
+            skipBlanks();// advance to next valid char
             if (rawChar == ']') {
-                readRawChar();//read to next char
-                skipBlanks();//advance to next valid character
+                readRawChar();// read to next char
+                skipBlanks();// advance to next valid character
                 return array;
-            }//end was detected with nothing intervening
+            } // end was detected with nothing intervening
             JsonAbstract value;
             while (rawChar != ']') {
                 skipBlanks();
-                value = readAbstract();//parse the next object in dataset
+                value = readAbstract();// parse the next object in dataset
                 array.add(value);
-                skipBlanks();//advance to next valid character
+                skipBlanks();// advance to next valid character
                 if (rawChar == ',') {
-                    readRawChar();//advance past comma
+                    readRawChar();// advance past comma
                     skipBlanks();
                 }
             }
-            readRawChar();//read to next char
-            skipBlanks();//advance to next valid character
+            readRawChar();// read to next char
+            skipBlanks();// advance to next valid character
             return array;
         }
 
@@ -250,7 +253,8 @@ public class Json {
             while (rawChar != '"') {
                 prevChar = currentChar;
                 readRawChar();
-                if (prevChar == '\\' && rawChar == '"')//prev char was an escape sequence, current char is a quote, remove escape from text, add quote
+                if (prevChar == '\\' && rawChar == '"')// prev char was an escape sequence, current char is a quote,
+                                                       // remove escape from text, add quote
                 {
                     prevChar = currentChar;
                     readRawChar();
@@ -258,7 +262,7 @@ public class Json {
                 builder.append(prevChar);
             }
             readRawChar();
-            //  AWLog.logDebug("Parsed string value: "+value);
+            // AWLog.logDebug("Parsed string value: "+value);
             return builder.toString();
         }
 
@@ -268,6 +272,7 @@ public class Json {
 
         @SuppressWarnings("serial")
         public static class JsonParsingException extends RuntimeException {
+
             public JsonParsingException(String message) {
                 super(message);
             }
@@ -276,16 +281,19 @@ public class Json {
     }
 
     /**
-     * Abstract Json base class for all json data objects.  Should not be extended or reused outside existing uses (JsonObject, JsonArray, JsonValue)
+     * Abstract Json base class for all json data objects. Should not be extended or reused outside existing uses
+     * (JsonObject, JsonArray, JsonValue)
      *
      * 
      */
     public abstract static class JsonAbstract {
+
         protected abstract String getJsonString();
     }
 
     /**
-     * Denotes a complex Json Object with named fields.  Fields may be retrieved by type or as abstract objects.  Essentially a string-value map of names to JsonAbstract objects.
+     * Denotes a complex Json Object with named fields. Fields may be retrieved by type or as abstract objects.
+     * Essentially a string-value map of names to JsonAbstract objects.
      *
      * 
      */
@@ -318,15 +326,15 @@ public class Json {
 
         public void writeObject(String name, JsonObject object) {
             fields.put(name, object);
-        }//TODO null object handling
+        }// TODO null object handling
 
         public void writeArray(String name, JsonArray array) {
             fields.put(name, array);
-        }//TODO null array handling
+        }// TODO null array handling
 
         public void writeValue(String name, JsonValue value) {
             fields.put(name, value);
-        }//TODO null value handling
+        }// TODO null value handling
 
         public void writeAbstract(String name, JsonAbstract value) {
             fields.put(name, value);
@@ -335,10 +343,15 @@ public class Json {
         @Override
         protected String getJsonString() {
             String data = "{";
-            Iterator<String> it = fields.keySet().iterator();
+            Iterator<String> it = fields.keySet()
+                .iterator();
             String key;
             while (it.hasNext() && (key = it.next()) != null) {
-                data = data + "\"" + key + "\":" + fields.get(key).getJsonString();
+                data = data + "\""
+                    + key
+                    + "\":"
+                    + fields.get(key)
+                        .getJsonString();
                 if (it.hasNext()) {
                     data = data + ",";
                 }
@@ -349,7 +362,8 @@ public class Json {
     }
 
     /**
-     * Denotes an array of JsonAbstract objects, essentially an unchecked list.  Ordering should be consistent.  No remove operations are given as this is a data read/write format, not storage.<br>
+     * Denotes an array of JsonAbstract objects, essentially an unchecked list. Ordering should be consistent. No remove
+     * operations are given as this is a data read/write format, not storage.<br>
      * These objects may be JsonObject, JsonArray, or JsonValue types, no consistency checking is enforced by the class
      *
      * 

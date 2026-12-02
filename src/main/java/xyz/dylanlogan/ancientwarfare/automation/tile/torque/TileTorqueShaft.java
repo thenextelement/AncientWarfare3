@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.torque;
 
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.automation.config.AWAutomationStatics;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITorque.ITorqueTile;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITorque.TorqueCell;
@@ -40,7 +41,8 @@ public abstract class TileTorqueShaft extends TileTorqueSingleCell {
 
             int percent = (int) (perc * 100.d);
             int percent2 = (int) ((torqueOut / last.torqueCell.getMaxOutput()) * 100.d);
-//    AWLog.logDebug("shaft net synch, p1, p2: "+percent+" :: "+percent2 + " avg: "+avg+" avgper: "+perc+" lo: "+last.torqueOut);
+            // AWLog.logDebug("shaft net synch, p1, p2: "+percent+" :: "+percent2 + " avg: "+avg+" avgper: "+perc+" lo:
+            // "+last.torqueOut);
             percent = Math.max(percent, percent2);
             if (percent != clientDestEnergyState) {
                 clientDestEnergyState = percent;
@@ -81,8 +83,10 @@ public abstract class TileTorqueShaft extends TileTorqueSingleCell {
     public TileTorqueShaft prev() {
         if (prevNeighborInvalid) {
             prevNeighborInvalid = false;
-            ITorqueTile input = getTorqueCache()[orientation.getOpposite().ordinal()];
-            if (input instanceof TileTorqueShaft && input.getClass() == this.getClass() && input.canOutputTorque(orientation)) {
+            ITorqueTile input = getTorqueCache()[orientation.getOpposite()
+                .ordinal()];
+            if (input instanceof TileTorqueShaft && input.getClass() == this.getClass()
+                && input.canOutputTorque(orientation)) {
                 prev = (TileTorqueShaft) input;
                 prev.next = this;
             }
@@ -94,7 +98,8 @@ public abstract class TileTorqueShaft extends TileTorqueSingleCell {
         if (nextNeighborInvalid) {
             nextNeighborInvalid = false;
             ITorqueTile output = getTorqueCache()[orientation.ordinal()];
-            if (output instanceof TileTorqueShaft && output.getClass() == this.getClass() && output.canInputTorque(orientation.getOpposite())) {
+            if (output instanceof TileTorqueShaft && output.getClass() == this.getClass()
+                && output.canInputTorque(orientation.getOpposite())) {
                 next = (TileTorqueShaft) output;
                 next.prev = this;
             }
@@ -104,7 +109,8 @@ public abstract class TileTorqueShaft extends TileTorqueSingleCell {
 
     @Override
     public float getClientOutputRotation(ForgeDirection from, float delta) {
-        return prev() == null ? getRotation(rotation, prevRotation, delta) : prev().getClientOutputRotation(from, delta);
+        return prev() == null ? getRotation(rotation, prevRotation, delta)
+            : prev().getClientOutputRotation(from, delta);
     }
 
 }

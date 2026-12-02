@@ -9,17 +9,18 @@ import net.minecraft.util.Vec3;
  * 
  */
 public class Trig {
+
     public static final float PI = 3.141592653589793f;
     public static final float TORADIANS = PI / 180.f;
     public static final float TODEGREES = 180.f / PI;
     public static final float GRAVITY = 9.81f;
     public static final double gravityTick = GRAVITY * 0.05D * 0.05D;
 
-    private Trig() {
-    }//static utility class, no public facing constructor
+    private Trig() {}// static utility class, no public facing constructor
 
     public static int getPower(int num, int exp) {
-        return Double.valueOf(Math.floor(Math.pow(num, exp))).intValue();
+        return Double.valueOf(Math.floor(Math.pow(num, exp)))
+            .intValue();
     }
 
     public static float toRadians(float degrees) {
@@ -138,10 +139,8 @@ public class Trig {
      * @return true if test is between a and b (inclusive)
      */
     public static boolean isBetween(int test, int a, int b) {
-        if(a < b)
-            return test >= a && test <= b;
-        else
-            return test >= b && test <= a;
+        if (a < b) return test >= a && test <= b;
+        else return test >= b && test <= a;
     }
 
     /**
@@ -226,7 +225,7 @@ public class Trig {
     }
 
     public static float getYawDifference(float yaw, float dest) {
-        float diff = Math.abs(dest-yaw);
+        float diff = Math.abs(dest - yaw);
         while (diff < -180) {
             diff += 360.f;
         }

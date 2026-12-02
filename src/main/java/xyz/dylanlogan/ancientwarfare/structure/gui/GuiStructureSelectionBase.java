@@ -1,18 +1,19 @@
 package xyz.dylanlogan.ancientwarfare.structure.gui;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
 import xyz.dylanlogan.ancientwarfare.structure.container.ContainerStructureSelectionBase;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplateClient;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplateManagerClient;
-
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
 
 public class GuiStructureSelectionBase extends GuiContainerBase<ContainerStructureSelectionBase> {
 
@@ -36,6 +37,7 @@ public class GuiStructureSelectionBase extends GuiContainerBase<ContainerStructu
     @Override
     public void initElements() {
         addGuiElement(new Button(xSize - 55 - 8, 8, 55, 12, "guistrings.done") {
+
             @Override
             protected void onPressed() {
                 if (currentSelection != null) {
@@ -53,7 +55,8 @@ public class GuiStructureSelectionBase extends GuiContainerBase<ContainerStructu
         addGuiElement(selection);
 
         filterInput = new Text(8, 18 + 12, 240 - 16, "", this) {
-            //kind of dirty...should possibly implement a real onCharEntered callback for when input actually changes
+
+            // kind of dirty...should possibly implement a real onCharEntered callback for when input actually changes
             @Override
             protected void handleKeyInput(int keyCode, char ch) {
                 super.handleKeyInput(keyCode, ch);
@@ -71,7 +74,8 @@ public class GuiStructureSelectionBase extends GuiContainerBase<ContainerStructu
         resourceArea = new CompositeScrolled(this, 256, 40, 144, 200);
         addGuiElement(resourceArea);
 
-        StructureTemplateClient t = StructureTemplateManagerClient.instance().getClientTemplate(getContainer().structureName);
+        StructureTemplateClient t = StructureTemplateManagerClient.instance()
+            .getClientTemplate(getContainer().structureName);
         this.setSelection(t);
     }
 
@@ -99,10 +103,12 @@ public class GuiStructureSelectionBase extends GuiContainerBase<ContainerStructu
     }
 
     protected Collection<StructureTemplateClient> getTemplatesForDisplay() {
-        return StructureTemplateManagerClient.instance().getClientStructures();
+        return StructureTemplateManagerClient.instance()
+            .getClientStructures();
     }
 
     private class TemplateButton extends Button {
+
         StructureTemplateClient template;
 
         public TemplateButton(int topLeftX, int topLeftY, StructureTemplateClient template) {
@@ -123,7 +129,8 @@ public class GuiStructureSelectionBase extends GuiContainerBase<ContainerStructu
         this.setSelectionName(template == null ? "guistrings.none" : template.name);
 
         if (template != null) {
-            ResourceLocation l = StructureTemplateManagerClient.instance().getImageFor(template.name);
+            ResourceLocation l = StructureTemplateManagerClient.instance()
+                .getImageFor(template.name);
             rect.setTexture(l);
             List<ItemStack> resources = template.resourceList;
             ItemSlot item;

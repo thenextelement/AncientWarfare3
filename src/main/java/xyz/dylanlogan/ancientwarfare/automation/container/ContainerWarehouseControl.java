@@ -6,6 +6,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2.TileWarehouseBase;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerTileBase;
 import xyz.dylanlogan.ancientwarfare.core.inventory.ItemQuantityMap;
@@ -58,11 +59,9 @@ public class ContainerWarehouseControl extends ContainerTileBase<TileWarehouseBa
                 item = ItemStack.loadItemStackFromNBT(reqTag.getCompoundTag("reqItem"));
             }
             tileEntity.handleSlotClick(player, item, reqTag.getBoolean("isShiftClick"));
-        }
-        else if (tag.hasKey("changeList")) {
+        } else if (tag.hasKey("changeList")) {
             handleChangeList(tag.getTagList("changeList", Constants.NBT.TAG_COMPOUND));
-        }
-        else if (tag.hasKey("maxStorage")) {
+        } else if (tag.hasKey("maxStorage")) {
             maxStorage = tag.getInteger("maxStorage");
         }
         currentStored = itemMap.getTotalItemCount();
@@ -105,7 +104,7 @@ public class ContainerWarehouseControl extends ContainerTileBase<TileWarehouseBa
             qty = tag.getInteger("qty");
             if (qty == 0) {
                 itemMap.remove(wrap);
-            } else if(wrap != null){
+            } else if (wrap != null) {
                 itemMap.put(wrap, qty);
             }
         }
@@ -115,9 +114,9 @@ public class ContainerWarehouseControl extends ContainerTileBase<TileWarehouseBa
         /**
          *
          * need to loop through this.itemMap and compare quantities to tileEntity.itemMap
-         *    add any changes to change-list
+         * add any changes to change-list
          * need to loop through tileEntity.itemMap and find new entries
-         *    add any new entries to change-list
+         * add any new entries to change-list
          */
 
         cache.clear();

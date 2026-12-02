@@ -8,6 +8,7 @@ import net.minecraft.tileentity.TileEntity;
 public class ModelCraftingBase extends ModelBase {
 
     private final ModelRenderer tableTop;
+
     public ModelCraftingBase() {
         textureWidth = 128;
         textureHeight = 128;
@@ -35,7 +36,7 @@ public class ModelCraftingBase extends ModelBase {
         tableTop.addChild(leg4);
     }
 
-    public final ModelRenderer table(){
+    public final ModelRenderer table() {
         return tableTop;
     }
 
@@ -60,7 +61,7 @@ public class ModelCraftingBase extends ModelBase {
         model.rotateAngleZ = z;
     }
 
-    public final void addPiece(ModelRenderer model){
+    public final void addPiece(ModelRenderer model) {
         tableTop.addChild(model);
     }
 

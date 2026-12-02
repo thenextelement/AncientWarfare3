@@ -1,20 +1,23 @@
 package xyz.dylanlogan.ancientwarfare.core.model;
 
-import net.minecraft.util.MathHelper;
-import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
-import xyz.dylanlogan.ancientwarfare.core.util.Trig;
-import org.lwjgl.opengl.GL11;
-
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.minecraft.util.MathHelper;
+
+import org.lwjgl.opengl.GL11;
+
+import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
+import xyz.dylanlogan.ancientwarfare.core.util.Trig;
+
 public class PrimitiveTriangle extends Primitive {
 
     float x1, y1, z1, x2, y2, z2, x3, y3, z3;
-    float u1, v1, u2, v2, u3, v3;//texture uv's...saved to file, as I have no idea how to dynamically calc a triangle uv map
-    float normalX, normalY, normalZ;//normal for lighting...should be calc'd when setBounds is called
-    float cx, cy;//triangle center point -- used for rotation of uv vertices around triangle center
+    float u1, v1, u2, v2, u3, v3;// texture uv's...saved to file, as I have no idea how to dynamically calc a triangle
+                                 // uv map
+    float normalX, normalY, normalZ;// normal for lighting...should be calc'd when setBounds is called
+    float cx, cy;// triangle center point -- used for rotation of uv vertices around triangle center
 
     /**
      * @param parent
@@ -168,8 +171,8 @@ public class PrimitiveTriangle extends Primitive {
         u3 = (float) Math.sin(radianAngle) * length;
         v3 = (float) Math.cos(radianAngle) * length;
 
-
-//  AWLog.logDebug(String.format("orig: %.2f, %.2f, %.2f, %.2f, %.2f, %.2f  new: %.2f, %.2f, %.2f, %.2f, %.2f, %.2f", u1(), v1(), u2(), v2(), u3(), v3(), u1, v1, u2, v2, u3, v3));
+        // AWLog.logDebug(String.format("orig: %.2f, %.2f, %.2f, %.2f, %.2f, %.2f new: %.2f, %.2f, %.2f, %.2f, %.2f,
+        // %.2f", u1(), v1(), u2(), v2(), u3(), v3(), u1, v1, u2, v2, u3, v3));
 
         setUV(u1, v1, u2, v2, u3, v3);
     }
@@ -188,16 +191,59 @@ public class PrimitiveTriangle extends Primitive {
 
     @Override
     public void addPrimitiveLines(ArrayList<String> lines) {
-        StringBuilder b = new StringBuilder("triangle=").append(parent.getName()).append(",");
-        b.append(x).append(",").append(y).append(",").append(z).append(",").append(rx).append(",").append(ry).append(",").append(rz).append(",").append(tx()).append(",").append(ty()).append(",");
-        b.append(x1).append(",").append(y1).append(",").append(z1).append(",").append(x2).append(",").append(y2).append(",").append(z2).append(",").append(x3).append(",").append(y3).append(",").append(z3).append(",");
-        b.append(u1).append(",").append(v1).append(",").append(u2).append(",").append(v2).append(",").append(u3).append(",").append(v3);
+        StringBuilder b = new StringBuilder("triangle=").append(parent.getName())
+            .append(",");
+        b.append(x)
+            .append(",")
+            .append(y)
+            .append(",")
+            .append(z)
+            .append(",")
+            .append(rx)
+            .append(",")
+            .append(ry)
+            .append(",")
+            .append(rz)
+            .append(",")
+            .append(tx())
+            .append(",")
+            .append(ty())
+            .append(",");
+        b.append(x1)
+            .append(",")
+            .append(y1)
+            .append(",")
+            .append(z1)
+            .append(",")
+            .append(x2)
+            .append(",")
+            .append(y2)
+            .append(",")
+            .append(z2)
+            .append(",")
+            .append(x3)
+            .append(",")
+            .append(y3)
+            .append(",")
+            .append(z3)
+            .append(",");
+        b.append(u1)
+            .append(",")
+            .append(v1)
+            .append(",")
+            .append(u2)
+            .append(",")
+            .append(v2)
+            .append(",")
+            .append(u3)
+            .append(",")
+            .append(v3);
         lines.add(b.toString());
     }
 
     @Override
     public void readFromLine(String[] lineBits) {
-//  String parent = lineBits[0];
+        // String parent = lineBits[0];
         x = StringTools.safeParseFloat(lineBits[1]);
         y = StringTools.safeParseFloat(lineBits[2]);
         z = StringTools.safeParseFloat(lineBits[3]);
@@ -256,7 +302,7 @@ public class PrimitiveTriangle extends Primitive {
     }
 
     /**
-     * reclac the normal for this triangle.  should be called whenever the vertex coordinates change
+     * reclac the normal for this triangle. should be called whenever the vertex coordinates change
      */
     private void calcNormal() {
         float vx, vy, vz, wx, wy, wz;
@@ -286,7 +332,7 @@ public class PrimitiveTriangle extends Primitive {
      * should be called anytime the triangle bounds are changed
      */
     protected void recalcUV() {
-        //http://www.mathsisfun.com/algebra/trig-solving-sss-triangles.html
+        // http://www.mathsisfun.com/algebra/trig-solving-sss-triangles.html
         float a = Trig.getDistance(x1, y1, z1, x2, y2, z2) * 16.f;
         float b = Trig.getDistance(x2, y2, z2, x3, y3, z3) * 16.f;
         float c = Trig.getDistance(x3, y3, z3, x1, y1, z1) * 16.f;
@@ -344,7 +390,6 @@ public class PrimitiveTriangle extends Primitive {
 
         List<Point2i> points = new ArrayList<Point2i>();
 
-
         plotLine3((int) x1, (int) y1, (int) x2, (int) y2, points);
         for (Point2i point : points) {
             image.setRGB(point.x, point.y, 0xffff0000);
@@ -366,11 +411,10 @@ public class PrimitiveTriangle extends Primitive {
         image.setRGB((int) (tx() + cx()), (int) (ty() + cy()), 0xffff0000);
     }
 
-
-    //http://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm
-//http://www.mathworks.com/matlabcentral/fileexchange/21057-3d-bresenhams-line-generation/content/bresenham_line3d.m
-//http://www.luberth.com/plotter/line3d.c.txt.html
-//http://www.ict.griffith.edu.au/anthony/info/graphics/bresenham.procs
+    // http://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm
+    // http://www.mathworks.com/matlabcentral/fileexchange/21057-3d-bresenhams-line-generation/content/bresenham_line3d.m
+    // http://www.luberth.com/plotter/line3d.c.txt.html
+    // http://www.ict.griffith.edu.au/anthony/info/graphics/bresenham.procs
     public static void plotLine3(int x1, int y1, int x2, int y2, List<Point2i> points) {
         int dx, dy, x, y, sx, sy;
         int err;
@@ -411,18 +455,19 @@ public class PrimitiveTriangle extends Primitive {
         }
     }
 
-///**
-// * should only be called when loading from disk?
-// * @param cx
-// * @param cy
-// */
-//public void setCenterx(float cx, float cy)
-//  {
-//  this.cx = cx;
-//  this.cy = cy;
-//  }
+    /// **
+    // * should only be called when loading from disk?
+    // * @param cx
+    // * @param cy
+    // */
+    // public void setCenterx(float cx, float cy)
+    // {
+    // this.cx = cx;
+    // this.cy = cy;
+    // }
 
     public static class Point2i {
+
         public int x;
         public int y;
 
@@ -431,6 +476,5 @@ public class PrimitiveTriangle extends Primitive {
             this.y = y;
         }
     }
-
 
 }

@@ -3,8 +3,7 @@ package xyz.dylanlogan.ancientwarfare.structure.api;
 @SuppressWarnings("serial")
 public class TemplateParsingException extends Exception {
 
-    public TemplateParsingException() {
-    }
+    public TemplateParsingException() {}
 
     public TemplateParsingException(String arg0) {
         super(arg0);
@@ -38,6 +37,5 @@ public class TemplateParsingException extends Exception {
         }
 
     }
-
 
 }

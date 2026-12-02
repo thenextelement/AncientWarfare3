@@ -4,6 +4,7 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+
 import xyz.dylanlogan.ancientwarfare.core.inventory.InventoryBackpack;
 import xyz.dylanlogan.ancientwarfare.core.item.ItemBackpack;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
@@ -14,7 +15,8 @@ import xyz.dylanlogan.ancientwarfare.npc.orders.TradeOrder;
 /**
  * replaces upkeep ai for player owned trader when an orders item is equipped.<br>
  * manages moving the trader through a trade route, stopping for specified time at each point;<br>
- * manages moving towards and withdrawing upkeep at specified point in trade route (or auto if no trade order present);<br>
+ * manages moving towards and withdrawing upkeep at specified point in trade route (or auto if no trade order
+ * present);<br>
  * manages depositing income and withdrawing new tradables from specified points<br>
  *
  * 
@@ -24,7 +26,8 @@ public class NpcAIPlayerOwnedTrader extends NpcAI<NpcPlayerOwned> {
     /**
      * state flags, to track what state the AI is currently in
      */
-    private boolean shelter, upkeep, restock, deposit, waiting, at_shelter, at_upkeep, at_deposit, at_withdraw, at_waypoint;
+    private boolean shelter, upkeep, restock, deposit, waiting, at_shelter, at_upkeep, at_deposit, at_withdraw,
+        at_waypoint;
 
     /**
      * used to track how long to wait when in 'waiting' state
@@ -72,8 +75,11 @@ public class NpcAIPlayerOwnedTrader extends NpcAI<NpcPlayerOwned> {
         at_withdraw = false;
         waypointIndex = 0;
         delayCounter = 0;
-        if (orders != null && orders.getRoute().size() > 0) {
-            waypoint = orders.getRoute().get(waypointIndex).getPosition();
+        if (orders != null && orders.getRoute()
+            .size() > 0) {
+            waypoint = orders.getRoute()
+                .get(waypointIndex)
+                .getPosition();
         }
     }
 
@@ -84,12 +90,12 @@ public class NpcAIPlayerOwnedTrader extends NpcAI<NpcPlayerOwned> {
 
     @Override
     public void startExecuting() {
-        //NOOP
+        // NOOP
     }
 
     @Override
     public void resetTask() {
-        //NOOP
+        // NOOP
     }
 
     @Override
@@ -122,13 +128,17 @@ public class NpcAIPlayerOwnedTrader extends NpcAI<NpcPlayerOwned> {
                 waiting = false;
                 delayCounter = 0;
                 npc.removeAITask(TASK_GO_HOME);
-            }//end shelter code, return to previously current route point - if was interrupted in the middle of upkeep, will restart upkeep
+            } // end shelter code, return to previously current route point - if was interrupted in the middle of
+              // upkeep, will restart upkeep
         } else if (shelterPoint == null) {
             int index = waypointIndex - 1;
             if (index < 0) {
-                index = orders.getRoute().size() - 1;
+                index = orders.getRoute()
+                    .size() - 1;
             }
-            BlockPosition wp2 = orders.getRoute().get(index).getPosition();
+            BlockPosition wp2 = orders.getRoute()
+                .get(index)
+                .getPosition();
             double d1 = npc.getDistanceSq(waypoint);
             double d2 = npc.getDistanceSq(wp2);
             shelterPoint = d1 < d2 ? waypoint : wp2;
@@ -164,7 +174,7 @@ public class NpcAIPlayerOwnedTrader extends NpcAI<NpcPlayerOwned> {
                 npc.removeAITask(TASK_MOVE);
                 at_upkeep = true;
             }
-        } else//no upkeep point, display no upkeep task/state icon
+        } else// no upkeep point, display no upkeep task/state icon
         {
             npc.addAITask(TASK_IDLE_HUNGRY);
             npc.removeAITask(TASK_UPKEEP);
@@ -193,19 +203,21 @@ public class NpcAIPlayerOwnedTrader extends NpcAI<NpcPlayerOwned> {
             doDeposit();
             deposit = false;
             at_deposit = false;
-        } else if (orders.getRestockData().getDepositPoint() != null) {
-            BlockPosition p = orders.getRestockData().getDepositPoint();
-            double d = npc.getDistanceSq(p);
-            if (d > MIN_RANGE) {
-                npc.addAITask(TASK_MOVE);
-                moveToPosition(p, d);
-            } else {
-                npc.removeAITask(TASK_MOVE);
-                at_deposit = true;
-            }
-        } else//no deposit point
+        } else if (orders.getRestockData()
+            .getDepositPoint() != null) {
+                BlockPosition p = orders.getRestockData()
+                    .getDepositPoint();
+                double d = npc.getDistanceSq(p);
+                if (d > MIN_RANGE) {
+                    npc.addAITask(TASK_MOVE);
+                    moveToPosition(p, d);
+                } else {
+                    npc.removeAITask(TASK_MOVE);
+                    at_deposit = true;
+                }
+            } else// no deposit point
         {
-            deposit = false;//kick into withdraw mode
+            deposit = false;// kick into withdraw mode
         }
     }
 
@@ -215,17 +227,19 @@ public class NpcAIPlayerOwnedTrader extends NpcAI<NpcPlayerOwned> {
             setNextWaypoint();
             restock = false;
             at_withdraw = false;
-        } else if (orders.getRestockData().getWithdrawPoint() != null) {
-            BlockPosition p = orders.getRestockData().getWithdrawPoint();
-            double d = npc.getDistanceSq(p);
-            if (d > MIN_RANGE) {
-                npc.addAITask(TASK_MOVE);
-                moveToPosition(p, d);
-            } else {
-                npc.removeAITask(TASK_MOVE);
-                at_withdraw = true;
-            }
-        } else//no withdraw point
+        } else if (orders.getRestockData()
+            .getWithdrawPoint() != null) {
+                BlockPosition p = orders.getRestockData()
+                    .getWithdrawPoint();
+                double d = npc.getDistanceSq(p);
+                if (d > MIN_RANGE) {
+                    npc.addAITask(TASK_MOVE);
+                    moveToPosition(p, d);
+                } else {
+                    npc.removeAITask(TASK_MOVE);
+                    at_withdraw = true;
+                }
+            } else// no withdraw point
         {
             restock = false;
             setNextWaypoint();
@@ -236,11 +250,15 @@ public class NpcAIPlayerOwnedTrader extends NpcAI<NpcPlayerOwned> {
         if (at_waypoint) {
             if (waiting) {
                 delayCounter++;
-                if (delayCounter >= orders.getRoute().get(waypointIndex).getDelay()) {
+                if (delayCounter >= orders.getRoute()
+                    .get(waypointIndex)
+                    .getDelay()) {
                     delayCounter = 0;
                     waiting = false;
                     at_waypoint = false;
-                    if (orders.getRoute().get(waypointIndex).shouldUpkeep()) {
+                    if (orders.getRoute()
+                        .get(waypointIndex)
+                        .shouldUpkeep()) {
                         upkeep = true;
                     } else {
                         setNextWaypoint();
@@ -265,21 +283,30 @@ public class NpcAIPlayerOwnedTrader extends NpcAI<NpcPlayerOwned> {
 
     private void setNextWaypoint() {
         waypointIndex++;
-        if (waypointIndex >= orders.getRoute().size()) {
+        if (waypointIndex >= orders.getRoute()
+            .size()) {
             waypointIndex = 0;
         }
-        waypoint = orders.getRoute().get(waypointIndex).getPosition();
+        waypoint = orders.getRoute()
+            .get(waypointIndex)
+            .getPosition();
     }
 
     private void doDeposit() {
         ItemStack backpack = npc.getHeldItem();
         if (backpack != null && backpack.getItem() instanceof ItemBackpack) {
             InventoryBackpack inv = ItemBackpack.getInventoryFor(backpack);
-            BlockPosition pos = orders.getRestockData().getDepositPoint();
+            BlockPosition pos = orders.getRestockData()
+                .getDepositPoint();
             TileEntity te = npc.worldObj.getTileEntity(pos.x, pos.y, pos.z);
             if (te instanceof IInventory) {
                 IInventory dep = (IInventory) te;
-                orders.getRestockData().doDeposit(inv, dep, orders.getRestockData().getDepositSide());
+                orders.getRestockData()
+                    .doDeposit(
+                        inv,
+                        dep,
+                        orders.getRestockData()
+                            .getDepositSide());
                 ItemBackpack.writeBackpackToItem(inv, backpack);
             }
         }
@@ -289,10 +316,16 @@ public class NpcAIPlayerOwnedTrader extends NpcAI<NpcPlayerOwned> {
         ItemStack backpack = npc.getHeldItem();
         if (backpack != null && backpack.getItem() instanceof ItemBackpack) {
             InventoryBackpack inv = ItemBackpack.getInventoryFor(backpack);
-            BlockPosition pos = orders.getRestockData().getWithdrawPoint();
+            BlockPosition pos = orders.getRestockData()
+                .getWithdrawPoint();
             TileEntity te = npc.worldObj.getTileEntity(pos.x, pos.y, pos.z);
             if (te instanceof IInventory) {
-                orders.getRestockData().doWithdraw(inv, (IInventory) te, orders.getRestockData().getWithdrawSide());
+                orders.getRestockData()
+                    .doWithdraw(
+                        inv,
+                        (IInventory) te,
+                        orders.getRestockData()
+                            .getWithdrawSide());
                 ItemBackpack.writeBackpackToItem(inv, backpack);
             }
         }
@@ -301,7 +334,11 @@ public class NpcAIPlayerOwnedTrader extends NpcAI<NpcPlayerOwned> {
     public void readFromNBT(NBTTagCompound tag) {
         orders = TradeOrder.getTradeOrder(npc.ordersStack);
         waypointIndex = tag.getInteger("waypoint");
-        waypoint = (orders == null || orders.getRoute().size() == 0) ? null : orders.getRoute().get(waypointIndex).getPosition();
+        waypoint = (orders == null || orders.getRoute()
+            .size() == 0) ? null
+                : orders.getRoute()
+                    .get(waypointIndex)
+                    .getPosition();
     }
 
     public NBTTagCompound writeToNBT(NBTTagCompound tag) {

@@ -1,11 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.structure.item;
 
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.gamedata.AWGameData;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IItemKeyInterface;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
@@ -16,8 +19,6 @@ import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplateManager;
 import xyz.dylanlogan.ancientwarfare.structure.world_gen.WorldStructureGenerator;
 
-import java.util.List;
-
 public class ItemStructureBuilderWorldGen extends Item implements IItemKeyInterface {
 
     public ItemStructureBuilderWorldGen(String itemName) {
@@ -27,7 +28,7 @@ public class ItemStructureBuilderWorldGen extends Item implements IItemKeyInterf
         this.setTextureName("ancientwarfare:structure/structure_builder");
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean par4) {
         String structure = "guistrings.structure.no_selection";
@@ -35,7 +36,9 @@ public class ItemStructureBuilderWorldGen extends Item implements IItemKeyInterf
         if (viewSettings.hasName()) {
             structure = viewSettings.name;
         }
-        list.add(StatCollector.translateToLocal("guistrings.current_structure") + " " + StatCollector.translateToLocal(structure));
+        list.add(
+            StatCollector.translateToLocal("guistrings.current_structure") + " "
+                + StatCollector.translateToLocal(structure));
     }
 
     @Override
@@ -61,12 +64,19 @@ public class ItemStructureBuilderWorldGen extends Item implements IItemKeyInterf
                 return;
             }
             BlockPosition bpHit = BlockTools.getBlockClickedOn(player, player.worldObj, true);
-            if(bpHit == null){
+            if (bpHit == null) {
                 player.addChatComponentMessage(new ChatComponentTranslation("block.not_found"));
                 return;
             }
             StructureMap map = AWGameData.INSTANCE.getData(player.worldObj, StructureMap.class);
-            WorldStructureGenerator.INSTANCE.attemptStructureGenerationAt(player.worldObj, bpHit.x, bpHit.y, bpHit.z, BlockTools.getPlayerFacingFromYaw(player.rotationYaw), template, map);
+            WorldStructureGenerator.INSTANCE.attemptStructureGenerationAt(
+                player.worldObj,
+                bpHit.x,
+                bpHit.y,
+                bpHit.z,
+                BlockTools.getPlayerFacingFromYaw(player.rotationYaw),
+                template,
+                map);
         } else {
             player.addChatComponentMessage(new ChatComponentTranslation("guistrings.structure.no_selection"));
         }

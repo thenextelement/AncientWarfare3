@@ -7,6 +7,7 @@ import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.ai.EntityAIWatchClosest2;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAIDoor;
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAIFollowPlayer;
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAIMoveHome;
@@ -17,8 +18,8 @@ public abstract class NpcFactionPriest extends NpcFaction {
 
     public NpcFactionPriest(World par1World) {
         super(par1World);
-//  setCurrentItemOrArmor(0, new ItemStack(Items.book));
-        //TODO set in-hand item to...a cross? (or other holy symbol...an ankh?)
+        // setCurrentItemOrArmor(0, new ItemStack(Items.book));
+        // TODO set in-hand item to...a cross? (or other holy symbol...an ankh?)
 
         this.tasks.addTask(0, new EntityAISwimming(this));
         this.tasks.addTask(0, new EntityAIRestrictOpenDoor(this));

@@ -5,12 +5,14 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.IItemRenderer;
+
+import org.lwjgl.opengl.GL11;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileTorqueBase;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITorque;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelBaseAW;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelLoader;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelPiece;
-import org.lwjgl.opengl.GL11;
 
 public class RenderWindmillControl extends TileEntitySpecialRenderer implements IItemRenderer {
 
@@ -20,7 +22,8 @@ public class RenderWindmillControl extends TileEntitySpecialRenderer implements 
 
     public RenderWindmillControl() {
         ModelLoader loader = new ModelLoader();
-        model = loader.loadModel(getClass().getResourceAsStream("/assets/ancientwarfare/models/automation/windmill_control.m2f"));
+        model = loader
+            .loadModel(getClass().getResourceAsStream("/assets/ancientwarfare/models/automation/windmill_control.m2f"));
         texture = new ResourceLocation("ancientwarfare", "textures/model/automation/windmill_control.png");
         outputGear = model.getPiece("outputGear");
     }
@@ -33,7 +36,10 @@ public class RenderWindmillControl extends TileEntitySpecialRenderer implements 
 
         TileTorqueBase windmillControl = (TileTorqueBase) te;
         float outRotation = -windmillControl.getClientOutputRotation(windmillControl.getPrimaryFacing(), delta);
-        renderModel(outRotation, windmillControl.getPrimaryFacing().ordinal());
+        renderModel(
+            outRotation,
+            windmillControl.getPrimaryFacing()
+                .ordinal());
         GL11.glPopMatrix();
     }
 
@@ -50,8 +56,7 @@ public class RenderWindmillControl extends TileEntitySpecialRenderer implements 
         float[] rot = ITorque.forgeDiretctionToRotationMatrix[face];
         if (rot[0] != 0) {
             GL11.glRotatef(rot[0], 1, 0, 0);
-        }
-        else if (rot[1] != 0) {
+        } else if (rot[1] != 0) {
             GL11.glRotatef(rot[1], 0, 1, 0);
         }
         outputGear.setRotation(0, 0, outR);

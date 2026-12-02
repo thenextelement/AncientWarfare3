@@ -1,16 +1,17 @@
 package xyz.dylanlogan.ancientwarfare.npc.skin;
 
+import java.io.*;
+import java.util.*;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
+
 import net.minecraft.util.ResourceLocation;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWCoreStatics;
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.npc.AncientWarfareNPC;
 import xyz.dylanlogan.ancientwarfare.npc.config.AWNPCStatics;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
-
-import java.io.*;
-import java.util.*;
-import java.util.zip.ZipEntry;
-import java.util.zip.ZipInputStream;
 
 public class NpcSkinManager {
 
@@ -26,7 +27,8 @@ public class NpcSkinManager {
     public ResourceLocation getTextureFor(NpcBase npc) {
         ResourceLocation loc = null;
         long id = npc.getIDForSkin();
-        if (!npc.getCustomTex().isEmpty()) {
+        if (!npc.getCustomTex()
+            .isEmpty()) {
             loc = getNpcTexture(npc.getCustomTex(), id);
         }
         if (loc == null) {
@@ -85,14 +87,18 @@ public class NpcSkinManager {
             while ((entry = zis.getNextEntry()) != null) {
                 if (entry.isDirectory()) {
                     continue;
-                } else if (entry.getName().toLowerCase(Locale.ENGLISH).equals("skin_pack.meta")) {
-                    metaFile = new SkinMeta(zis);
-                } else if (entry.getName().toLowerCase(Locale.ENGLISH).endsWith(".png")) {
-                    loc = loadSkinPackImage(fileName, entry.getName(), zis);
-                    if (loc != null) {
-                        parsedImages.put(entry.getName(), loc);
-                    }
-                }
+                } else if (entry.getName()
+                    .toLowerCase(Locale.ENGLISH)
+                    .equals("skin_pack.meta")) {
+                        metaFile = new SkinMeta(zis);
+                    } else if (entry.getName()
+                        .toLowerCase(Locale.ENGLISH)
+                        .endsWith(".png")) {
+                            loc = loadSkinPackImage(fileName, entry.getName(), zis);
+                            if (loc != null) {
+                                parsedImages.put(entry.getName(), loc);
+                            }
+                        }
             }
             if (metaFile != null) {
                 pack = new SkinPack(metaFile, parsedImages);
@@ -116,7 +122,8 @@ public class NpcSkinManager {
         }
         File[] allFiles = directory.listFiles();
         if (allFiles == null) {
-            AWLog.logError("Could not locate " + directory + " directory to load skin packs!--no files in directory file list!");
+            AWLog.logError(
+                "Could not locate " + directory + " directory to load skin packs!--no files in directory file list!");
             return;
         }
         for (File currentFile : allFiles) {
@@ -190,10 +197,13 @@ public class NpcSkinManager {
     }
 
     private boolean isProbableZip(File file) {
-        return file.getName().toLowerCase(Locale.ENGLISH).endsWith(".zip");
+        return file.getName()
+            .toLowerCase(Locale.ENGLISH)
+            .endsWith(".zip");
     }
 
     private class SkinGroup {
+
         final List<ResourceLocation> textures = new ArrayList<ResourceLocation>();
 
         public void addTexture(ResourceLocation loc) {
@@ -206,6 +216,7 @@ public class NpcSkinManager {
     }
 
     private class SkinPack {
+
         final SkinMeta meta;
         final HashMap<String, ResourceLocation> textures = new HashMap<String, ResourceLocation>();
 
@@ -216,7 +227,8 @@ public class NpcSkinManager {
     }
 
     private class SkinMeta {
-        //map of NpcType = imageName
+
+        // map of NpcType = imageName
         final HashMap<String, Set<String>> imageMap = new HashMap<String, Set<String>>();
 
         public SkinMeta(InputStream is) throws IOException {
@@ -230,7 +242,8 @@ public class NpcSkinManager {
                     if (!imageMap.containsKey(lineBits[0])) {
                         imageMap.put(lineBits[0], new HashSet<String>());
                     }
-                    imageMap.get(lineBits[0]).add(lineBits[1]);
+                    imageMap.get(lineBits[0])
+                        .add(lineBits[1]);
                 }
             }
         }

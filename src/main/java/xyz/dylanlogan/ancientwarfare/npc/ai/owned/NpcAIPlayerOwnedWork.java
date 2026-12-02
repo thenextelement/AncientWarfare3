@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.npc.ai.owned;
 
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IWorkSite;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IWorker;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
@@ -54,16 +55,17 @@ public class NpcAIPlayerOwnedWork extends NpcAI<NpcBase> {
         WorkEntry entry = order.get(workIndex);
         BlockPosition pos = entry.getPosition();
         double dist = npc.getDistanceSq(pos.x, pos.y, pos.z);
-//  AWLog.logDebug("distance to site: "+dist);
-        if (dist > ((IWorker)npc).getWorkRangeSq()) {
-//    AWLog.logDebug("moving to worksite..."+pos);
+        // AWLog.logDebug("distance to site: "+dist);
+        if (dist > ((IWorker) npc).getWorkRangeSq()) {
+            // AWLog.logDebug("moving to worksite..."+pos);
             npc.addAITask(TASK_MOVE);
             ticksAtSite = 0;
             moveToPosition(pos, dist);
         } else {
-//    AWLog.logDebug("working at site....."+pos);
-            if(dist < 10 || shouldMoveFromTimeAtSite(entry) || shouldMoveFromNoWork(entry)) {
-                npc.getNavigator().clearPathEntity();
+            // AWLog.logDebug("working at site....."+pos);
+            if (dist < 10 || shouldMoveFromTimeAtSite(entry) || shouldMoveFromNoWork(entry)) {
+                npc.getNavigator()
+                    .clearPathEntity();
                 npc.removeAITask(TASK_MOVE);
             }
             workAtSite(entry);
@@ -77,10 +79,11 @@ public class NpcAIPlayerOwnedWork extends NpcAI<NpcBase> {
 
     protected void workAtSite(WorkEntry entry) {
         ticksAtSite++;
-        if(ticksAtSite == 1){
+        if (ticksAtSite == 1) {
             BlockPosition pos = entry.getPosition();
             TileEntity te = npc.worldObj.getTileEntity(pos.x, pos.y, pos.z);
-            if (!(te instanceof IWorkSite) || !((IWorker) npc).canWorkAt(((IWorkSite)te).getWorkType()) || !((IWorkSite) te).hasWork()) {
+            if (!(te instanceof IWorkSite) || !((IWorker) npc).canWorkAt(((IWorkSite) te).getWorkType())
+                || !((IWorkSite) te).hasWork()) {
                 setMoveToNextSite();
                 return;
             }
@@ -114,17 +117,20 @@ public class NpcAIPlayerOwnedWork extends NpcAI<NpcBase> {
     }
 
     protected boolean shouldMoveFromNoWork(WorkEntry entry) {
-        return !order.getPriorityType().isTimed() && order.size() > 1;
+        return !order.getPriorityType()
+            .isTimed() && order.size() > 1;
     }
 
     protected boolean shouldMoveFromTimeAtSite(WorkEntry entry) {
-        return order.getPriorityType().isTimed() && ticksAtSite > entry.getWorkLength();
+        return order.getPriorityType()
+            .isTimed() && ticksAtSite > entry.getWorkLength();
     }
 
     protected void setMoveToNextSite() {
         ticksAtSite = 0;
         moveRetryDelay = 0;
-        workIndex = order.getPriorityType().getNextWorkIndex(workIndex, order.getEntries(), npc);
+        workIndex = order.getPriorityType()
+            .getNextWorkIndex(workIndex, order.getEntries(), npc);
     }
 
     public void onOrdersChanged() {
@@ -149,6 +155,5 @@ public class NpcAIPlayerOwnedWork extends NpcAI<NpcBase> {
         tag.setInteger("workIndex", workIndex);
         return tag;
     }
-
 
 }

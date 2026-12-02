@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.torque;
 
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITorque.TorqueCell;
 
 public abstract class TileDistributor extends TileTorqueSidedCell {
@@ -11,7 +12,8 @@ public abstract class TileDistributor extends TileTorqueSidedCell {
 
     @Override
     protected double transferPower() {
-        int in = getPrimaryFacing().getOpposite().ordinal();
+        int in = getPrimaryFacing().getOpposite()
+            .ordinal();
         double out = 0;
         for (int i = 0; i < DIRECTION_LENGTH; i++) {
             if (i == in) {
@@ -24,7 +26,8 @@ public abstract class TileDistributor extends TileTorqueSidedCell {
 
     @Override
     protected void balanceStorage() {
-        int in = getPrimaryFacing().getOpposite().ordinal();
+        int in = getPrimaryFacing().getOpposite()
+            .ordinal();
         TorqueCell input = storage[in];
         double totalRequested = 0;
 

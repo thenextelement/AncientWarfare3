@@ -1,12 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.automation.gui;
 
 import net.minecraft.world.ChunkCoordIntPair;
+
 import xyz.dylanlogan.ancientwarfare.automation.container.ContainerChunkLoaderDeluxe;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Button;
 
 public class GuiChunkLoaderDeluxe extends GuiContainerBase<ContainerChunkLoaderDeluxe> {
+
     public GuiChunkLoaderDeluxe(ContainerBase container) {
         super(container);
         this.xSize = 76;
@@ -30,9 +32,10 @@ public class GuiChunkLoaderDeluxe extends GuiContainerBase<ContainerChunkLoaderD
             for (int z = cz - 2, yPos = 0; z <= cz + 2; z++, yPos++) {
                 if (x == cx && z == cz) {
                     continue;
-                }//center button added manually...
+                } // center button added manually...
                 ccip = new ChunkCoordIntPair(x, z);
                 button = new ButtonChunk(xPos, yPos, getContainer().ccipSet.contains(ccip), ccip) {
+
                     @Override
                     protected void onPressed() {
                         getContainer().force(ccip);
@@ -50,8 +53,8 @@ public class GuiChunkLoaderDeluxe extends GuiContainerBase<ContainerChunkLoaderD
         addGuiElement(button);
     }
 
-
     private class ButtonChunk extends Button {
+
         final ChunkCoordIntPair ccip;
 
         public ButtonChunk(int xPos, int yPos, boolean forced, ChunkCoordIntPair ccip) {

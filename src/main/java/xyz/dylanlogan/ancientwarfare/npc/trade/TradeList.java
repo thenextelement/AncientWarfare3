@@ -5,19 +5,20 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.INBTSerialable;
 import xyz.dylanlogan.ancientwarfare.core.util.OrderingList;
 
 /**
  * Created by Olivier on 12/05/2015.
  */
-public class TradeList extends OrderingList<Trade> implements INBTSerialable{
+public class TradeList extends OrderingList<Trade> implements INBTSerialable {
 
     public final void addNewTrade() {
         add(getNewTrade());
     }
 
-    protected Trade getNewTrade(){
+    protected Trade getNewTrade() {
         return new POTrade();
     }
 

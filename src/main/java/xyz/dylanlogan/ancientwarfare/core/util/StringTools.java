@@ -1,15 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.core.util;
 
-import cpw.mods.fml.common.registry.GameData;
-import io.netty.buffer.ByteBuf;
+import java.io.*;
+import java.util.*;
+
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
-import xyz.dylanlogan.ancientwarfare.core.AncientWarfareCore;
 
-import java.io.*;
-import java.util.*;
+import cpw.mods.fml.common.registry.GameData;
+import io.netty.buffer.ByteBuf;
+import xyz.dylanlogan.ancientwarfare.core.AncientWarfareCore;
 
 public class StringTools {
 
@@ -201,7 +202,8 @@ public class StringTools {
     }
 
     public static float safeParseFloat(String regex, String test) {
-        String[] split = test.trim().split(regex);
+        String[] split = test.trim()
+            .split(regex);
         if (split.length > 1) {
             return safeParseFloat(split[1]);
         }
@@ -232,13 +234,15 @@ public class StringTools {
      * @return the item instance, or null if none is found
      */
     public static Item safeParseItem(String name) {
-        Item item = GameData.getItemRegistry().getObject(name);
-        if (item == GameData.getItemRegistry().getDefaultValue()) {
-            Block block = GameData.getBlockRegistry().getObject(name);
-            if (block == GameData.getBlockRegistry().getDefaultValue())
-                return null;
-            else
-                return Item.getItemFromBlock(block);
+        Item item = GameData.getItemRegistry()
+            .getObject(name);
+        if (item == GameData.getItemRegistry()
+            .getDefaultValue()) {
+            Block block = GameData.getBlockRegistry()
+                .getObject(name);
+            if (block == GameData.getBlockRegistry()
+                .getDefaultValue()) return null;
+            else return Item.getItemFromBlock(block);
         }
         return item;
     }
@@ -261,7 +265,7 @@ public class StringTools {
         }
         Item item = safeParseItem(name);
         if (item == null) {
-            if(dictionary) {
+            if (dictionary) {
                 List<ItemStack> list = OreDictionary.getOres(name);
                 for (ItemStack temp : list) {
                     if (temp != null && temp.getMaxStackSize() >= i) {
@@ -434,7 +438,6 @@ public class StringTools {
     public static boolean doStringsMatch(String a, String b) {
         if (a == null) {
             return b == null;
-        } else
-            return b != null && a.equals(b);
+        } else return b != null && a.equals(b);
     }
 }

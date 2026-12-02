@@ -1,27 +1,28 @@
 package xyz.dylanlogan.ancientwarfare.structure.tile;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.inventory.IInvBasic;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagString;
 import net.minecraft.tileentity.TileEntity;
+
 import xyz.dylanlogan.ancientwarfare.core.api.AWBlocks;
 import xyz.dylanlogan.ancientwarfare.core.inventory.InventoryBasic;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplateManager;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class TileDraftingStation extends TileEntity implements IInvBasic {
 
-    private String structureName;//structure pulled from live structure list anytime a ref is needed
-    private boolean isStarted;//has started compiling resources -- will need input to cancel
+    private String structureName;// structure pulled from live structure list anytime a ref is needed
+    private boolean isStarted;// has started compiling resources -- will need input to cancel
     private ArrayList<ItemStack> neededResources = new ArrayList<ItemStack>();
-    private boolean isFinished;//is finished compiling resources, awaiting output-slot availability
-    private int remainingTime;//not really time, but raw item count
-    private int totalTime;//total raw-item count
+    private boolean isFinished;// is finished compiling resources, awaiting output-slot availability
+    private int remainingTime;// not really time, but raw item count
+    private int totalTime;// total raw-item count
 
     public InventoryBasic inputSlots = new InventoryBasic(27, this);
     public InventoryBasic outputSlot = new InventoryBasic(1, this);
@@ -49,19 +50,18 @@ public class TileDraftingStation extends TileEntity implements IInvBasic {
                 isFinished = true;
             }
         }
-        if (isFinished)//check finished again, as it might have changed during previous operation
+        if (isFinished)// check finished again, as it might have changed during previous operation
         {
-            if (tryFinish())//try to output item to output slot
+            if (tryFinish())// try to output item to output slot
             {
-                stopCurrentWork();//clear structure, times, flags
+                stopCurrentWork();// clear structure, times, flags
             }
         }
     }
 
     private boolean tryRemoveResource() {
         ItemStack stack1, stack2;
-        outerLoopLabel:
-        for (int k = 0; k < inputSlots.getSizeInventory(); k++) {
+        outerLoopLabel: for (int k = 0; k < inputSlots.getSizeInventory(); k++) {
             stack2 = inputSlots.getStackInSlot(k);
             if (stack2 == null) {
                 continue;
@@ -148,8 +148,8 @@ public class TileDraftingStation extends TileEntity implements IInvBasic {
         this.remainingTime = 0;
         StructureTemplate t = StructureTemplateManager.INSTANCE.getTemplate(templateName);
         if (t != null) {
-            if(t.getValidationSettings().isSurvival())
-                this.structureName = templateName;
+            if (t.getValidationSettings()
+                .isSurvival()) this.structureName = templateName;
             for (ItemStack item : t.getResourceList()) {
                 this.neededResources.add(item.copy());
             }
@@ -203,7 +203,7 @@ public class TileDraftingStation extends TileEntity implements IInvBasic {
     }
 
     @Override
-    public void onInventoryChanged(net.minecraft.inventory.InventoryBasic internal){
+    public void onInventoryChanged(net.minecraft.inventory.InventoryBasic internal) {
         markDirty();
     }
 

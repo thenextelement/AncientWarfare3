@@ -3,10 +3,12 @@ package xyz.dylanlogan.ancientwarfare.structure.render.gate;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.ResourceLocation;
+
+import org.lwjgl.opengl.GL11;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.structure.entity.EntityGate;
 import xyz.dylanlogan.ancientwarfare.structure.model.ModelGateBasic;
-import org.lwjgl.opengl.GL11;
 
 public class RenderGateBasic extends Render {
 
@@ -32,12 +34,12 @@ public class RenderGateBasic extends Render {
         float ty = -1;
         float tz = 0;
         float axisRotation = 0;
-        if(wideOnXAxis){
+        if (wideOnXAxis) {
             width = max.x - min.x + 1;
             xOffset = width * 0.5f - 0.5f;
             tx = 1;
             axisRotation = 90;
-        }else{
+        } else {
             tz = 1;
             width = max.z - min.z + 1;
             zOffset = -width * 0.5f + 0.5f;
@@ -77,12 +79,14 @@ public class RenderGateBasic extends Render {
         return gate.pos2;
     }
 
-    protected void postRender(EntityGate gate, int x, float width, int y, float height, boolean wideOnXAxis, float axisRotation, float frame) {
+    protected void postRender(EntityGate gate, int x, float width, int y, float height, boolean wideOnXAxis,
+        float axisRotation, float frame) {
         if (y + gate.edgePosition <= height - 0.475f) {
             GL11.glPushMatrix();
             GL11.glTranslatef(0, -gate.edgePosition - gate.openingSpeed * (1 - frame), 0);
             model.setModelRotation(axisRotation);
-            if (gate.getGateType().getModelType() == 0) {
+            if (gate.getGateType()
+                .getModelType() == 0) {
                 model.renderSolidWall();
             } else {
                 model.renderBars();
@@ -93,7 +97,8 @@ public class RenderGateBasic extends Render {
 
     @Override
     protected final ResourceLocation getEntityTexture(Entity entity) {
-        return ((EntityGate) entity).getGateType().getTexture();
+        return ((EntityGate) entity).getGateType()
+            .getTexture();
     }
 
 }

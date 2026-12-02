@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.INBTSerialable;
 import xyz.dylanlogan.ancientwarfare.core.inventory.ItemQuantityMap.ItemHashEntry;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
@@ -11,8 +12,7 @@ public class WarehouseStorageFilter implements INBTSerialable {
     ItemHashEntry hashKey;
     ItemStack item;
 
-    public WarehouseStorageFilter() {
-    }
+    public WarehouseStorageFilter() {}
 
     public WarehouseStorageFilter(ItemStack filter) {
         setFilterItem(filter);
@@ -29,10 +29,8 @@ public class WarehouseStorageFilter implements INBTSerialable {
 
     @Override
     public void readFromNBT(NBTTagCompound tag) {
-        if(tag.hasKey("item"))
-            setFilterItem(InventoryTools.readItemStack(tag.getCompoundTag("item")));
-        else
-            setFilterItem(null);
+        if (tag.hasKey("item")) setFilterItem(InventoryTools.readItemStack(tag.getCompoundTag("item")));
+        else setFilterItem(null);
     }
 
     @Override

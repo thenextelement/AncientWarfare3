@@ -1,11 +1,12 @@
 package xyz.dylanlogan.ancientwarfare.core.network;
 
+import java.util.HashMap;
+
+import net.minecraft.entity.player.EntityPlayer;
+
 import cpw.mods.fml.common.network.internal.FMLProxyPacket;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
-import net.minecraft.entity.player.EntityPlayer;
-
-import java.util.HashMap;
 
 public abstract class PacketBase {
 
@@ -17,8 +18,7 @@ public abstract class PacketBase {
         packetIDs.put(packetClz, typeNum);
     }
 
-    public PacketBase() {
-    }
+    public PacketBase() {}
 
     protected void writeHeaderToStream(ByteBuf data) {
         data.writeByte(packetIDs.get(this.getClass()));
@@ -27,7 +27,8 @@ public abstract class PacketBase {
     protected static PacketBase readHeaderFromStream(ByteBuf data) {
         int typeNum = data.readByte();
         try {
-            return packetTypes.get(typeNum).newInstance();
+            return packetTypes.get(typeNum)
+                .newInstance();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -38,8 +39,7 @@ public abstract class PacketBase {
 
     protected abstract void readFromStream(ByteBuf data);
 
-    protected void execute() {
-    }
+    protected void execute() {}
 
     protected void execute(EntityPlayer player) {
         execute();

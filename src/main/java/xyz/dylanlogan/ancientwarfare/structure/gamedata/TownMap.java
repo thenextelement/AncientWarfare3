@@ -1,15 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.structure.gamedata;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.WorldSavedData;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.Trig;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class TownMap extends WorldSavedData {
 
@@ -30,7 +31,7 @@ public class TownMap extends WorldSavedData {
     public float getClosestTown(int bx, int bz, float defaultVal) {
         float distance = defaultVal;
         float d;
-        if (boundingBoxes!=null) {
+        if (boundingBoxes != null) {
             for (StructureBB bb : boundingBoxes) {
                 d = Trig.getDistance(bx, 0, bz, bb.getCenterX(), 0, bb.getCenterZ());
                 if (d < distance) {

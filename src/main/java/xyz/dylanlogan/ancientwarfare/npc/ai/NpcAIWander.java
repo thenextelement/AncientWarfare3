@@ -2,11 +2,13 @@ package xyz.dylanlogan.ancientwarfare.npc.ai;
 
 import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.util.Vec3;
+
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 
 public class NpcAIWander extends NpcAI<NpcBase> {
 
     private Vec3 vec3;
+
     public NpcAIWander(NpcBase npc) {
         this(npc, 0.625);
     }
@@ -19,10 +21,11 @@ public class NpcAIWander extends NpcAI<NpcBase> {
 
     @Override
     public boolean shouldExecute() {
-        if (!npc.getIsAIEnabled() || npc.shouldBeAtHome() || npc.getRNG().nextInt(120) != 0) {
+        if (!npc.getIsAIEnabled() || npc.shouldBeAtHome()
+            || npc.getRNG()
+                .nextInt(120) != 0) {
             return false;
-        }
-        else {
+        } else {
             vec3 = RandomPositionGenerator.findRandomTarget(npc, MIN_RANGE, 7);
             return vec3 != null;
         }
@@ -33,7 +36,8 @@ public class NpcAIWander extends NpcAI<NpcBase> {
         if (!npc.getIsAIEnabled() || npc.shouldBeAtHome()) {
             return false;
         }
-        return !npc.getNavigator().noPath();
+        return !npc.getNavigator()
+            .noPath();
     }
 
     @Override

@@ -1,20 +1,22 @@
 package xyz.dylanlogan.ancientwarfare.npc.render;
 
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraftforge.client.event.RenderWorldLastEvent;
+
+import org.lwjgl.opengl.GL11;
+
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.RenderTools;
 import xyz.dylanlogan.ancientwarfare.npc.config.AWNPCStatics;
 import xyz.dylanlogan.ancientwarfare.npc.item.ItemOrders;
-import org.lwjgl.opengl.GL11;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public final class RenderWorkLines {
 
@@ -67,14 +69,23 @@ public final class RenderWorkLines {
             RenderTools.drawOutlinedBoundingBox(bb, 1.f, 1.f, 1.f);
             renderTextAt(player, point.x + 0.5d, point.y + 1.5d, point.z + 0.5d, String.valueOf(index), partialTick);
             if (prev != null) {
-                renderLineBetween(player, point.x + 0.5d, point.y + 0.5d, point.z + 0.5d, prev.x + 0.5d, prev.y + 0.5d, prev.z + 0.5d, partialTick);
+                renderLineBetween(
+                    player,
+                    point.x + 0.5d,
+                    point.y + 0.5d,
+                    point.z + 0.5d,
+                    prev.x + 0.5d,
+                    prev.y + 0.5d,
+                    prev.z + 0.5d,
+                    partialTick);
             }
             prev = point;
             index++;
         }
     }
 
-    private void renderLineBetween(EntityPlayer player, double x1, double y1, double z1, double x2, double y2, double z2, float partialTick) {
+    private void renderLineBetween(EntityPlayer player, double x1, double y1, double z1, double x2, double y2,
+        double z2, float partialTick) {
         double ox = RenderTools.getRenderOffsetX(player, partialTick);
         double oy = RenderTools.getRenderOffsetY(player, partialTick);
         double oz = RenderTools.getRenderOffsetZ(player, partialTick);

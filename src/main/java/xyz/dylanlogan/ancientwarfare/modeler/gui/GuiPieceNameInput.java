@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.modeler.gui;
 
 import net.minecraft.client.Minecraft;
+
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Button;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Label;
@@ -25,20 +26,24 @@ public class GuiPieceNameInput extends GuiContainerBase {
         addGuiElement(input);
 
         Button button = new Button(8, 24, 55, 12, "Accept") {
+
             @Override
             protected void onPressed() {
                 onNameSelected(input.getText());
                 getContainer().setGui(parent);
-                Minecraft.getMinecraft().displayGuiScreen(parent);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(parent);
             }
         };
         addGuiElement(button);
 
         button = new Button(8 + 55 + 4, 24, 55, 12, "Cancel") {
+
             @Override
             protected void onPressed() {
                 getContainer().setGui(parent);
-                Minecraft.getMinecraft().displayGuiScreen(parent);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(parent);
             }
         };
         addGuiElement(button);

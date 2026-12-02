@@ -6,12 +6,14 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.IItemRenderer;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import org.lwjgl.opengl.GL11;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileTorqueSidedCell;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITorque.ITorqueTile;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelBaseAW;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelLoader;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelPiece;
-import org.lwjgl.opengl.GL11;
 
 public class RenderTileTorqueTransport extends TileEntitySpecialRenderer implements IItemRenderer {
 
@@ -37,7 +39,8 @@ public class RenderTileTorqueTransport extends TileEntitySpecialRenderer impleme
     private void constructModel() {
         if (model == null) {
             ModelLoader loader = new ModelLoader();
-            model = loader.loadModel(getClass().getResourceAsStream("/assets/ancientwarfare/models/automation/torque_conduit.m2f"));
+            model = loader.loadModel(
+                getClass().getResourceAsStream("/assets/ancientwarfare/models/automation/torque_conduit.m2f"));
             gearHeads = new ModelPiece[6];
             gearHeads[0] = model.getPiece("downShaft");
             gearHeads[1] = model.getPiece("upShaft");
@@ -49,18 +52,18 @@ public class RenderTileTorqueTransport extends TileEntitySpecialRenderer impleme
             textureWidth = model.textureWidth();
             textureHeight = model.textureHeight();
 
-            headRotationDirectionMatrix[0] = new float[]{0, -1, 0};//down
-            headRotationDirectionMatrix[1] = new float[]{0, 1, 0};//up
-            headRotationDirectionMatrix[2] = new float[]{0, 0, -1};//north
-            headRotationDirectionMatrix[3] = new float[]{0, 0, 1};//south
-            headRotationDirectionMatrix[4] = new float[]{-1, 0, 0};//west
-            headRotationDirectionMatrix[5] = new float[]{1, 0, 0};//east
-            gearboxRotationMatrix[0] = new float[]{-90, 0, 0};//d
-            gearboxRotationMatrix[1] = new float[]{90, 0, 0};//u
-            gearboxRotationMatrix[2] = new float[]{0, 0, 0};//n
-            gearboxRotationMatrix[3] = new float[]{0, 180, 0};//s
-            gearboxRotationMatrix[4] = new float[]{0, 90, 0};//w
-            gearboxRotationMatrix[5] = new float[]{0, 270, 0};//e
+            headRotationDirectionMatrix[0] = new float[] { 0, -1, 0 };// down
+            headRotationDirectionMatrix[1] = new float[] { 0, 1, 0 };// up
+            headRotationDirectionMatrix[2] = new float[] { 0, 0, -1 };// north
+            headRotationDirectionMatrix[3] = new float[] { 0, 0, 1 };// south
+            headRotationDirectionMatrix[4] = new float[] { -1, 0, 0 };// west
+            headRotationDirectionMatrix[5] = new float[] { 1, 0, 0 };// east
+            gearboxRotationMatrix[0] = new float[] { -90, 0, 0 };// d
+            gearboxRotationMatrix[1] = new float[] { 90, 0, 0 };// u
+            gearboxRotationMatrix[2] = new float[] { 0, 0, 0 };// n
+            gearboxRotationMatrix[3] = new float[] { 0, 180, 0 };// s
+            gearboxRotationMatrix[4] = new float[] { 0, 90, 0 };// w
+            gearboxRotationMatrix[5] = new float[] { 0, 270, 0 };// e
         }
     }
 
@@ -81,7 +84,7 @@ public class RenderTileTorqueTransport extends TileEntitySpecialRenderer impleme
         ForgeDirection d;
         ModelPiece piece;
 
-        //render heads
+        // render heads
         bindTexture(textures[te.getBlockMetadata() % textures.length]);
         for (int i = 0; i < 6; i++) {
             if (connections[i]) {
@@ -109,7 +112,7 @@ public class RenderTileTorqueTransport extends TileEntitySpecialRenderer impleme
             }
         }
 
-        //render gearbox, texture already bound, rotate for proper orienation on gearbox texture
+        // render gearbox, texture already bound, rotate for proper orienation on gearbox texture
         d = conduit.getPrimaryFacing();
         rotationArray = gearboxRotationMatrix[d.ordinal()];
         gearbox.setRotation(rotationArray[0], rotationArray[1], rotationArray[2]);

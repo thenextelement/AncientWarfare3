@@ -1,7 +1,13 @@
 package xyz.dylanlogan.ancientwarfare.modeler.gui;
 
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.ResourceLocation;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWCoreStatics;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
@@ -10,11 +16,6 @@ import xyz.dylanlogan.ancientwarfare.core.gui.Listener;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
 import xyz.dylanlogan.ancientwarfare.core.model.*;
 import xyz.dylanlogan.ancientwarfare.core.util.AWTextureManager;
-
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
 
 public class GuiModelEditor extends GuiContainerBase {
 
@@ -33,7 +34,8 @@ public class GuiModelEditor extends GuiContainerBase {
                 image.setRGB(x, y, 0xffffffff);
             }
         }
-        uvMapTexture = AWTextureManager.instance().loadImageBasedTexture(uvMapTextureName, image);
+        uvMapTexture = AWTextureManager.instance()
+            .loadImageBasedTexture(uvMapTextureName, image);
         model = new ModelBaseAW();
         model.setTextureSize(256, 256);
         ModelPiece piece = new ModelPiece("part1", 0, 0, 0, 0, 0, 0, null);
@@ -56,10 +58,9 @@ public class GuiModelEditor extends GuiContainerBase {
         file.mkdirs();
     }
 
-
-    //map of elements by name of what they edit -- PRX, BRX, PX, BX, etc..
+    // map of elements by name of what they edit -- PRX, BRX, PX, BX, etc..
     private HashMap<String, GuiElement> widgetMap = new HashMap<String, GuiElement>();
-    //map of label-element combos, to select pieces through clicking on/in the piece list area
+    // map of label-element combos, to select pieces through clicking on/in the piece list area
     private HashMap<Label, ModelPiece> pieceMap = new HashMap<Label, ModelPiece>();
     private HashMap<Label, Primitive> primitiveMap = new HashMap<Label, Primitive>();
 
@@ -117,6 +118,7 @@ public class GuiModelEditor extends GuiContainerBase {
     @Override
     public void initElements() {
         modelWidget = new ModelWidget(0, 0, 256, 240) {
+
             @Override
             protected void onSelection(ModelPiece piece, Primitive primitive) {
                 handleSelection(piece, primitive);
@@ -130,7 +132,12 @@ public class GuiModelEditor extends GuiContainerBase {
         pieceControlArea = new CompositeScrolled(this, -guiLeft, -guiTop, ((width - xSize) / 2), height / 2);
         addGuiElement(pieceControlArea);
 
-        primitiveControlArea = new CompositeScrolled(this, -guiLeft, -guiTop + height / 2, ((width - xSize) / 2), height / 2);
+        primitiveControlArea = new CompositeScrolled(
+            this,
+            -guiLeft,
+            -guiTop + height / 2,
+            ((width - xSize) / 2),
+            height / 2);
         addGuiElement(primitiveControlArea);
 
         fileControlArea = new CompositeScrolled(this, xSize, -guiTop, ((width - xSize) / 2), height / 2);
@@ -215,9 +222,14 @@ public class GuiModelEditor extends GuiContainerBase {
         int h = 12;
 
         Button b = new Button(3, totalHeight, w, h, "Load Model") {
+
             @Override
             protected void onPressed() {
-                GuiFileSelect gui = new GuiFileSelect(GuiModelEditor.this, AWCoreStatics.configPathForFiles + "meim/models", false) {
+                GuiFileSelect gui = new GuiFileSelect(
+                    GuiModelEditor.this,
+                    AWCoreStatics.configPathForFiles + "meim/models",
+                    false) {
+
                     @Override
                     public void onFileSelected(File file) {
                         modelWidget.loadModel(file);
@@ -226,68 +238,89 @@ public class GuiModelEditor extends GuiContainerBase {
                         refreshGui();
                     }
                 };
-                Minecraft.getMinecraft().displayGuiScreen(gui);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(gui);
             }
         };
         totalHeight += 12;
         fileControlArea.addGuiElement(b);
 
         b = new Button(3, totalHeight, w, h, "Save Model") {
+
             @Override
             protected void onPressed() {
-                GuiFileSelect gui = new GuiFileSelect(GuiModelEditor.this, AWCoreStatics.configPathForFiles + "meim/models", true) {
+                GuiFileSelect gui = new GuiFileSelect(
+                    GuiModelEditor.this,
+                    AWCoreStatics.configPathForFiles + "meim/models",
+                    true) {
+
                     @Override
                     public void onFileSelected(File file) {
                         modelWidget.saveModel(file);
                     }
                 };
-                Minecraft.getMinecraft().displayGuiScreen(gui);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(gui);
             }
         };
         totalHeight += 12;
         fileControlArea.addGuiElement(b);
 
         b = new Button(3, totalHeight, w, h, "Import Pieces") {
+
             @Override
             protected void onPressed() {
-                GuiFileSelect gui = new GuiFileSelect(GuiModelEditor.this, AWCoreStatics.configPathForFiles + "meim/models", false) {
+                GuiFileSelect gui = new GuiFileSelect(
+                    GuiModelEditor.this,
+                    AWCoreStatics.configPathForFiles + "meim/models",
+                    false) {
+
                     @Override
                     public void onFileSelected(File file) {
                         modelWidget.importPieces(file);
                     }
                 };
-                Minecraft.getMinecraft().displayGuiScreen(gui);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(gui);
             }
         };
         totalHeight += 12;
         fileControlArea.addGuiElement(b);
 
         b = new Button(3, totalHeight, w, h, "Load Texture") {
+
             @Override
             protected void onPressed() {
-                GuiFileSelect gui = new GuiFileSelect(GuiModelEditor.this, AWCoreStatics.configPathForFiles + "meim/textures", false) {
+                GuiFileSelect gui = new GuiFileSelect(
+                    GuiModelEditor.this,
+                    AWCoreStatics.configPathForFiles + "meim/textures",
+                    false) {
+
                     @Override
                     public void onFileSelected(File file) {
                         modelWidget.loadTexture(file);
                     }
                 };
-                Minecraft.getMinecraft().displayGuiScreen(gui);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(gui);
             }
         };
         totalHeight += 12;
         fileControlArea.addGuiElement(b);
 
         b = new Button(3, totalHeight, w, h, "U/V Map") {
+
             @Override
             protected void onPressed() {
-                Minecraft.getMinecraft().displayGuiScreen(new GuiUVEditor(GuiModelEditor.this));
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(new GuiUVEditor(GuiModelEditor.this));
             }
         };
         totalHeight += 12;
         fileControlArea.addGuiElement(b);
 
-
         b = new Button(3, totalHeight, w, h, "Load U/V Tex") {
+
             @Override
             protected void onPressed() {
                 modelWidget.setTexture(uvMapTexture);
@@ -296,10 +329,11 @@ public class GuiModelEditor extends GuiContainerBase {
         totalHeight += 12;
         fileControlArea.addGuiElement(b);
 
-        //editorUVTexture
+        // editorUVTexture
 
         float val = scaleInput != null ? scaleInput.getFloatValue() : 0.0625f;
         scaleInput = new NumberInput(3, totalHeight, w, val, this) {
+
             @Override
             public void onValueUpdated(float value) {
                 refreshGui();
@@ -325,9 +359,10 @@ public class GuiModelEditor extends GuiContainerBase {
         int totalHeight = 3;
         int w = ((width - xSize) / 2) - 17;
         int h = 12;
-        totalHeight = addNewPieceButton(totalHeight);//"New Piece"
+        totalHeight = addNewPieceButton(totalHeight);// "New Piece"
 
         Button b = new Button(3, totalHeight, w, h, "Delete Piece") {
+
             @Override
             protected void onPressed() {
                 modelWidget.deleteSelectedPiece();
@@ -337,6 +372,7 @@ public class GuiModelEditor extends GuiContainerBase {
         pieceControlArea.addGuiElement(b);
 
         b = new Button(3, totalHeight, w, h, "Copy Piece") {
+
             @Override
             protected void onPressed() {
                 modelWidget.copyPiece();
@@ -346,21 +382,25 @@ public class GuiModelEditor extends GuiContainerBase {
         pieceControlArea.addGuiElement(b);
 
         b = new Button(3, totalHeight, w, h, "Swap Parent") {
+
             @Override
             protected void onPressed() {
                 GuiPieceSelection gui = new GuiPieceSelection(GuiModelEditor.this, modelWidget.getSelectedPiece()) {
+
                     @Override
                     protected void onPieceSelected(ModelPiece piece) {
                         modelWidget.swapPieceParent(piece);
                     }
                 };
-                Minecraft.getMinecraft().displayGuiScreen(gui);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(gui);
             }
         };
         totalHeight += 12;
         pieceControlArea.addGuiElement(b);
 
         b = new Button(3, totalHeight, w, h, "Clear Parent") {
+
             @Override
             protected void onPressed() {
                 if (modelWidget.getSelectedPiece() != null) {
@@ -373,25 +413,27 @@ public class GuiModelEditor extends GuiContainerBase {
         pieceControlArea.addGuiElement(b);
 
         b = new Button(3, totalHeight, w, h, "Rename Piece") {
+
             @Override
             protected void onPressed() {
                 GuiPieceNameInput gui = new GuiPieceNameInput(GuiModelEditor.this) {
+
                     @Override
                     protected void onNameSelected(String name) {
                         modelWidget.renameCurrentPiece(name);
                     }
                 };
-                Minecraft.getMinecraft().displayGuiScreen(gui);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(gui);
             }
         };
         totalHeight += 12;
         pieceControlArea.addGuiElement(b);
 
-
-        int c0 = 5;//label
-        int c1 = c0 + 17;//-
-        int c2 = c1 + 12;//20+12 --input
-        int c3 = 2 + w - 12;//+
+        int c0 = 5;// label
+        int c1 = c0 + 17;// -
+        int c2 = c1 + 12;// 20+12 --input
+        int c3 = 2 + w - 12;// +
 
         int w2 = w - 24 - 20;
 
@@ -405,6 +447,7 @@ public class GuiModelEditor extends GuiContainerBase {
         pieceControlArea.addGuiElement(label);
 
         b = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 ModelPiece piece = getModelPiece();
@@ -418,6 +461,7 @@ public class GuiModelEditor extends GuiContainerBase {
         pieceControlArea.addGuiElement(b);
 
         input = new NumberInput(c2, totalHeight, w2, currentPiece.rx(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 ModelPiece piece = getModelPiece();
@@ -431,6 +475,7 @@ public class GuiModelEditor extends GuiContainerBase {
         widgetMap.put("PRX", input);
 
         b = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 ModelPiece piece = getModelPiece();
@@ -445,12 +490,12 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* PRY *********************************/
         label = new Label(c0, totalHeight + 2, "RY");
         pieceControlArea.addGuiElement(label);
 
         b = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 ModelPiece piece = getModelPiece();
@@ -464,6 +509,7 @@ public class GuiModelEditor extends GuiContainerBase {
         pieceControlArea.addGuiElement(b);
 
         input = new NumberInput(c2, totalHeight, w2, currentPiece.ry(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 ModelPiece piece = getModelPiece();
@@ -477,6 +523,7 @@ public class GuiModelEditor extends GuiContainerBase {
         widgetMap.put("PRY", input);
 
         b = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 ModelPiece piece = getModelPiece();
@@ -491,12 +538,12 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* PRZ *********************************/
         label = new Label(c0, totalHeight + 2, "RZ");
         pieceControlArea.addGuiElement(label);
 
         b = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 ModelPiece piece = getModelPiece();
@@ -510,6 +557,7 @@ public class GuiModelEditor extends GuiContainerBase {
         pieceControlArea.addGuiElement(b);
 
         input = new NumberInput(c2, totalHeight, w2, currentPiece.rz(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 ModelPiece piece = getModelPiece();
@@ -523,6 +571,7 @@ public class GuiModelEditor extends GuiContainerBase {
         widgetMap.put("PRZ", input);
 
         b = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 ModelPiece piece = getModelPiece();
@@ -542,6 +591,7 @@ public class GuiModelEditor extends GuiContainerBase {
         pieceControlArea.addGuiElement(label);
 
         b = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 ModelPiece piece = getModelPiece();
@@ -555,6 +605,7 @@ public class GuiModelEditor extends GuiContainerBase {
         pieceControlArea.addGuiElement(b);
 
         input = new NumberInput(c2, totalHeight, w2, currentPiece.x() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 ModelPiece piece = getModelPiece();
@@ -568,6 +619,7 @@ public class GuiModelEditor extends GuiContainerBase {
         widgetMap.put("PX", input);
 
         b = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 ModelPiece piece = getModelPiece();
@@ -587,6 +639,7 @@ public class GuiModelEditor extends GuiContainerBase {
         pieceControlArea.addGuiElement(label);
 
         b = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 ModelPiece piece = getModelPiece();
@@ -600,6 +653,7 @@ public class GuiModelEditor extends GuiContainerBase {
         pieceControlArea.addGuiElement(b);
 
         input = new NumberInput(c2, totalHeight, w2, currentPiece.y() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 ModelPiece piece = getModelPiece();
@@ -613,6 +667,7 @@ public class GuiModelEditor extends GuiContainerBase {
         widgetMap.put("PY", input);
 
         b = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 ModelPiece piece = getModelPiece();
@@ -632,6 +687,7 @@ public class GuiModelEditor extends GuiContainerBase {
         pieceControlArea.addGuiElement(label);
 
         b = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 ModelPiece piece = getModelPiece();
@@ -645,6 +701,7 @@ public class GuiModelEditor extends GuiContainerBase {
         pieceControlArea.addGuiElement(b);
 
         input = new NumberInput(c2, totalHeight, w2, currentPiece.z() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 ModelPiece piece = getModelPiece();
@@ -658,6 +715,7 @@ public class GuiModelEditor extends GuiContainerBase {
         widgetMap.put("PZ", input);
 
         b = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 ModelPiece piece = getModelPiece();
@@ -672,22 +730,24 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         pieceControlArea.setAreaSize(totalHeight);
     }
 
     private int addNewPieceButton(int height) {
         int w = ((width - xSize) / 2) - 17;
         Button b = new Button(3, height, w, 12, "New Piece") {
+
             @Override
             protected void onPressed() {
                 GuiPieceNameInput gui = new GuiPieceNameInput(GuiModelEditor.this) {
+
                     @Override
                     protected void onNameSelected(String name) {
                         modelWidget.addNewPiece(name);
                     }
                 };
-                Minecraft.getMinecraft().displayGuiScreen(gui);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(gui);
             }
         };
         pieceControlArea.addGuiElement(b);
@@ -697,15 +757,18 @@ public class GuiModelEditor extends GuiContainerBase {
     private int addNewPrimitiveButton(int height) {
         int w = ((width - xSize) / 2) - 17;
         Button b = new Button(3, height, w, 12, "New Primitive") {
+
             @Override
             protected void onPressed() {
                 GuiPrimitiveSelection gui = new GuiPrimitiveSelection(GuiModelEditor.this) {
+
                     @Override
                     protected void onPrimitiveCreated(Primitive p) {
                         modelWidget.addNewPrimitive(p);
                     }
                 };
-                Minecraft.getMinecraft().displayGuiScreen(gui);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(gui);
             }
         };
         primitiveControlArea.addGuiElement(b);
@@ -728,6 +791,7 @@ public class GuiModelEditor extends GuiContainerBase {
         totalHeight = addNewPrimitiveButton(totalHeight);
 
         Button b = new Button(3, totalHeight, w, h, "Delete Primitive") {
+
             @Override
             protected void onPressed() {
                 modelWidget.deleteSelectedPrimitive();
@@ -737,6 +801,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(b);
 
         b = new Button(3, totalHeight, w, h, "Copy Primitive") {
+
             @Override
             protected void onPressed() {
                 modelWidget.copyPrimitive();
@@ -746,22 +811,24 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(b);
 
         b = new Button(3, totalHeight, w, h, "Swap Parent") {
+
             @Override
             protected void onPressed() {
                 GuiPieceSelection gui = new GuiPieceSelection(GuiModelEditor.this) {
+
                     @Override
                     protected void onPieceSelected(ModelPiece piece) {
                         modelWidget.swapPrimitiveParent(piece);
                     }
                 };
-                Minecraft.getMinecraft().displayGuiScreen(gui);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(gui);
             }
         };
         totalHeight += 12;
         primitiveControlArea.addGuiElement(b);
 
         totalHeight = addOriginControls(totalHeight);
-
 
         if (prim instanceof PrimitiveBox) {
             totalHeight = addBoxControls(totalHeight);
@@ -776,11 +843,11 @@ public class GuiModelEditor extends GuiContainerBase {
 
     private int addOriginControls(int totalHeight) {
         int w = ((width - xSize) / 2) - 17;
-        int c0 = 5;//label
-        int c1 = c0 + 17;//-
-        int c2 = c1 + 12;//20+12 --input
-        int c3 = 2 + w - 12;//+
-        int w2 = w - 24 - 20;//width of the input bar
+        int c0 = 5;// label
+        int c1 = c0 + 17;// -
+        int c2 = c1 + 12;// 20+12 --input
+        int c3 = 2 + w - 12;// +
+        int w2 = w - 24 - 20;// width of the input bar
 
         Primitive currentBox = getPrimitive();
 
@@ -793,6 +860,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 Primitive box = getPrimitive();
@@ -804,6 +872,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 Primitive box = getPrimitive();
@@ -815,6 +884,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.x() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 Primitive box = getPrimitive();
@@ -827,12 +897,12 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* OY *********************************/
         label = new Label(c0, totalHeight, "OY");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 Primitive box = getPrimitive();
@@ -844,6 +914,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 Primitive box = getPrimitive();
@@ -855,6 +926,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.y() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 Primitive box = getPrimitive();
@@ -867,12 +939,12 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* OZ *********************************/
         label = new Label(c0, totalHeight, "OZ");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 Primitive box = getPrimitive();
@@ -884,6 +956,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 Primitive box = getPrimitive();
@@ -895,6 +968,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.z() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 Primitive box = getPrimitive();
@@ -912,11 +986,11 @@ public class GuiModelEditor extends GuiContainerBase {
 
     private int addBoxControls(int totalHeight) {
         int w = ((width - xSize) / 2) - 17;
-        int c0 = 5;//label
-        int c1 = c0 + 17;//-
-        int c2 = c1 + 12;//20+12 --input
-        int c3 = 2 + w - 12;//+
-        int w2 = w - 24 - 20;//width of the input bar
+        int c0 = 5;// label
+        int c1 = c0 + 17;// -
+        int c2 = c1 + 12;// 20+12 --input
+        int c3 = 2 + w - 12;// +
+        int w2 = w - 24 - 20;// width of the input bar
 
         PrimitiveBox currentBox = (PrimitiveBox) getPrimitive();
 
@@ -924,12 +998,12 @@ public class GuiModelEditor extends GuiContainerBase {
         Button button;
         NumberInput input;
 
-
         /************************************* BRX *********************************/
         label = new Label(c0, totalHeight, "RX");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
@@ -941,6 +1015,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
@@ -952,6 +1027,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.rx(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
@@ -969,6 +1045,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
@@ -980,6 +1057,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
@@ -991,6 +1069,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.ry(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
@@ -1008,6 +1087,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
@@ -1019,6 +1099,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
@@ -1030,6 +1111,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.rz(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
@@ -1042,16 +1124,22 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* BX *********************************/
         label = new Label(c0, totalHeight, "X");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
-                box.setBounds(box.x1() - 1.f * scaleInput.getFloatValue(), box.y1(), box.z1(), box.width(), box.height(), box.length());
+                box.setBounds(
+                    box.x1() - 1.f * scaleInput.getFloatValue(),
+                    box.y1(),
+                    box.z1(),
+                    box.width(),
+                    box.height(),
+                    box.length());
                 NumberInput num = (NumberInput) widgetMap.get("BX");
                 num.setValue(box.x1() / scaleInput.getFloatValue());
             }
@@ -1059,10 +1147,17 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
-                box.setBounds(box.x1() + 1.f * scaleInput.getFloatValue(), box.y1(), box.z1(), box.width(), box.height(), box.length());
+                box.setBounds(
+                    box.x1() + 1.f * scaleInput.getFloatValue(),
+                    box.y1(),
+                    box.z1(),
+                    box.width(),
+                    box.height(),
+                    box.length());
                 NumberInput num = (NumberInput) widgetMap.get("BX");
                 num.setValue(box.x1() / scaleInput.getFloatValue());
             }
@@ -1070,10 +1165,17 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.x1() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
-                box.setBounds(value * scaleInput.getFloatValue(), box.y1(), box.z1(), box.width(), box.height(), box.length());
+                box.setBounds(
+                    value * scaleInput.getFloatValue(),
+                    box.y1(),
+                    box.z1(),
+                    box.width(),
+                    box.height(),
+                    box.length());
             }
         };
         primitiveControlArea.addGuiElement(input);
@@ -1082,16 +1184,22 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* BY *********************************/
         label = new Label(c0, totalHeight, "Y");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
-                box.setBounds(box.x1(), box.y1() - 1.f * scaleInput.getFloatValue(), box.z1(), box.width(), box.height(), box.length());
+                box.setBounds(
+                    box.x1(),
+                    box.y1() - 1.f * scaleInput.getFloatValue(),
+                    box.z1(),
+                    box.width(),
+                    box.height(),
+                    box.length());
                 NumberInput num = (NumberInput) widgetMap.get("BY");
                 num.setValue(box.y1() / scaleInput.getFloatValue());
             }
@@ -1099,10 +1207,17 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
-                box.setBounds(box.x1(), box.y1() + 1.f * scaleInput.getFloatValue(), box.z1(), box.width(), box.height(), box.length());
+                box.setBounds(
+                    box.x1(),
+                    box.y1() + 1.f * scaleInput.getFloatValue(),
+                    box.z1(),
+                    box.width(),
+                    box.height(),
+                    box.length());
                 NumberInput num = (NumberInput) widgetMap.get("BY");
                 num.setValue(box.y1() / scaleInput.getFloatValue());
             }
@@ -1110,10 +1225,17 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.y1() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
-                box.setBounds(box.x1(), value * scaleInput.getFloatValue(), box.z1(), box.width(), box.height(), box.length());
+                box.setBounds(
+                    box.x1(),
+                    value * scaleInput.getFloatValue(),
+                    box.z1(),
+                    box.width(),
+                    box.height(),
+                    box.length());
             }
         };
         primitiveControlArea.addGuiElement(input);
@@ -1122,16 +1244,22 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* BZ *********************************/
         label = new Label(c0, totalHeight, "Z");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1() - 1.f * scaleInput.getFloatValue(), box.width(), box.height(), box.length());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1() - 1.f * scaleInput.getFloatValue(),
+                    box.width(),
+                    box.height(),
+                    box.length());
                 NumberInput num = (NumberInput) widgetMap.get("BZ");
                 num.setValue(box.z1() / scaleInput.getFloatValue());
             }
@@ -1139,10 +1267,17 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1() + 1.f * scaleInput.getFloatValue(), box.width(), box.height(), box.length());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1() + 1.f * scaleInput.getFloatValue(),
+                    box.width(),
+                    box.height(),
+                    box.length());
                 NumberInput num = (NumberInput) widgetMap.get("BZ");
                 num.setValue(box.z1() / scaleInput.getFloatValue());
             }
@@ -1150,10 +1285,17 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.z1() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), value * scaleInput.getFloatValue(), box.width(), box.height(), box.length());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    value * scaleInput.getFloatValue(),
+                    box.width(),
+                    box.height(),
+                    box.length());
             }
         };
         primitiveControlArea.addGuiElement(input);
@@ -1167,10 +1309,17 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.width() - 1.f * scaleInput.getFloatValue(), box.height(), box.length());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.width() - 1.f * scaleInput.getFloatValue(),
+                    box.height(),
+                    box.length());
                 NumberInput num = (NumberInput) widgetMap.get("BW");
                 num.setValue(box.width() / scaleInput.getFloatValue());
             }
@@ -1178,10 +1327,17 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.width() + 1.f * scaleInput.getFloatValue(), box.height(), box.length());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.width() + 1.f * scaleInput.getFloatValue(),
+                    box.height(),
+                    box.length());
                 NumberInput num = (NumberInput) widgetMap.get("BW");
                 num.setValue(box.width() / scaleInput.getFloatValue());
             }
@@ -1189,10 +1345,17 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.width() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), value * scaleInput.getFloatValue(), box.height(), box.length());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    value * scaleInput.getFloatValue(),
+                    box.height(),
+                    box.length());
             }
         };
         primitiveControlArea.addGuiElement(input);
@@ -1206,10 +1369,17 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.width(), box.height() - 1.f * scaleInput.getFloatValue(), box.length());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.width(),
+                    box.height() - 1.f * scaleInput.getFloatValue(),
+                    box.length());
                 NumberInput num = (NumberInput) widgetMap.get("BH");
                 num.setValue(box.height() / scaleInput.getFloatValue());
             }
@@ -1217,10 +1387,17 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.width(), box.height() + 1.f * scaleInput.getFloatValue(), box.length());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.width(),
+                    box.height() + 1.f * scaleInput.getFloatValue(),
+                    box.length());
                 NumberInput num = (NumberInput) widgetMap.get("BH");
                 num.setValue(box.height() / scaleInput.getFloatValue());
             }
@@ -1228,10 +1405,17 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.height() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.width(), value * scaleInput.getFloatValue(), box.length());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.width(),
+                    value * scaleInput.getFloatValue(),
+                    box.length());
             }
         };
         primitiveControlArea.addGuiElement(input);
@@ -1240,16 +1424,22 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* BL *********************************/
         label = new Label(c0, totalHeight, "L");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.width(), box.height(), box.length() - 1.f * scaleInput.getFloatValue());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.width(),
+                    box.height(),
+                    box.length() - 1.f * scaleInput.getFloatValue());
                 NumberInput num = (NumberInput) widgetMap.get("BL");
                 num.setValue(box.length() / scaleInput.getFloatValue());
             }
@@ -1257,10 +1447,17 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.width(), box.height(), box.length() + 1.f * scaleInput.getFloatValue());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.width(),
+                    box.height(),
+                    box.length() + 1.f * scaleInput.getFloatValue());
                 NumberInput num = (NumberInput) widgetMap.get("BL");
                 num.setValue(box.length() / scaleInput.getFloatValue());
             }
@@ -1268,10 +1465,17 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.length() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveBox box = (PrimitiveBox) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.width(), box.height(), value * scaleInput.getFloatValue());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.width(),
+                    box.height(),
+                    value * scaleInput.getFloatValue());
             }
         };
         primitiveControlArea.addGuiElement(input);
@@ -1285,11 +1489,11 @@ public class GuiModelEditor extends GuiContainerBase {
 
     private int addTriangleControls(int totalHeight) {
         int w = ((width - xSize) / 2) - 17;
-        int c0 = 5;//label
-        int c1 = c0 + 17;//-
-        int c2 = c1 + 12;//20+12 --input
-        int c3 = 2 + w - 12;//+
-        int w2 = w - 24 - 20;//width of the input bar
+        int c0 = 5;// label
+        int c1 = c0 + 17;// -
+        int c2 = c1 + 12;// 20+12 --input
+        int c3 = 2 + w - 12;// +
+        int w2 = w - 24 - 20;// width of the input bar
 
         PrimitiveTriangle currentBox = (PrimitiveTriangle) getPrimitive();
 
@@ -1302,10 +1506,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1() - 1.f * scaleInput.getFloatValue(), box.y1(), box.z1(), box.x2(), box.y2(), box.z2(), box.x3(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1() - 1.f * scaleInput.getFloatValue(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3());
                 NumberInput num = (NumberInput) widgetMap.get("X1");
                 num.setValue(box.x1() / scaleInput.getFloatValue());
             }
@@ -1313,10 +1527,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1() + 1.f * scaleInput.getFloatValue(), box.y1(), box.z1(), box.x2(), box.y2(), box.z2(), box.x3(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1() + 1.f * scaleInput.getFloatValue(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3());
                 NumberInput num = (NumberInput) widgetMap.get("X1");
                 num.setValue(box.x1() / scaleInput.getFloatValue());
             }
@@ -1324,10 +1548,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.x1() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(value * scaleInput.getFloatValue(), box.y1(), box.z1(), box.x2(), box.y2(), box.z2(), box.x3(), box.y3(), box.z3());
+                box.setBounds(
+                    value * scaleInput.getFloatValue(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3());
             }
         };
         primitiveControlArea.addGuiElement(input);
@@ -1341,10 +1575,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1() - 1.f * scaleInput.getFloatValue(), box.z1(), box.x2(), box.y2(), box.z2(), box.x3(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1() - 1.f * scaleInput.getFloatValue(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3());
                 NumberInput num = (NumberInput) widgetMap.get("Y1");
                 num.setValue(box.y1() / scaleInput.getFloatValue());
             }
@@ -1352,10 +1596,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1() + 1.f * scaleInput.getFloatValue(), box.z1(), box.x2(), box.y2(), box.z2(), box.x3(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1() + 1.f * scaleInput.getFloatValue(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3());
                 NumberInput num = (NumberInput) widgetMap.get("Y1");
                 num.setValue(box.y1() / scaleInput.getFloatValue());
             }
@@ -1363,10 +1617,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.y1() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), value * scaleInput.getFloatValue(), box.z1(), box.x2(), box.y2(), box.z2(), box.x3(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    value * scaleInput.getFloatValue(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3());
             }
         };
         primitiveControlArea.addGuiElement(input);
@@ -1375,16 +1639,25 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* Z1 *********************************/
         label = new Label(c0, totalHeight, "Z1");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1() - 1.f * scaleInput.getFloatValue(), box.x2(), box.y2(), box.z2(), box.x3(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1() - 1.f * scaleInput.getFloatValue(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3());
                 NumberInput num = (NumberInput) widgetMap.get("Z1");
                 num.setValue(box.z1() / scaleInput.getFloatValue());
             }
@@ -1392,10 +1665,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1() + 1.f * scaleInput.getFloatValue(), box.x2(), box.y2(), box.z2(), box.x3(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1() + 1.f * scaleInput.getFloatValue(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3());
                 NumberInput num = (NumberInput) widgetMap.get("Z1");
                 num.setValue(box.z1() / scaleInput.getFloatValue());
             }
@@ -1403,10 +1686,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.z1() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), value * scaleInput.getFloatValue(), box.x2(), box.y2(), box.z2(), box.x3(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    value * scaleInput.getFloatValue(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3());
             }
         };
         primitiveControlArea.addGuiElement(input);
@@ -1415,16 +1708,25 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* X2 *********************************/
         label = new Label(c0, totalHeight, "X2");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.x2() - 1.f * scaleInput.getFloatValue(), box.y2(), box.z2(), box.x3(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2() - 1.f * scaleInput.getFloatValue(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3());
                 NumberInput num = (NumberInput) widgetMap.get("X2");
                 num.setValue(box.x2() / scaleInput.getFloatValue());
             }
@@ -1432,10 +1734,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.x2() + 1.f * scaleInput.getFloatValue(), box.y2(), box.z2(), box.x3(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2() + 1.f * scaleInput.getFloatValue(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3());
                 NumberInput num = (NumberInput) widgetMap.get("X2");
                 num.setValue(box.x2() / scaleInput.getFloatValue());
             }
@@ -1443,10 +1755,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.x2() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), value * scaleInput.getFloatValue(), box.y2(), box.z2(), box.x3(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    value * scaleInput.getFloatValue(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3());
             }
         };
         primitiveControlArea.addGuiElement(input);
@@ -1455,16 +1777,25 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* Y2 *********************************/
         label = new Label(c0, totalHeight, "Y2");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.x2(), box.y2() - 1.f * scaleInput.getFloatValue(), box.z2(), box.x3(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2() - 1.f * scaleInput.getFloatValue(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3());
                 NumberInput num = (NumberInput) widgetMap.get("Y2");
                 num.setValue(box.y2() / scaleInput.getFloatValue());
             }
@@ -1472,10 +1803,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.x2(), box.y2() + 1.f * scaleInput.getFloatValue(), box.z2(), box.x3(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2() + 1.f * scaleInput.getFloatValue(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3());
                 NumberInput num = (NumberInput) widgetMap.get("Y2");
                 num.setValue(box.y2() / scaleInput.getFloatValue());
             }
@@ -1483,10 +1824,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.y2() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.x2(), value * scaleInput.getFloatValue(), box.z2(), box.x3(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2(),
+                    value * scaleInput.getFloatValue(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3());
             }
         };
         primitiveControlArea.addGuiElement(input);
@@ -1495,16 +1846,25 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* Z2 *********************************/
         label = new Label(c0, totalHeight, "Z2");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.x2(), box.y2(), box.z2() - 1.f * scaleInput.getFloatValue(), box.x3(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2() - 1.f * scaleInput.getFloatValue(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3());
                 NumberInput num = (NumberInput) widgetMap.get("Z2");
                 num.setValue(box.z2() / scaleInput.getFloatValue());
             }
@@ -1512,10 +1872,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.x2(), box.y2(), box.z2() + 1.f * scaleInput.getFloatValue(), box.x3(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2() + 1.f * scaleInput.getFloatValue(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3());
                 NumberInput num = (NumberInput) widgetMap.get("Z2");
                 num.setValue(box.z2() / scaleInput.getFloatValue());
             }
@@ -1523,10 +1893,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.z2() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.x2(), box.y2(), value * scaleInput.getFloatValue(), box.x3(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2(),
+                    value * scaleInput.getFloatValue(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3());
             }
         };
         primitiveControlArea.addGuiElement(input);
@@ -1535,16 +1915,25 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* X3 *********************************/
         label = new Label(c0, totalHeight, "X3");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.x2(), box.y2(), box.z2(), box.x3() - 1.f * scaleInput.getFloatValue(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3() - 1.f * scaleInput.getFloatValue(),
+                    box.y3(),
+                    box.z3());
                 NumberInput num = (NumberInput) widgetMap.get("X3");
                 num.setValue(box.x3() / scaleInput.getFloatValue());
             }
@@ -1552,10 +1941,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.x2(), box.y2(), box.z2(), box.x3() + 1.f * scaleInput.getFloatValue(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3() + 1.f * scaleInput.getFloatValue(),
+                    box.y3(),
+                    box.z3());
                 NumberInput num = (NumberInput) widgetMap.get("X3");
                 num.setValue(box.x3() / scaleInput.getFloatValue());
             }
@@ -1563,10 +1962,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.x3() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.x2(), box.y2(), box.z2(), value * scaleInput.getFloatValue(), box.y3(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2(),
+                    value * scaleInput.getFloatValue(),
+                    box.y3(),
+                    box.z3());
             }
         };
         primitiveControlArea.addGuiElement(input);
@@ -1575,16 +1984,25 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* Y3 *********************************/
         label = new Label(c0, totalHeight, "Y3");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.x2(), box.y2(), box.z2(), box.x3(), box.y3() - 1.f * scaleInput.getFloatValue(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3() - 1.f * scaleInput.getFloatValue(),
+                    box.z3());
                 NumberInput num = (NumberInput) widgetMap.get("Y3");
                 num.setValue(box.y3() / scaleInput.getFloatValue());
             }
@@ -1592,10 +2010,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.x2(), box.y2(), box.z2(), box.x3(), box.y3() + 1.f * scaleInput.getFloatValue(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3() + 1.f * scaleInput.getFloatValue(),
+                    box.z3());
                 NumberInput num = (NumberInput) widgetMap.get("Y3");
                 num.setValue(box.y3() / scaleInput.getFloatValue());
             }
@@ -1603,10 +2031,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.y3() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.x2(), box.y2(), box.z2(), box.x3(), value * scaleInput.getFloatValue(), box.z3());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3(),
+                    value * scaleInput.getFloatValue(),
+                    box.z3());
             }
         };
         primitiveControlArea.addGuiElement(input);
@@ -1615,16 +2053,25 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* Z3 *********************************/
         label = new Label(c0, totalHeight, "Z3");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.x2(), box.y2(), box.z2(), box.x3(), box.y3(), box.z3() - 1.f * scaleInput.getFloatValue());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3() - 1.f * scaleInput.getFloatValue());
                 NumberInput num = (NumberInput) widgetMap.get("Z3");
                 num.setValue(box.z3() / scaleInput.getFloatValue());
             }
@@ -1632,10 +2079,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.x2(), box.y2(), box.z2(), box.x3(), box.y3(), box.z3() + 1.f * scaleInput.getFloatValue());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3(),
+                    box.z3() + 1.f * scaleInput.getFloatValue());
                 NumberInput num = (NumberInput) widgetMap.get("Z3");
                 num.setValue(box.z3() / scaleInput.getFloatValue());
             }
@@ -1643,10 +2100,20 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.z3() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
-                box.setBounds(box.x1(), box.y1(), box.z1(), box.x2(), box.y2(), box.z2(), box.x3(), box.y3(), value * scaleInput.getFloatValue());
+                box.setBounds(
+                    box.x1(),
+                    box.y1(),
+                    box.z1(),
+                    box.x2(),
+                    box.y2(),
+                    box.z2(),
+                    box.x3(),
+                    box.y3(),
+                    value * scaleInput.getFloatValue());
             }
         };
         primitiveControlArea.addGuiElement(input);
@@ -1655,9 +2122,9 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* FLIP *********************************/
         button = new Button(c0, totalHeight, 55, 12, "FLIP") {
+
             @Override
             protected void onPressed() {
                 PrimitiveTriangle box = (PrimitiveTriangle) getPrimitive();
@@ -1673,11 +2140,11 @@ public class GuiModelEditor extends GuiContainerBase {
 
     private int addQuadControls(int totalHeight) {
         int w = ((width - xSize) / 2) - 17;
-        int c0 = 5;//label
-        int c1 = c0 + 17;//-
-        int c2 = c1 + 12;//20+12 --input
-        int c3 = 2 + w - 12;//+
-        int w2 = w - 24 - 20;//width of the input bar
+        int c0 = 5;// label
+        int c1 = c0 + 17;// -
+        int c2 = c1 + 12;// 20+12 --input
+        int c3 = 2 + w - 12;// +
+        int w2 = w - 24 - 20;// width of the input bar
 
         PrimitiveQuad currentBox = (PrimitiveQuad) getPrimitive();
 
@@ -1690,6 +2157,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1701,6 +2169,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1712,6 +2181,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.rx(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1724,12 +2194,12 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* RY *********************************/
         label = new Label(c0, totalHeight, "RY");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1741,6 +2211,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1752,6 +2223,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.ry(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1764,12 +2236,12 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* RZ *********************************/
         label = new Label(c0, totalHeight, "RZ");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1781,6 +2253,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1792,6 +2265,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.rz(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1804,12 +2278,12 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* X1 *********************************/
         label = new Label(c0, totalHeight, "X1");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1821,6 +2295,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1832,6 +2307,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.x1() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1844,12 +2320,12 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* Y1 *********************************/
         label = new Label(c0, totalHeight, "Y1");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1861,6 +2337,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1872,6 +2349,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.y1() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1884,12 +2362,12 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* BW *********************************/
         label = new Label(c0, totalHeight, "BW");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1901,6 +2379,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1912,6 +2391,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.width() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1924,12 +2404,12 @@ public class GuiModelEditor extends GuiContainerBase {
 
         totalHeight += 12;
 
-
         /************************************* BH *********************************/
         label = new Label(c0, totalHeight, "BH");
         primitiveControlArea.addGuiElement(label);
 
         button = new Button(c1, totalHeight, 12, 12, "-") {
+
             @Override
             protected void onPressed() {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1941,6 +2421,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         button = new Button(c3, totalHeight, 12, 12, "+") {
+
             @Override
             protected void onPressed() {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1952,6 +2433,7 @@ public class GuiModelEditor extends GuiContainerBase {
         primitiveControlArea.addGuiElement(button);
 
         input = new NumberInput(c2, totalHeight, w2, currentBox.height() / scaleInput.getFloatValue(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 PrimitiveQuad box = (PrimitiveQuad) getPrimitive();
@@ -1976,11 +2458,11 @@ public class GuiModelEditor extends GuiContainerBase {
         ArrayList<ModelPiece> pieces = new ArrayList<ModelPiece>();
         model.getPieces(pieces);
 
-
         int totalHeight = 3;
         Label label = null;
 
         Listener listener = new Listener(Listener.MOUSE_UP) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (widget.isMouseOverElement(evt.mx, evt.my)) {
@@ -2007,7 +2489,8 @@ public class GuiModelEditor extends GuiContainerBase {
             pieceMap.put(label, piece);
             totalHeight += 12;
             for (Primitive primitive : piece.getPrimitives()) {
-                prefix = primitive instanceof PrimitiveBox ? "BOX" : primitive instanceof PrimitiveQuad ? "QUAD" : "TRI";
+                prefix = primitive instanceof PrimitiveBox ? "BOX"
+                    : primitive instanceof PrimitiveQuad ? "QUAD" : "TRI";
                 label = new Label(3, totalHeight, "  " + prefix + ":" + partNum);
                 label.addNewListener(listener);
                 partListArea.addGuiElement(label);

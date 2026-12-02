@@ -18,6 +18,7 @@ public class GuiWorksiteFishControl extends GuiContainerBase<ContainerWorksiteFi
     @Override
     public void initElements() {
         fishBox = new Checkbox(8, 8, 16, 16, "guistrings.automation.harvest_fish") {
+
             @Override
             public void onToggled() {
                 getContainer().harvestFish = checked();
@@ -27,6 +28,7 @@ public class GuiWorksiteFishControl extends GuiContainerBase<ContainerWorksiteFi
         addGuiElement(fishBox);
 
         inkBox = new Checkbox(8, 8 + 16, 16, 16, "guistrings.automation.harvest_ink") {
+
             @Override
             public void onToggled() {
                 getContainer().harvestInk = checked();
@@ -45,7 +47,12 @@ public class GuiWorksiteFishControl extends GuiContainerBase<ContainerWorksiteFi
     @Override
     protected boolean onGuiCloseRequested() {
         getContainer().sendSettingsToServer();
-        NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_WORKSITE_FISH_FARM, getContainer().tileEntity.xCoord, getContainer().tileEntity.yCoord, getContainer().tileEntity.zCoord);
+        NetworkHandler.INSTANCE.openGui(
+            player,
+            NetworkHandler.GUI_WORKSITE_FISH_FARM,
+            getContainer().tileEntity.xCoord,
+            getContainer().tileEntity.yCoord,
+            getContainer().tileEntity.zCoord);
         return false;
     }
 

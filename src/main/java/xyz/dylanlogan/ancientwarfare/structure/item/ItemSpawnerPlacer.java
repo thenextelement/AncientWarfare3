@@ -1,5 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.structure.item;
 
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
@@ -12,10 +14,9 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
-
-import java.util.List;
 
 public class ItemSpawnerPlacer extends Item {
 
@@ -25,12 +26,14 @@ public class ItemSpawnerPlacer extends Item {
         this.setTextureName("ancientwarfare:structure/" + itemName);
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean par4) {
         list.add(StatCollector.translateToLocal("guistrings.selected_mob") + ":");
-        if (stack.hasTagCompound() && stack.getTagCompound().hasKey("spawnerData")) {
-            NBTTagCompound tag = stack.getTagCompound().getCompoundTag("spawnerData");
+        if (stack.hasTagCompound() && stack.getTagCompound()
+            .hasKey("spawnerData")) {
+            NBTTagCompound tag = stack.getTagCompound()
+                .getCompoundTag("spawnerData");
             String mobID = tag.getString("EntityId");
             if (mobID.isEmpty()) {
                 list.add(StatCollector.translateToLocal("guistrings.no_selection"));
@@ -53,10 +56,12 @@ public class ItemSpawnerPlacer extends Item {
         if (player.capabilities.isCreativeMode && player.isSneaking()) {
             NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_SPAWNER, 0, 0, 0);
         } else if (mophit != null && mophit.typeOfHit == MovingObjectType.BLOCK) {
-            if (stack.hasTagCompound() && stack.getTagCompound().hasKey("spawnerData")) {
+            if (stack.hasTagCompound() && stack.getTagCompound()
+                .hasKey("spawnerData")) {
                 BlockPosition hit = new BlockPosition(mophit);
                 if (player.worldObj.setBlock(hit.x, hit.y, hit.z, Blocks.mob_spawner)) {
-                    NBTTagCompound tag = stack.getTagCompound().getCompoundTag("spawnerData");
+                    NBTTagCompound tag = stack.getTagCompound()
+                        .getCompoundTag("spawnerData");
                     tag.setInteger("x", hit.x);
                     tag.setInteger("y", hit.y);
                     tag.setInteger("z", hit.z);

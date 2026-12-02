@@ -1,11 +1,12 @@
 package xyz.dylanlogan.ancientwarfare.structure.town;
 
+import java.util.*;
+
 import net.minecraft.block.Block;
+
 import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
 import xyz.dylanlogan.ancientwarfare.structure.town.TownTemplate.TownStructureEntry;
 import xyz.dylanlogan.ancientwarfare.structure.town.TownTemplate.TownWallEntry;
-
-import java.util.*;
 
 public class TownTemplateParser {
 
@@ -96,12 +97,14 @@ public class TownTemplateParser {
     private static void parseUniqueStructures(Iterator<String> it, TownTemplate template) {
         String line;
         while (it.hasNext() && (line = it.next()) != null) {
-            if (line.toLowerCase(Locale.ENGLISH).startsWith(":enduniquestructures")) {
+            if (line.toLowerCase(Locale.ENGLISH)
+                .startsWith(":enduniquestructures")) {
                 break;
             } else {
                 TownStructureEntry e = parseStructureName(line);
                 if (e != null) {
-                    template.getUniqueStructureEntries().add(e);
+                    template.getUniqueStructureEntries()
+                        .add(e);
                 }
             }
         }
@@ -110,12 +113,14 @@ public class TownTemplateParser {
     private static void parseMainStructures(Iterator<String> it, TownTemplate template) {
         String line;
         while (it.hasNext() && (line = it.next()) != null) {
-            if (line.toLowerCase(Locale.ENGLISH).startsWith(":endmainstructures")) {
+            if (line.toLowerCase(Locale.ENGLISH)
+                .startsWith(":endmainstructures")) {
                 break;
             } else {
                 TownStructureEntry e = parseStructureName(line);
                 if (e != null) {
-                    template.getMainStructureEntries().add(e);
+                    template.getMainStructureEntries()
+                        .add(e);
                 }
             }
         }
@@ -124,12 +129,14 @@ public class TownTemplateParser {
     private static void parseHouseStructures(Iterator<String> it, TownTemplate template) {
         String line;
         while (it.hasNext() && (line = it.next()) != null) {
-            if (line.toLowerCase(Locale.ENGLISH).startsWith(":endhousestructures")) {
+            if (line.toLowerCase(Locale.ENGLISH)
+                .startsWith(":endhousestructures")) {
                 break;
             } else {
                 TownStructureEntry e = parseStructureWeight(line);
                 if (e != null) {
-                    template.getHouseStructureEntries().add(e);
+                    template.getHouseStructureEntries()
+                        .add(e);
                 }
             }
         }
@@ -138,12 +145,14 @@ public class TownTemplateParser {
     private static void parseCosmetics(Iterator<String> it, TownTemplate template) {
         String line;
         while (it.hasNext() && (line = it.next()) != null) {
-            if (line.toLowerCase(Locale.ENGLISH).startsWith(":endcosmeticstructures")) {
+            if (line.toLowerCase(Locale.ENGLISH)
+                .startsWith(":endcosmeticstructures")) {
                 break;
             } else {
                 TownStructureEntry e = parseStructureWeight(line);
                 if (e != null) {
-                    template.getCosmeticEntries().add(e);
+                    template.getCosmeticEntries()
+                        .add(e);
                 }
             }
         }
@@ -152,12 +161,14 @@ public class TownTemplateParser {
     private static void parseExteriorStructures(Iterator<String> it, TownTemplate template) {
         String line;
         while (it.hasNext() && (line = it.next()) != null) {
-            if (line.toLowerCase(Locale.ENGLISH).startsWith(":endexteriorstructures")) {
+            if (line.toLowerCase(Locale.ENGLISH)
+                .startsWith(":endexteriorstructures")) {
                 break;
             } else {
                 TownStructureEntry e = parseStructureWeight(line);
                 if (e != null) {
-                    template.getExteriorStructureEntries().add(e);
+                    template.getExteriorStructureEntries()
+                        .add(e);
                 }
             }
         }
@@ -166,7 +177,8 @@ public class TownTemplateParser {
     private static void parseWalls(Iterator<String> it, TownTemplate template) {
         String line;
         while (it.hasNext() && (line = it.next()) != null) {
-            if (line.toLowerCase(Locale.ENGLISH).startsWith(":endwalls")) {
+            if (line.toLowerCase(Locale.ENGLISH)
+                .startsWith(":endwalls")) {
                 break;
             } else {
                 TownWallEntry e = parseWall(line);
@@ -180,7 +192,8 @@ public class TownTemplateParser {
     private static void parseWallPatterns(Iterator<String> it, TownTemplate template) {
         String line;
         while (it.hasNext() && (line = it.next()) != null) {
-            if (line.toLowerCase(Locale.ENGLISH).startsWith(":endwallpaterns")) {
+            if (line.toLowerCase(Locale.ENGLISH)
+                .startsWith(":endwallpaterns")) {
                 break;
             } else {
                 String[] bits = line.split(":", -1);
@@ -227,7 +240,11 @@ public class TownTemplateParser {
 
     private static TownWallEntry parseWall(String line) {
         String[] bits = line.split(":", -1);
-        return new TownWallEntry(bits[0], bits[1], StringTools.safeParseInt(bits[2]), StringTools.safeParseInt(bits[3]));
+        return new TownWallEntry(
+            bits[0],
+            bits[1],
+            StringTools.safeParseInt(bits[2]),
+            StringTools.safeParseInt(bits[3]));
     }
 
     private static int[] parseWallPattern(String line) {

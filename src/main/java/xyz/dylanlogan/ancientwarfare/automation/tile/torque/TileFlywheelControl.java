@@ -5,6 +5,7 @@ import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.multiblock.TileFlywheelStorage;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITorque.TorqueCell;
 
@@ -114,7 +115,7 @@ public abstract class TileFlywheelControl extends TileTorqueSingleCell {
 
     protected double getFlywheelEnergy() {
         TileFlywheelStorage storage = getControlledFlywheel();
-        return storage == null ? 0 : storage.storedEnergy;//TODO
+        return storage == null ? 0 : storage.storedEnergy;// TODO
     }
 
     @Override
@@ -191,7 +192,7 @@ public abstract class TileFlywheelControl extends TileTorqueSingleCell {
         return null;
     }
 
-    //*************************************** NBT / DATA PACKET ***************************************//
+    // *************************************** NBT / DATA PACKET ***************************************//
     @Override
     public NBTTagCompound getDescriptionTag() {
         NBTTagCompound tag = super.getDescriptionTag();

@@ -1,7 +1,5 @@
 package xyz.dylanlogan.ancientwarfare.structure.block;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -9,6 +7,9 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockIconMap;
 import xyz.dylanlogan.ancientwarfare.structure.item.AWStructuresItemLoader;
 import xyz.dylanlogan.ancientwarfare.structure.tile.TileStructureBuilder;
@@ -61,7 +62,8 @@ public class BlockStructureBuilder extends Block {
     }
 
     @Override
-    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float vecX, float vecY, float vecZ) {
+    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float vecX,
+        float vecY, float vecZ) {
         if (!world.isRemote) {
             TileEntity te = world.getTileEntity(x, y, z);
             if (te instanceof TileStructureBuilder) {

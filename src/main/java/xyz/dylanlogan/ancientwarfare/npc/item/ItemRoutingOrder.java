@@ -1,17 +1,18 @@
 package xyz.dylanlogan.ancientwarfare.npc.item;
 
+import java.util.ArrayList;
+import java.util.Collection;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.MovingObjectPosition.MovingObjectType;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.RayTraceUtils;
 import xyz.dylanlogan.ancientwarfare.npc.orders.RoutingOrder;
-
-import java.util.ArrayList;
-import java.util.Collection;
 
 public class ItemRoutingOrder extends ItemOrders {
 
@@ -28,10 +29,8 @@ public class ItemRoutingOrder extends ItemOrders {
     }
 
     @Override
-    public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player)
-    {
-        if(!world.isRemote)
-            NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_NPC_ROUTING_ORDER, 0, 0, 0);
+    public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
+        if (!world.isRemote) NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_NPC_ROUTING_ORDER, 0, 0, 0);
         return stack;
     }
 

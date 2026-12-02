@@ -1,12 +1,13 @@
 package xyz.dylanlogan.ancientwarfare.structure.gui;
 
-import net.minecraft.client.Minecraft;
-import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplateClient;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
+
+import net.minecraft.client.Minecraft;
+
+import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplateClient;
 
 public class GuiStructureSelectionDraftingStation extends GuiStructureSelectionBase {
 
@@ -34,7 +35,8 @@ public class GuiStructureSelectionDraftingStation extends GuiStructureSelectionB
 
     @Override
     protected boolean onGuiCloseRequested() {
-        Minecraft.getMinecraft().displayGuiScreen(parent);
+        Minecraft.getMinecraft()
+            .displayGuiScreen(parent);
         return false;
     }
 

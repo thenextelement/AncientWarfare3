@@ -1,7 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.structure.item;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import java.util.List;
+import java.util.Set;
+
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -9,14 +10,14 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import xyz.dylanlogan.ancientwarfare.core.input.InputHandler;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IItemKeyInterface;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.structure.event.IBoxRenderer;
-
-import java.util.List;
-import java.util.Set;
 
 public class ItemConstructionTool extends Item implements IItemKeyInterface, IBoxRenderer {
 
@@ -26,7 +27,7 @@ public class ItemConstructionTool extends Item implements IItemKeyInterface, IBo
         this.setCreativeTab(AWStructuresItemLoader.structureTab);
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     @SideOnly(Side.CLIENT)
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean wtf) {
@@ -36,7 +37,8 @@ public class ItemConstructionTool extends Item implements IItemKeyInterface, IBo
         }
         String text = StatCollector.translateToLocal("guistrings.construction.mode") + ": " + settings.type;
         list.add(text);
-        text = StatCollector.translateToLocal("guistrings.construction.fill_block") + ": " + Block.blockRegistry.getNameForObject(settings.block);
+        text = StatCollector.translateToLocal("guistrings.construction.fill_block") + ": "
+            + Block.blockRegistry.getNameForObject(settings.block);
         list.add(text);
 
         String keyText;
@@ -65,32 +67,31 @@ public class ItemConstructionTool extends Item implements IItemKeyInterface, IBo
     }
 
     @Override
-    public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player)
-    {
-        if(world.isRemote){
+    public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
+        if (world.isRemote) {
             return stack;
         }
         ConstructionSettings settings = getSettings(stack);
-        if(settings==null){
+        if (settings == null) {
             return stack;
         }
         switch (settings.type) {
             case SOLID_FILL: {
                 handleSolidFill(player, settings);
             }
-            break;
+                break;
             case BOX_FILL: {
                 handleBoxFill(player, settings);
             }
-            break;
+                break;
             case LAKE_FILL: {
                 handleLakeFill(player, settings);
             }
-            break;
+                break;
             case LAYER_FILL: {
                 handleLayerFill(player, settings);
             }
-            break;
+                break;
         }
         return stack;
     }
@@ -141,7 +142,15 @@ public class ItemConstructionTool extends Item implements IItemKeyInterface, IBo
             if (pos != null) {
                 Block block = player.worldObj.getBlock(pos.x, pos.y, pos.z);
                 int meta = player.worldObj.getBlockMetadata(pos.x, pos.y, pos.z);
-                Set<BlockPosition> toFill = new FloodFillPathfinder(player.worldObj, pos.x, pos.y, pos.z, block, meta, false, true).doFloodFill();
+                Set<BlockPosition> toFill = new FloodFillPathfinder(
+                    player.worldObj,
+                    pos.x,
+                    pos.y,
+                    pos.z,
+                    block,
+                    meta,
+                    false,
+                    true).doFloodFill();
                 for (BlockPosition p1 : toFill) {
                     player.worldObj.setBlock(p1.x, p1.y, p1.z, settings.block, settings.meta, 3);
                 }
@@ -155,7 +164,15 @@ public class ItemConstructionTool extends Item implements IItemKeyInterface, IBo
             if (pos != null) {
                 Block block = player.worldObj.getBlock(pos.x, pos.y, pos.z);
                 int meta = player.worldObj.getBlockMetadata(pos.x, pos.y, pos.z);
-                Set<BlockPosition> toFill = new FloodFillPathfinder(player.worldObj, pos.x, pos.y, pos.z, block, meta, false, false).doFloodFill();
+                Set<BlockPosition> toFill = new FloodFillPathfinder(
+                    player.worldObj,
+                    pos.x,
+                    pos.y,
+                    pos.z,
+                    block,
+                    meta,
+                    false,
+                    false).doFloodFill();
                 for (BlockPosition p1 : toFill) {
                     player.worldObj.setBlock(p1.x, p1.y, p1.z, settings.block, settings.meta, 3);
                 }
@@ -171,16 +188,16 @@ public class ItemConstructionTool extends Item implements IItemKeyInterface, IBo
     @Override
     public void onKeyAction(EntityPlayer player, ItemStack stack, ItemKey key) {
         ConstructionSettings settings = getSettings(stack);
-        if(settings==null){
+        if (settings == null) {
             return;
         }
         switch (key) {
-            case KEY_0://toggle mode
+            case KEY_0:// toggle mode
             {
                 settings.type = settings.type.next();
             }
-            break;
-            case KEY_1://source block
+                break;
+            case KEY_1:// source block
             {
                 BlockPosition pos = BlockTools.getBlockClickedOn(player, player.worldObj, player.isSneaking());
                 if (pos != null) {
@@ -189,8 +206,8 @@ public class ItemConstructionTool extends Item implements IItemKeyInterface, IBo
                     writeConstructionSettings(stack, settings);
                 }
             }
-            return;
-            case KEY_2://pos1
+                return;
+            case KEY_2:// pos1
             {
                 BlockPosition pos = BlockTools.getBlockClickedOn(player, player.worldObj, player.isSneaking());
                 if (pos != null) {
@@ -198,8 +215,8 @@ public class ItemConstructionTool extends Item implements IItemKeyInterface, IBo
                     writeConstructionSettings(stack, settings);
                 }
             }
-            return;
-            case KEY_3://pos2
+                return;
+            case KEY_3:// pos2
             {
                 BlockPosition pos = BlockTools.getBlockClickedOn(player, player.worldObj, player.isSneaking());
                 if (pos != null) {
@@ -207,13 +224,13 @@ public class ItemConstructionTool extends Item implements IItemKeyInterface, IBo
                     writeConstructionSettings(stack, settings);
                 }
             }
-            return;
-            case KEY_4://clear pos
+                return;
+            case KEY_4:// clear pos
             {
                 settings.pos1 = null;
                 settings.pos2 = null;
             }
-            break;
+                break;
         }
         writeConstructionSettings(stack, settings);
     }
@@ -221,8 +238,11 @@ public class ItemConstructionTool extends Item implements IItemKeyInterface, IBo
     public static ConstructionSettings getSettings(ItemStack item) {
         if (item.getItem() instanceof ItemConstructionTool) {
             ConstructionSettings settings = new ConstructionSettings();
-            if (item.hasTagCompound() && item.getTagCompound().hasKey("constructionSettings")) {
-                settings.readFromNBT(item.getTagCompound().getCompoundTag("constructionSettings"));
+            if (item.hasTagCompound() && item.getTagCompound()
+                .hasKey("constructionSettings")) {
+                settings.readFromNBT(
+                    item.getTagCompound()
+                        .getCompoundTag("constructionSettings"));
             }
             return settings;
         }
@@ -238,7 +258,7 @@ public class ItemConstructionTool extends Item implements IItemKeyInterface, IBo
     @Override
     public void renderBox(EntityPlayer player, ItemStack stack, float delta) {
         ConstructionSettings settings = getSettings(stack);
-        if(settings==null){
+        if (settings == null) {
             return;
         }
         BlockPosition p1, p2;
@@ -254,6 +274,7 @@ public class ItemConstructionTool extends Item implements IItemKeyInterface, IBo
     }
 
     public static final class ConstructionSettings {
+
         Block block;
         int meta;
         BlockPosition pos1;

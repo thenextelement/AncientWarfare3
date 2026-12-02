@@ -1,8 +1,11 @@
 package xyz.dylanlogan.ancientwarfare.structure.gui;
 
+import java.io.File;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.StatCollector;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.Listener;
@@ -10,8 +13,6 @@ import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
 import xyz.dylanlogan.ancientwarfare.structure.container.ContainerStructureScanner;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.validation.StructureValidationType;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.validation.StructureValidator;
-
-import java.io.File;
 
 public class GuiStructureScanner extends GuiContainerBase<ContainerStructureScanner> {
 
@@ -34,11 +35,41 @@ public class GuiStructureScanner extends GuiContainerBase<ContainerStructureScan
         this.addGuiElement(label);
 
         nameInput = new Text(8, 8 + 12, 160, "", this);
-        nameInput.removeAllowedChars('/', '\\', '$', '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', ':', ';', '"', '\'', '+', '=', '<', '>', '?', '.', ',', '[', ']', '{', '}', '|');
+        nameInput.removeAllowedChars(
+            '/',
+            '\\',
+            '$',
+            '!',
+            '@',
+            '#',
+            '$',
+            '%',
+            '^',
+            '&',
+            '*',
+            '(',
+            ')',
+            ':',
+            ';',
+            '"',
+            '\'',
+            '+',
+            '=',
+            '<',
+            '>',
+            '?',
+            '.',
+            ',',
+            '[',
+            ']',
+            '{',
+            '}',
+            '|');
         this.addGuiElement(nameInput);
 
         Button button = new Button(256 - 55 - 8, 8, 55, 16, "guistrings.export");
         button.addNewListener(new Listener(Listener.MOUSE_UP) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (widget.isMouseOverElement(evt.mx, evt.my)) {
@@ -50,6 +81,7 @@ public class GuiStructureScanner extends GuiContainerBase<ContainerStructureScan
         this.addGuiElement(button);
 
         button = new Button(256 - 55 - 8, 8 + 16, 55, 16, "guistrings.cancel") {
+
             @Override
             protected void onPressed() {
                 closeGui();
@@ -65,41 +97,52 @@ public class GuiStructureScanner extends GuiContainerBase<ContainerStructureScan
         includeOnExport = box;
         totalHeight += 16 + 8;
 
-        validationTypeLabel = new Label(8, totalHeight, StatCollector.translateToLocal("guistrings.validation_type") + " " + validationType.getName());
+        validationTypeLabel = new Label(
+            8,
+            totalHeight,
+            StatCollector.translateToLocal("guistrings.validation_type") + " " + validationType.getName());
         this.addGuiElement(validationTypeLabel);
         totalHeight += 10;
 
         button = new Button(8, totalHeight, 120, 16, "guistrings.setup_validation") {
+
             @Override
             protected void onPressed() {
-                Minecraft.getMinecraft().displayGuiScreen(new GuiStructureValidationSettings(GuiStructureScanner.this));
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(new GuiStructureValidationSettings(GuiStructureScanner.this));
             }
         };
         this.addGuiElement(button);
         totalHeight += 16;
 
         button = new Button(8, totalHeight, 120, 16, "guistrings.select_biomes") {
+
             @Override
             protected void onPressed() {
-                Minecraft.getMinecraft().displayGuiScreen(new GuiStructureBiomeSelection(GuiStructureScanner.this));
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(new GuiStructureBiomeSelection(GuiStructureScanner.this));
             }
         };
         this.addGuiElement(button);
         totalHeight += 16;
 
         button = new Button(8, totalHeight, 120, 16, "guistrings.select_blocks") {
+
             @Override
             protected void onPressed() {
-                Minecraft.getMinecraft().displayGuiScreen(new GuiStructureBlockSelection(GuiStructureScanner.this));
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(new GuiStructureBlockSelection(GuiStructureScanner.this));
             }
         };
         this.addGuiElement(button);
         totalHeight += 16;
 
         button = new Button(8, totalHeight, 120, 16, "guistrings.select_dimensions") {
+
             @Override
             protected void onPressed() {
-                Minecraft.getMinecraft().displayGuiScreen(new GuiDimensionSelection(GuiStructureScanner.this));
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(new GuiDimensionSelection(GuiStructureScanner.this));
             }
         };
         this.addGuiElement(button);
@@ -108,13 +151,15 @@ public class GuiStructureScanner extends GuiContainerBase<ContainerStructureScan
 
     @Override
     public void setupElements() {
-        validationTypeLabel.setText(StatCollector.translateToLocal("guistrings.validation_type") + " " + validationType.getName());
+        validationTypeLabel
+            .setText(StatCollector.translateToLocal("guistrings.validation_type") + " " + validationType.getName());
     }
 
     private void export() {
         String name = nameInput.getText();
         if (!validateName(name)) {
-            Minecraft.getMinecraft().displayGuiScreen(new GuiStructureIncorrectName(this));
+            Minecraft.getMinecraft()
+                .displayGuiScreen(new GuiStructureIncorrectName(this));
         } else {
             NBTTagCompound val = new NBTTagCompound();
             validator.writeToNBT(val);
@@ -136,7 +181,7 @@ public class GuiStructureScanner extends GuiContainerBase<ContainerStructureScan
     }
 
     private boolean validateChar(char ch) {
-        return ch != File.separatorChar;//TODO validate chars
+        return ch != File.separatorChar;// TODO validate chars
     }
 
 }

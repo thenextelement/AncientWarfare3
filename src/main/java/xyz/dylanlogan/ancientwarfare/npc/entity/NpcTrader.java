@@ -11,6 +11,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.npc.ai.*;
 import xyz.dylanlogan.ancientwarfare.npc.ai.owned.*;
@@ -21,7 +22,7 @@ import xyz.dylanlogan.ancientwarfare.npc.trade.TradeList;
 
 public class NpcTrader extends NpcPlayerOwned {
 
-    private EntityPlayer trader;//used by guis/containers to prevent further interaction
+    private EntityPlayer trader;// used by guis/containers to prevent further interaction
     private TradeList tradeList = new TradeList();
     private NpcAIPlayerOwnedTrader tradeAI;
 
@@ -41,7 +42,7 @@ public class NpcTrader extends NpcPlayerOwned {
         this.tasks.addTask(6, new NpcAIPlayerOwnedIdleWhenHungry(this));
         this.tasks.addTask(7, new NpcAIMoveHome(this, 50F, 3F, 30F, 3F));
 
-        //post-100 -- used by delayed shared tasks (look at random stuff, wander)
+        // post-100 -- used by delayed shared tasks (look at random stuff, wander)
         this.tasks.addTask(101, new EntityAIWatchClosest2(this, EntityPlayer.class, 3.0F, 1.0F));
         this.tasks.addTask(102, new NpcAIWander(this));
         this.tasks.addTask(103, new EntityAIWatchClosest(this, EntityLiving.class, 8.0F));
@@ -56,7 +57,8 @@ public class NpcTrader extends NpcPlayerOwned {
     public void onOrdersInventoryChanged() {
         tradeList = null;
         if (isValidOrdersStack(ordersStack)) {
-            tradeList = TradeOrder.getTradeOrder(ordersStack).getTradeList();
+            tradeList = TradeOrder.getTradeOrder(ordersStack)
+                .getTradeList();
         }
         tradeAI.onOrdersUpdated();
     }
@@ -73,19 +75,20 @@ public class NpcTrader extends NpcPlayerOwned {
 
     @Override
     protected boolean interact(EntityPlayer player) {
-        boolean baton = player.getCurrentEquippedItem() != null && player.getCurrentEquippedItem().getItem() instanceof ItemCommandBaton;
+        boolean baton = player.getCurrentEquippedItem() != null && player.getCurrentEquippedItem()
+            .getItem() instanceof ItemCommandBaton;
         if (baton) {
             return false;
         }
         if (player.worldObj.isRemote) {
             return true;
         }
-        if (isOwner(player))//owner
+        if (isOwner(player))// owner
         {
             return tryCommand(player);
-        } else//non-owner
+        } else// non-owner
         {
-            if(trader!=null && !trader.isEntityAlive()){
+            if (trader != null && !trader.isEntityAlive()) {
                 closeTrade();
             }
             if (getFoodRemaining() > 0 && trader == null) {
@@ -96,11 +99,11 @@ public class NpcTrader extends NpcPlayerOwned {
         return true;
     }
 
-    public void startTrade(EntityPlayer player){
+    public void startTrade(EntityPlayer player) {
         trader = player;
     }
 
-    public void closeTrade(){
+    public void closeTrade() {
         trader = null;
     }
 
@@ -116,7 +119,10 @@ public class NpcTrader extends NpcPlayerOwned {
 
     @Override
     public boolean shouldBeAtHome() {
-        return (!worldObj.provider.hasNoSky && !worldObj.isDaytime()) || worldObj.canLightningStrikeAt(MathHelper.floor_double(this.posX), MathHelper.floor_double(this.posY), MathHelper.floor_double(this.posZ));
+        return (!worldObj.provider.hasNoSky && !worldObj.isDaytime()) || worldObj.canLightningStrikeAt(
+            MathHelper.floor_double(this.posX),
+            MathHelper.floor_double(this.posY),
+            MathHelper.floor_double(this.posZ));
     }
 
     @Override

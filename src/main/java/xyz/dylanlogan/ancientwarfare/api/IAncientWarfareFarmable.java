@@ -1,18 +1,21 @@
 package xyz.dylanlogan.ancientwarfare.api;
 
+import java.util.List;
+
 import net.minecraft.block.IGrowable;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
-import java.util.List;
-
 /**
- * Interface used for compatibility with Ancient Warfare crop farms for crops which don't follow the standard MinecraftForge crop code
+ * Interface used for compatibility with Ancient Warfare crop farms for crops which don't follow the standard
+ * MinecraftForge crop code
  * This interface has to be implemented in the Block class of your crops
  */
 public interface IAncientWarfareFarmable extends IGrowable {
+
     /**
      * Checks if the crop is mature and can be harvested by the crop farm
+     * 
      * @param world
      * @param x
      * @param y
@@ -24,6 +27,7 @@ public interface IAncientWarfareFarmable extends IGrowable {
     /**
      * This is called when the crop farm harvests this crop. The crop farm will do nothing with the crop.
      * All necessary operations to be performed on the crop should be done in this method.
+     * 
      * @param world
      * @param x
      * @param y

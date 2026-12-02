@@ -1,5 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.npc.entity;
 
+import java.util.List;
+
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLivingBase;
@@ -12,6 +14,7 @@ import net.minecraft.scoreboard.Team;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.npc.AncientWarfareNPC;
@@ -23,13 +26,11 @@ import xyz.dylanlogan.ancientwarfare.npc.npc_command.NpcCommand.CommandType;
 import xyz.dylanlogan.ancientwarfare.npc.orders.UpkeepOrder;
 import xyz.dylanlogan.ancientwarfare.npc.tile.TileTownHall;
 
-import java.util.List;
-
-public abstract class NpcPlayerOwned extends NpcBase implements IKeepFood{
+public abstract class NpcPlayerOwned extends NpcBase implements IKeepFood {
 
     public boolean isAlarmed = false;
-    
-    private Command playerIssuedCommand;//TODO load/save
+
+    private Command playerIssuedCommand;// TODO load/save
     private int foodValueRemaining = 0;
 
     protected NpcAIPlayerOwnedRideHorse horseAI;
@@ -124,7 +125,7 @@ public abstract class NpcPlayerOwned extends NpcBase implements IKeepFood{
         }
         if (!worldObj.blockExists(pos.x, pos.y, pos.z)) {
             return true;
-        }//cannot validate, unloaded...assume good
+        } // cannot validate, unloaded...assume good
         TileEntity te = worldObj.getTileEntity(pos.x, pos.y, pos.z);
         if (te instanceof TileTownHall) {
             if (canBeCommandedBy(((TileTownHall) te).getOwnerName())) {
@@ -143,7 +144,8 @@ public abstract class NpcPlayerOwned extends NpcBase implements IKeepFood{
     }
 
     /**
-     * input path from command baton - default implementation for player-owned NPC is to set current command==input command and then let AI do the rest
+     * input path from command baton - default implementation for player-owned NPC is to set current command==input
+     * command and then let AI do the rest
      */
     public void handlePlayerCommand(Command cmd) {
         if (cmd != null && cmd.type == CommandType.ATTACK) {
@@ -151,7 +153,7 @@ public abstract class NpcPlayerOwned extends NpcBase implements IKeepFood{
             AWLog.logDebug("Handling attack command : " + e);
             if (e instanceof EntityLivingBase) {
                 EntityLivingBase elb = (EntityLivingBase) e;
-                if (canTarget(elb))//only attacked allowed targets
+                if (canTarget(elb))// only attacked allowed targets
                 {
                     setAttackTarget(elb);
                 }
@@ -173,7 +175,9 @@ public abstract class NpcPlayerOwned extends NpcBase implements IKeepFood{
             return t != getTeam();
         } else if (e instanceof NpcFaction) {
             NpcFaction npc = (NpcFaction) e;
-            return npc.isHostileTowards(this);//cheap trick to determine if should be hostile or not using the faction-based npcs standing towards this players npcs...handled in NpcFaction
+            return npc.isHostileTowards(this);// cheap trick to determine if should be hostile or not using the
+                                              // faction-based npcs standing towards this players npcs...handled in
+                                              // NpcFaction
         } else if (e instanceof EntityPlayer) {
             Team t = ((EntityPlayer) e).getTeam();
             return t != getTeam();
@@ -191,10 +195,10 @@ public abstract class NpcPlayerOwned extends NpcBase implements IKeepFood{
     public boolean canTarget(Entity e) {
         if (e instanceof NpcPlayerOwned) {
             Team t = ((NpcPlayerOwned) e).getTeam();
-            return t != getTeam();//do not allow npcs to target their own teams npcs
+            return t != getTeam();// do not allow npcs to target their own teams npcs
         } else if (e instanceof EntityPlayer) {
             Team t = ((EntityPlayer) e).getTeam();
-            return t != getTeam();//do not allow npcs to target their own teams players
+            return t != getTeam();// do not allow npcs to target their own teams players
         }
         return e instanceof EntityLivingBase;
     }
@@ -202,7 +206,8 @@ public abstract class NpcPlayerOwned extends NpcBase implements IKeepFood{
     @Override
     public boolean canBeAttackedBy(Entity e) {
         if (e instanceof NpcPlayerOwned) {
-            return ((NpcPlayerOwned) e).getTeam() != getTeam();//can only be attacked by non-same team -- disable friendly fire and combat amongst neutrals
+            return ((NpcPlayerOwned) e).getTeam() != getTeam();// can only be attacked by non-same team -- disable
+                                                               // friendly fire and combat amongst neutrals
         }
         return true;
     }
@@ -270,7 +275,8 @@ public abstract class NpcPlayerOwned extends NpcBase implements IKeepFood{
 
     @Override
     protected boolean tryCommand(EntityPlayer player) {
-        if (this.canBeCommandedBy(player.getCommandSenderName()) && (getTeam() == null || getTeam().isSameTeam(player.getTeam()))) {
+        if (this.canBeCommandedBy(player.getCommandSenderName())
+            && (getTeam() == null || getTeam().isSameTeam(player.getTeam()))) {
             return super.tryCommand(player);
         }
         return false;
@@ -324,10 +330,10 @@ public abstract class NpcPlayerOwned extends NpcBase implements IKeepFood{
 
     @Override
     protected boolean interact(EntityPlayer player) {
-        if(getFoodRemaining() < getUpkeepAmount()){
+        if (getFoodRemaining() < getUpkeepAmount()) {
             int value = AncientWarfareNPC.statics.getFoodValue(player.getHeldItem());
-            if(value>0){
-                if(!worldObj.isRemote){
+            if (value > 0) {
+                if (!worldObj.isRemote) {
                     player.getHeldItem().stackSize--;
                 }
                 foodValueRemaining += value;

@@ -1,6 +1,5 @@
 package xyz.dylanlogan.ancientwarfare.core;
 
-import xyz.dylanlogan.ancientwarfare.Tags;
 import cpw.mods.fml.client.event.ConfigChangedEvent.OnConfigChangedEvent;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
@@ -12,6 +11,7 @@ import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import xyz.dylanlogan.ancientwarfare.Tags;
 import xyz.dylanlogan.ancientwarfare.core.block.AWCoreBlockLoader;
 import xyz.dylanlogan.ancientwarfare.core.command.CommandResearch;
 import xyz.dylanlogan.ancientwarfare.core.config.AWCoreStatics;
@@ -26,13 +26,11 @@ import xyz.dylanlogan.ancientwarfare.core.proxy.CommonProxyBase;
 import xyz.dylanlogan.ancientwarfare.core.research.ResearchGoal;
 import xyz.dylanlogan.ancientwarfare.core.research.ResearchTracker;
 
-@Mod
-        (
-                name = "Ancient Warfare Core",
-                modid = AncientWarfareCore.modID,
-                version = Tags.VERSION,
-                guiFactory = "xyz.dylanlogan.ancientwarfare.core.gui.options.OptionsGuiFactory"
-        )
+@Mod(
+    name = "Ancient Warfare Core",
+    modid = AncientWarfareCore.modID,
+    version = Tags.VERSION,
+    guiFactory = "xyz.dylanlogan.ancientwarfare.core.gui.options.OptionsGuiFactory")
 public class AncientWarfareCore {
 
     public static final String modID = "AncientWarfare";
@@ -40,11 +38,9 @@ public class AncientWarfareCore {
     @Instance(value = AncientWarfareCore.modID)
     public static AncientWarfareCore instance;
 
-    @SidedProxy
-            (
-                    clientSide = "xyz.dylanlogan.ancientwarfare.core.proxy.ClientProxy",
-                    serverSide = "xyz.dylanlogan.ancientwarfare.core.proxy.CommonProxyBase"
-            )
+    @SidedProxy(
+        clientSide = "xyz.dylanlogan.ancientwarfare.core.proxy.ClientProxy",
+        serverSide = "xyz.dylanlogan.ancientwarfare.core.proxy.CommonProxyBase")
     public static CommonProxyBase proxy;
 
     public static org.apache.logging.log4j.Logger log;
@@ -68,10 +64,13 @@ public class AncientWarfareCore {
         /**
          * register server-side network handler and anything that needs loaded on the event busses
          */
-        NetworkHandler.INSTANCE.registerNetwork();//register network handler, server side
-        FMLCommonHandler.instance().bus().register(ResearchTracker.INSTANCE);
-        FMLCommonHandler.instance().bus().register(this);
-
+        NetworkHandler.INSTANCE.registerNetwork();// register network handler, server side
+        FMLCommonHandler.instance()
+            .bus()
+            .register(ResearchTracker.INSTANCE);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(this);
 
         /**
          * register GUIs, containers, client-side network handler, renderers

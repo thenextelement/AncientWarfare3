@@ -1,19 +1,20 @@
 package xyz.dylanlogan.ancientwarfare.npc.ai.owned;
 
+import java.util.List;
+
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MathHelper;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IWorkSite;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.WorldTools;
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAI;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcWorker;
 
-import java.util.List;
-
 public class NpcAIPlayerOwnedFindWorksite extends NpcAI<NpcWorker> {
 
-    int lastExecuted = -1;//set to -1 default to trigger should execute lookup on first run
-    int checkFrequency = 200;//how often to recheck if orders and work target are both null
+    int lastExecuted = -1;// set to -1 default to trigger should execute lookup on first run
+    int checkFrequency = 200;// how often to recheck if orders and work target are both null
     int range = 40;
 
     public NpcAIPlayerOwnedFindWorksite(NpcWorker npc) {
@@ -25,7 +26,8 @@ public class NpcAIPlayerOwnedFindWorksite extends NpcAI<NpcWorker> {
         if (!npc.getIsAIEnabled()) {
             return false;
         }
-        return npc.ordersStack == null && npc.autoWorkTarget == null && (lastExecuted == -1 || npc.ticksExisted - lastExecuted > checkFrequency);
+        return npc.ordersStack == null && npc.autoWorkTarget == null
+            && (lastExecuted == -1 || npc.ticksExisted - lastExecuted > checkFrequency);
     }
 
     @Override
@@ -36,13 +38,14 @@ public class NpcAIPlayerOwnedFindWorksite extends NpcAI<NpcWorker> {
     @Override
     public void startExecuting() {
         lastExecuted = npc.ticksExisted;
-        if (npc.autoWorkTarget != null)//validate existing position
+        if (npc.autoWorkTarget != null)// validate existing position
         {
             BlockPosition pos = npc.autoWorkTarget;
             TileEntity te = npc.worldObj.getTileEntity(pos.x, pos.y, pos.z);
             if (te instanceof IWorkSite) {
                 IWorkSite site = (IWorkSite) te;
-                if (!npc.canWorkAt(site.getWorkType()) || (site.getTeam()!=null && !site.getTeam().isSameTeam(npc.getTeam())) || !site.hasWork()) {
+                if (!npc.canWorkAt(site.getWorkType()) || (site.getTeam() != null && !site.getTeam()
+                    .isSameTeam(npc.getTeam())) || !site.hasWork()) {
                     npc.autoWorkTarget = null;
                 }
             } else {
@@ -58,14 +61,21 @@ public class NpcAIPlayerOwnedFindWorksite extends NpcAI<NpcWorker> {
         int x = MathHelper.floor_double(npc.posX);
         int y = MathHelper.floor_double(npc.posY);
         int z = MathHelper.floor_double(npc.posZ);
-        List<TileEntity> tiles = WorldTools.getTileEntitiesInArea(npc.worldObj, x - range, y - range / 2, z - range, x + range, y + range / 2, z + range);
+        List<TileEntity> tiles = WorldTools.getTileEntitiesInArea(
+            npc.worldObj,
+            x - range,
+            y - range / 2,
+            z - range,
+            x + range,
+            y + range / 2,
+            z + range);
         IWorkSite site;
         TileEntity closestSite = null;
         double closestDist = -1;
         double dist;
         for (TileEntity te : tiles) {
             if (te instanceof IWorkSite) {
-                //TODO validate canBeCommandedBy to check if owner is valid....
+                // TODO validate canBeCommandedBy to check if owner is valid....
                 site = (IWorkSite) te;
                 if (site.getTeam() != npc.getTeam()) {
                     continue;

@@ -1,5 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.structure.tile;
 
+import java.util.List;
+import java.util.UUID;
+
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -7,10 +10,8 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MovingObjectPosition;
-import xyz.dylanlogan.ancientwarfare.structure.entity.EntityGate;
 
-import java.util.List;
-import java.util.UUID;
+import xyz.dylanlogan.ancientwarfare.structure.entity.EntityGate;
 
 public class TEGateProxy extends TileEntity {
 
@@ -48,14 +49,14 @@ public class TEGateProxy extends TileEntity {
     }
 
     public void onBlockAttacked(EntityPlayer player) {
-        if(this.owner != null){
-            DamageSource source = player!=null ? DamageSource.causePlayerDamage(player) : DamageSource.generic;
+        if (this.owner != null) {
+            DamageSource source = player != null ? DamageSource.causePlayerDamage(player) : DamageSource.generic;
             this.owner.attackEntityFrom(source, 1);
         }
     }
 
     public ItemStack onBlockPicked(MovingObjectPosition target) {
-        if(this.owner != null){
+        if (this.owner != null) {
             return owner.getPickedResult(target);
         }
         return null;
@@ -68,13 +69,14 @@ public class TEGateProxy extends TileEntity {
         }
         if (this.entityID == null) {
             this.noParentTicks++;
-        }
-        else if (this.owner == null) {
+        } else if (this.owner == null) {
             this.noParentTicks++;
             @SuppressWarnings("unchecked")
             List<Entity> entities = this.worldObj.loadedEntityList;
             for (Entity ent : entities) {
-                if (ent instanceof EntityGate && ent.getPersistentID() != null && ent.getPersistentID().equals(entityID)) {
+                if (ent instanceof EntityGate && ent.getPersistentID() != null
+                    && ent.getPersistentID()
+                        .equals(entityID)) {
                     this.owner = (EntityGate) ent;
                     this.noParentTicks = 0;
                     break;

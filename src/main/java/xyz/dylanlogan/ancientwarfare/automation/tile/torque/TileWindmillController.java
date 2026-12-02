@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.automation.tile.torque;
 
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.automation.config.AWAutomationStatics;
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.multiblock.TileWindmillBlade;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITorque.TorqueCell;

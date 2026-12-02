@@ -3,6 +3,7 @@ package xyz.dylanlogan.ancientwarfare.structure.template.build.validation;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
@@ -20,7 +21,8 @@ public class StructureValidatorWater extends StructureValidator {
     }
 
     @Override
-    public boolean validatePlacement(World world, int x, int y, int z, int face, StructureTemplate template, StructureBB bb) {
+    public boolean validatePlacement(World world, int x, int y, int z, int face, StructureTemplate template,
+        StructureBB bb) {
         int minY = getMinY(template, bb);
         return validateBorderBlocks(world, template, bb, 0, minY, true);
     }

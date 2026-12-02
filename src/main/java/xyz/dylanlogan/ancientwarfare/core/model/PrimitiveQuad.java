@@ -1,14 +1,15 @@
 package xyz.dylanlogan.ancientwarfare.core.model;
 
-import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
-import org.lwjgl.opengl.GL11;
-
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
+import org.lwjgl.opengl.GL11;
+
+import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
+
 public class PrimitiveQuad extends Primitive {
 
-    float x1, y1, x2, y2;//extends of bounding box in local space (post rotation) -- used for w/l/h for boxes
+    float x1, y1, x2, y2;// extends of bounding box in local space (post rotation) -- used for w/l/h for boxes
 
     public PrimitiveQuad(ModelPiece parent) {
         super(parent);
@@ -19,14 +20,14 @@ public class PrimitiveQuad extends Primitive {
         float px = 1.f / tw;
         float py = 1.f / th;
         float w = (x2 - x1) * 16.f;
-        float l = 1.f;//TODO fix this for proper texture handling
+        float l = 1.f;// TODO fix this for proper texture handling
         float h = (y2 - y1) * 16.f;
         float ty = this.ty();
         float tx = this.tx();
 
         float tx1, ty1, tx2, ty2;
 
-//render the cube. only called a single time when building the display list for a piece
+        // render the cube. only called a single time when building the display list for a piece
         if (rx != 0) {
             GL11.glRotatef(rx, 1, 0, 0);
         }
@@ -37,10 +38,9 @@ public class PrimitiveQuad extends Primitive {
             GL11.glRotatef(rz, 0, 0, 1);
         }
 
-
         GL11.glBegin(GL11.GL_QUADS);
 
-        //front side
+        // front side
         tx1 = (tx + l) * px;
         ty1 = (th - (ty + l + h)) * py;
         tx2 = (tx + l + w) * px;
@@ -73,14 +73,35 @@ public class PrimitiveQuad extends Primitive {
     @Override
     public void addPrimitiveLines(ArrayList<String> lines) {
         StringBuilder b = new StringBuilder("quad=" + parent.getName() + ",");
-        b.append(x).append(",").append(y).append(",").append(z).append(",").append(rx).append(",").append(ry).append(",").append(rz).append(",").append(tx()).append(",").append(ty()).append(",");
-        b.append(x1).append(",").append(y1).append(",").append(x2).append(",").append(y2);
+        b.append(x)
+            .append(",")
+            .append(y)
+            .append(",")
+            .append(z)
+            .append(",")
+            .append(rx)
+            .append(",")
+            .append(ry)
+            .append(",")
+            .append(rz)
+            .append(",")
+            .append(tx())
+            .append(",")
+            .append(ty())
+            .append(",");
+        b.append(x1)
+            .append(",")
+            .append(y1)
+            .append(",")
+            .append(x2)
+            .append(",")
+            .append(y2);
         lines.add(b.toString());
     }
 
     @Override
     public void readFromLine(String[] lineBits) {
-//  String parent = lineBits[0];
+        // String parent = lineBits[0];
         x = StringTools.safeParseFloat(lineBits[1]);
         y = StringTools.safeParseFloat(lineBits[2]);
         z = StringTools.safeParseFloat(lineBits[3]);

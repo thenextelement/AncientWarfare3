@@ -1,17 +1,18 @@
 package xyz.dylanlogan.ancientwarfare.core.container;
 
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IContainerGuiCallback;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.network.PacketGui;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
-
-import java.util.List;
 
 public class ContainerBase extends Container {
 
@@ -41,7 +42,7 @@ public class ContainerBase extends Container {
         int slotNum;
         int xPos;
         int yPos;
-        for (x = 0; x < 9; ++x)//add player hotbar slots
+        for (x = 0; x < 9; ++x)// add player hotbar slots
         {
             xPos = tx + x * 18;
             yPos = ty + gap + 3 * 18;
@@ -68,7 +69,8 @@ public class ContainerBase extends Container {
     }
 
     /**
-     * server side method to send a data-packet to the client-side GUI attached to the client-side version of this container
+     * server side method to send a data-packet to the client-side GUI attached to the client-side version of this
+     * container
      */
     protected final void sendDataToGui(NBTTagCompound data) {
         if (!player.worldObj.isRemote) {
@@ -183,7 +185,8 @@ public class ContainerBase extends Container {
      * @return true if item-stack was fully-consumed/merged
      */
     @Override
-    protected boolean mergeItemStack(ItemStack incomingStack, int startIndex, int endBeforeIndex, boolean iterateBackwards) {
+    protected boolean mergeItemStack(ItemStack incomingStack, int startIndex, int endBeforeIndex,
+        boolean iterateBackwards) {
         Slot slotFromContainer;
         ItemStack stackFromSlot;
         int currentIndex, start, stop, transferAmount;
@@ -197,7 +200,8 @@ public class ContainerBase extends Container {
                     continue;
                 }
                 stackFromSlot = slotFromContainer.getStack();
-                if (stackFromSlot == null || !InventoryTools.doItemStacksMatch(incomingStack, stackFromSlot, !incomingStack.getHasSubtypes(), false)) {
+                if (stackFromSlot == null || !InventoryTools
+                    .doItemStacksMatch(incomingStack, stackFromSlot, !incomingStack.getHasSubtypes(), false)) {
                     continue;
                 }
                 transferAmount = stackFromSlot.getMaxStackSize() - stackFromSlot.stackSize;

@@ -1,8 +1,13 @@
 package xyz.dylanlogan.ancientwarfare.core.gui.research;
 
+import java.util.List;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
+
+import org.lwjgl.input.Mouse;
+
 import xyz.dylanlogan.ancientwarfare.core.block.Direction;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerResearchBook;
@@ -12,9 +17,6 @@ import xyz.dylanlogan.ancientwarfare.core.gui.GuiResearchBook;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
 import xyz.dylanlogan.ancientwarfare.core.research.ResearchGoal;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
-import org.lwjgl.input.Mouse;
-
-import java.util.List;
 
 public class GuiResearchStation extends GuiContainerBase<ContainerResearchStation> {
 
@@ -32,7 +34,8 @@ public class GuiResearchStation extends GuiContainerBase<ContainerResearchStatio
 
     @Override
     public void initElements() {
-        String name = getContainer().researcherName == null ? "guistrings.research.no_researcher" : getContainer().researcherName;
+        String name = getContainer().researcherName == null ? "guistrings.research.no_researcher"
+            : getContainer().researcherName;
         researcherLabel = new Label(8, 8, name);
         addGuiElement(researcherLabel);
 
@@ -46,27 +49,33 @@ public class GuiResearchStation extends GuiContainerBase<ContainerResearchStatio
         }
         researchGoalLabel = new Label(80, 8 + 18 * 2, name);
         addGuiElement(researchGoalLabel);
-        addGuiElement(new Label(8, 8 + 18 * 2, StatCollector.translateToLocal("guistrings.research.current_goal") + ":"));
+        addGuiElement(
+            new Label(8, 8 + 18 * 2, StatCollector.translateToLocal("guistrings.research.current_goal") + ":"));
 
         bar = new ProgressBar(70, 8 + 18 * 2 + 12, 178 - 70 - 8, 12);
         addGuiElement(bar);
 
         Button button = new Button(178 - 8 - 110, 8 + 12 + 4, 110, 12, "guistrings.research.research_queue") {
+
             @Override
             protected void onPressed() {
                 getContainer().removeSlots();
-                Minecraft.getMinecraft().displayGuiScreen(new GuiResearchStationSelection(GuiResearchStation.this, Mouse.getX(), Mouse.getY()));
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(
+                        new GuiResearchStationSelection(GuiResearchStation.this, Mouse.getX(), Mouse.getY()));
             }
         };
         addGuiElement(button);
         info = new Button(30, 8 + 12 + 4, 24, 12, "guistrings.research.info") {
+
             @Override
             protected void onPressed() {
-                Minecraft.getMinecraft().displayGuiScreen(new GuiResearchBook(new ContainerResearchBook(getContainer().player, 0, 0, 0)));
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(new GuiResearchBook(new ContainerResearchBook(getContainer().player, 0, 0, 0)));
             }
         };
         addGuiElement(info);
-        if(getContainer().researcherName == null) {
+        if (getContainer().researcherName == null) {
             info.setEnabled(false);
         }
 
@@ -82,6 +91,7 @@ public class GuiResearchStation extends GuiContainerBase<ContainerResearchStatio
         addGuiElement(new Label(8 + 5 * 18, 8 + 3 * 18 + 10 + 4 + 10, "guistrings.research.needed"));
 
         useAdjacentInventory = new Checkbox(8, 8 + 3 * 18 + 6, 16, 16, "guistrings.research.adj_inv") {
+
             @Override
             public void onToggled() {
                 getContainer().toggleUseAdjacentInventory();
@@ -93,7 +103,14 @@ public class GuiResearchStation extends GuiContainerBase<ContainerResearchStatio
         useAdjacentInventory.setTooltip(tip);
         addGuiElement(useAdjacentInventory);
 
-        invDir = new Button(80, 8 + 3 * 18 + 6, 40, 16, Direction.getDirectionFor(getContainer().tileEntity.inventoryDirection.ordinal()).getTranslationKey()) {
+        invDir = new Button(
+            80,
+            8 + 3 * 18 + 6,
+            40,
+            16,
+            Direction.getDirectionFor(getContainer().tileEntity.inventoryDirection.ordinal())
+                .getTranslationKey()) {
+
             @Override
             protected void onPressed() {
                 getContainer().onDirPressed();
@@ -104,7 +121,14 @@ public class GuiResearchStation extends GuiContainerBase<ContainerResearchStatio
         tip.addTooltipElement(new Label(0, 0, "guistrings.research.invDir"));
         invDir.setTooltip(tip);
         addGuiElement(invDir);
-        invSide = new Button(120, 8 + 3 * 18 + 6, 40, 16, Direction.getDirectionFor(getContainer().tileEntity.inventorySide.ordinal()).getTranslationKey()) {
+        invSide = new Button(
+            120,
+            8 + 3 * 18 + 6,
+            40,
+            16,
+            Direction.getDirectionFor(getContainer().tileEntity.inventorySide.ordinal())
+                .getTranslationKey()) {
+
             @Override
             protected void onPressed() {
                 getContainer().onSidePressed();
@@ -119,13 +143,14 @@ public class GuiResearchStation extends GuiContainerBase<ContainerResearchStatio
 
     @Override
     public void setupElements() {
-        String name = getContainer().researcherName == null ? "guistrings.research.no_researcher" : getContainer().researcherName;
+        String name = getContainer().researcherName == null ? "guistrings.research.no_researcher"
+            : getContainer().researcherName;
         researcherLabel.setText(name);
 
         if (getContainer().researcherName == null) {
             cleanLayout();
             info.setEnabled(false);
-        }else{
+        } else {
             info.setEnabled(true);
         }
 
@@ -172,11 +197,15 @@ public class GuiResearchStation extends GuiContainerBase<ContainerResearchStatio
         researchGoalLabel.setText(name);
 
         useAdjacentInventory.setChecked(getContainer().useAdjacentInventory);
-        invDir.setText(Direction.getDirectionFor(getContainer().tileEntity.inventoryDirection.ordinal()).getTranslationKey());
-        invSide.setText(Direction.getDirectionFor(getContainer().tileEntity.inventorySide.ordinal()).getTranslationKey());
+        invDir.setText(
+            Direction.getDirectionFor(getContainer().tileEntity.inventoryDirection.ordinal())
+                .getTranslationKey());
+        invSide.setText(
+            Direction.getDirectionFor(getContainer().tileEntity.inventorySide.ordinal())
+                .getTranslationKey());
     }
 
-    private void cleanLayout(){
+    private void cleanLayout() {
         for (ItemSlot layoutSlot : layoutSlots) {
             layoutSlot.setItem(null);
         }

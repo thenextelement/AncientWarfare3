@@ -1,11 +1,12 @@
 package xyz.dylanlogan.ancientwarfare.structure.model;
 
 import net.minecraft.client.model.ModelRenderer;
+
 import xyz.dylanlogan.ancientwarfare.core.model.crafting_table.ModelCraftingBase;
 
-public class ModelDraftingStation extends ModelCraftingBase{
+public class ModelDraftingStation extends ModelCraftingBase {
 
-    public ModelDraftingStation(){
+    public ModelDraftingStation() {
         ModelRenderer paperLarge = new ModelRenderer(this, "paperLarge");
         paperLarge.setTextureOffset(65, 0);
         paperLarge.setRotationPoint(0, -12.01f, 0);
@@ -172,7 +173,7 @@ public class ModelDraftingStation extends ModelCraftingBase{
         super.addLegs(11);
     }
 
-    private void setPieceRotation(ModelRenderer piece){
+    private void setPieceRotation(ModelRenderer piece) {
         setPieceRotation(piece, 1.0402973E-9f, 1.0402973E-9f, 0);
     }
 }

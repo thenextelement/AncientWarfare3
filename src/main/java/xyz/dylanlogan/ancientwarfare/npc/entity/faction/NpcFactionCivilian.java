@@ -8,6 +8,7 @@ import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.ai.EntityAIWatchClosest2;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAIDoor;
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAIFollowPlayer;
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAIMoveHome;

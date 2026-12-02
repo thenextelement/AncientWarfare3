@@ -1,16 +1,17 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.build.validation;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.structure.block.BlockDataManager;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
 import xyz.dylanlogan.ancientwarfare.structure.world_gen.WorldStructureGenerator;
-
-import java.util.HashSet;
-import java.util.Set;
 
 public class StructureValidatorHarbor extends StructureValidator {
 
@@ -62,13 +63,15 @@ public class StructureValidatorHarbor extends StructureValidator {
     }
 
     @Override
-    public int getAdjustedSpawnY(World world, int x, int y, int z, int face, StructureTemplate template, StructureBB bb) {
+    public int getAdjustedSpawnY(World world, int x, int y, int z, int face, StructureTemplate template,
+        StructureBB bb) {
         testMin = new BlockPosition(x, y, z).moveForward(face, template.zOffset);
         return WorldStructureGenerator.getTargetY(world, testMin.x, testMin.z, false) + 1;
     }
 
     @Override
-    public boolean validatePlacement(World world, int x, int y, int z, int face, StructureTemplate template, StructureBB bb) {
+    public boolean validatePlacement(World world, int x, int y, int z, int face, StructureTemplate template,
+        StructureBB bb) {
         int bx, bz;
 
         int minY = getMinY(template, bb);

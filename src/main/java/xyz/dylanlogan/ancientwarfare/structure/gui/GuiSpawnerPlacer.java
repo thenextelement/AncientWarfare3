@@ -1,16 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.structure.gui;
 
+import java.util.HashMap;
+import java.util.Set;
+
 import net.minecraft.entity.EntityList;
-import net.minecraft.util.StatCollector;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.Listener;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
 import xyz.dylanlogan.ancientwarfare.structure.config.AWStructureStatics;
 import xyz.dylanlogan.ancientwarfare.structure.container.ContainerSpawnerPlacer;
-
-import java.util.HashMap;
-import java.util.Set;
 
 public class GuiSpawnerPlacer extends GuiContainerBase<ContainerSpawnerPlacer> {
 
@@ -33,6 +33,7 @@ public class GuiSpawnerPlacer extends GuiContainerBase<ContainerSpawnerPlacer> {
     @Override
     public void initElements() {
         Button button = new Button(256 - 8 - 55, 8, 55, 12, "guistrings.done") {
+
             @Override
             protected void onPressed() {
                 closeGui();
@@ -51,7 +52,7 @@ public class GuiSpawnerPlacer extends GuiContainerBase<ContainerSpawnerPlacer> {
         addGuiElement(attributesArea);
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public void setupElements() {
         typeSelectionArea.clearElements();
@@ -62,6 +63,7 @@ public class GuiSpawnerPlacer extends GuiContainerBase<ContainerSpawnerPlacer> {
         Set<String> mp = EntityList.stringToClassMapping.keySet();
 
         Listener listener = new Listener(Listener.MOUSE_UP) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (widget.isMouseOverElement(evt.mx, evt.my)) {
@@ -75,7 +77,7 @@ public class GuiSpawnerPlacer extends GuiContainerBase<ContainerSpawnerPlacer> {
         Label label;
         for (String name : mp) {
             if (AWStructureStatics.excludedSpawnerEntities.contains(name)) {
-                continue;//skip excluded entities
+                continue;// skip excluded entities
             }
             label = new Label(8, totalHeight, "entity." + name + ".name");
             label.addNewListener(listener);
@@ -94,6 +96,7 @@ public class GuiSpawnerPlacer extends GuiContainerBase<ContainerSpawnerPlacer> {
         label = new Label(8, totalHeight, "guistrings.spawner.delay");
         attributesArea.addGuiElement(label);
         input = new NumberInput(120, totalHeight, 112, getContainer().delay, this) {
+
             @Override
             public void onValueUpdated(float value) {
                 ((ContainerSpawnerPlacer) inventorySlots).delay = (short) value;
@@ -106,6 +109,7 @@ public class GuiSpawnerPlacer extends GuiContainerBase<ContainerSpawnerPlacer> {
         label = new Label(8, totalHeight, "guistrings.spawner.min_spawn_delay");
         attributesArea.addGuiElement(label);
         input = new NumberInput(120, totalHeight, 112, getContainer().minSpawnDelay, this) {
+
             @Override
             public void onValueUpdated(float value) {
                 getContainer().minSpawnDelay = (short) value;
@@ -118,6 +122,7 @@ public class GuiSpawnerPlacer extends GuiContainerBase<ContainerSpawnerPlacer> {
         label = new Label(8, totalHeight, "guistrings.spawner.max_spawn_delay");
         attributesArea.addGuiElement(label);
         input = new NumberInput(120, totalHeight, 112, getContainer().maxSpawnDelay, this) {
+
             @Override
             public void onValueUpdated(float value) {
                 getContainer().maxSpawnDelay = (short) value;
@@ -130,6 +135,7 @@ public class GuiSpawnerPlacer extends GuiContainerBase<ContainerSpawnerPlacer> {
         label = new Label(8, totalHeight, "guistrings.spawner.spawn_count");
         attributesArea.addGuiElement(label);
         input = new NumberInput(120, totalHeight, 112, getContainer().spawnCount, this) {
+
             @Override
             public void onValueUpdated(float value) {
                 getContainer().spawnCount = (short) value;
@@ -142,6 +148,7 @@ public class GuiSpawnerPlacer extends GuiContainerBase<ContainerSpawnerPlacer> {
         label = new Label(8, totalHeight, "guistrings.spawner.max_nearby_entities");
         attributesArea.addGuiElement(label);
         input = new NumberInput(120, totalHeight, 112, getContainer().maxNearbyEntities, this) {
+
             @Override
             public void onValueUpdated(float value) {
                 getContainer().maxNearbyEntities = (short) value;
@@ -154,6 +161,7 @@ public class GuiSpawnerPlacer extends GuiContainerBase<ContainerSpawnerPlacer> {
         label = new Label(8, totalHeight, "guistrings.required_player_range");
         attributesArea.addGuiElement(label);
         input = new NumberInput(120, totalHeight, 112, getContainer().requiredPlayerRange, this) {
+
             @Override
             public void onValueUpdated(float value) {
                 getContainer().requiredPlayerRange = (short) value;
@@ -166,6 +174,7 @@ public class GuiSpawnerPlacer extends GuiContainerBase<ContainerSpawnerPlacer> {
         label = new Label(8, totalHeight, "guistrings.spawner.spawn_range");
         attributesArea.addGuiElement(label);
         input = new NumberInput(120, totalHeight, 112, getContainer().spawnRange, this) {
+
             @Override
             public void onValueUpdated(float value) {
                 getContainer().spawnRange = (short) value;

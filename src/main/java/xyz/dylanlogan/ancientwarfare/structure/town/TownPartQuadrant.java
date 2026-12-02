@@ -1,11 +1,11 @@
 package xyz.dylanlogan.ancientwarfare.structure.town;
 
+import java.util.Collections;
+import java.util.List;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.Trig;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
-
-import java.util.Collections;
-import java.util.List;
 
 public class TownPartQuadrant {
 
@@ -41,11 +41,11 @@ public class TownPartQuadrant {
         int y1 = gen.maximalBounds.min.y;
         int y2 = gen.maximalBounds.max.y;
 
-        widthToUse--;//the forced road edge for first block
-        lengthToUse--;//the forced road edge for first block
+        widthToUse--;// the forced road edge for first block
+        lengthToUse--;// the forced road edge for first block
         while (widthToUse > 0) {
             widthToUse -= blockSize;
-            widthToUse -= 2;//end edge of block + front edge of next block
+            widthToUse -= 2;// end edge of block + front edge of next block
             xDivs++;
         }
         while (lengthToUse > 0) {
@@ -80,7 +80,13 @@ public class TownPartQuadrant {
 
                 sbb = new StructureBB(new BlockPosition(xStart, y1, zStart), new BlockPosition(xEnd, y2, zEnd));
                 borders = gridRoads ? getBordersGrid(xIndex, zIndex) : getBordersExterior(x, z);
-                distFromTownCenter = Trig.getDistance(sbb.getCenterX(), y1, sbb.getCenterZ(), gen.maximalBounds.getCenterX(), y1, gen.maximalBounds.getCenterZ());
+                distFromTownCenter = Trig.getDistance(
+                    sbb.getCenterX(),
+                    y1,
+                    sbb.getCenterZ(),
+                    gen.maximalBounds.getCenterX(),
+                    y1,
+                    gen.maximalBounds.getCenterZ());
                 block = new TownPartBlock(this, sbb, xIndex, zIndex, borders, distFromTownCenter);
 
                 setBlock(block, xIndex, zIndex);
@@ -110,15 +116,15 @@ public class TownPartQuadrant {
     private boolean[] getBordersGrid(int x, int z) {
         boolean[] borders = new boolean[4];
         if (zDir == Direction.NORTH) {
-            borders[Direction.SOUTH.ordinal()] = true;//has south
-            borders[Direction.NORTH.ordinal()] = z > 0;//not on northern edge
-        } else//zDir==Direction.SOUTH
+            borders[Direction.SOUTH.ordinal()] = true;// has south
+            borders[Direction.NORTH.ordinal()] = z > 0;// not on northern edge
+        } else// zDir==Direction.SOUTH
         {
-            borders[Direction.NORTH.ordinal()] = true;//has south
-            borders[Direction.SOUTH.ordinal()] = z < zDivs - 1;//not on souther edge
+            borders[Direction.NORTH.ordinal()] = true;// has south
+            borders[Direction.SOUTH.ordinal()] = z < zDivs - 1;// not on souther edge
         }
         if (xDir == Direction.WEST) {
-            borders[Direction.EAST.ordinal()] = true;//has east
+            borders[Direction.EAST.ordinal()] = true;// has east
             borders[Direction.WEST.ordinal()] = x > 0;
         } else {
             borders[Direction.WEST.ordinal()] = true;

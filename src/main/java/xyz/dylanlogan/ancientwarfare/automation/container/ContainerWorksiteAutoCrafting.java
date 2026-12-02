@@ -6,6 +6,7 @@ import net.minecraft.inventory.Slot;
 import net.minecraft.inventory.SlotCrafting;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.worksite.TileAutoCrafting;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerTileBase;
 import xyz.dylanlogan.ancientwarfare.core.item.ItemResearchBook;
@@ -16,14 +17,21 @@ public class ContainerWorksiteAutoCrafting extends ContainerTileBase<TileAutoCra
         super(player, x, y, z);
         IInventory inventory = tileEntity.craftMatrix;
 
-        //slot 0 = outputSlot
-        //slot 1 = bookSlot
-        //slot 2-10 = craftMatrix
-        //slot 11-28 = resourceInventory
-        //slot 29-37 = outputSlots
-        //slot 38-73 = playerInventory
+        // slot 0 = outputSlot
+        // slot 1 = bookSlot
+        // slot 2-10 = craftMatrix
+        // slot 11-28 = resourceInventory
+        // slot 29-37 = outputSlots
+        // slot 38-73 = playerInventory
 
-        Slot slot = new SlotCrafting(player, inventory, tileEntity.outputSlot, 0, 3 * 18 + 3 * 18 + 8 + 18, 1 * 18 + 8) {
+        Slot slot = new SlotCrafting(
+            player,
+            inventory,
+            tileEntity.outputSlot,
+            0,
+            3 * 18 + 3 * 18 + 8 + 18,
+            1 * 18 + 8) {
+
             @Override
             public boolean canTakeStack(EntityPlayer par1EntityPlayer) {
                 return false;
@@ -32,6 +40,7 @@ public class ContainerWorksiteAutoCrafting extends ContainerTileBase<TileAutoCra
         addSlotToContainer(slot);
 
         slot = new Slot(tileEntity.bookSlot, 0, 8, 18 + 8) {
+
             @Override
             public boolean isItemValid(ItemStack par1ItemStack) {
                 return ItemResearchBook.getResearcherName(par1ItemStack) != null;
@@ -91,27 +100,29 @@ public class ContainerWorksiteAutoCrafting extends ContainerTileBase<TileAutoCra
             int outputSlotsStart = storageSlotsStart + tileEntity.resourceInventory.getSizeInventory();
             int playerSlotStart = outputSlotsStart + tileEntity.outputInventory.getSizeInventory();
             int playerSlotEnd = playerSlotStart + playerSlots;
-            if (slotClickedIndex < 2)//result or book slot
+            if (slotClickedIndex < 2)// result or book slot
             {
-                if (!this.mergeItemStack(slotStack, playerSlotStart, playerSlotEnd, false))//merge into player inventory
+                if (!this.mergeItemStack(slotStack, playerSlotStart, playerSlotEnd, false))// merge into player
+                                                                                           // inventory
                 {
                     return null;
                 }
-            } else if (slotClickedIndex < storageSlotsStart)//craft matrix
+            } else if (slotClickedIndex < storageSlotsStart)// craft matrix
             {
-                if (!this.mergeItemStack(slotStack, storageSlotsStart, outputSlotsStart, false))//merge into storage
+                if (!this.mergeItemStack(slotStack, storageSlotsStart, outputSlotsStart, false))// merge into storage
                 {
                     return null;
                 }
-            } else if (slotClickedIndex < playerSlotStart)//storage slots
+            } else if (slotClickedIndex < playerSlotStart)// storage slots
             {
-                if (!this.mergeItemStack(slotStack, playerSlotStart, playerSlotEnd, false))//merge into player inventory
+                if (!this.mergeItemStack(slotStack, playerSlotStart, playerSlotEnd, false))// merge into player
+                                                                                           // inventory
                 {
                     return null;
                 }
-            } else if (slotClickedIndex < playerSlotEnd)//player slots, merge into storage
+            } else if (slotClickedIndex < playerSlotEnd)// player slots, merge into storage
             {
-                if (!this.mergeItemStack(slotStack, storageSlotsStart, outputSlotsStart, false))//merge into storage
+                if (!this.mergeItemStack(slotStack, storageSlotsStart, outputSlotsStart, false))// merge into storage
                 {
                     return null;
                 }

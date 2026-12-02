@@ -1,14 +1,15 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.block_rules;
 
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.structure.api.IStructureBuilder;
 import xyz.dylanlogan.ancientwarfare.structure.api.TemplateRuleBlock;
 import xyz.dylanlogan.ancientwarfare.structure.block.BlockDataManager;
-
-import java.util.List;
 
 public class TemplateRuleModBlocks extends TemplateRuleBlock {
 
@@ -27,7 +28,8 @@ public class TemplateRuleModBlocks extends TemplateRuleBlock {
 
     @Override
     public boolean shouldReuseRule(World world, Block block, int meta, int turns, int x, int y, int z) {
-        return BlockDataManager.INSTANCE.getNameForBlock(block).equals(blockName) && meta == this.meta;
+        return BlockDataManager.INSTANCE.getNameForBlock(block)
+            .equals(blockName) && meta == this.meta;
     }
 
     @Override

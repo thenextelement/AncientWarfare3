@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.structure.gui;
 
 import net.minecraft.client.Minecraft;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
@@ -31,6 +32,7 @@ public class GuiSoundBlock extends GuiContainerBase<ContainerSoundBlock> {
         final SongPlayData data = getContainer().data;
 
         Checkbox playerEntry = new Checkbox(8, totalHeight, 16, 16, "guistrings.play_on_player_entry") {
+
             @Override
             public void onToggled() {
                 data.setPlayOnPlayerEntry(checked());
@@ -41,6 +43,7 @@ public class GuiSoundBlock extends GuiContainerBase<ContainerSoundBlock> {
         totalHeight += 16;
 
         Checkbox random = new Checkbox(8, totalHeight, 16, 16, "guistrings.random") {
+
             @Override
             public void onToggled() {
                 data.setRandom(checked());
@@ -50,6 +53,7 @@ public class GuiSoundBlock extends GuiContainerBase<ContainerSoundBlock> {
         area.addGuiElement(random);
 
         Checkbox redstone = new Checkbox(128, totalHeight, 16, 16, "guistrings.redstone") {
+
             @Override
             public void onToggled() {
                 getContainer().redstoneInteraction = checked();
@@ -60,6 +64,7 @@ public class GuiSoundBlock extends GuiContainerBase<ContainerSoundBlock> {
         totalHeight += 16;
 
         NumberInput playerRange = new NumberInput(100, totalHeight, 55, getContainer().range, this) {
+
             @Override
             public void onValueUpdated(float value) {
                 getContainer().range = (int) value;
@@ -71,6 +76,7 @@ public class GuiSoundBlock extends GuiContainerBase<ContainerSoundBlock> {
         totalHeight += 12;
 
         NumberInput minDelay = new NumberInput(100, totalHeight, 55, data.getMinDelay(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 data.setMinDelay((int) value);
@@ -82,6 +88,7 @@ public class GuiSoundBlock extends GuiContainerBase<ContainerSoundBlock> {
         totalHeight += 12;
 
         NumberInput maxDelay = new NumberInput(100, totalHeight, 55, data.getMaxDelay(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 data.setMaxDelay((int) value);
@@ -98,6 +105,7 @@ public class GuiSoundBlock extends GuiContainerBase<ContainerSoundBlock> {
         totalHeight = addTuneEntries(data, totalHeight);
 
         Button newTuneButton = new Button(8, totalHeight, 120, 12, "guistrings.new_tune") {
+
             @Override
             protected void onPressed() {
                 data.addNewEntry();
@@ -120,9 +128,11 @@ public class GuiSoundBlock extends GuiContainerBase<ContainerSoundBlock> {
     private int addTuneEntry(final SongEntry entry, final int index, int startHeight) {
         int y = startHeight;
         Button input = new Button(8, startHeight, 120, 12, entry.name()) {
+
             @Override
             public void onPressed() {
-                Minecraft.getMinecraft().displayGuiScreen(new GuiSoundSelect(GuiSoundBlock.this, entry));
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(new GuiSoundSelect(GuiSoundBlock.this, entry));
                 refreshGui();
             }
         };
@@ -131,6 +141,7 @@ public class GuiSoundBlock extends GuiContainerBase<ContainerSoundBlock> {
 
         area.addGuiElement(new Label(8, startHeight + 1, "guistrings.length"));
         NumberInput length = new NumberInput(88, startHeight, 60, entry.length(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 entry.setLength(value);
@@ -141,6 +152,7 @@ public class GuiSoundBlock extends GuiContainerBase<ContainerSoundBlock> {
 
         area.addGuiElement(new Label(8, startHeight + 1, "guistrings.volume"));
         NumberInput volume = new NumberInput(88, startHeight, 60, entry.volume(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 entry.setVolume((int) value);
@@ -150,6 +162,7 @@ public class GuiSoundBlock extends GuiContainerBase<ContainerSoundBlock> {
         startHeight += 12;
 
         area.addGuiElement(new Button(160, y, 55, 12, "guistrings.up") {
+
             @Override
             protected void onPressed() {
                 final SongPlayData data = getContainer().data;
@@ -159,6 +172,7 @@ public class GuiSoundBlock extends GuiContainerBase<ContainerSoundBlock> {
         });
 
         area.addGuiElement(new Button(160, y + 12, 55, 12, "guistrings.delete") {
+
             @Override
             protected void onPressed() {
                 final SongPlayData data = getContainer().data;
@@ -168,6 +182,7 @@ public class GuiSoundBlock extends GuiContainerBase<ContainerSoundBlock> {
         });
 
         area.addGuiElement(new Button(160, y + 24, 55, 12, "guistrings.down") {
+
             @Override
             protected void onPressed() {
                 final SongPlayData data = getContainer().data;

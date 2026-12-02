@@ -1,11 +1,11 @@
 package xyz.dylanlogan.ancientwarfare.core.model;
 
+import java.io.*;
+import java.util.*;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
 import xyz.dylanlogan.ancientwarfare.core.util.Trig;
-
-import java.io.*;
-import java.util.*;
 
 public class ModelLoader {
 
@@ -45,7 +45,8 @@ public class ModelLoader {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        if (file.getName().endsWith(".mmf")) {
+        if (file.getName()
+            .endsWith(".mmf")) {
             return this.parseOldModelLines(lines);
         } else {
             ModelBaseAW model = new ModelBaseAW();
@@ -64,7 +65,8 @@ public class ModelLoader {
         String split[];
         while (it.hasNext()) {
             line = it.next();
-            if (line.toLowerCase(Locale.ENGLISH).startsWith("part=")) {
+            if (line.toLowerCase(Locale.ENGLISH)
+                .startsWith("part=")) {
                 split = StringTools.safeParseStringArray("=", line);
                 String name = split[0];
                 String parent = split[1];
@@ -82,35 +84,36 @@ public class ModelLoader {
                 ModelPiece piece = new ModelPiece(name, -x, -y, -z, rx, ry, rz, model.getPiece(parent));
                 model.addPiece(piece);
                 if (piece.getParent() == null) {
-                    piece.setPosition(piece.x(), piece.y() + 1, piece.z());//TODO find the proper Y offset needed...NFC
+                    piece.setPosition(piece.x(), piece.y() + 1, piece.z());// TODO find the proper Y offset needed...NFC
                 }
                 txMap.put(name, tx);
                 tyMap.put(name, ty);
-            } else if (line.toLowerCase(Locale.ENGLISH).startsWith("box=")) {
-                split = StringTools.safeParseStringArray("=", line);
-                String name = split[0];
-                float x = StringTools.safeParseFloat(split[1]) * importScale;
-                float y = StringTools.safeParseFloat(split[2]) * importScale;
-                float z = StringTools.safeParseFloat(split[3]) * importScale;
-                float bw = StringTools.safeParseInt(split[4]) * importScale;
-                float bh = StringTools.safeParseInt(split[5]) * importScale;
-                float bl = StringTools.safeParseInt(split[6]) * importScale;
-                ModelPiece piece = model.getPiece(name);
-                int tx = txMap.get(name);
-                int ty = tyMap.get(name);
-                if (piece == null) {
-                    continue;
+            } else if (line.toLowerCase(Locale.ENGLISH)
+                .startsWith("box=")) {
+                    split = StringTools.safeParseStringArray("=", line);
+                    String name = split[0];
+                    float x = StringTools.safeParseFloat(split[1]) * importScale;
+                    float y = StringTools.safeParseFloat(split[2]) * importScale;
+                    float z = StringTools.safeParseFloat(split[3]) * importScale;
+                    float bw = StringTools.safeParseInt(split[4]) * importScale;
+                    float bh = StringTools.safeParseInt(split[5]) * importScale;
+                    float bl = StringTools.safeParseInt(split[6]) * importScale;
+                    ModelPiece piece = model.getPiece(name);
+                    int tx = txMap.get(name);
+                    int ty = tyMap.get(name);
+                    if (piece == null) {
+                        continue;
+                    }
+                    PrimitiveBox box = new PrimitiveBox(piece);
+
+                    box.setBounds(-x - bw, -y - bh, -z - bl, bw, bh, bl);
+                    box.setOrigin(0, 0, 0);
+                    box.setRotation(0, 0, 0);
+
+                    box.setTx(tx);
+                    box.setTy(ty);
+                    piece.addPrimitive(box);
                 }
-                PrimitiveBox box = new PrimitiveBox(piece);
-
-                box.setBounds(-x - bw, -y - bh, -z - bl, bw, bh, bl);
-                box.setOrigin(0, 0, 0);
-                box.setRotation(0, 0, 0);
-
-                box.setTx(tx);
-                box.setTy(ty);
-                piece.addPrimitive(box);
-            }
         }
         return model;
     }

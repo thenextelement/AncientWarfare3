@@ -4,6 +4,7 @@ import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase.ActivationEvent;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.GuiElement;
 
 public abstract class Listener {
+
     public static final int KEY_UP = 1;
     public static final int KEY_DOWN = 2;
     public static final int MOUSE_UP = 4;

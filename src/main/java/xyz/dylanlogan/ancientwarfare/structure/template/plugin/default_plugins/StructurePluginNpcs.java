@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
+
 import xyz.dylanlogan.ancientwarfare.npc.block.AWNPCBlockLoader;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 import xyz.dylanlogan.ancientwarfare.structure.api.IStructurePluginManager;

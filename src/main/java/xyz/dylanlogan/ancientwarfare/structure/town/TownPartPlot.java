@@ -5,14 +5,15 @@ import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
 
 public class TownPartPlot {
 
-    int x, z;//indices in array for that block
+    int x, z;// indices in array for that block
     private int minX, minZ, maxX, maxZ;
 
-    TownPartBlock block;//the owning block
-    StructureBB bb;//bb of the plot
-    boolean[] roadBorders;//what directions are adjacent to a road, can be 0-2 total sides (0=center plot, cannot have struct, can only merge with other plots or be 'cosmetic' structs)
-    boolean closed;//has been used or not (if true, plot has been used by a structure)
-    boolean skipped;//has been marked for skip by empty plot setting
+    TownPartBlock block;// the owning block
+    StructureBB bb;// bb of the plot
+    boolean[] roadBorders;// what directions are adjacent to a road, can be 0-2 total sides (0=center plot, cannot have
+                          // struct, can only merge with other plots or be 'cosmetic' structs)
+    boolean closed;// has been used or not (if true, plot has been used by a structure)
+    boolean skipped;// has been marked for skip by empty plot setting
 
     public TownPartPlot(TownPartBlock block, StructureBB bb, int x, int z) {
         this.block = block;
@@ -89,9 +90,9 @@ public class TownPartPlot {
     }
 
     public boolean expand(int xSize, int zSize) {
-        StructureBB bb = this.bb.copy();//will revert to this bb if expansion fails for any reason
+        StructureBB bb = this.bb.copy();// will revert to this bb if expansion fails for any reason
         boolean val = tryExpand(xSize, zSize);
-        if (!val)//no expansion...reset bb and min/max indices
+        if (!val)// no expansion...reset bb and min/max indices
         {
             reseatMinMax();
             this.bb = bb;

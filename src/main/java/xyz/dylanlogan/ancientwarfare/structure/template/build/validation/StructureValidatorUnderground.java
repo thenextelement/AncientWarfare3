@@ -1,15 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.build.validation;
 
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.util.List;
+
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
 import xyz.dylanlogan.ancientwarfare.structure.world_gen.WorldStructureGenerator;
-
-import java.io.BufferedWriter;
-import java.io.IOException;
-import java.util.List;
 
 public class StructureValidatorUnderground extends StructureValidator {
 
@@ -58,7 +59,8 @@ public class StructureValidatorUnderground extends StructureValidator {
     }
 
     @Override
-    public int getAdjustedSpawnY(World world, int x, int y, int z, int face, StructureTemplate template, StructureBB bb) {
+    public int getAdjustedSpawnY(World world, int x, int y, int z, int face, StructureTemplate template,
+        StructureBB bb) {
         y = WorldStructureGenerator.getTargetY(world, x, z, true);
         int range = maxGenerationDepth - minGenerationDepth + 1;
         int tHeight = (template.ySize - template.yOffset);
@@ -66,7 +68,8 @@ public class StructureValidatorUnderground extends StructureValidator {
     }
 
     @Override
-    public boolean validatePlacement(World world, int x, int y, int z, int face, StructureTemplate template, StructureBB bb) {
+    public boolean validatePlacement(World world, int x, int y, int z, int face, StructureTemplate template,
+        StructureBB bb) {
         int minY = bb.min.y + template.yOffset + minOverfill;
         int topBlockY;
         for (int bx = bb.min.x; bx <= bb.max.x; bx++) {
@@ -82,14 +85,14 @@ public class StructureValidatorUnderground extends StructureValidator {
 
     @Override
     public void preGeneration(World world, BlockPosition pos, int face, StructureTemplate template, StructureBB bb) {
-//  /**
-//   * TODO remove debug stuff
-//   */
-//  int by = WorldStructureGenerator.getTargetY(world, x, z, false);
-//  for(int cy = by; cy<=by+5; cy++)
-//    {
-//    world.setBlock(x, cy, z, Block.obsidian.blockID);
-//    }
+        // /**
+        // * TODO remove debug stuff
+        // */
+        // int by = WorldStructureGenerator.getTargetY(world, x, z, false);
+        // for(int cy = by; cy<=by+5; cy++)
+        // {
+        // world.setBlock(x, cy, z, Block.obsidian.blockID);
+        // }
     }
 
 }

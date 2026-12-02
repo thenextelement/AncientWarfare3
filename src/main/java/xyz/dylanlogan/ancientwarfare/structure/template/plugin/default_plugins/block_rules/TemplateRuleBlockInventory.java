@@ -1,5 +1,9 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.block_rules;
 
+import static net.minecraftforge.common.ChestGenHooks.DUNGEON_CHEST;
+
+import java.util.Random;
+
 import net.minecraft.block.Block;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.IInventory;
@@ -11,13 +15,10 @@ import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraft.world.World;
 import net.minecraftforge.common.ChestGenHooks;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.structure.api.IStructureBuilder;
 import xyz.dylanlogan.ancientwarfare.structure.api.NBTTools;
 import xyz.dylanlogan.ancientwarfare.structure.block.BlockDataManager;
-
-import java.util.Random;
-
-import static net.minecraftforge.common.ChestGenHooks.DUNGEON_CHEST;
 
 public class TemplateRuleBlockInventory extends TemplateRuleVanillaBlocks {
 
@@ -34,7 +35,9 @@ public class TemplateRuleBlockInventory extends TemplateRuleVanillaBlocks {
                 return;
             }
             ItemStack keyStack = inventory.getStackInSlot(0);
-            boolean useKey = keyStack != null && (keyStack.getItem() == Items.gold_ingot || keyStack.getItem() == Items.diamond || keyStack.getItem() == Items.emerald);
+            boolean useKey = keyStack != null
+                && (keyStack.getItem() == Items.gold_ingot || keyStack.getItem() == Items.diamond
+                    || keyStack.getItem() == Items.emerald);
             if (useKey) {
                 for (int i = 1; i < inventory.getSizeInventory(); i++) {
                     if (inventory.getStackInSlot(i) != null) {
@@ -43,7 +46,9 @@ public class TemplateRuleBlockInventory extends TemplateRuleVanillaBlocks {
                     }
                 }
             }
-            this.randomLootLevel = useKey ? keyStack.getItem() == Items.gold_ingot ? 1 : keyStack.getItem() == Items.diamond ? 2 : 3 : 0;
+            this.randomLootLevel = useKey
+                ? keyStack.getItem() == Items.gold_ingot ? 1 : keyStack.getItem() == Items.diamond ? 2 : 3
+                : 0;
             inventoryStacks = new ItemStack[inventory.getSizeInventory()];
             ItemStack stack;
             for (int i = 0; i < inventory.getSizeInventory(); i++) {
@@ -55,8 +60,9 @@ public class TemplateRuleBlockInventory extends TemplateRuleVanillaBlocks {
             for (int i = 0; i < inventory.getSizeInventory(); i++) {
                 inventory.setInventorySlotContents(i, inventoryStacks[i]);
             }
-            //actual items were already removed from tag in previous for loop blocks prior to tile writing to nbt
-            tag.removeTag("Items");//remove vanilla inventory tag from tile-entities (need to custom handle AW inventoried blocks still)
+            // actual items were already removed from tag in previous for loop blocks prior to tile writing to nbt
+            tag.removeTag("Items");// remove vanilla inventory tag from tile-entities (need to custom handle AW
+                                   // inventoried blocks still)
         }
     }
 
@@ -81,7 +87,7 @@ public class TemplateRuleBlockInventory extends TemplateRuleVanillaBlocks {
         if (randomLootLevel > 0) {
             for (int i = 0; i < inventory.getSizeInventory(); i++) {
                 inventory.setInventorySlotContents(i, null);
-            }//clear the inventory in prep for random loot stuff
+            } // clear the inventory in prep for random loot stuff
             generateLootFor(inventory, world.rand);
         } else if (inventoryStacks != null) {
             ItemStack stack;
@@ -95,7 +101,11 @@ public class TemplateRuleBlockInventory extends TemplateRuleVanillaBlocks {
 
     public void generateLootFor(IInventory inventory, Random rng) {
         for (int i = 0; i < randomLootLevel; i++) {
-            WeightedRandomChestContent.generateChestContents(rng, ChestGenHooks.getItems(DUNGEON_CHEST, rng), inventory, ChestGenHooks.getCount(DUNGEON_CHEST, rng));
+            WeightedRandomChestContent.generateChestContents(
+                rng,
+                ChestGenHooks.getItems(DUNGEON_CHEST, rng),
+                inventory,
+                ChestGenHooks.getCount(DUNGEON_CHEST, rng));
         }
     }
 

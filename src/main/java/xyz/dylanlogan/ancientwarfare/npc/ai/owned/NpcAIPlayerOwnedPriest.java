@@ -1,13 +1,13 @@
 package xyz.dylanlogan.ancientwarfare.npc.ai.owned;
 
+import java.util.List;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAI;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcPlayerOwned;
 import xyz.dylanlogan.ancientwarfare.npc.item.ItemNpcSpawner;
 import xyz.dylanlogan.ancientwarfare.npc.tile.TileTownHall.NpcDeathEntry;
-
-import java.util.List;
 
 public class NpcAIPlayerOwnedPriest extends NpcAI<NpcPlayerOwned> {
 
@@ -26,7 +26,10 @@ public class NpcAIPlayerOwnedPriest extends NpcAI<NpcPlayerOwned> {
         if (!npc.getIsAIEnabled()) {
             return false;
         }
-        return (lastCheckTicks == -1 || npc.ticksExisted - lastCheckTicks > UPDATE_FREQ) && npc.getTownHall() != null && !npc.getTownHall().getDeathList().isEmpty();
+        return (lastCheckTicks == -1 || npc.ticksExisted - lastCheckTicks > UPDATE_FREQ) && npc.getTownHall() != null
+            && !npc.getTownHall()
+                .getDeathList()
+                .isEmpty();
     }
 
     @Override
@@ -34,12 +37,15 @@ public class NpcAIPlayerOwnedPriest extends NpcAI<NpcPlayerOwned> {
         if (!npc.getIsAIEnabled()) {
             return false;
         }
-        return npc.getTownHall() != null && entryToRes != null && !entryToRes.resurrected && entryToRes.beingResurrected;
+        return npc.getTownHall() != null && entryToRes != null
+            && !entryToRes.resurrected
+            && entryToRes.beingResurrected;
     }
 
     @Override
     public void startExecuting() {
-        List<NpcDeathEntry> list = npc.getTownHall().getDeathList();
+        List<NpcDeathEntry> list = npc.getTownHall()
+            .getDeathList();
         for (NpcDeathEntry entry : list) {
             if (entry.canRes && !entry.resurrected && !entry.beingResurrected) {
                 this.entryToRes = entry;
@@ -81,11 +87,18 @@ public class NpcAIPlayerOwnedPriest extends NpcAI<NpcPlayerOwned> {
             resdNpc.setShieldStack(null);
             resdNpc.setHealth(resdNpc.getMaxHealth() / 2);
             resdNpc.setPositionAndRotation(npc.posX, npc.posY, npc.posZ, npc.rotationYaw, npc.rotationPitch);
-            resdNpc.knockBack(npc, 0, 2 * npc.getRNG().nextDouble() - 1, 2 * npc.getRNG().nextDouble() - 1);
+            resdNpc.knockBack(
+                npc,
+                0,
+                2 * npc.getRNG()
+                    .nextDouble() - 1,
+                2 * npc.getRNG()
+                    .nextDouble() - 1);
             resdNpc.motionY = 0;
             entryToRes.resurrected = npc.worldObj.spawnEntityInWorld(resdNpc);
         }
-        npc.getTownHall().informViewers();
+        npc.getTownHall()
+            .informViewers();
         entryToRes = null;
     }
 

@@ -1,6 +1,9 @@
 package xyz.dylanlogan.ancientwarfare.npc.gui;
 
+import java.util.List;
+
 import net.minecraft.item.ItemStack;
+
 import xyz.dylanlogan.ancientwarfare.core.block.Direction;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
@@ -8,8 +11,6 @@ import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.npc.container.ContainerTradeOrder;
 import xyz.dylanlogan.ancientwarfare.npc.trade.*;
-
-import java.util.List;
 
 public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
 
@@ -34,6 +35,7 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
         routeArea = new CompositeScrolled(this, 0, 24, xSize, ySize - 24 - 4 - 4 - 8 - 4 * 18);
         restockArea = new CompositeScrolled(this, 0, 24, xSize, ySize - 24 - 4 - 4 - 8 - 4 * 18);
         tradeButton = new Button(8, 8, 75, 12, "guistrings.npc.trades") {
+
             @Override
             protected void onPressed() {
                 currentMode = tradeButton;
@@ -42,6 +44,7 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
         };
 
         routeButton = new Button(75 + 8, 8, 75, 12, "guistrings.npc.route") {
+
             @Override
             protected void onPressed() {
                 currentMode = routeButton;
@@ -50,6 +53,7 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
         };
 
         restockButton = new Button(150 + 8, 8, 75, 12, "guistrings.npc.restock") {
+
             @Override
             protected void onPressed() {
                 currentMode = restockButton;
@@ -115,6 +119,7 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
         }
 
         Button newTradeButton = new Button(8, totalHeight, xSize - 20, 12, "guistrings.new_trade") {
+
             @Override
             protected void onPressed() {
                 tradeList.addNewTrade();
@@ -156,9 +161,11 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
 
     private void addTradeControls(int startWidth, int startHeight, final int tradeNum) {
         final TradeList tradeList = getContainer().orders.getTradeList();
-        startHeight -= 1;//offset by 1 to lineup better with the item slot boxes, as they align to the inner slot rather than border
+        startHeight -= 1;// offset by 1 to lineup better with the item slot boxes, as they align to the inner slot
+                         // rather than border
         int infoX = 2 * startWidth + 5;
         Button upButton = new Button(infoX, startHeight, 55, 12, "guistrings.up") {
+
             @Override
             protected void onPressed() {
                 tradeList.increment(tradeNum);
@@ -168,6 +175,7 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
         tradesArea.addGuiElement(upButton);
 
         Button downButton = new Button(infoX, startHeight + 3 * 18 - 12, 55, 12, "guistrings.down") {
+
             @Override
             protected void onPressed() {
                 tradeList.decrement(tradeNum);
@@ -177,6 +185,7 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
         tradesArea.addGuiElement(downButton);
 
         Button delete = new Button(infoX, startHeight + 21, 55, 12, "guistrings.delete") {
+
             @Override
             protected void onPressed() {
                 tradeList.remove(tradeNum);
@@ -190,6 +199,7 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
         ItemStack stack = trade.getInputStack(slotNum);
         stack = stack == null ? null : stack.copy();
         final ItemSlot slot = new ItemSlot(x, y, stack, this) {
+
             @Override
             public void onSlotClicked(ItemStack stack) {
                 stack = stack == null ? null : stack.copy();
@@ -207,6 +217,7 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
         ItemStack stack = trade.getOutputStack(slotNum);
         stack = stack == null ? null : stack.copy();
         final ItemSlot slot = new ItemSlot(x, y, stack, this) {
+
             @Override
             public void onSlotClicked(ItemStack stack) {
                 stack = stack == null ? null : stack.copy();
@@ -235,12 +246,15 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
         Label blockName = new Label(8, startHeight, "Unknown Block");
         Label posLabel = new Label(8, startHeight + 12, pos.toString());
         if (player.worldObj.blockExists(pos.x, pos.y, pos.z)) {
-            blockName.setText(player.worldObj.getBlock(pos.x, pos.y, pos.z).getUnlocalizedName());
+            blockName.setText(
+                player.worldObj.getBlock(pos.x, pos.y, pos.z)
+                    .getUnlocalizedName());
         }
         routeArea.addGuiElement(blockName);
         routeArea.addGuiElement(posLabel);
 
         Button up = new Button(120, startHeight, 55, 12, "guistrings.up") {
+
             @Override
             protected void onPressed() {
                 POTradeRoute route = getContainer().orders.getRoute();
@@ -251,6 +265,7 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
         routeArea.addGuiElement(up);
 
         Button down = new Button(120, startHeight + 12 + 12, 55, 12, "guistrings.down") {
+
             @Override
             protected void onPressed() {
                 POTradeRoute route = getContainer().orders.getRoute();
@@ -261,6 +276,7 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
         routeArea.addGuiElement(down);
 
         Button delete = new Button(120, startHeight + 12, 55, 12, "guistrings.delete") {
+
             @Override
             protected void onPressed() {
                 POTradeRoute route = getContainer().orders.getRoute();
@@ -271,6 +287,7 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
         routeArea.addGuiElement(delete);
 
         Checkbox upkeep = new Checkbox(120 + 55 + 4, startHeight, 12, 12, "guistrings.upkeep") {
+
             @Override
             public void onToggled() {
                 POTradeRoute route = getContainer().orders.getRoute();
@@ -284,6 +301,7 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
         routeArea.addGuiElement(delayLabel);
 
         NumberInput delayInput = new NumberInput(120 + 55 + 4, startHeight + 24, 55, point.getDelay(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 POTradeRoute route = getContainer().orders.getRoute();
@@ -307,21 +325,37 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
         /********************************** DEPOSIT LIST **********************************************/
         restockArea.addGuiElement(new Label(120, totalHeight, "guistrings.deposit").setRenderCentered());
         totalHeight += 12;
-        restockArea.addGuiElement(new Label(70, totalHeight, restock.getDepositPoint() == null ? "guistrings.none" : restock.getDepositPoint().toString()));
+        restockArea.addGuiElement(
+            new Label(
+                70,
+                totalHeight,
+                restock.getDepositPoint() == null ? "guistrings.none"
+                    : restock.getDepositPoint()
+                        .toString()));
         restockArea.addGuiElement(new Label(8, totalHeight, "guistrings.position"));
         totalHeight += 12;
         restockArea.addGuiElement(new Label(8, totalHeight, "guistrings.side"));
-        restockArea.addGuiElement(new Button(70, totalHeight, 55, 12, Direction.getDirectionFor(restock.getDepositSide()).getTranslationKey()) {
-            @Override
-            protected void onPressed() {
-                int dir = restock.getDepositSide() + 1;
-                if (dir >= 6) {
-                    dir = 0;
+        restockArea.addGuiElement(
+            new Button(
+                70,
+                totalHeight,
+                55,
+                12,
+                Direction.getDirectionFor(restock.getDepositSide())
+                    .getTranslationKey()) {
+
+                @Override
+                protected void onPressed() {
+                    int dir = restock.getDepositSide() + 1;
+                    if (dir >= 6) {
+                        dir = 0;
+                    }
+                    setText(
+                        Direction.getDirectionFor(restock.getDepositSide())
+                            .getTranslationKey());
+                    restock.setDepositPoint(restock.getDepositPoint(), dir);
                 }
-                setText(Direction.getDirectionFor(restock.getDepositSide()).getTranslationKey());
-                restock.setDepositPoint(restock.getDepositPoint(), dir);
-            }
-        });
+            });
         totalHeight += 16;
 
         List<POTradeDepositEntry> depositList = restock.getDepositList();
@@ -330,6 +364,7 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
         }
 
         Button newDepositButton = new Button(8, totalHeight, 120, 12, "guistrings.new_deposit") {
+
             @Override
             protected void onPressed() {
                 restock.addDepositEntry();
@@ -346,21 +381,37 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
 
         restockArea.addGuiElement(new Label(120, totalHeight, "guistrings.withdraw").setRenderCentered());
         totalHeight += 12;
-        restockArea.addGuiElement(new Label(70, totalHeight, restock.getWithdrawPoint() == null ? "guistrings.none" : restock.getWithdrawPoint().toString()));
+        restockArea.addGuiElement(
+            new Label(
+                70,
+                totalHeight,
+                restock.getWithdrawPoint() == null ? "guistrings.none"
+                    : restock.getWithdrawPoint()
+                        .toString()));
         restockArea.addGuiElement(new Label(8, totalHeight, "guistrings.position"));
         totalHeight += 12;
         restockArea.addGuiElement(new Label(8, totalHeight, "guistrings.side"));
-        restockArea.addGuiElement(new Button(70, totalHeight, 55, 12, Direction.getDirectionFor(restock.getWithdrawSide()).getTranslationKey()) {
-            @Override
-            protected void onPressed() {
-                int dir = restock.getWithdrawSide() + 1;
-                if (dir >= 6) {
-                    dir = 0;
+        restockArea.addGuiElement(
+            new Button(
+                70,
+                totalHeight,
+                55,
+                12,
+                Direction.getDirectionFor(restock.getWithdrawSide())
+                    .getTranslationKey()) {
+
+                @Override
+                protected void onPressed() {
+                    int dir = restock.getWithdrawSide() + 1;
+                    if (dir >= 6) {
+                        dir = 0;
+                    }
+                    setText(
+                        Direction.getDirectionFor(restock.getWithdrawSide())
+                            .getTranslationKey());
+                    restock.setWithdrawPoint(restock.getWithdrawPoint(), dir);
                 }
-                setText(Direction.getDirectionFor(restock.getWithdrawSide()).getTranslationKey());
-                restock.setWithdrawPoint(restock.getWithdrawPoint(), dir);
-            }
-        });
+            });
         totalHeight += 16;
 
         List<POTradeWithdrawEntry> withdrawList = restock.getWithdrawList();
@@ -369,6 +420,7 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
         }
 
         Button newWithdrawButton = new Button(8, totalHeight, 120, 12, "guistrings.new_withdraw") {
+
             @Override
             protected void onPressed() {
                 restock.addWithdrawEntry();
@@ -383,6 +435,7 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
 
     private int addDepositEntry(final POTradeDepositEntry entry, final int index, int startHeight) {
         ItemSlot slot = new ItemSlot(8, startHeight, entry.getFilter(), this) {
+
             @Override
             public void onSlotClicked(ItemStack stack) {
                 stack = stack == null ? null : stack.copy();
@@ -392,32 +445,44 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
         };
         restockArea.addGuiElement(slot);
 
-        Button typeButton = new Button(8 + 18 + 4, startHeight + 3, 120, 12, entry.getType().toString()) {
+        Button typeButton = new Button(
+            8 + 18 + 4,
+            startHeight + 3,
+            120,
+            12,
+            entry.getType()
+                .toString()) {
+
             @Override
             protected void onPressed() {
                 entry.toggleType();
-                setText(entry.getType().toString());
+                setText(
+                    entry.getType()
+                        .toString());
             }
         };
         restockArea.addGuiElement(typeButton);
 
         Button deleteButton = new Button(8 + 18 + 4 + 4 + 120, startHeight + 3, 55, 12, "guistrings.delete") {
+
             @Override
             protected void onPressed() {
-                getContainer().orders.getRestockData().removeDepositEntry(index);
+                getContainer().orders.getRestockData()
+                    .removeDepositEntry(index);
                 refreshGui();
             }
         };
         restockArea.addGuiElement(deleteButton);
 
         startHeight += 18;
-//  restockArea.addGuiElement(new Line(0, startHeight+2, xSize, startHeight+2, 1, 0x000000ff));
+        // restockArea.addGuiElement(new Line(0, startHeight+2, xSize, startHeight+2, 1, 0x000000ff));
         startHeight += 5;
         return startHeight;
     }
 
     private int addWithdrawEntry(final POTradeWithdrawEntry entry, final int index, int startHeight) {
         ItemSlot slot = new ItemSlot(8, startHeight, entry.getFilter(), this) {
+
             @Override
             public void onSlotClicked(ItemStack stack) {
                 stack = stack == null ? null : stack.copy();
@@ -427,26 +492,37 @@ public class GuiTradeOrder extends GuiContainerBase<ContainerTradeOrder> {
         };
         restockArea.addGuiElement(slot);
 
-        Button typeButton = new Button(8 + 18 + 4, startHeight + 3, 120, 12, entry.getType().toString()) {
+        Button typeButton = new Button(
+            8 + 18 + 4,
+            startHeight + 3,
+            120,
+            12,
+            entry.getType()
+                .toString()) {
+
             @Override
             protected void onPressed() {
                 entry.toggleType();
-                setText(entry.getType().toString());
+                setText(
+                    entry.getType()
+                        .toString());
             }
         };
         restockArea.addGuiElement(typeButton);
 
         Button deleteButton = new Button(8 + 18 + 4 + 4 + 120, startHeight + 3, 55, 12, "guistrings.delete") {
+
             @Override
             protected void onPressed() {
-                getContainer().orders.getRestockData().removeWithdrawEntry(index);
+                getContainer().orders.getRestockData()
+                    .removeWithdrawEntry(index);
                 refreshGui();
             }
         };
         restockArea.addGuiElement(deleteButton);
 
         startHeight += 18;
-//  restockArea.addGuiElement(new Line(0, startHeight+2, xSize, startHeight+2, 1, 0x000000ff));
+        // restockArea.addGuiElement(new Line(0, startHeight+2, xSize, startHeight+2, 1, 0x000000ff));
         startHeight += 5;
         return startHeight;
     }

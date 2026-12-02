@@ -6,12 +6,14 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.IItemRenderer;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import org.lwjgl.opengl.GL11;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileTorqueShaft;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITorque.ITorqueTile;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelBaseAW;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelLoader;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelPiece;
-import org.lwjgl.opengl.GL11;
 
 public class RenderTileTorqueShaft extends TileEntitySpecialRenderer implements IItemRenderer {
 
@@ -25,18 +27,19 @@ public class RenderTileTorqueShaft extends TileEntitySpecialRenderer implements 
         this.textures[1] = med;
         this.textures[2] = heavy;
         ModelLoader loader = new ModelLoader();
-        model = loader.loadModel(getClass().getResourceAsStream("/assets/ancientwarfare/models/automation/torque_shaft.m2f"));
+        model = loader
+            .loadModel(getClass().getResourceAsStream("/assets/ancientwarfare/models/automation/torque_shaft.m2f"));
         inputHead = model.getPiece("southShaft");
         outputHead = model.getPiece("northShaft");
         shaft = model.getPiece("shaft");
         gearbox = model.getPiece("gearBox");
 
-        gearboxRotationMatrix[0] = new float[]{-90, 0, 0};//d
-        gearboxRotationMatrix[1] = new float[]{90, 0, 0};//u
-        gearboxRotationMatrix[2] = new float[]{0, 0, 0};//n
-        gearboxRotationMatrix[3] = new float[]{0, 180, 0};//s
-        gearboxRotationMatrix[4] = new float[]{0, 90, 0};//w
-        gearboxRotationMatrix[5] = new float[]{0, 270, 0};//e
+        gearboxRotationMatrix[0] = new float[] { -90, 0, 0 };// d
+        gearboxRotationMatrix[1] = new float[] { 90, 0, 0 };// u
+        gearboxRotationMatrix[2] = new float[] { 0, 0, 0 };// n
+        gearboxRotationMatrix[3] = new float[] { 0, 180, 0 };// s
+        gearboxRotationMatrix[4] = new float[] { 0, 90, 0 };// w
+        gearboxRotationMatrix[5] = new float[] { 0, 270, 0 };// e
     }
 
     @Override
@@ -65,9 +68,10 @@ public class RenderTileTorqueShaft extends TileEntitySpecialRenderer implements 
         this.shaft.setRotation(0, 0, -rotation);
         this.outputHead.setRotation(0, 0, -rotation);
 
-        if (shaft.prev() == null)//no prev shaft, render gearbox and input head at either shaft rpm or input rpm
+        if (shaft.prev() == null)// no prev shaft, render gearbox and input head at either shaft rpm or input rpm
         {
-            ITorqueTile itt = shaft.getTorqueCache()[d.getOpposite().ordinal()];
+            ITorqueTile itt = shaft.getTorqueCache()[d.getOpposite()
+                .ordinal()];
             if (itt != null && itt.canOutputTorque(d) && itt.useOutputRotation(null)) {
                 rotation = itt.getClientOutputRotation(d, delta);
             }
@@ -94,7 +98,7 @@ public class RenderTileTorqueShaft extends TileEntitySpecialRenderer implements 
         GL11.glPushMatrix();
         GL11.glTranslatef(0.5f, 0.5f, 0.5f);
 
-        float[] rotations = gearboxRotationMatrix[1];//render as if facing upwards for items
+        float[] rotations = gearboxRotationMatrix[1];// render as if facing upwards for items
         if (rotations[0] != 0) {
             GL11.glRotatef(rotations[0], 1, 0, 0);
         }
@@ -116,6 +120,5 @@ public class RenderTileTorqueShaft extends TileEntitySpecialRenderer implements 
         model.renderModel();
         GL11.glPopMatrix();
     }
-
 
 }

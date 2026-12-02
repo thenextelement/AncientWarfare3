@@ -12,6 +12,7 @@ import net.minecraft.pathfinding.PathPoint;
 import net.minecraft.util.MathHelper;
 
 public class NpcAIDoor extends EntityAIBase {
+
     protected final EntityLiving theEntity;
     private final boolean close;
     protected int doorPosX, doorPosY, doorPosZ;
@@ -25,7 +26,7 @@ public class NpcAIDoor extends EntityAIBase {
         this.close = closeBehind;
     }
 
-    public EntityAIBase enableAllDoors(){
+    public EntityAIBase enableAllDoors() {
         allDoors = true;
         return this;
     }
@@ -33,33 +34,26 @@ public class NpcAIDoor extends EntityAIBase {
     @Override
     public final boolean shouldExecute() {
         PathNavigate pathnavigate = this.theEntity.getNavigator();
-        if (!pathnavigate.getCanBreakDoors() || pathnavigate.noPath())
-            return false;
+        if (!pathnavigate.getCanBreakDoors() || pathnavigate.noPath()) return false;
         PathEntity pathentity = pathnavigate.getPath();
-        for (int i = 0; i < Math.min(pathentity.getCurrentPathIndex() + 2, pathentity.getCurrentPathLength()); ++i)
-        {
+        for (int i = 0; i < Math.min(pathentity.getCurrentPathIndex() + 2, pathentity.getCurrentPathLength()); ++i) {
             PathPoint pathpoint = pathentity.getPathPointFromIndex(i);
             this.doorPosX = pathpoint.xCoord;
             this.doorPosZ = pathpoint.zCoord;
 
-            if (this.theEntity.getDistanceSq(this.doorPosX, this.theEntity.posY, this.doorPosZ) <= 2.25D)
-            {
+            if (this.theEntity.getDistanceSq(this.doorPosX, this.theEntity.posY, this.doorPosZ) <= 2.25D) {
                 this.doorPosY = pathpoint.yCoord;
-                if(findDoor())
-                    return true;
+                if (findDoor()) return true;
                 this.doorPosY++;
-                if(findDoor())
-                    return true;
+                if (findDoor()) return true;
             }
         }
 
-        if (!this.theEntity.isCollidedHorizontally)
-            return false;
+        if (!this.theEntity.isCollidedHorizontally) return false;
         this.doorPosX = MathHelper.floor_double(this.theEntity.posX);
         this.doorPosY = MathHelper.floor_double(this.theEntity.posY);
         this.doorPosZ = MathHelper.floor_double(this.theEntity.posZ);
-        if(findDoor())
-            return true;
+        if (findDoor()) return true;
         this.doorPosY++;
         return findDoor();
     }
@@ -73,18 +67,17 @@ public class NpcAIDoor extends EntityAIBase {
     public final void startExecuting() {
         doDoorInteraction(true);
         this.timer = 20;
-        this.interactionPosX = (float)((double)(this.doorPosX + 0.5F) - this.theEntity.posX);
-        this.interactionPosZ = (float)((double)(this.doorPosZ + 0.5F) - this.theEntity.posZ);
+        this.interactionPosX = (float) ((double) (this.doorPosX + 0.5F) - this.theEntity.posX);
+        this.interactionPosZ = (float) ((double) (this.doorPosZ + 0.5F) - this.theEntity.posZ);
     }
 
     @Override
     public final void updateTask() {
         this.timer--;
-        float f = (float)((double)(this.doorPosX + 0.5F) - this.theEntity.posX);
-        float f1 = (float)((double)(this.doorPosZ + 0.5F) - this.theEntity.posZ);
+        float f = (float) ((double) (this.doorPosX + 0.5F) - this.theEntity.posX);
+        float f1 = (float) ((double) (this.doorPosZ + 0.5F) - this.theEntity.posZ);
         float f2 = this.interactionPosX * f + this.interactionPosZ * f1;
-        if (f2 < 0.0F)
-        {
+        if (f2 < 0.0F) {
             this.timer = 0;
         }
     }
@@ -98,10 +91,9 @@ public class NpcAIDoor extends EntityAIBase {
 
     protected boolean findDoor() {
         this.door = this.theEntity.worldObj.getBlock(this.doorPosX, this.doorPosY, this.doorPosZ);
-        if(door instanceof BlockDoor){
+        if (door instanceof BlockDoor) {
             return allDoors || door.getMaterial() == Material.wood;
-        }
-        else if(door instanceof BlockFenceGate){
+        } else if (door instanceof BlockFenceGate) {
             return true;
         }
         this.door = null;
@@ -109,39 +101,51 @@ public class NpcAIDoor extends EntityAIBase {
     }
 
     protected void doDoorInteraction(boolean isOpening) {
-        if(door instanceof BlockDoor) {
-            ((BlockDoor)door).func_150014_a(this.theEntity.worldObj, this.doorPosX, this.doorPosY, this.doorPosZ, isOpening);
-        }else if(door instanceof BlockFenceGate) {
+        if (door instanceof BlockDoor) {
+            ((BlockDoor) door)
+                .func_150014_a(this.theEntity.worldObj, this.doorPosX, this.doorPosY, this.doorPosZ, isOpening);
+        } else if (door instanceof BlockFenceGate) {
             int meta = this.theEntity.worldObj.getBlockMetadata(this.doorPosX, this.doorPosY, this.doorPosZ);
-            if(isOpening){
-                if(!BlockFenceGate.isFenceGateOpen(meta)) {
-                    int j1 = (MathHelper.floor_double((double)(this.theEntity.rotationYaw * 4.0F / 360.0F) + 0.5D) & 3) % 4;
+            if (isOpening) {
+                if (!BlockFenceGate.isFenceGateOpen(meta)) {
+                    int j1 = (MathHelper.floor_double((double) (this.theEntity.rotationYaw * 4.0F / 360.0F) + 0.5D) & 3)
+                        % 4;
                     int k1 = meta & 3;
                     if (k1 == (j1 + 2) % 4) {
                         meta = j1;
                     }
-                    this.theEntity.worldObj.setBlockMetadataWithNotify(this.doorPosX, this.doorPosY, this.doorPosZ, meta | 4, 2);
-                    this.theEntity.worldObj.playAuxSFXAtEntity(null, 1003, this.doorPosX, this.doorPosY, this.doorPosZ, 0);
+                    this.theEntity.worldObj
+                        .setBlockMetadataWithNotify(this.doorPosX, this.doorPosY, this.doorPosZ, meta | 4, 2);
+                    this.theEntity.worldObj
+                        .playAuxSFXAtEntity(null, 1003, this.doorPosX, this.doorPosY, this.doorPosZ, 0);
                     Block block = this.theEntity.worldObj.getBlock(this.doorPosX, this.doorPosY + 1, this.doorPosZ);
-                    if(block instanceof BlockFenceGate){
-                        meta = this.theEntity.worldObj.getBlockMetadata(this.doorPosX, this.doorPosY + 1, this.doorPosZ);
-                        if(!BlockFenceGate.isFenceGateOpen(meta)) {
+                    if (block instanceof BlockFenceGate) {
+                        meta = this.theEntity.worldObj
+                            .getBlockMetadata(this.doorPosX, this.doorPosY + 1, this.doorPosZ);
+                        if (!BlockFenceGate.isFenceGateOpen(meta)) {
                             k1 = meta & 3;
                             if (k1 == (j1 + 2) % 4) {
                                 meta = j1;
                             }
-                            this.theEntity.worldObj.setBlockMetadataWithNotify(this.doorPosX, this.doorPosY + 1, this.doorPosZ, meta | 4, 2);
+                            this.theEntity.worldObj.setBlockMetadataWithNotify(
+                                this.doorPosX,
+                                this.doorPosY + 1,
+                                this.doorPosZ,
+                                meta | 4,
+                                2);
                         }
                     }
                 }
-            }else if(BlockFenceGate.isFenceGateOpen(meta)) {
-                this.theEntity.worldObj.setBlockMetadataWithNotify(this.doorPosX, this.doorPosY, this.doorPosZ, meta & -5, 2);
+            } else if (BlockFenceGate.isFenceGateOpen(meta)) {
+                this.theEntity.worldObj
+                    .setBlockMetadataWithNotify(this.doorPosX, this.doorPosY, this.doorPosZ, meta & -5, 2);
                 this.theEntity.worldObj.playAuxSFXAtEntity(null, 1003, this.doorPosX, this.doorPosY, this.doorPosZ, 0);
                 Block block = this.theEntity.worldObj.getBlock(this.doorPosX, this.doorPosY + 1, this.doorPosZ);
-                if(block instanceof BlockFenceGate) {
+                if (block instanceof BlockFenceGate) {
                     meta = this.theEntity.worldObj.getBlockMetadata(this.doorPosX, this.doorPosY + 1, this.doorPosZ);
                     if (BlockFenceGate.isFenceGateOpen(meta)) {
-                        this.theEntity.worldObj.setBlockMetadataWithNotify(this.doorPosX, this.doorPosY + 1, this.doorPosZ, meta & -5, 2);
+                        this.theEntity.worldObj
+                            .setBlockMetadataWithNotify(this.doorPosX, this.doorPosY + 1, this.doorPosZ, meta & -5, 2);
                     }
                 }
             }

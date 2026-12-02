@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.
 
 import net.minecraft.block.Block;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.structure.api.IStructureBuilder;
 
@@ -14,13 +15,12 @@ public class TemplateRuleVanillaSkull extends TemplateRuleBlockLogic {
         int t = tag.getInteger("Rot");
         AWLog.logDebug("base rot: " + t);
         t += 4 * turns;
-        t += 8;//rotate to opposite, no clue why this is needed...
+        t += 8;// rotate to opposite, no clue why this is needed...
         t %= 16;
         AWLog.logDebug("rotated Rot: " + t);
     }
 
-    public TemplateRuleVanillaSkull() {
-    }
+    public TemplateRuleVanillaSkull() {}
 
     @Override
     public void handlePlacement(World world, int turns, int x, int y, int z, IStructureBuilder builder) {

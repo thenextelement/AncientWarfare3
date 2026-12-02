@@ -3,6 +3,7 @@ package xyz.dylanlogan.ancientwarfare.npc.inventory;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
+
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 import xyz.dylanlogan.ancientwarfare.npc.item.ItemUpkeepOrder;
 
@@ -15,7 +16,9 @@ public class InventoryNpcEquipment implements IInventory {
         this.npc = npc;
         inventory = new ItemStack[getSizeInventory()];
         for (int i = 0; i < inventory.length; i++) {
-            inventory[i] = npc.getEquipmentInSlot(i) == null ? null : npc.getEquipmentInSlot(i).copy();
+            inventory[i] = npc.getEquipmentInSlot(i) == null ? null
+                : npc.getEquipmentInSlot(i)
+                    .copy();
         }
     }
 
@@ -107,13 +110,12 @@ public class InventoryNpcEquipment implements IInventory {
         if (var2 == null || var2.getItem() == null || var1 < 0) {
             return false;
         }
-        if(var1 == NpcBase.UPKEEP_SLOT)
-            return var2.getItem() instanceof ItemUpkeepOrder;
-        else if(var1 == NpcBase.ORDER_SLOT)
-            return npc.isValidOrdersStack(var2);
-        else if(var1 != 0 && var1 < NpcBase.ORDER_SLOT)//armors
-            return var2.getItem().isValidArmor(var2, NpcBase.ORDER_SLOT - 1 - var1, npc);
-        return true;//weapon/tool, shield slot   TODO add slot validation ?
+        if (var1 == NpcBase.UPKEEP_SLOT) return var2.getItem() instanceof ItemUpkeepOrder;
+        else if (var1 == NpcBase.ORDER_SLOT) return npc.isValidOrdersStack(var2);
+        else if (var1 != 0 && var1 < NpcBase.ORDER_SLOT)// armors
+            return var2.getItem()
+                .isValidArmor(var2, NpcBase.ORDER_SLOT - 1 - var1, npc);
+        return true;// weapon/tool, shield slot TODO add slot validation ?
     }
 
 }

@@ -1,12 +1,12 @@
 package xyz.dylanlogan.ancientwarfare.core.research;
 
+import java.util.*;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.WorldSavedData;
 import net.minecraftforge.common.util.Constants;
-
-import java.util.*;
 
 public class ResearchData extends WorldSavedData {
 
@@ -59,26 +59,30 @@ public class ResearchData extends WorldSavedData {
 
     public void removeResearchFrom(String playerName, int research) {
         if (playerResearchEntries.containsKey(playerName)) {
-            playerResearchEntries.get(playerName).removeResearch(research);
+            playerResearchEntries.get(playerName)
+                .removeResearch(research);
         }
     }
 
     public void clearResearchFor(String playerName) {
         if (playerResearchEntries.containsKey(playerName)) {
-            playerResearchEntries.get(playerName).clearResearch();
+            playerResearchEntries.get(playerName)
+                .clearResearch();
         }
     }
 
     public void fillResearchFor(String playerName) {
         if (playerResearchEntries.containsKey(playerName)) {
-            playerResearchEntries.get(playerName).fillResearch();
+            playerResearchEntries.get(playerName)
+                .fillResearch();
         }
     }
 
     public Set<Integer> getResearchableGoals(String playerName) {
         if (playerResearchEntries.containsKey(playerName)) {
             ResearchEntry entry = playerResearchEntries.get(playerName);
-            return ResearchGoal.getResearchableGoalsFor(entry.completedResearch, entry.queuedResearch, entry.currentResearch);
+            return ResearchGoal
+                .getResearchableGoalsFor(entry.completedResearch, entry.queuedResearch, entry.currentResearch);
         }
         return Collections.emptySet();
     }
@@ -94,78 +98,91 @@ public class ResearchData extends WorldSavedData {
         if (!playerResearchEntries.containsKey(playerName)) {
             playerResearchEntries.put(playerName, new ResearchEntry());
         }
-        this.playerResearchEntries.get(playerName).addResearch(research);
+        this.playerResearchEntries.get(playerName)
+            .addResearch(research);
         this.markDirty();
     }
 
     public boolean hasPlayerCompletedResearch(String playerName, int research) {
-        return playerResearchEntries.containsKey(playerName) && playerResearchEntries.get(playerName).knowsResearch(research);
+        return playerResearchEntries.containsKey(playerName) && playerResearchEntries.get(playerName)
+            .knowsResearch(research);
     }
 
     public int getInProgressResearch(String playerName) {
         if (playerResearchEntries.containsKey(playerName)) {
-            return playerResearchEntries.get(playerName).getInProgressResearch();
+            return playerResearchEntries.get(playerName)
+                .getInProgressResearch();
         }
         return -1;
     }
 
     public int getResearchProgress(String playerName) {
         if (playerResearchEntries.containsKey(playerName)) {
-            return playerResearchEntries.get(playerName).getResearchProgress();
+            return playerResearchEntries.get(playerName)
+                .getResearchProgress();
         }
         return 0;
     }
 
     public void startResearch(String playerName, int goal) {
         if (playerResearchEntries.containsKey(playerName)) {
-            playerResearchEntries.get(playerName).startResearch(goal);
+            playerResearchEntries.get(playerName)
+                .startResearch(goal);
             this.markDirty();
         }
     }
 
     public void finishResearch(String playerName, int goal) {
         if (playerResearchEntries.containsKey(playerName)) {
-            playerResearchEntries.get(playerName).finishResearch(goal);
+            playerResearchEntries.get(playerName)
+                .finishResearch(goal);
             this.markDirty();
         }
     }
 
     public void setCurrentResearchProgress(String playerName, int progress) {
         if (playerResearchEntries.containsKey(playerName)) {
-            playerResearchEntries.get(playerName).setResearchProgress(progress);
+            playerResearchEntries.get(playerName)
+                .setResearchProgress(progress);
             this.markDirty();
         }
     }
 
     public void addQueuedResearch(String playerName, int goal) {
         if (playerResearchEntries.containsKey(playerName)) {
-            playerResearchEntries.get(playerName).addQueuedResearch(goal);
+            playerResearchEntries.get(playerName)
+                .addQueuedResearch(goal);
         }
     }
 
     public void removeQueuedResearch(String playerName, int goal) {
         if (playerResearchEntries.containsKey(playerName)) {
-            playerResearchEntries.get(playerName).removeQueuedResearch(goal);
+            playerResearchEntries.get(playerName)
+                .removeQueuedResearch(goal);
             this.markDirty();
         }
     }
 
     public List<Integer> getQueuedResearch(String playerName) {
         if (playerResearchEntries.containsKey(playerName)) {
-            return playerResearchEntries.get(playerName).getResearchQueue();
+            return playerResearchEntries.get(playerName)
+                .getResearchQueue();
         }
         return Collections.emptyList();
     }
 
     public boolean addProgress(String playerName, int amount) {
-        return playerResearchEntries.containsKey(playerName) && playerResearchEntries.get(playerName).addProgress(amount);
+        return playerResearchEntries.containsKey(playerName) && playerResearchEntries.get(playerName)
+            .addProgress(amount);
     }
 
     public boolean hasResearchStarted(String playerName) {
-        return playerResearchEntries.containsKey(playerName) && playerResearchEntries.get(playerName).hasResearchStarted();
+        return playerResearchEntries.containsKey(playerName) && playerResearchEntries.get(playerName)
+            .hasResearchStarted();
     }
 
     private static final class ResearchEntry {
+
         private int currentResearch = -1;
         private int currentProgress = -1;
         private Set<Integer> completedResearch = new HashSet<Integer>();
@@ -178,7 +195,8 @@ public class ResearchData extends WorldSavedData {
         public boolean addProgress(int amount) {
             if (currentResearch >= 0) {
                 currentProgress += amount;
-                if (currentProgress >= ResearchGoal.getGoal(currentResearch).getTotalResearchTime()) {
+                if (currentProgress >= ResearchGoal.getGoal(currentResearch)
+                    .getTotalResearchTime()) {
                     finishResearch(currentResearch);
                 }
                 return true;

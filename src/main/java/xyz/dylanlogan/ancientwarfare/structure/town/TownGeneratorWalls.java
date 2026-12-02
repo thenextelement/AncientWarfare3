@@ -1,45 +1,46 @@
 package xyz.dylanlogan.ancientwarfare.structure.town;
 
+import java.util.Random;
+
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplateManager;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBuilder;
 import xyz.dylanlogan.ancientwarfare.structure.town.TownTemplate.TownWallEntry;
 import xyz.dylanlogan.ancientwarfare.structure.world_gen.WorldGenTickHandler;
 
-import java.util.Random;
-
 public class TownGeneratorWalls {
 
     public static void generateWalls(World world, TownGenerator gen, TownTemplate template, Random rng) {
         if (template.getWallStyle() <= 0) {
             return;
-        }//no walls
+        } // no walls
         int minX = gen.wallsBounds.min.x;
         int minZ = gen.wallsBounds.min.z;
         int maxX = gen.wallsBounds.max.x;
         int maxZ = gen.wallsBounds.max.z;
         int minY = gen.wallsBounds.min.y;
 
-        //construct NW corner
+        // construct NW corner
         constructTemplate(world, getCornerSection(rng, template), Direction.SOUTH.ordinal(), minX, minY, minZ);
 
-        //construct NE corner
+        // construct NE corner
         constructTemplate(world, getCornerSection(rng, template), Direction.WEST.ordinal(), maxX, minY, minZ);
 
-        //construct SE corner
+        // construct SE corner
         constructTemplate(world, getCornerSection(rng, template), Direction.NORTH.ordinal(), maxX, minY, maxZ);
 
-        //construct SW corner
+        // construct SW corner
         constructTemplate(world, getCornerSection(rng, template), Direction.EAST.ordinal(), minX, minY, maxZ);
 
-        if (template.getWallStyle() > 1)//has wall sections
+        if (template.getWallStyle() > 1)// has wall sections
         {
             int chunkWidth = (maxX - minX + 1) / 16;
             int chunkLength = (maxZ - minZ + 1) / 16;
             int x, z;
             int facingDirection;
-            //construct N wall
+            // construct N wall
             facingDirection = Direction.SOUTH.ordinal();
             for (int i = 1; i < chunkWidth - 1; i++) {
                 x = minX + 16 * i;
@@ -47,7 +48,7 @@ public class TownGeneratorWalls {
                 constructTemplate(world, getWallSection(rng, template, i, chunkWidth), facingDirection, x, minY, z);
             }
 
-            //construct E wall
+            // construct E wall
             facingDirection = Direction.WEST.ordinal();
             for (int i = 1; i < chunkLength - 1; i++) {
                 x = maxX;
@@ -55,7 +56,7 @@ public class TownGeneratorWalls {
                 constructTemplate(world, getWallSection(rng, template, i, chunkLength), facingDirection, x, minY, z);
             }
 
-            //construct S wall
+            // construct S wall
             facingDirection = Direction.NORTH.ordinal();
             for (int i = 1; i < chunkWidth - 1; i++) {
                 x = maxX - 16 * i;
@@ -63,7 +64,7 @@ public class TownGeneratorWalls {
                 constructTemplate(world, getWallSection(rng, template, i, chunkWidth), facingDirection, x, minY, z);
             }
 
-            //construct W wall
+            // construct W wall
             facingDirection = Direction.EAST.ordinal();
             for (int i = 1; i < chunkLength - 1; i++) {
                 x = minX;
@@ -74,12 +75,12 @@ public class TownGeneratorWalls {
     }
 
     private static StructureTemplate getWallSection(Random rng, TownTemplate template, int index, int wallLength) {
-        if (template.getWallStyle() == 2)//random weighted
+        if (template.getWallStyle() == 2)// random weighted
         {
-            if (wallLength % 2 == 0)//even sized
+            if (wallLength % 2 == 0)// even sized
             {
                 int middle = (wallLength / 2);
-                if (index == middle)//return a rgate piece
+                if (index == middle)// return a rgate piece
                 {
                     return StructureTemplateManager.INSTANCE.getTemplate(template.getRandomWeightedGateLeft(rng));
                 } else if (index == middle - 1) {
@@ -89,24 +90,25 @@ public class TownGeneratorWalls {
                 }
             } else {
                 int middle = (wallLength / 2);
-                if (index == middle)//return a gate piece
+                if (index == middle)// return a gate piece
                 {
                     return StructureTemplateManager.INSTANCE.getTemplate(template.getRandomWeightedGate(rng));
                 } else {
                     return StructureTemplateManager.INSTANCE.getTemplate(template.getRandomWeightedWall(rng));
                 }
             }
-        } else if (template.getWallStyle() == 3)//patterned
+        } else if (template.getWallStyle() == 3)// patterned
         {
             int[] pattern = template.getWallPattern(wallLength);
-//    AWLog.logDebug("found pattern for wall size: "+wallLength+ "::" +Arrays.toString(pattern)+" op index: "+index);
+            // AWLog.logDebug("found pattern for wall size: "+wallLength+ "::" +Arrays.toString(pattern)+" op index:
+            // "+index);
             if (pattern != null && wallLength <= pattern.length) {
                 TownWallEntry entry = template.getWall(template.getWallPattern(wallLength)[index]);
                 if (entry != null) {
-//        AWLog.logDebug("found wall entry for index: "+entry.templateName+" :: "+entry.typeName);
+                    // AWLog.logDebug("found wall entry for index: "+entry.templateName+" :: "+entry.typeName);
                     return StructureTemplateManager.INSTANCE.getTemplate(entry.templateName);
                 } else {
-//        AWLog.logDebug("Could not locate wall entry for index: "+index);
+                    // AWLog.logDebug("Could not locate wall entry for index: "+index);
                 }
             }
         }

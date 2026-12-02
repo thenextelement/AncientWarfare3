@@ -1,18 +1,19 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.automation.container.ContainerWarehouseInterface;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IInteractableTile;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.INBTSerialable;
 import xyz.dylanlogan.ancientwarfare.core.inventory.InventoryBasic;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class TileWarehouseInterface extends TileControlled implements IInventory, IInteractableTile {
 
@@ -81,8 +82,7 @@ public class TileWarehouseInterface extends TileControlled implements IInventory
     @Override
     public ItemStack decrStackSize(int var1, int var2) {
         ItemStack stack = inventory.decrStackSize(var1, var2);
-        if(stack!=null)
-            markDirty();
+        if (stack != null) markDirty();
         return stack;
     }
 
@@ -121,12 +121,10 @@ public class TileWarehouseInterface extends TileControlled implements IInventory
     }
 
     @Override
-    public void openInventory() {
-    }//noop
+    public void openInventory() {}// noop
 
     @Override
-    public void closeInventory() {
-    }//noop
+    public void closeInventory() {}// noop
 
     @Override
     public boolean isItemValidForSlot(int var1, ItemStack var2) {
@@ -169,7 +167,7 @@ public class TileWarehouseInterface extends TileControlled implements IInventory
             }
             if (!matchesFilter(stack)) {
                 emptyRequests.add(new InterfaceEmptyRequest(i, stack.stackSize));
-            } else//matches, remove extras
+            } else// matches, remove extras
             {
                 int count = InventoryTools.getCountOf(inventory, -1, stack);
                 int max = getFilterQuantity(stack);
@@ -186,7 +184,11 @@ public class TileWarehouseInterface extends TileControlled implements IInventory
             }
             count = InventoryTools.getCountOf(inventory, -1, filter.getFilterItem());
             if (count < filter.getFilterQuantity()) {
-                fillRequests.add(new InterfaceFillRequest(filter.getFilterItem().copy(), filter.getFilterQuantity() - count));
+                fillRequests.add(
+                    new InterfaceFillRequest(
+                        filter.getFilterItem()
+                            .copy(),
+                        filter.getFilterQuantity() - count));
             }
         }
         TileWarehouseBase twb = (TileWarehouseBase) getController();
@@ -226,6 +228,7 @@ public class TileWarehouseInterface extends TileControlled implements IInventory
     }
 
     public static class InterfaceFillRequest {
+
         final ItemStack requestedItem;
         final int requestAmount;
 
@@ -236,6 +239,7 @@ public class TileWarehouseInterface extends TileControlled implements IInventory
     }
 
     public static class InterfaceEmptyRequest {
+
         final int slotNum;
         final int count;
 

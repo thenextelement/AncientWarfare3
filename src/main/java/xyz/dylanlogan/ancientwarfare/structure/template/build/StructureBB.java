@@ -5,27 +5,42 @@ import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.core.util.Zone;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
 
-public class StructureBB extends Zone{
+public class StructureBB extends Zone {
 
     public StructureBB(int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
         super(new BlockPosition(minX, minY, minZ), new BlockPosition(maxX, maxY, maxZ));
     }
 
     public StructureBB(int x, int y, int z, int face, StructureTemplate template) {
-        this(x, y, z, face, template.xSize, template.ySize, template.zSize, template.xOffset, template.yOffset, template.zOffset);
+        this(
+            x,
+            y,
+            z,
+            face,
+            template.xSize,
+            template.ySize,
+            template.zSize,
+            template.xOffset,
+            template.yOffset,
+            template.zOffset);
     }
 
-    public StructureBB(int x, int y, int z, int face, int xSize, int ySize, int zSize, int xOffset, int yOffset, int zOffset) {
+    public StructureBB(int x, int y, int z, int face, int xSize, int ySize, int zSize, int xOffset, int yOffset,
+        int zOffset) {
         /**
          * we simply take the clicked on position
          * and walk left/forward/down by the structure offsets
          */
-        BlockPosition c1 = new BlockPosition(x, y, z).moveLeft(face, xOffset).moveForward(face, zOffset).moveUp(-yOffset);
+        BlockPosition c1 = new BlockPosition(x, y, z).moveLeft(face, xOffset)
+            .moveForward(face, zOffset)
+            .moveUp(-yOffset);
         /**
          * the second corner starts as a copy of the first corner
          * which then walks right, backwards, and up to arrive at the actual second corner
          */
-        BlockPosition c2 = c1.moveRight(face, xSize - 1).moveForward(face, -(zSize - 1)).moveUp(ySize - 1);
+        BlockPosition c2 = c1.moveRight(face, xSize - 1)
+            .moveForward(face, -(zSize - 1))
+            .moveUp(ySize - 1);
         /**
          * finally, set the min/max of this BB to the min/max of the two corners
          */
@@ -37,7 +52,7 @@ public class StructureBB extends Zone{
         super(pos1, pos2);
     }
 
-    private StructureBB(){
+    private StructureBB() {
 
     }
 

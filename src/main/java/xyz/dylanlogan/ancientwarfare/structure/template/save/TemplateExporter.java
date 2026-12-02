@@ -1,5 +1,11 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.save;
 
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.Calendar;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.structure.api.TemplateRule;
 import xyz.dylanlogan.ancientwarfare.structure.config.AWStructureStatics;
@@ -7,14 +13,7 @@ import xyz.dylanlogan.ancientwarfare.structure.template.StructurePluginManager;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.validation.StructureValidator;
 
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.Calendar;
-
 public class TemplateExporter {
-
 
     public static boolean exportTo(StructureTemplate template, File directory) {
         File exportFile = new File(directory, template.name + "." + AWStructureStatics.templateExtension);
@@ -79,7 +78,18 @@ public class TemplateExporter {
         Calendar cal = Calendar.getInstance();
         writer.write("# Ancient Warfare Structure Template File");
         writer.newLine();
-        writer.write("# Auto-generated structure template file. created on: " + (cal.get(Calendar.MONTH) + 1) + "/" + cal.get(Calendar.DAY_OF_MONTH) + "/" + cal.get(Calendar.YEAR) + " at: " + cal.get(Calendar.HOUR_OF_DAY) + ":" + cal.get(Calendar.MINUTE) + ":" + cal.get(Calendar.SECOND));
+        writer.write(
+            "# Auto-generated structure template file. created on: " + (cal.get(Calendar.MONTH) + 1)
+                + "/"
+                + cal.get(Calendar.DAY_OF_MONTH)
+                + "/"
+                + cal.get(Calendar.YEAR)
+                + " at: "
+                + cal.get(Calendar.HOUR_OF_DAY)
+                + ":"
+                + cal.get(Calendar.MINUTE)
+                + ":"
+                + cal.get(Calendar.SECOND));
         writer.newLine();
         writer.write("# Lines beginning with # denote comments");
         writer.newLine();
@@ -107,7 +117,8 @@ public class TemplateExporter {
             writer.newLine();
             for (int z = 0; z < template.zSize; z++) {
                 for (int x = 0; x < template.xSize; x++) {
-                    short data = template.getTemplateData()[StructureTemplate.getIndex(x, y, z, template.xSize, template.ySize, template.zSize)];
+                    short data = template.getTemplateData()[StructureTemplate
+                        .getIndex(x, y, z, template.xSize, template.ySize, template.zSize)];
                     writer.write(String.valueOf(data));
                     if (x < template.xSize - 1) {
                         writer.write(",");

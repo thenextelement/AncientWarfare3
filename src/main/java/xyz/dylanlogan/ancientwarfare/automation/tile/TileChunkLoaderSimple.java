@@ -5,6 +5,7 @@ import net.minecraft.world.ChunkCoordIntPair;
 import net.minecraftforge.common.ForgeChunkManager;
 import net.minecraftforge.common.ForgeChunkManager.Ticket;
 import net.minecraftforge.common.ForgeChunkManager.Type;
+
 import xyz.dylanlogan.ancientwarfare.automation.AncientWarfareAutomation;
 import xyz.dylanlogan.ancientwarfare.automation.chunkloader.AWChunkLoader;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IChunkLoaderTile;
@@ -65,7 +66,7 @@ public class TileChunkLoaderSimple extends TileEntity implements IChunkLoaderTil
                 ForgeChunkManager.forceChunk(this.chunkTicket, ccip);
             }
         }
-//  AWLog.logDebug("ticket now has chunks: "+tk.getChunkList());
-//  AWLog.logDebug("total forced chunks are: "+ForgeChunkManager.getPersistentChunksFor(worldObj));
+        // AWLog.logDebug("ticket now has chunks: "+tk.getChunkList());
+        // AWLog.logDebug("total forced chunks are: "+ForgeChunkManager.getPersistentChunksFor(worldObj));
     }
 }

@@ -1,20 +1,21 @@
 package xyz.dylanlogan.ancientwarfare.structure.item;
 
-import net.minecraft.block.Block;
-import net.minecraft.world.World;
-import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 
+import net.minecraft.block.Block;
+import net.minecraft.world.World;
+
+import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
+
 public class FloodFillPathfinder {
 
-    private int maxDist = 40;//TODO set from config
+    private int maxDist = 40;// TODO set from config
 
     World world;
-    int x, y, z;//starting position
-    Block block;//target flood fill block
+    int x, y, z;// starting position
+    Block block;// target flood fill block
     int meta;
     boolean searchUpwards;
     boolean searchDownwards;
@@ -56,11 +57,16 @@ public class FloodFillPathfinder {
     }
 
     private boolean isValidPosition(BlockPosition pos) {
-        return isWithinDist(pos) && world.getBlock(pos.x, pos.y, pos.z) == block && world.getBlockMetadata(pos.x, pos.y, pos.z) == meta;
+        return isWithinDist(pos) && world.getBlock(pos.x, pos.y, pos.z) == block
+            && world.getBlockMetadata(pos.x, pos.y, pos.z) == meta;
     }
 
     private boolean isWithinDist(BlockPosition pos) {
-        return pos.x >= x - maxDist && pos.x <= x + maxDist && pos.y >= y - maxDist && pos.y <= y + maxDist && pos.z >= z - maxDist && pos.z <= z + maxDist;
+        return pos.x >= x - maxDist && pos.x <= x + maxDist
+            && pos.y >= y - maxDist
+            && pos.y <= y + maxDist
+            && pos.z >= z - maxDist
+            && pos.z <= z + maxDist;
     }
 
     private void addNeighbors(BlockPosition pos) {

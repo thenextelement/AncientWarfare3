@@ -7,6 +7,7 @@ import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.ai.EntityAIWatchClosest2;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.npc.ai.*;
 
 public abstract class NpcFactionSoldier extends NpcFaction {
@@ -28,6 +29,5 @@ public abstract class NpcFactionSoldier extends NpcFaction {
         this.targetTasks.addTask(1, new NpcAIHurt(this));
         this.targetTasks.addTask(2, new NpcAIAttackNearest(this, selector));
     }
-
 
 }

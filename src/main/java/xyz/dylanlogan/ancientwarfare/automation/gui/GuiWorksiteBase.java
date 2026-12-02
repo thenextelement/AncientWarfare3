@@ -48,9 +48,15 @@ public abstract class GuiWorksiteBase extends GuiContainerBase<ContainerWorksite
 
     protected void addSideSelectButton() {
         Button button = new Button(8, ySize - 8 - 12, 50, 12, "guistrings.inventory.setsides") {
+
             @Override
             protected void onPressed() {
-                NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_WORKSITE_INVENTORY_SIDE_ADJUST, getContainer().tileEntity.xCoord, getContainer().tileEntity.yCoord, getContainer().tileEntity.zCoord);
+                NetworkHandler.INSTANCE.openGui(
+                    player,
+                    NetworkHandler.GUI_WORKSITE_INVENTORY_SIDE_ADJUST,
+                    getContainer().tileEntity.xCoord,
+                    getContainer().tileEntity.yCoord,
+                    getContainer().tileEntity.zCoord);
             }
         };
         addGuiElement(button);
@@ -58,9 +64,15 @@ public abstract class GuiWorksiteBase extends GuiContainerBase<ContainerWorksite
 
     protected void addBoundsAdjustButton() {
         Button button = new Button(58, ySize - 8 - 12, 50, 12, "guistrings.automation.adjust_bounds") {
+
             @Override
             protected void onPressed() {
-                NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_WORKSITE_BOUNDS, getContainer().tileEntity.xCoord, getContainer().tileEntity.yCoord, getContainer().tileEntity.zCoord);
+                NetworkHandler.INSTANCE.openGui(
+                    player,
+                    NetworkHandler.GUI_WORKSITE_BOUNDS,
+                    getContainer().tileEntity.xCoord,
+                    getContainer().tileEntity.yCoord,
+                    getContainer().tileEntity.zCoord);
             }
         };
         addGuiElement(button);
@@ -68,6 +80,7 @@ public abstract class GuiWorksiteBase extends GuiContainerBase<ContainerWorksite
 
     protected void addAltControlsButton() {
         Button button = new Button(108, ySize - 8 - 12, 50, 12, "guistrings.automation.alt_controls") {
+
             @Override
             protected void onPressed() {
                 getContainer().tileEntity.openAltGui(player);

@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.npc.ai;
 
 import net.minecraft.entity.Entity;
+
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 
 public class NpcAIFollowPlayer extends NpcAI<NpcBase> {
@@ -24,7 +25,8 @@ public class NpcAIFollowPlayer extends NpcAI<NpcBase> {
             return false;
         }
         if (npc.getAttackTarget() != null) {
-            if (npc.getDistanceSqToEntity(target) < attackIgnoreDistance && npc.getDistanceSqToEntity(npc.getAttackTarget()) < attackIgnoreDistance) {
+            if (npc.getDistanceSqToEntity(target) < attackIgnoreDistance
+                && npc.getDistanceSqToEntity(npc.getAttackTarget()) < attackIgnoreDistance) {
                 return false;
             }
         }
@@ -55,14 +57,16 @@ public class NpcAIFollowPlayer extends NpcAI<NpcBase> {
      */
     @Override
     public void updateTask() {
-        this.npc.getLookHelper().setLookPositionWithEntity(this.target, 10.0F, (float) this.npc.getVerticalFaceSpeed());
+        this.npc.getLookHelper()
+            .setLookPositionWithEntity(this.target, 10.0F, (float) this.npc.getVerticalFaceSpeed());
         double distance = npc.getDistanceSqToEntity(target);
         if (distance > followStopDistance) {
             this.npc.addAITask(TASK_MOVE);
             moveToEntity(target, distance);
         } else {
             this.npc.removeAITask(TASK_MOVE);
-            this.npc.getNavigator().clearPathEntity();
+            this.npc.getNavigator()
+                .clearPathEntity();
         }
     }
 

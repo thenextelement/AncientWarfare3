@@ -1,17 +1,28 @@
 package xyz.dylanlogan.ancientwarfare.npc.proxy;
 
-import com.mojang.authlib.GameProfile;
-import com.mojang.authlib.minecraft.MinecraftProfileTexture;
-import cpw.mods.fml.client.config.DummyConfigElement.DummyCategoryElement;
-import cpw.mods.fml.client.config.IConfigElement;
-import cpw.mods.fml.client.registry.RenderingRegistry;
-import cpw.mods.fml.common.FMLCommonHandler;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import javax.imageio.ImageIO;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.SkinManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.config.ConfigElement;
+
+import com.mojang.authlib.GameProfile;
+import com.mojang.authlib.minecraft.MinecraftProfileTexture;
+
+import cpw.mods.fml.client.config.DummyConfigElement.DummyCategoryElement;
+import cpw.mods.fml.client.config.IConfigElement;
+import cpw.mods.fml.client.registry.RenderingRegistry;
+import cpw.mods.fml.common.FMLCommonHandler;
 import xyz.dylanlogan.ancientwarfare.core.config.ConfigManager;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.TextureImageBased;
@@ -24,14 +35,6 @@ import xyz.dylanlogan.ancientwarfare.npc.render.RenderNpcBase;
 import xyz.dylanlogan.ancientwarfare.npc.render.RenderShield;
 import xyz.dylanlogan.ancientwarfare.npc.render.RenderWorkLines;
 import xyz.dylanlogan.ancientwarfare.npc.skin.NpcSkinManager;
-
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
 
 public class NpcClientProxy extends NpcCommonProxy {
 
@@ -53,9 +56,12 @@ public class NpcClientProxy extends NpcCommonProxy {
 
         RenderingRegistry.registerEntityRenderingHandler(NpcBase.class, new RenderNpcBase());
 
-        MinecraftForge.EVENT_BUS.register(RenderWorkLines.INSTANCE);//register render for orders items routes/block highlights
-        FMLCommonHandler.instance().bus().register(RenderCommandOverlay.INSTANCE);//register overlay renderer
-        MinecraftForge.EVENT_BUS.register(RenderCommandOverlay.INSTANCE);//register block/entity highlight renderer
+        MinecraftForge.EVENT_BUS.register(RenderWorkLines.INSTANCE);// register render for orders items routes/block
+                                                                    // highlights
+        FMLCommonHandler.instance()
+            .bus()
+            .register(RenderCommandOverlay.INSTANCE);// register overlay renderer
+        MinecraftForge.EVENT_BUS.register(RenderCommandOverlay.INSTANCE);// register block/entity highlight renderer
 
         RenderShield shieldRender = new RenderShield();
         MinecraftForgeClient.registerItemRenderer(AWNpcItemLoader.woodenShield, shieldRender);
@@ -90,13 +96,16 @@ public class NpcClientProxy extends NpcCommonProxy {
     }
 
     @Override
-    public ResourceLocation getPlayerSkin(String name){
+    public ResourceLocation getPlayerSkin(String name) {
         GameProfile profile = getProfile(name);
         if (profile != null) {
-            SkinManager manager = Minecraft.getMinecraft().func_152342_ad();
+            SkinManager manager = Minecraft.getMinecraft()
+                .func_152342_ad();
             Map map = manager.func_152788_a(profile);
             if (map.containsKey(MinecraftProfileTexture.Type.SKIN)) {
-                return manager.func_152792_a((MinecraftProfileTexture) map.get(MinecraftProfileTexture.Type.SKIN), MinecraftProfileTexture.Type.SKIN);
+                return manager.func_152792_a(
+                    (MinecraftProfileTexture) map.get(MinecraftProfileTexture.Type.SKIN),
+                    MinecraftProfileTexture.Type.SKIN);
             }
         }
         return null;

@@ -1,14 +1,15 @@
 package xyz.dylanlogan.ancientwarfare.core.research;
 
+import java.util.*;
+
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWCoreStatics;
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
-
-import java.util.*;
 
 public class ResearchGoal {
 
@@ -20,7 +21,7 @@ public class ResearchGoal {
 
     private final int researchId;
     private final String researchName;
-    private final Set<Integer> dependencies;//parsed shallow-dependency list
+    private final Set<Integer> dependencies;// parsed shallow-dependency list
 
     private final List<ItemStack> researchResources;
     private final List<OreSized> researchOres;
@@ -30,7 +31,7 @@ public class ResearchGoal {
      * set the first time dependencies for this goal are queried.
      * further queries for full-dependencies will return this cached set
      */
-    private Set<Integer> resolvedDependencies;//full dependency list
+    private Set<Integer> resolvedDependencies;// full dependency list
 
     public ResearchGoal(int id, String name) {
         researchId = id;
@@ -45,12 +46,10 @@ public class ResearchGoal {
         this.researchResources.add(resource);
     }
 
-    public void addOre(String[] ore){
+    public void addOre(String[] ore) {
         int size = 1;
-        if (ore.length > 3)
-            size = StringTools.safeParseInt(ore[3]);
-        else if (ore.length == 3)
-            size = StringTools.safeParseInt(ore[2]);
+        if (ore.length > 3) size = StringTools.safeParseInt(ore[3]);
+        else if (ore.length == 3) size = StringTools.safeParseInt(ore[2]);
         this.researchOres.add(new OreSized(ore[1].trim(), size));
     }
 
@@ -90,7 +89,7 @@ public class ResearchGoal {
     public List<ItemStack> getResources() {
         List<ItemStack> result = new ArrayList<ItemStack>();
         result.addAll(researchResources);
-        for(OreSized ore : researchOres){
+        for (OreSized ore : researchOres) {
             result.add(ore.getEquivalent(random));
         }
         return result;
@@ -120,15 +119,13 @@ public class ResearchGoal {
         }
 
         int count;
-        for(OreSized ore : researchOres){
+        for (OreSized ore : researchOres) {
             count = 0;
-            for(ItemStack temp : ore.getEquivalents()) {
+            for (ItemStack temp : ore.getEquivalents()) {
                 count += InventoryTools.getCountOf(inventory, side, temp);
-                if(count >= ore.size)
-                    break;
+                if (count >= ore.size) break;
             }
-            if(count < ore.size)
-                return false;
+            if (count < ore.size) return false;
         }
 
         for (ItemStack stack : this.researchResources) {
@@ -136,13 +133,13 @@ public class ResearchGoal {
         }
         int required;
         ItemStack remove;
-        for(OreSized ore : researchOres){
+        for (OreSized ore : researchOres) {
             required = ore.size;
-            for(ItemStack temp : ore.getEquivalents()) {
+            for (ItemStack temp : ore.getEquivalents()) {
                 remove = InventoryTools.removeItems(inventory, side, temp, required);
-                if(remove != null){
+                if (remove != null) {
                     required -= remove.stackSize;
-                    if(required <= 0){
+                    if (required <= 0) {
                         break;
                     }
                 }
@@ -169,7 +166,7 @@ public class ResearchGoal {
         ResearchGoal goal;
         for (String line : lines) {
             split = StringTools.parseStringArray(line);
-            if(split.length<3){
+            if (split.length < 3) {
                 AWLog.logError("Could not parse research data for line: " + line);
                 continue;
             }
@@ -189,14 +186,15 @@ public class ResearchGoal {
         String dep;
         for (String line : lines) {
             split = StringTools.parseStringArray(line);
-            if(split.length<2){
+            if (split.length < 2) {
                 AWLog.logError("Could not parse goal dependency for line: " + line);
                 continue;
             }
             name = split[0].startsWith("research.") ? split[0] : "research." + split[0];
             dep = split[1].startsWith("research.") ? split[1] : "research." + split[1];
             if (goalsByName.containsKey(name) && goalsByName.containsKey(dep)) {
-                goalsByName.get(name).addDependencies(goalsByName.get(dep));
+                goalsByName.get(name)
+                    .addDependencies(goalsByName.get(dep));
             }
         }
     }
@@ -212,15 +210,15 @@ public class ResearchGoal {
                 continue;
             }
             ItemStack stack = null;
-            if(split.length>3) {
+            if (split.length > 3) {
                 stack = StringTools.safeParseStack(split[1], split[2], split[3], false);
-            }else if(split.length>1){
-                stack = StringTools.safeParseStack(split[1], "0", split.length>2 ? split[2] : "1", false);
+            } else if (split.length > 1) {
+                stack = StringTools.safeParseStack(split[1], "0", split.length > 2 ? split[2] : "1", false);
             }
-            if(stack != null)
-                getGoal(name).addResource(stack);
+            if (stack != null) getGoal(name).addResource(stack);
             else {
-                if(!OreDictionary.getOres(split[1].trim()).isEmpty()){
+                if (!OreDictionary.getOres(split[1].trim())
+                    .isEmpty()) {
                     getGoal(name).addOre(split);
                     continue;
                 }
@@ -239,7 +237,7 @@ public class ResearchGoal {
 
     /**
      * Return a set of ResearchGoals corresponding to the input collection of goal numbers.<br>
-     * Invalid goal numbers, or duplicate input numbers, will be ignored.  The returned set will<br>
+     * Invalid goal numbers, or duplicate input numbers, will be ignored. The returned set will<br>
      * only contain valid research goals, with no duplicates.
      */
     public static Set<ResearchGoal> getGoalsFor(Collection<Integer> researchNums) {
@@ -254,8 +252,8 @@ public class ResearchGoal {
 
     /**
      * Return a set of research goal numbers comprising the entire dependency tree for the input
-     * research goal.  This dependency set shall contain every direct dependency for the input goal, and
-     * any dependencies of those goals (recursive until base).  The returned set shall only contain valid,
+     * research goal. This dependency set shall contain every direct dependency for the input goal, and
+     * any dependencies of those goals (recursive until base). The returned set shall only contain valid,
      * loaded goal numbers.
      */
     public static Set<Integer> resolveDependeciesFor(ResearchGoal goal) {
@@ -284,7 +282,8 @@ public class ResearchGoal {
         return foundDependencies;
     }
 
-    public static Set<Integer> getResearchableGoalsFor(Collection<Integer> knownResearch, Collection<Integer> queuedResearch, int inProgress) {
+    public static Set<Integer> getResearchableGoalsFor(Collection<Integer> knownResearch,
+        Collection<Integer> queuedResearch, int inProgress) {
         Set<Integer> totalKnowledge = new HashSet<Integer>();
         totalKnowledge.addAll(knownResearch);
         totalKnowledge.addAll(queuedResearch);
@@ -309,24 +308,25 @@ public class ResearchGoal {
         return goalsByName.values();
     }
 
-    private class OreSized{
+    private class OreSized {
+
         private final String name;
         private final int size;
-        private OreSized(String ore, int size){
+
+        private OreSized(String ore, int size) {
             this.name = ore;
-            if (size <= 0)
-                this.size = 1;
-            else
-                this.size = size;
+            if (size <= 0) this.size = 1;
+            else this.size = size;
         }
 
-        public List<ItemStack> getEquivalents(){
+        public List<ItemStack> getEquivalents() {
             return OreDictionary.getOres(name);
         }
 
-        public ItemStack getEquivalent(Random random){
+        public ItemStack getEquivalent(Random random) {
             List<ItemStack> temps = getEquivalents();
-            ItemStack temp = temps.get(random.nextInt(temps.size())).copy();
+            ItemStack temp = temps.get(random.nextInt(temps.size()))
+                .copy();
             temp.stackSize = size;
             return temp;
         }

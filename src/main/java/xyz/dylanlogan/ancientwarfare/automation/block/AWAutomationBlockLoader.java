@@ -19,31 +19,41 @@ import xyz.dylanlogan.ancientwarfare.core.item.ItemBlockRotatableMetaTile;
 
 public class AWAutomationBlockLoader {
 
-    public static final BlockWorksiteBase worksiteQuarry = new BlockWorksiteBase("civic_quarry").setTileEntity(WorkSiteQuarry.class);
+    public static final BlockWorksiteBase worksiteQuarry = new BlockWorksiteBase("civic_quarry")
+        .setTileEntity(WorkSiteQuarry.class);
 
-    public static final BlockWorksiteBase worksiteForestry = new BlockWorksiteBase("civic_forestry").setTileEntity(WorkSiteTreeFarm.class);
+    public static final BlockWorksiteBase worksiteForestry = new BlockWorksiteBase("civic_forestry")
+        .setTileEntity(WorkSiteTreeFarm.class);
 
-    public static final BlockWorksiteBase worksiteCropFarm = new BlockWorksiteBase("civic_crop_farm").setTileEntity(WorkSiteCropFarm.class);
+    public static final BlockWorksiteBase worksiteCropFarm = new BlockWorksiteBase("civic_crop_farm")
+        .setTileEntity(WorkSiteCropFarm.class);
 
-    public static final BlockWorksiteBase worksiteMushroomFarm = new BlockWorksiteBase("civic_mushroom_farm").setTileEntity(WorkSiteMushroomFarm.class);
+    public static final BlockWorksiteBase worksiteMushroomFarm = new BlockWorksiteBase("civic_mushroom_farm")
+        .setTileEntity(WorkSiteMushroomFarm.class);
 
-    public static final BlockWorksiteBase worksiteAnimalFarm = new BlockWorksiteBase("civic_animal_farm").setTileEntity(WorkSiteAnimalFarm.class);
+    public static final BlockWorksiteBase worksiteAnimalFarm = new BlockWorksiteBase("civic_animal_farm")
+        .setTileEntity(WorkSiteAnimalFarm.class);
 
-    public static final BlockWorksiteBase worksiteFishFarm = new BlockWorksiteBase("civic_fish_farm").setTileEntity(WorkSiteFishFarm.class);
+    public static final BlockWorksiteBase worksiteFishFarm = new BlockWorksiteBase("civic_fish_farm")
+        .setTileEntity(WorkSiteFishFarm.class);
 
-    public static final BlockWorksiteBase worksiteReedFarm = new BlockWorksiteBase("civic_reed_farm").setTileEntity(WorkSiteReedFarm.class);
+    public static final BlockWorksiteBase worksiteReedFarm = new BlockWorksiteBase("civic_reed_farm")
+        .setTileEntity(WorkSiteReedFarm.class);
 
     public static final BlockAutoCrafting worksiteAutoCrafting = new BlockAutoCrafting("civic_auto_crafting");
 
-    public static final BlockWorksiteBase worksiteWarehouse = new BlockWorksiteBase("civic_warehouse").setTileEntity(TileWarehouse.class);
+    public static final BlockWorksiteBase worksiteWarehouse = new BlockWorksiteBase("civic_warehouse")
+        .setTileEntity(TileWarehouse.class);
 
     public static final BlockWarehouseStorage warehouseStorageBlock = new BlockWarehouseStorage("warehouse_storage");
 
     public static final BlockWarehouseInterface warehouseInterface = new BlockWarehouseInterface("warehouse_interface");
 
-    public static final BlockWarehouseCraftingStation warehouseCrafting = new BlockWarehouseCraftingStation("warehouse_crafting_station");
+    public static final BlockWarehouseCraftingStation warehouseCrafting = new BlockWarehouseCraftingStation(
+        "warehouse_crafting_station");
 
-    public static final BlockWarehouseStockViewer warehouseStockViewer = new BlockWarehouseStockViewer("warehouse_stock_viewer");
+    public static final BlockWarehouseStockViewer warehouseStockViewer = new BlockWarehouseStockViewer(
+        "warehouse_stock_viewer");
 
     public static final BlockMailbox mailbox = new BlockMailbox("mailbox");
 
@@ -56,8 +66,10 @@ public class AWAutomationBlockLoader {
     public static final BlockTorqueTransportShaft torqueShaft = new BlockTorqueTransportShaft("torque_shaft");
     public static final BlockTorqueDistributor torqueDistributor = new BlockTorqueDistributor("torque_distributor");
     public static final BlockHandCrankedEngine handCrankedEngine = new BlockHandCrankedEngine("hand_cranked_engine");
-    public static final BlockTorqueGenerator torqueGeneratorSterling = new BlockTorqueGeneratorSterling("torque_generator_sterling");
-    public static final BlockTorqueGenerator torqueGeneratorWaterwheel = new BlockTorqueGeneratorWaterwheel("torque_generator_waterwheel");
+    public static final BlockTorqueGenerator torqueGeneratorSterling = new BlockTorqueGeneratorSterling(
+        "torque_generator_sterling");
+    public static final BlockTorqueGenerator torqueGeneratorWaterwheel = new BlockTorqueGeneratorWaterwheel(
+        "torque_generator_waterwheel");
     public static final BlockWindmillBlade windmillBlade = new BlockWindmillBlade("windmill_blade");
     public static final BlockWindmillControll windmillControl = new BlockWindmillControll("windmill_control");
 

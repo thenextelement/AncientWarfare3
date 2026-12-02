@@ -1,13 +1,13 @@
 package xyz.dylanlogan.ancientwarfare.core.util;
 
+import java.util.Collections;
+import java.util.List;
+import java.util.UUID;
+
 import net.minecraft.entity.Entity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
-
-import java.util.Collections;
-import java.util.List;
-import java.util.UUID;
 
 public class WorldTools {
 
@@ -29,7 +29,8 @@ public class WorldTools {
     @SuppressWarnings("unchecked")
     public static Entity getEntityByUUID(World world, UUID id) {
         for (Entity e : (List<Entity>) world.loadedEntityList) {
-            if (e.isEntityAlive() && e.getPersistentID().equals(id)) {
+            if (e.isEntityAlive() && e.getPersistentID()
+                .equals(id)) {
                 return e;
             }
         }

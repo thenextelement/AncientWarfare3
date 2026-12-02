@@ -1,5 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.npc.entity.faction;
 
+import java.util.List;
+
 import net.minecraft.command.IEntitySelector;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
@@ -8,17 +10,17 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.npc.AncientWarfareNPC;
 import xyz.dylanlogan.ancientwarfare.npc.config.AWNPCStatics;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcPlayerOwned;
 import xyz.dylanlogan.ancientwarfare.npc.faction.FactionTracker;
 
-import java.util.List;
-
 public abstract class NpcFaction extends NpcBase {
 
     protected final IEntitySelector selector = new IEntitySelector() {
+
         @Override
         public boolean isEntityApplicable(Entity entity) {
             return isHostileTowards(entity);
@@ -40,10 +42,8 @@ public abstract class NpcFaction extends NpcBase {
     @Override
     public final int getMaxSafePointTries() {
         int i = super.getMaxSafePointTries();
-        if(i > 4)
-            i += worldObj.difficultySetting.getDifficultyId() * getMaxHealth() / 5;
-        if(i >= getHealth())
-            return (int)getHealth();
+        if (i > 4) i += worldObj.difficultySetting.getDifficultyId() * getMaxHealth() / 5;
+        if (i >= getHealth()) return (int) getHealth();
         return i;
     }
 
@@ -88,7 +88,8 @@ public abstract class NpcFaction extends NpcBase {
     @Override
     public boolean canTarget(Entity e) {
         if (e instanceof NpcFaction) {
-            return !((NpcFaction) e).getFaction().equals(getFaction());
+            return !((NpcFaction) e).getFaction()
+                .equals(getFaction());
         }
         return e instanceof EntityLivingBase;
     }
@@ -96,7 +97,8 @@ public abstract class NpcFaction extends NpcBase {
     @Override
     public boolean canBeAttackedBy(Entity e) {
         if (e instanceof NpcFaction) {
-            return !getFaction().equals(((NpcFaction) e).getFaction());//can only be attacked by other factions, not your own...disable friendly fire
+            return !getFaction().equals(((NpcFaction) e).getFaction());// can only be attacked by other factions, not
+                                                                       // your own...disable friendly fire
         }
         return true;
     }
@@ -106,11 +108,16 @@ public abstract class NpcFaction extends NpcBase {
         super.onDeath(damageSource);
         if (damageSource.getEntity() instanceof EntityPlayer) {
             EntityPlayer player = (EntityPlayer) damageSource.getEntity();
-            FactionTracker.INSTANCE.adjustStandingFor(worldObj, player.getCommandSenderName(), getFaction(), -AWNPCStatics.factionLossOnDeath);
+            FactionTracker.INSTANCE.adjustStandingFor(
+                worldObj,
+                player.getCommandSenderName(),
+                getFaction(),
+                -AWNPCStatics.factionLossOnDeath);
         } else if (damageSource.getEntity() instanceof NpcPlayerOwned) {
             String playerName = ((NpcBase) damageSource.getEntity()).getOwnerName();
             if (playerName != null) {
-                FactionTracker.INSTANCE.adjustStandingFor(worldObj, playerName, getFaction(), -AWNPCStatics.factionLossOnDeath);
+                FactionTracker.INSTANCE
+                    .adjustStandingFor(worldObj, playerName, getFaction(), -AWNPCStatics.factionLossOnDeath);
             }
         }
     }

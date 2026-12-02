@@ -1,11 +1,10 @@
 package xyz.dylanlogan.ancientwarfare.core.entity;
 
-import cpw.mods.fml.common.registry.EntityRegistry;
 import net.minecraft.entity.Entity;
 import net.minecraft.world.World;
-import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 
-import java.util.HashMap;
+import cpw.mods.fml.common.registry.EntityRegistry;
+import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 
 public class AWEntityRegistry {
 
@@ -136,15 +135,23 @@ public class AWEntityRegistry {
     /**
      * Structure Module Entity Registrations
      */
-    //TODO add gates?? where are they registered at?
+    // TODO add gates?? where are they registered at?
     public static final String AW_GATES = "aw_gate";
 
     public static void registerEntity(EntityDeclaration reg) {
-        EntityRegistry.registerModEntity(reg.entityClass, reg.entityName, reg.id, reg.mod(), reg.trackingRange(), reg.updateFrequency(), reg.sendsVelocityUpdates());
+        EntityRegistry.registerModEntity(
+            reg.entityClass,
+            reg.entityName,
+            reg.id,
+            reg.mod(),
+            reg.trackingRange(),
+            reg.updateFrequency(),
+            reg.sendsVelocityUpdates());
     }
 
     /**
-     * The entityClass for this registration -must- match the class returned from createEntity, or weird desynch crap will happen as server/client may be using different classes
+     * The entityClass for this registration -must- match the class returned from createEntity, or weird desynch crap
+     * will happen as server/client may be using different classes
      * and/or the entity will not be persistent due to class mismatch
      *
      * 
@@ -163,7 +170,8 @@ public class AWEntityRegistry {
 
         public Entity createEntity(World world) {
             try {
-                return entityClass.getConstructor(World.class).newInstance(world);
+                return entityClass.getConstructor(World.class)
+                    .newInstance(world);
             } catch (Exception e) {
                 AWLog.logError("Couldn't create entity:" + e.getMessage());
             }

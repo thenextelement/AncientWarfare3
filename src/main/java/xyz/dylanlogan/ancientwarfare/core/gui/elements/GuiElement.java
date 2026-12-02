@@ -1,12 +1,13 @@
 package xyz.dylanlogan.ancientwarfare.core.gui.elements;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.util.ResourceLocation;
+
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase.ActivationEvent;
 import xyz.dylanlogan.ancientwarfare.core.gui.Listener;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITooltipRenderer;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * base GUI Element class
@@ -25,8 +26,9 @@ public abstract class GuiElement {
 
     protected boolean enabled;
     protected boolean visible;
-    protected boolean selected;//isFocused -- for text-input lines / etc
-    protected boolean scrollInput = false;//if should intercept scroll input, mostly used inside compositescrolled containers, really should only be true for number input widget
+    protected boolean selected;// isFocused -- for text-input lines / etc
+    protected boolean scrollInput = false;// if should intercept scroll input, mostly used inside compositescrolled
+                                          // containers, really should only be true for number input widget
 
     protected Tooltip tooltip;
     protected long hoverStart;
@@ -40,9 +42,15 @@ public abstract class GuiElement {
     protected int width;
     protected int height;
 
-    public static final ResourceLocation backgroundTextureLocation = new ResourceLocation("ancientwarfare", "textures/gui/guiBackgroundLarge.png");
-    public static final ResourceLocation widgetTexture1 = new ResourceLocation("ancientwarfare", "textures/gui/guiButtons1.png");
-    public static final ResourceLocation widgetTexture2 = new ResourceLocation("ancientwarfare", "textures/gui/guiButtons2.png");
+    public static final ResourceLocation backgroundTextureLocation = new ResourceLocation(
+        "ancientwarfare",
+        "textures/gui/guiBackgroundLarge.png");
+    public static final ResourceLocation widgetTexture1 = new ResourceLocation(
+        "ancientwarfare",
+        "textures/gui/guiButtons1.png");
+    public static final ResourceLocation widgetTexture2 = new ResourceLocation(
+        "ancientwarfare",
+        "textures/gui/guiButtons2.png");
 
     public GuiElement(int topLeftX, int topLeftY) {
         this.topLeftX = topLeftX;
@@ -87,7 +95,7 @@ public abstract class GuiElement {
     public final void handleMouseInput(ActivationEvent evt) {
         if (mouseInterface && visible && enabled && !actionListeners.isEmpty()) {
             for (Listener o : this.actionListeners) {
-                //   bitwise check of types, if it returns !=0 at least 1 type bit was shared, so should execute
+                // bitwise check of types, if it returns !=0 at least 1 type bit was shared, so should execute
                 if ((o.type & evt.type) != 0) {
                     if (!o.onEvent(this, evt)) {
                         break;
@@ -111,7 +119,7 @@ public abstract class GuiElement {
     public final void handleKeyboardInput(ActivationEvent evt) {
         if (keyboardInterface && visible && enabled && !actionListeners.isEmpty()) {
             for (Listener o : this.actionListeners) {
-                //   bitwise check of types, if it returns !=0 at least 1 type bit was shared, so should execute
+                // bitwise check of types, if it returns !=0 at least 1 type bit was shared, so should execute
                 if ((o.type & evt.type) != 0) {
                     if (!o.onEvent(this, evt)) {
                         break;
@@ -142,7 +150,7 @@ public abstract class GuiElement {
         return mouseX >= renderX && mouseX < renderX + width && mouseY >= renderY && mouseY < renderY + height;
     }
 
-    public abstract void render(int mouseX, int mouseY, float partialTick);//called from gui to draw this element
+    public abstract void render(int mouseX, int mouseY, float partialTick);// called from gui to draw this element
 
     /**
      * checks for tooltip-rendering for this gui-element.
@@ -154,7 +162,7 @@ public abstract class GuiElement {
         if (isMouseOverElement(mouseX, mouseY)) {
             if (hoverStart == -1) {
                 hoverStart = tick;
-            } else if (tick - hoverStart > 500)//0.5 seconds
+            } else if (tick - hoverStart > 500)// 0.5 seconds
             {
                 rend.handleElementTooltipRender(tooltip);
             }

@@ -1,6 +1,10 @@
 package xyz.dylanlogan.ancientwarfare.automation.gui;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.item.ItemStack;
+
 import xyz.dylanlogan.ancientwarfare.automation.container.ContainerWarehouseStorage;
 import xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2.WarehouseStorageFilter;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
@@ -10,9 +14,6 @@ import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.ITooltipRenderer;
 import xyz.dylanlogan.ancientwarfare.core.inventory.ItemQuantityMap.ItemHashEntry;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class GuiWarehouseStorage extends GuiContainerBase<ContainerWarehouseStorage> {
 
     private CompositeScrolled area;
@@ -20,7 +21,7 @@ public class GuiWarehouseStorage extends GuiContainerBase<ContainerWarehouseStor
 
     public GuiWarehouseStorage(ContainerBase par1Container) {
         super(par1Container, 178, 240);
-        //  this.ySize = container.guiHeight;
+        // this.ySize = container.guiHeight;
     }
 
     @Override
@@ -28,11 +29,12 @@ public class GuiWarehouseStorage extends GuiContainerBase<ContainerWarehouseStor
         area = new CompositeScrolled(this, 0, 0, xSize, 74);
         addGuiElement(area);
 
-
         Listener l = new Listener(Listener.MOUSE_DOWN) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
-                if (evt.mButton == 0 && widget.isMouseOverElement(evt.mx, evt.my) && !area2.isMouseOverSubElement(evt.mx, evt.my)) {
+                if (evt.mButton == 0 && widget.isMouseOverElement(evt.mx, evt.my)
+                    && !area2.isMouseOverSubElement(evt.mx, evt.my)) {
                     getContainer().handleClientRequestSpecific(null, isShiftKeyDown());
                 }
                 return true;
@@ -61,7 +63,9 @@ public class GuiWarehouseStorage extends GuiContainerBase<ContainerWarehouseStor
             slot = new FilterItemSlot(8, totalHeight, filter, this);
             area.addGuiElement(slot);
 
-            name = filter.getFilterItem() == null ? "" : filter.getFilterItem().getDisplayName();
+            name = filter.getFilterItem() == null ? ""
+                : filter.getFilterItem()
+                    .getDisplayName();
 
             label = new Label(20 + 8, totalHeight + 4, name);
             area.addGuiElement(label);
@@ -74,6 +78,7 @@ public class GuiWarehouseStorage extends GuiContainerBase<ContainerWarehouseStor
 
         if (filters.size() < 10) {
             button = new Button(8, totalHeight, 95, 12, "guistrings.automation.new_filter") {
+
                 @Override
                 protected void onPressed() {
                     WarehouseStorageFilter filter = new WarehouseStorageFilter(null);
@@ -104,6 +109,7 @@ public class GuiWarehouseStorage extends GuiContainerBase<ContainerWarehouseStor
 
         for (ItemStack displayStack : displayStacks) {
             slot = new ItemSlot(4 + x * 18, 8 + y * 18, displayStack, this) {
+
                 @Override
                 public void onSlotClicked(ItemStack stack) {
                     getContainer().handleClientRequestSpecific(getStack(), isShiftKeyDown());
@@ -121,6 +127,7 @@ public class GuiWarehouseStorage extends GuiContainerBase<ContainerWarehouseStor
     }
 
     private class FilterRemoveButton extends Button {
+
         final WarehouseStorageFilter filter;
 
         public FilterRemoveButton(int topLeftX, int topLeftY, WarehouseStorageFilter filter) {
@@ -137,6 +144,7 @@ public class GuiWarehouseStorage extends GuiContainerBase<ContainerWarehouseStor
     }
 
     private class FilterItemSlot extends ItemSlot {
+
         final WarehouseStorageFilter filter;
 
         public FilterItemSlot(int topLeftX, int topLeftY, WarehouseStorageFilter filter, ITooltipRenderer render) {

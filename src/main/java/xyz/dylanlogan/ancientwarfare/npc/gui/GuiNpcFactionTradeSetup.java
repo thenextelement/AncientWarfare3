@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.npc.gui;
 
 import net.minecraft.item.ItemStack;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
@@ -38,6 +39,7 @@ public class GuiNpcFactionTradeSetup extends GuiContainerBase<ContainerNpcFactio
         }
 
         Button newTradeButton = new Button(8, totalHeight, xSize - 8 - 16, 12, "guistrings.new_trade") {
+
             @Override
             protected void onPressed() {
                 tradeList.addNewTrade();
@@ -68,20 +70,22 @@ public class GuiNpcFactionTradeSetup extends GuiContainerBase<ContainerNpcFactio
 
         addTradeControls((FactionTrade) trade, startHeight, tradeNum);
 
-        startHeight += 18 * gridY;//input/output grid size
+        startHeight += 18 * gridY;// input/output grid size
         area.addGuiElement(new Line(0, startHeight + 1, xSize, startHeight + 1, 1, 0x000000ff));
-        startHeight += 5;//separator line and padding
+        startHeight += 5;// separator line and padding
         return startHeight;
     }
 
     private void addTradeControls(final FactionTrade trade, int startHeight, final int tradeNum) {
-        startHeight -= 1;//offset by 1 to lineup better with the item slot boxes, as they align to the inner slot rather than border
+        startHeight -= 1;// offset by 1 to lineup better with the item slot boxes, as they align to the inner slot
+                         // rather than border
         int startWidth = 8 + 3 * 18;
         if (trade.size() < 3) {
             startWidth += (trade.size() - 3) * 18;
         }
         int infoX = startWidth * 2 + 5;
         Button upButton = new Button(infoX, startHeight, 55, 12, "guistrings.up") {
+
             @Override
             protected void onPressed() {
                 tradeList.increment(tradeNum);
@@ -92,6 +96,7 @@ public class GuiNpcFactionTradeSetup extends GuiContainerBase<ContainerNpcFactio
         area.addGuiElement(upButton);
 
         Button downButton = new Button(infoX, startHeight + 3 * 18 - 12, 55, 12, "guistrings.down") {
+
             @Override
             protected void onPressed() {
                 tradeList.decrement(tradeNum);
@@ -102,6 +107,7 @@ public class GuiNpcFactionTradeSetup extends GuiContainerBase<ContainerNpcFactio
         area.addGuiElement(downButton);
 
         Button delete = new Button(infoX, startHeight + 21, 55, 12, "guistrings.delete") {
+
             @Override
             protected void onPressed() {
                 tradeList.remove(tradeNum);
@@ -118,6 +124,7 @@ public class GuiNpcFactionTradeSetup extends GuiContainerBase<ContainerNpcFactio
         area.addGuiElement(new Label(infoX + 55 + 4, startHeight + 18 + 1, "guistrings.refill_frequency"));
 
         NumberInput tradeInput = new NumberInput(infoX + 55 + 4 + 60, startHeight, 40, trade.getMaxAvailable(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 trade.setMaxAvailable((int) value);
@@ -127,7 +134,13 @@ public class GuiNpcFactionTradeSetup extends GuiContainerBase<ContainerNpcFactio
         tradeInput.setIntegerValue();
         area.addGuiElement(tradeInput);
 
-        NumberInput refillInput = new NumberInput(infoX + 55 + 4 + 60, startHeight + 18, 40, trade.getRefillFrequency(), this) {
+        NumberInput refillInput = new NumberInput(
+            infoX + 55 + 4 + 60,
+            startHeight + 18,
+            40,
+            trade.getRefillFrequency(),
+            this) {
+
             @Override
             public void onValueUpdated(float value) {
                 trade.setRefillFrequency((int) value);
@@ -143,6 +156,7 @@ public class GuiNpcFactionTradeSetup extends GuiContainerBase<ContainerNpcFactio
         ItemStack stack = trade.getInputStack(slotNum);
         stack = stack == null ? null : stack.copy();
         final ItemSlot slot = new ItemSlot(x, y, stack, this) {
+
             @Override
             public void onSlotClicked(ItemStack stack) {
                 stack = stack == null ? null : stack.copy();
@@ -161,6 +175,7 @@ public class GuiNpcFactionTradeSetup extends GuiContainerBase<ContainerNpcFactio
         ItemStack stack = trade.getOutputStack(slotNum);
         stack = stack == null ? null : stack.copy();
         final ItemSlot slot = new ItemSlot(x, y, stack, this) {
+
             @Override
             public void onSlotClicked(ItemStack stack) {
                 stack = stack == null ? null : stack.copy();

@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.core.gui.elements;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.ResourceLocation;
+
 import xyz.dylanlogan.ancientwarfare.core.util.RenderTools;
 
 public class TexturedRectangle extends GuiElement {
@@ -10,7 +11,8 @@ public class TexturedRectangle extends GuiElement {
     int tx, ty, u, v, uw, vh;
     float u1, v1, u2, v2;
 
-    public TexturedRectangle(int topLeftX, int topLeftY, int width, int height, String texture, int tx, int ty, int u, int v, int uw, int vh) {
+    public TexturedRectangle(int topLeftX, int topLeftY, int width, int height, String texture, int tx, int ty, int u,
+        int v, int uw, int vh) {
         super(topLeftX, topLeftY, width, height);
         this.tx = tx;
         this.ty = ty;
@@ -28,7 +30,8 @@ public class TexturedRectangle extends GuiElement {
         this.texture = new ResourceLocation("ancientwarfare", "textures/" + texture);
     }
 
-    public TexturedRectangle(int topLeftX, int topLeftY, int width, int height, ResourceLocation texture, int tx, int ty, int u, int v, int uw, int vh) {
+    public TexturedRectangle(int topLeftX, int topLeftY, int width, int height, ResourceLocation texture, int tx,
+        int ty, int u, int v, int uw, int vh) {
         super(topLeftX, topLeftY, width, height);
         this.tx = tx;
         this.ty = ty;

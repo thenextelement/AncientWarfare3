@@ -5,6 +5,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntitySign;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.structure.api.IStructureBuilder;
 import xyz.dylanlogan.ancientwarfare.structure.block.BlockDataManager;
 
@@ -24,13 +25,12 @@ public class TemplateRuleBlockSign extends TemplateRuleVanillaBlocks {
         }
     }
 
-    public TemplateRuleBlockSign() {
-    }
+    public TemplateRuleBlockSign() {}
 
     @Override
     public void handlePlacement(World world, int turns, int x, int y, int z, IStructureBuilder builder) {
         Block block = Block.getBlockFromName(blockName);
-//  Block block = wall? Blocks.wall_sign : Blocks.standing_sign;//BlockDataManager.getBlockByName(blockName);
+        // Block block = wall? Blocks.wall_sign : Blocks.standing_sign;//BlockDataManager.getBlockByName(blockName);
         int meta = 0;
         if (block == Blocks.standing_sign) {
             meta = (this.meta + 4 * turns) % 16;

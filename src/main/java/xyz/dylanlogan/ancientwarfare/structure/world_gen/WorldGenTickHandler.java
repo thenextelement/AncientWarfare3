@@ -1,15 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.structure.world_gen;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.world.World;
+import net.minecraftforge.common.DimensionManager;
+
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent.Phase;
 import cpw.mods.fml.common.gameevent.TickEvent.ServerTickEvent;
-import net.minecraft.world.World;
-import net.minecraftforge.common.DimensionManager;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBuilder;
 import xyz.dylanlogan.ancientwarfare.structure.town.WorldTownGenerator;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public final class WorldGenTickHandler {
 
@@ -51,14 +52,14 @@ public final class WorldGenTickHandler {
         }
     }
 
-    public void finalTick(){
-        while(!chunksToGen.isEmpty()){
+    public void finalTick() {
+        while (!chunksToGen.isEmpty()) {
             genChunks();
         }
-        while (!structuresToGen.isEmpty()){
+        while (!structuresToGen.isEmpty()) {
             genStructures();
         }
-        while (!townChunksToGen.isEmpty()){
+        while (!townChunksToGen.isEmpty()) {
             genTowns();
         }
     }
@@ -87,7 +88,8 @@ public final class WorldGenTickHandler {
 
     private void genStructures() {
         if (!structuresToGen.isEmpty()) {
-            structuresToGen.remove(0).call();
+            structuresToGen.remove(0)
+                .call();
         }
         if (!newStructureGenTickets.isEmpty()) {
             structuresToGen.addAll(newStructureGenTickets);
@@ -96,6 +98,7 @@ public final class WorldGenTickHandler {
     }
 
     private static class ChunkGenerationTicket {
+
         final int world, chunkX, chunkZ;
 
         public ChunkGenerationTicket(World world, int x, int z) {
@@ -110,17 +113,19 @@ public final class WorldGenTickHandler {
     }
 
     /**
-     * Base structure ticket class.  Changed to a callback mechanism to allow anonymous callback classes,
+     * Base structure ticket class. Changed to a callback mechanism to allow anonymous callback classes,
      * to inform town-gen of when first / second pass structures are finished being generated; to allow
      * the road to generate after walls, etc
      *
      * 
      */
     private static interface StructureTicket {
+
         public void call();
     }
 
     private static final class StructureGenerationTicket implements StructureTicket {
+
         private final StructureBuilder builder;
 
         public StructureGenerationTicket(StructureBuilder builder) {

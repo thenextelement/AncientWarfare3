@@ -1,21 +1,21 @@
 package xyz.dylanlogan.ancientwarfare.core.item;
 
-import cpw.mods.fml.common.registry.GameRegistry;
+import java.util.Locale;
+
 import net.minecraft.item.Item;
 import net.minecraft.item.Item.ToolMaterial;
 import net.minecraftforge.oredict.OreDictionary;
+
+import cpw.mods.fml.common.registry.GameRegistry;
 import xyz.dylanlogan.ancientwarfare.core.api.AWItems;
 import xyz.dylanlogan.ancientwarfare.core.block.AWCoreBlockLoader;
-
-import java.util.Locale;
 
 public class AWCoreItemLoader {
 
     public static final String PREFIX = "ancientwarfare:core/";
     public static final AWCoreItemLoader INSTANCE = new AWCoreItemLoader();
 
-    private AWCoreItemLoader() {
-    }
+    private AWCoreItemLoader() {}
 
     public void load() {
         AWItems.researchBook = register(new ItemResearchBook(), "research_book", PREFIX);
@@ -64,10 +64,9 @@ public class AWCoreItemLoader {
     }
 
     public String getName(ToolMaterial material) {
-        if (material == ToolMaterial.WOOD)
-            return "wooden";
-        else if (material == ToolMaterial.EMERALD)
-            return "diamond";
-        return material.toString().toLowerCase(Locale.ENGLISH);
+        if (material == ToolMaterial.WOOD) return "wooden";
+        else if (material == ToolMaterial.EMERALD) return "diamond";
+        return material.toString()
+            .toLowerCase(Locale.ENGLISH);
     }
 }

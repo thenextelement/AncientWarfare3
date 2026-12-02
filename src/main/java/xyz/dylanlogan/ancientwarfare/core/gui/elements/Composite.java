@@ -1,14 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.core.gui.elements;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.client.Minecraft;
+
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase.ActivationEvent;
 import xyz.dylanlogan.ancientwarfare.core.gui.Listener;
 import xyz.dylanlogan.ancientwarfare.core.util.RenderTools;
-
-import java.util.ArrayList;
-import java.util.List;
-
 
 /**
  * base class for gui elements that contain other elements
@@ -33,6 +33,7 @@ public class Composite extends GuiElement {
      */
     protected void addDefaultListeners() {
         this.addNewListener(new Listener(Listener.ALL_EVENTS) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if ((evt.type & Listener.KEY_TYPES) != 0) {
@@ -131,6 +132,5 @@ public class Composite extends GuiElement {
         this.width = width;
         this.height = height;
     }
-
 
 }

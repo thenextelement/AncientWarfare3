@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.structure.gui;
 
 import net.minecraft.client.Minecraft;
+
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.Listener;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Button;
@@ -26,9 +27,11 @@ public class GuiStructureIncorrectName extends GuiContainerBase {
 
         Button button = new Button((256 - 55) / 2, 28, 55, 12, "guistrings.done");
         button.addNewListener(new Listener(Listener.MOUSE_UP) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
-                Minecraft.getMinecraft().displayGuiScreen(parent);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(parent);
                 return true;
             }
         });

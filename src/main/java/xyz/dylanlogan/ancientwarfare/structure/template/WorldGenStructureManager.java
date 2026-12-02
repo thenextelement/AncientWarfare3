@@ -1,8 +1,11 @@
 package xyz.dylanlogan.ancientwarfare.structure.template;
 
+import java.util.*;
+
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.gamedata.AWGameData;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
@@ -10,8 +13,6 @@ import xyz.dylanlogan.ancientwarfare.structure.config.AWStructureStatics;
 import xyz.dylanlogan.ancientwarfare.structure.gamedata.StructureMap;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.validation.StructureValidator;
 import xyz.dylanlogan.ancientwarfare.structure.world_gen.StructureEntry;
-
-import java.util.*;
 
 public class WorldGenStructureManager {
 
@@ -26,8 +27,7 @@ public class WorldGenStructureManager {
 
     public static final WorldGenStructureManager INSTANCE = new WorldGenStructureManager();
 
-    private WorldGenStructureManager() {
-    }
+    private WorldGenStructureManager() {}
 
     public void loadBiomeList() {
         BiomeGenBase biome;
@@ -47,18 +47,24 @@ public class WorldGenStructureManager {
         if (validation.isBiomeWhiteList()) {
             for (String biome : biomes) {
                 if (templatesByBiome.containsKey(biome.toLowerCase(Locale.ENGLISH))) {
-                    templatesByBiome.get(biome.toLowerCase(Locale.ENGLISH)).add(template);
+                    templatesByBiome.get(biome.toLowerCase(Locale.ENGLISH))
+                        .add(template);
                 } else {
-                    AWLog.logError("Could not locate biome: " + biome + " while registering template: " + template.name + " for world generation.");
+                    AWLog.logError(
+                        "Could not locate biome: " + biome
+                            + " while registering template: "
+                            + template.name
+                            + " for world generation.");
                 }
             }
-        } else//blacklist, skip template-biomes
+        } else// blacklist, skip template-biomes
         {
             for (String biome : templatesByBiome.keySet()) {
                 if (!biomes.isEmpty() && biomes.contains(biome.toLowerCase(Locale.ENGLISH))) {
                     continue;
                 }
-                templatesByBiome.get(biome).add(template);
+                templatesByBiome.get(biome)
+                    .add(template);
             }
         }
     }
@@ -76,10 +82,13 @@ public class WorldGenStructureManager {
 
         BiomeGenBase biome = world.getBiomeGenForCoords(x, z);
         String biomeName = AWStructureStatics.getBiomeName(biome);
-        Collection<StructureEntry> duplicateSearchEntries = map.getEntriesNear(world, x, z, AWStructureStatics.duplicateStructureSearchRange, false, searchCache);
+        Collection<StructureEntry> duplicateSearchEntries = map
+            .getEntriesNear(world, x, z, AWStructureStatics.duplicateStructureSearchRange, false, searchCache);
         for (StructureEntry entry : duplicateSearchEntries) {
-            mx = entry.getBB().getCenterX() - x;
-            mz = entry.getBB().getCenterZ() - z;
+            mx = entry.getBB()
+                .getCenterX() - x;
+            mz = entry.getBB()
+                .getCenterZ() - z;
             foundDistance = MathHelper.sqrt_float(mx * mx + mz * mz);
             chunkDistance = (int) (foundDistance / 16.f);
             if (distancesFound.containsKey(entry.getName())) {
@@ -92,7 +101,8 @@ public class WorldGenStructureManager {
             }
         }
 
-        Collection<StructureEntry> clusterValueSearchEntries = map.getEntriesNear(world, x, z, AWStructureStatics.clusterValueSearchRange, false, searchCache);
+        Collection<StructureEntry> clusterValueSearchEntries = map
+            .getEntriesNear(world, x, z, AWStructureStatics.clusterValueSearchRange, false, searchCache);
         for (StructureEntry entry : clusterValueSearchEntries) {
             foundValue += entry.getValue();
         }
@@ -104,7 +114,9 @@ public class WorldGenStructureManager {
         int remainingValueCache = AWStructureStatics.maxClusterValue - foundValue;
         StructureValidator settings;
         int dim = world.provider.dimensionId;
-        for (StructureTemplate template : potentialStructures)//loop through initial structures, only adding to 2nd list those which meet biome, unique, value, and minDuplicate distance settings
+        for (StructureTemplate template : potentialStructures)// loop through initial structures, only adding to 2nd
+                                                              // list those which meet biome, unique, value, and
+                                                              // minDuplicate distance settings
         {
             settings = template.getValidationSettings();
 
@@ -116,21 +128,21 @@ public class WorldGenStructureManager {
                     break;
                 }
             }
-            if (!dimensionMatch)//skip if dimension is blacklisted, or not present on whitelist
+            if (!dimensionMatch)// skip if dimension is blacklisted, or not present on whitelist
             {
                 continue;
             }
             if (settings.isUnique() && map.isGeneratedUnique(template.name)) {
                 continue;
-            }//skip already generated uniques
+            } // skip already generated uniques
             if (settings.getClusterValue() > remainingValueCache) {
                 continue;
-            }//skip if cluster value is to high to place in given area
+            } // skip if cluster value is to high to place in given area
             if (distancesFound.containsKey(template.name)) {
                 int dist = distancesFound.get(template.name);
                 if (dist < settings.getMinDuplicateDistance()) {
                     continue;
-                }//skip if minDuplicate distance is not met
+                } // skip if minDuplicate distance is not met
             }
             if (!settings.shouldIncludeForSelection(world, x, y, z, face, template)) {
                 continue;
@@ -142,13 +154,15 @@ public class WorldGenStructureManager {
         }
         int totalWeight = 0;
         for (StructureTemplate t : trimmedPotentialStructures) {
-            totalWeight += t.getValidationSettings().getSelectionWeight();
+            totalWeight += t.getValidationSettings()
+                .getSelectionWeight();
         }
         totalWeight -= rng.nextInt(totalWeight + 1);
         StructureTemplate toReturn = null;
         for (StructureTemplate t : trimmedPotentialStructures) {
             toReturn = t;
-            totalWeight -= t.getValidationSettings().getSelectionWeight();
+            totalWeight -= t.getValidationSettings()
+                .getSelectionWeight();
             if (totalWeight <= 0) {
                 break;
             }

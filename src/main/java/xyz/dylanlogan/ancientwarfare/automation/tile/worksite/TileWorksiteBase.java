@@ -1,7 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.worksite;
 
-import cofh.api.energy.IEnergyHandler;
-import cpw.mods.fml.common.Optional;
+import java.util.EnumSet;
+import java.util.UUID;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
@@ -13,6 +14,9 @@ import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.scoreboard.Team;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import cofh.api.energy.IEnergyHandler;
+import cpw.mods.fml.common.Optional;
 import xyz.dylanlogan.ancientwarfare.automation.config.AWAutomationStatics;
 import xyz.dylanlogan.ancientwarfare.automation.item.ItemWorksiteUpgrade;
 import xyz.dylanlogan.ancientwarfare.core.AncientWarfareCore;
@@ -26,11 +30,9 @@ import xyz.dylanlogan.ancientwarfare.core.interfaces.IWorker;
 import xyz.dylanlogan.ancientwarfare.core.upgrade.WorksiteUpgrade;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 
-import java.util.EnumSet;
-import java.util.UUID;
-
 @Optional.Interface(iface = "cofh.api.energy.IEnergyHandler", modid = "CoFHCore", striprefs = true)
-public abstract class TileWorksiteBase extends TileEntity implements IWorkSite, IInteractableTile, IOwnable, IRotatableTile, IEnergyHandler {
+public abstract class TileWorksiteBase extends TileEntity
+    implements IWorkSite, IInteractableTile, IOwnable, IRotatableTile, IEnergyHandler {
 
     private String owningPlayer = "";
     private UUID ownerId;
@@ -50,7 +52,7 @@ public abstract class TileWorksiteBase extends TileEntity implements IWorkSite, 
         torqueCell = new TorqueCell(32, 0, AWCoreStatics.energyPerWorkUnit * 3, 1);
     }
 
-    //*************************************** COFH RF METHODS ***************************************//
+    // *************************************** COFH RF METHODS ***************************************//
     @Optional.Method(modid = "CoFHCore")
     @Override
     public final int getEnergyStored(ForgeDirection from) {
@@ -84,9 +86,10 @@ public abstract class TileWorksiteBase extends TileEntity implements IWorkSite, 
         if (simulate) {
             return Math.min(maxReceive, (int) (AWAutomationStatics.torqueToRf * getMaxTorqueInput(from)));
         }
-        return (int) (AWAutomationStatics.torqueToRf * addTorque(from, (double) maxReceive * AWAutomationStatics.rfToTorque));
+        return (int) (AWAutomationStatics.torqueToRf
+            * addTorque(from, (double) maxReceive * AWAutomationStatics.rfToTorque));
     }
-//*************************************** UPGRADE HANDLING METHODS ***************************************//
+    // *************************************** UPGRADE HANDLING METHODS ***************************************//
 
     @Override
     public final EnumSet<WorksiteUpgrade> getUpgrades() {
@@ -96,12 +99,11 @@ public abstract class TileWorksiteBase extends TileEntity implements IWorkSite, 
     @Override
     public EnumSet<WorksiteUpgrade> getValidUpgrades() {
         return EnumSet.of(
-                WorksiteUpgrade.ENCHANTED_TOOLS_1,
-                WorksiteUpgrade.ENCHANTED_TOOLS_2,
-                WorksiteUpgrade.TOOL_QUALITY_1,
-                WorksiteUpgrade.TOOL_QUALITY_2,
-                WorksiteUpgrade.TOOL_QUALITY_3
-        );
+            WorksiteUpgrade.ENCHANTED_TOOLS_1,
+            WorksiteUpgrade.ENCHANTED_TOOLS_2,
+            WorksiteUpgrade.TOOL_QUALITY_1,
+            WorksiteUpgrade.TOOL_QUALITY_2,
+            WorksiteUpgrade.TOOL_QUALITY_3);
     }
 
     @Override
@@ -130,10 +132,11 @@ public abstract class TileWorksiteBase extends TileEntity implements IWorkSite, 
     }
 
     public int getFortune() {
-        return getUpgrades().contains(WorksiteUpgrade.ENCHANTED_TOOLS_2) ? 2 : getUpgrades().contains(WorksiteUpgrade.ENCHANTED_TOOLS_1) ? 1 : 0;
+        return getUpgrades().contains(WorksiteUpgrade.ENCHANTED_TOOLS_2) ? 2
+            : getUpgrades().contains(WorksiteUpgrade.ENCHANTED_TOOLS_1) ? 1 : 0;
     }
 
-//*************************************** TILE UPDATE METHODS ***************************************//
+    // *************************************** TILE UPDATE METHODS ***************************************//
 
     protected abstract boolean processWork();
 
@@ -177,12 +180,13 @@ public abstract class TileWorksiteBase extends TileEntity implements IWorkSite, 
         efficiencyBonusFactor = IWorkSite.WorksiteImplementation.getEfficiencyFactor(upgrades);
     }
 
-//*************************************** TILE INTERACTION METHODS ***************************************//
+    // *************************************** TILE INTERACTION METHODS ***************************************//
 
     @Override
     public final Team getTeam() {
         if (owningPlayer != null) {
-            return worldObj.getScoreboard().getPlayersTeam(owningPlayer);
+            return worldObj.getScoreboard()
+                .getPlayersTeam(owningPlayer);
         }
         return null;
     }
@@ -193,25 +197,25 @@ public abstract class TileWorksiteBase extends TileEntity implements IWorkSite, 
     }
 
     public final EntityPlayer getOwnerAsPlayer() {
-        if(!isOwnerReal()) {
+        if (!isOwnerReal()) {
             owner = AncientWarfareCore.proxy.getFakePlayer(getWorldObj(), owningPlayer, ownerId);
         }
         return owner;
     }
 
-    private boolean isOwnerReal(){
-        return owner!=null && owner.isEntityAlive() && !owner.isEntityInvulnerable();
+    private boolean isOwnerReal() {
+        return owner != null && owner.isEntityAlive() && !owner.isEntityInvulnerable();
     }
 
     @Override
-    public final boolean isOwner(EntityPlayer player){
-        if(player == null || player.getGameProfile() == null)
-            return false;
-        if(isOwnerReal())
-            return player.getGameProfile().equals(owner.getGameProfile());
-        if(ownerId!=null)
-            return player.getUniqueID().equals(ownerId);
-        return player.getCommandSenderName().equals(owningPlayer);
+    public final boolean isOwner(EntityPlayer player) {
+        if (player == null || player.getGameProfile() == null) return false;
+        if (isOwnerReal()) return player.getGameProfile()
+            .equals(owner.getGameProfile());
+        if (ownerId != null) return player.getUniqueID()
+            .equals(ownerId);
+        return player.getCommandSenderName()
+            .equals(owningPlayer);
     }
 
     @Override
@@ -220,14 +224,14 @@ public abstract class TileWorksiteBase extends TileEntity implements IWorkSite, 
             this.owningPlayer = "";
             this.owner = null;
             this.ownerId = null;
-        }else{
+        } else {
             this.owner = player;
             this.owningPlayer = player.getCommandSenderName();
             this.ownerId = player.getUniqueID();
         }
     }
 
-//*************************************** TORQUE INTERACTION METHODS ***************************************//
+    // *************************************** TORQUE INTERACTION METHODS ***************************************//
 
     @Override
     public final float getClientOutputRotation(ForgeDirection from, float delta) {
@@ -256,12 +260,17 @@ public abstract class TileWorksiteBase extends TileEntity implements IWorkSite, 
 
     @Override
     public final void addEnergyFromWorker(IWorker worker) {
-        addTorque(ForgeDirection.UNKNOWN, AWCoreStatics.energyPerWorkUnit * worker.getWorkEffectiveness(getWorkType()) * AWAutomationStatics.hand_cranked_generator_output);
+        addTorque(
+            ForgeDirection.UNKNOWN,
+            AWCoreStatics.energyPerWorkUnit * worker.getWorkEffectiveness(getWorkType())
+                * AWAutomationStatics.hand_cranked_generator_output);
     }
 
     @Override
     public final void addEnergyFromPlayer(EntityPlayer player) {
-        addTorque(ForgeDirection.UNKNOWN, AWCoreStatics.energyPerWorkUnit * AWAutomationStatics.hand_cranked_generator_output);
+        addTorque(
+            ForgeDirection.UNKNOWN,
+            AWCoreStatics.energyPerWorkUnit * AWAutomationStatics.hand_cranked_generator_output);
     }
 
     @Override
@@ -289,7 +298,7 @@ public abstract class TileWorksiteBase extends TileEntity implements IWorkSite, 
         return true;
     }
 
-//*************************************** MISC METHODS ***************************************//
+    // *************************************** MISC METHODS ***************************************//
     @Override
     public boolean shouldRenderInPass(int pass) {
         return pass == 1;
@@ -302,7 +311,8 @@ public abstract class TileWorksiteBase extends TileEntity implements IWorkSite, 
 
     @Override
     public boolean hasWork() {
-        return torqueCell.getEnergy() < torqueCell.getMaxEnergy() && worldObj.getBlockPowerInput(xCoord, yCoord, zCoord) == 0;
+        return torqueCell.getEnergy() < torqueCell.getMaxEnergy()
+            && worldObj.getBlockPowerInput(xCoord, yCoord, zCoord) == 0;
     }
 
     @Override
@@ -314,10 +324,10 @@ public abstract class TileWorksiteBase extends TileEntity implements IWorkSite, 
     public final void setPrimaryFacing(ForgeDirection face) {
         orientation = face;
         this.worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-        markDirty();//notify neighbors of tile change
+        markDirty();// notify neighbors of tile change
     }
 
-//*************************************** NBT AND PACKET DATA METHODS ***************************************//
+    // *************************************** NBT AND PACKET DATA METHODS ***************************************//
 
     @Override
     public void writeToNBT(NBTTagCompound tag) {
@@ -325,14 +335,14 @@ public abstract class TileWorksiteBase extends TileEntity implements IWorkSite, 
         tag.setDouble("storedEnergy", torqueCell.getEnergy());
         if (owningPlayer != null) {
             tag.setString("owner", owningPlayer);
-            if(ownerId == null && hasWorldObj()){
+            if (ownerId == null && hasWorldObj()) {
                 getOwnerAsPlayer();
-                if(isOwnerReal()){
+                if (isOwnerReal()) {
                     ownerId = owner.getUniqueID();
                 }
             }
         }
-        if(ownerId!=null){
+        if (ownerId != null) {
             tag.setString("ownerId", ownerId.toString());
         }
         if (!getUpgrades().isEmpty()) {
@@ -354,7 +364,7 @@ public abstract class TileWorksiteBase extends TileEntity implements IWorkSite, 
         if (tag.hasKey("owner")) {
             owningPlayer = tag.getString("owner");
         }
-        if(tag.hasKey("ownerId")){
+        if (tag.hasKey("ownerId")) {
             ownerId = UUID.fromString(tag.getString("ownerId"));
         }
         if (tag.hasKey("upgrades")) {
@@ -364,7 +374,8 @@ public abstract class TileWorksiteBase extends TileEntity implements IWorkSite, 
                 for (int anUg : ug) {
                     upgrades.add(WorksiteUpgrade.values()[anUg]);
                 }
-            } else if (upgradeTag instanceof NBTTagList)//template parser reads int-arrays as a tag list for some reason
+            } else if (upgradeTag instanceof NBTTagList)// template parser reads int-arrays as a tag list for some
+                                                        // reason
             {
                 NBTTagList list = (NBTTagList) upgradeTag;
                 for (int i = 0; i < list.tagCount(); i++) {
@@ -372,8 +383,7 @@ public abstract class TileWorksiteBase extends TileEntity implements IWorkSite, 
                     try {
                         int ug = Integer.parseInt(st);
                         upgrades.add(WorksiteUpgrade.values()[ug]);
-                    } catch (NumberFormatException e) {
-                    }
+                    } catch (NumberFormatException e) {}
                 }
             }
         }
@@ -406,14 +416,17 @@ public abstract class TileWorksiteBase extends TileEntity implements IWorkSite, 
     public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
         super.onDataPacket(net, pkt);
         upgrades.clear();
-        if (pkt.func_148857_g().hasKey("upgrades")) {
-            int[] ugs = pkt.func_148857_g().getIntArray("upgrades");
+        if (pkt.func_148857_g()
+            .hasKey("upgrades")) {
+            int[] ugs = pkt.func_148857_g()
+                .getIntArray("upgrades");
             for (int ug : ugs) {
                 upgrades.add(WorksiteUpgrade.values()[ug]);
             }
         }
         updateEfficiency();
-        orientation = ForgeDirection.values()[pkt.func_148857_g().getInteger("orientation")];
+        orientation = ForgeDirection.values()[pkt.func_148857_g()
+            .getInteger("orientation")];
         markDirty();
     }
 

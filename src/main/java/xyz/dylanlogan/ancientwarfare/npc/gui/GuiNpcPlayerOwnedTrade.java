@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.npc.gui;
 
 import net.minecraft.item.ItemStack;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
@@ -36,9 +37,11 @@ public class GuiNpcPlayerOwnedTrade extends GuiContainerBase<ContainerNpcPlayerO
         clearElements();
         if (owner) {
             Button inventory = new Button(8, 8, 240, 12, "guistrings.inventory") {
+
                 @Override
                 protected void onPressed() {
-                    NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_NPC_INVENTORY, getContainer().entity.getEntityId(), 0, 0);
+                    NetworkHandler.INSTANCE
+                        .openGui(player, NetworkHandler.GUI_NPC_INVENTORY, getContainer().entity.getEntityId(), 0, 0);
                 }
             };
             addGuiElement(inventory);
@@ -51,15 +54,15 @@ public class GuiNpcPlayerOwnedTrade extends GuiContainerBase<ContainerNpcPlayerO
         }
     }
 
-    private void addSingleMessage(String text){
+    private void addSingleMessage(String text) {
         area.addGuiElement(new Label(8, 8, text));
     }
 
     private void addTrades() {
         int totalHeight = 8;
-        if(getContainer().tradeList.isEmpty()){
+        if (getContainer().tradeList.isEmpty()) {
             addSingleMessage("guistrings.trader.no_trade");
-        }else {
+        } else {
             POTrade trade;
             for (int i = 0; i < getContainer().tradeList.size(); i++) {
                 trade = (POTrade) getContainer().tradeList.get(i);
@@ -67,7 +70,7 @@ public class GuiNpcPlayerOwnedTrade extends GuiContainerBase<ContainerNpcPlayerO
                     totalHeight = addTrade(trade, i, totalHeight);
                 }
             }
-            if(totalHeight == 8){
+            if (totalHeight == 8) {
                 addSingleMessage("guistrings.trader.cant_trade");
             }
         }
@@ -96,6 +99,7 @@ public class GuiNpcPlayerOwnedTrade extends GuiContainerBase<ContainerNpcPlayerO
         area.addGuiElement(new Label(startWidth + 1, startHeight + (gridY + 1) * 5, ">"));
 
         Button tradeButton = new Button(2 * startWidth + 9, startHeight + 17, 70, 20, "guistrings.trade") {
+
             @Override
             protected void onPressed() {
                 trade.performTrade(player, getContainer().storage);
@@ -130,6 +134,5 @@ public class GuiNpcPlayerOwnedTrade extends GuiContainerBase<ContainerNpcPlayerO
         }
         area.addGuiElement(slot);
     }
-
 
 }

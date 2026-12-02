@@ -1,5 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.core.tile;
 
+import java.util.EnumSet;
+import java.util.List;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInvBasic;
 import net.minecraft.inventory.IInventory;
@@ -8,6 +11,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.scoreboard.Team;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.IRotatableTile;
 import xyz.dylanlogan.ancientwarfare.core.config.AWCoreStatics;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IInteractableTile;
@@ -21,12 +25,10 @@ import xyz.dylanlogan.ancientwarfare.core.research.ResearchGoal;
 import xyz.dylanlogan.ancientwarfare.core.research.ResearchTracker;
 import xyz.dylanlogan.ancientwarfare.core.upgrade.WorksiteUpgrade;
 
-import java.util.EnumSet;
-import java.util.List;
+public class TileResearchStation extends TileOwned
+    implements IWorkSite, IInventory, IInvBasic, ITorqueTile, IInteractableTile, IRotatableTile {
 
-public class TileResearchStation extends TileOwned implements IWorkSite, IInventory, IInvBasic, ITorqueTile, IInteractableTile, IRotatableTile {
-
-    ForgeDirection orientation = ForgeDirection.NORTH;//default for old blocks
+    ForgeDirection orientation = ForgeDirection.NORTH;// default for old blocks
 
     private final InventoryBasic bookInventory = new InventoryBasic(1, this);
     private final InventoryBasic resourceInventory = new InventoryBasic(9, this);
@@ -42,7 +44,7 @@ public class TileResearchStation extends TileOwned implements IWorkSite, IInvent
     double maxInput = 100;
     private double storedEnergy;
 
-    public TileResearchStation(){
+    public TileResearchStation() {
         super("owningPlayer");
     }
 
@@ -54,20 +56,18 @@ public class TileResearchStation extends TileOwned implements IWorkSite, IInvent
     @Override
     public EnumSet<WorksiteUpgrade> getUpgrades() {
         return EnumSet.noneOf(WorksiteUpgrade.class);
-    }//NOOP
+    }// NOOP
 
     @Override
     public EnumSet<WorksiteUpgrade> getValidUpgrades() {
         return EnumSet.noneOf(WorksiteUpgrade.class);
-    }//NOOP
+    }// NOOP
 
     @Override
-    public void addUpgrade(WorksiteUpgrade upgrade) {
-    }//NOOP
+    public void addUpgrade(WorksiteUpgrade upgrade) {}// NOOP
 
     @Override
-    public void removeUpgrade(WorksiteUpgrade upgrade) {
-    }//NOOP
+    public void removeUpgrade(WorksiteUpgrade upgrade) {}// NOOP
 
     @Override
     public float getClientOutputRotation(ForgeDirection from, float delta) {
@@ -229,7 +229,8 @@ public class TileResearchStation extends TileOwned implements IWorkSite, IInvent
 
     @Override
     public final Team getTeam() {
-        return worldObj.getScoreboard().getPlayersTeam(getOwnerName());
+        return worldObj.getScoreboard()
+            .getPlayersTeam(getOwnerName());
     }
 
     @Override
@@ -239,14 +240,13 @@ public class TileResearchStation extends TileOwned implements IWorkSite, IInvent
 
     @Override
     public ItemStack getStackInSlot(int var1) {
-        if(var1 < bookInventory.getSizeInventory())
-            return bookInventory.getStackInSlot(var1);
+        if (var1 < bookInventory.getSizeInventory()) return bookInventory.getStackInSlot(var1);
         return resourceInventory.getStackInSlot(var1 - bookInventory.getSizeInventory());
     }
 
     @Override
     public ItemStack decrStackSize(int var1, int var2) {
-        if(var1 < bookInventory.getSizeInventory()) {
+        if (var1 < bookInventory.getSizeInventory()) {
             return bookInventory.decrStackSize(var1, var2);
         }
         return resourceInventory.decrStackSize(var1 - bookInventory.getSizeInventory(), var2);
@@ -254,14 +254,13 @@ public class TileResearchStation extends TileOwned implements IWorkSite, IInvent
 
     @Override
     public ItemStack getStackInSlotOnClosing(int var1) {
-        if(var1 < bookInventory.getSizeInventory())
-            return bookInventory.getStackInSlotOnClosing(var1);
+        if (var1 < bookInventory.getSizeInventory()) return bookInventory.getStackInSlotOnClosing(var1);
         return resourceInventory.getStackInSlotOnClosing(var1 - bookInventory.getSizeInventory());
     }
 
     @Override
     public void setInventorySlotContents(int var1, ItemStack var2) {
-        if(var1 < bookInventory.getSizeInventory()) {
+        if (var1 < bookInventory.getSizeInventory()) {
             bookInventory.setInventorySlotContents(var1, var2);
             return;
         }
@@ -269,7 +268,7 @@ public class TileResearchStation extends TileOwned implements IWorkSite, IInvent
     }
 
     @Override
-    public void onInventoryChanged(net.minecraft.inventory.InventoryBasic internal){
+    public void onInventoryChanged(net.minecraft.inventory.InventoryBasic internal) {
         markDirty();
     }
 
@@ -294,12 +293,10 @@ public class TileResearchStation extends TileOwned implements IWorkSite, IInvent
     }
 
     @Override
-    public void openInventory() {
-    }
+    public void openInventory() {}
 
     @Override
-    public void closeInventory() {
-    }
+    public void closeInventory() {}
 
     @Override
     public boolean isItemValidForSlot(int var1, ItemStack var2) {
@@ -324,7 +321,7 @@ public class TileResearchStation extends TileOwned implements IWorkSite, IInvent
 
     @Override
     public boolean onBlockClicked(EntityPlayer player) {
-        //TODO validate team/owner status
+        // TODO validate team/owner status
         if (!player.worldObj.isRemote) {
             NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_RESEARCH_STATION, xCoord, yCoord, zCoord);
         }

@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.npc.gui;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
@@ -24,15 +25,23 @@ public class GuiNpcFactionTradeView extends GuiContainerBase<ContainerNpcFaction
         int areaYSize = player.capabilities.isCreativeMode ? ySize - 24 - 16 - 4 - 4 * 18 : ySize - 16 - 4 - 4 * 18;
         area = new CompositeScrolled(this, 0, player.capabilities.isCreativeMode ? 24 : 0, xSize, areaYSize);
         inventoryButton = new Button(8, 8, (256 - 16) / 2, 12, "guistrings.inventory") {
+
             @Override
             protected void onPressed() {
-                NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_NPC_INVENTORY, getContainer().entity.getEntityId(), 0, 0);
+                NetworkHandler.INSTANCE
+                    .openGui(player, NetworkHandler.GUI_NPC_INVENTORY, getContainer().entity.getEntityId(), 0, 0);
             }
         };
         setupButton = new Button(8 + ((256 - 16) / 2), 8, (256 - 16) / 2, 12, "guistrings.trade_setup") {
+
             @Override
             protected void onPressed() {
-                NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_NPC_FACTION_TRADE_SETUP, getContainer().entity.getEntityId(), 0, 0);
+                NetworkHandler.INSTANCE.openGui(
+                    player,
+                    NetworkHandler.GUI_NPC_FACTION_TRADE_SETUP,
+                    getContainer().entity.getEntityId(),
+                    0,
+                    0);
             }
         };
     }
@@ -52,9 +61,9 @@ public class GuiNpcFactionTradeView extends GuiContainerBase<ContainerNpcFaction
         area.clearElements();
 
         int totalHeight = 8;
-        if(getContainer().tradeList.isEmpty()){
+        if (getContainer().tradeList.isEmpty()) {
             area.addGuiElement(new Label(8, 8, "guistrings.trader.no_trade"));
-        }else {
+        } else {
             for (int i = 0; i < getContainer().tradeList.size(); i++) {
                 totalHeight = addTrade((FactionTrade) getContainer().tradeList.get(i), i, totalHeight);
             }
@@ -88,6 +97,7 @@ public class GuiNpcFactionTradeView extends GuiContainerBase<ContainerNpcFaction
         startWidth *= 2;
         startWidth += 9;
         Button tradeButton = new Button(startWidth, startHeight + 17, 70, 20, "guistrings.trade") {
+
             @Override
             protected void onPressed() {
                 trade.performTrade(player, null);
@@ -97,12 +107,15 @@ public class GuiNpcFactionTradeView extends GuiContainerBase<ContainerNpcFaction
         };
         area.addGuiElement(tradeButton);
 
-        Label available = new Label(startWidth, startHeight, StatCollector.translateToLocalFormatted("guistrings.trades_available", trade.getCurrentAvailable()));
+        Label available = new Label(
+            startWidth,
+            startHeight,
+            StatCollector.translateToLocalFormatted("guistrings.trades_available", trade.getCurrentAvailable()));
         area.addGuiElement(available);
 
-        startHeight += 18 * gridY;//input/output grid size
+        startHeight += 18 * gridY;// input/output grid size
         area.addGuiElement(new Line(0, startHeight + 1, xSize, startHeight + 1, 1, 0x000000ff));
-        startHeight += 5;//separator line and padding
+        startHeight += 5;// separator line and padding
         return startHeight;
     }
 

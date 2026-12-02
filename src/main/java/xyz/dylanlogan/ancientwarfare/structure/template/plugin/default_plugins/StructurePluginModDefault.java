@@ -1,6 +1,5 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins;
 
-import cpw.mods.fml.common.registry.GameData;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityHanging;
@@ -8,6 +7,8 @@ import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.inventory.IInventory;
+
+import cpw.mods.fml.common.registry.GameData;
 import xyz.dylanlogan.ancientwarfare.structure.api.IStructurePluginManager;
 import xyz.dylanlogan.ancientwarfare.structure.api.StructureContentPlugin;
 import xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.block_rules.TemplateRuleBlockLogic;
@@ -19,6 +20,7 @@ import xyz.dylanlogan.ancientwarfare.structure.template.plugin.default_plugins.e
 public class StructurePluginModDefault implements StructureContentPlugin {
 
     private final String mod;
+
     public StructurePluginModDefault(String id) {
         this.mod = id;
     }
@@ -27,7 +29,9 @@ public class StructurePluginModDefault implements StructureContentPlugin {
     @Override
     public void addHandledBlocks(IStructurePluginManager manager) {
         for (Block aBlock : (Iterable<Block>) GameData.getBlockRegistry()) {
-            if(aBlock!=null && GameData.getBlockRegistry().getNameForObject(aBlock).startsWith(mod)) {
+            if (aBlock != null && GameData.getBlockRegistry()
+                .getNameForObject(aBlock)
+                .startsWith(mod)) {
                 if (aBlock.hasTileEntity(0)) {
                     manager.registerBlockHandler("modContainerDefault", aBlock, TemplateRuleBlockLogic.class);
                 } else {
@@ -41,7 +45,8 @@ public class StructurePluginModDefault implements StructureContentPlugin {
     @Override
     public void addHandledEntities(IStructurePluginManager manager) {
         for (Object key : EntityList.stringToClassMapping.keySet()) {
-            if(key.toString().startsWith(mod)) {
+            if (key.toString()
+                .startsWith(mod)) {
                 Class<? extends Entity> clazz = (Class<? extends Entity>) EntityList.stringToClassMapping.get(key);
                 if (EntityHanging.class.isAssignableFrom(clazz)) {
                     manager.registerEntityHandler("modHangingDefault", clazz, TemplateRuleEntityHanging.class);

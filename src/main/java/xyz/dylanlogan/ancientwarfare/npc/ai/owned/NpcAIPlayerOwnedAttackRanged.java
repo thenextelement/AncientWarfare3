@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.npc.ai.owned;
 
 import net.minecraft.entity.IRangedAttackMob;
+
 import xyz.dylanlogan.ancientwarfare.npc.ai.AIHelper;
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAIAttack;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
@@ -12,22 +13,24 @@ public class NpcAIPlayerOwnedAttackRanged extends NpcAIAttack<NpcBase> {
 
     public NpcAIPlayerOwnedAttackRanged(NpcBase npc) {
         super(npc);
-        this.rangedAttacker = (IRangedAttackMob) npc;//will classcastexception if improperly used..
+        this.rangedAttacker = (IRangedAttackMob) npc;// will classcastexception if improperly used..
         this.moveSpeed = 1.d;
     }
 
     @Override
     protected boolean shouldCloseOnTarget(double dist) {
-        return (dist > attackDistance || !this.npc.getEntitySenses().canSee(getTarget()));
+        return (dist > attackDistance || !this.npc.getEntitySenses()
+            .canSee(getTarget()));
     }
 
     @Override
     protected void doAttack(double dist) {
         npc.removeAITask(TASK_MOVE);
-        this.npc.getNavigator().clearPathEntity();
+        this.npc.getNavigator()
+            .clearPathEntity();
         if (this.getAttackDelay() <= 0) {
             int val = AIHelper.doQuiverBowThing(npc, getTarget());
-            if(val>0){
+            if (val > 0) {
                 this.setAttackDelay(val);
                 return;
             }

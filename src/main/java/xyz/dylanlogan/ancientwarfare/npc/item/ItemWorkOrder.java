@@ -1,15 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.npc.item;
 
+import java.util.ArrayList;
+import java.util.Collection;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.npc.orders.WorkOrder;
-
-import java.util.ArrayList;
-import java.util.Collection;
 
 public class ItemWorkOrder extends ItemOrders {
 
@@ -26,10 +27,8 @@ public class ItemWorkOrder extends ItemOrders {
     }
 
     @Override
-    public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player)
-    {
-        if(!world.isRemote)
-            NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_NPC_WORK_ORDER, 0, 0, 0);
+    public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
+        if (!world.isRemote) NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_NPC_WORK_ORDER, 0, 0, 0);
         return stack;
     }
 
@@ -41,11 +40,10 @@ public class ItemWorkOrder extends ItemOrders {
             if (wo.addWorkPosition(player.worldObj, hit)) {
                 wo.write(stack);
                 addMessage(player);
-            }else{
+            } else {
                 NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_NPC_WORK_ORDER, 0, 0, 0);
             }
         }
     }
-
 
 }

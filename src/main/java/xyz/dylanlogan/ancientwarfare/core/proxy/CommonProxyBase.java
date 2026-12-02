@@ -1,35 +1,35 @@
 package xyz.dylanlogan.ancientwarfare.core.proxy;
 
-import com.mojang.authlib.GameProfile;
+import java.util.UUID;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.util.FakePlayerFactory;
 
-import java.util.UUID;
+import com.mojang.authlib.GameProfile;
 
 public class CommonProxyBase {
 
     public void registerClient() {
-        //NOOP for commonProxy
+        // NOOP for commonProxy
     }
 
     public EntityPlayer getClientPlayer() {
-        //NOOP for commonProxy
+        // NOOP for commonProxy
         return null;
     }
 
     public EntityPlayer getFakePlayer(World world, String name, UUID id) {
         EntityPlayer player;
-        if(id!=null) {
+        if (id != null) {
             player = world.func_152378_a(id);
-            if(player!=null)
-                return player;
+            if (player != null) return player;
         }
-        if(name!=null) {
+        if (name != null) {
             player = world.getPlayerEntityByName(name);
-            if(player!=null){
+            if (player != null) {
                 return player;
             }
             return FakePlayerFactory.get((WorldServer) world, new GameProfile(id, name));
@@ -46,6 +46,7 @@ public class CommonProxyBase {
     }
 
     public World getWorld(int dimension) {
-        return MinecraftServer.getServer().worldServerForDimension(dimension);
+        return MinecraftServer.getServer()
+            .worldServerForDimension(dimension);
     }
 }

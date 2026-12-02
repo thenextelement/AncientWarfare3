@@ -1,7 +1,12 @@
 package xyz.dylanlogan.ancientwarfare.structure.gui;
 
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.StatCollector;
+
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.Listener;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.*;
@@ -9,10 +14,6 @@ import xyz.dylanlogan.ancientwarfare.core.interfaces.IWidgetSelection;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.validation.StructureValidationProperty;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.validation.StructureValidationType;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.validation.StructureValidator;
-
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Set;
 
 public class GuiStructureValidationSettings extends GuiContainerBase {
 
@@ -36,6 +37,7 @@ public class GuiStructureValidationSettings extends GuiContainerBase {
         this.addGuiElement(area);
 
         Listener listener = new Listener(Listener.MOUSE_UP) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (widget.isMouseOverElement(evt.mx, evt.my)) {
@@ -85,6 +87,7 @@ public class GuiStructureValidationSettings extends GuiContainerBase {
 
         button = new Button(256 - 8 - 55, 8, 55, 12, "guistrings.done");
         button.addNewListener(new Listener(Listener.MOUSE_UP) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (widget.isMouseOverElement(evt.mx, evt.my)) {
@@ -100,7 +103,7 @@ public class GuiStructureValidationSettings extends GuiContainerBase {
         StructureValidationType type = buttonToValidationType.get(button);
         if (type == null) {
             return;
-        }//should never happen
+        } // should never happen
         StructureValidator newValidator = type.getValidator();
         newValidator.inheritPropertiesFrom(parent.validator);
         parent.validationType = type;
@@ -108,18 +111,19 @@ public class GuiStructureValidationSettings extends GuiContainerBase {
         this.refreshGui();
     }
 
-//private HashMap<GuiElement, String> elementToPropertyName = new HashMap<GuiElement, String>();
+    // private HashMap<GuiElement, String> elementToPropertyName = new HashMap<GuiElement, String>();
 
     @Override
     public void setupElements() {
-        typeLabel.setText(StatCollector.translateToLocal("guistrings.validation_type") + ": " + parent.validationType.getName());
+        typeLabel.setText(
+            StatCollector.translateToLocal("guistrings.validation_type") + ": " + parent.validationType.getName());
 
         int totalHeight = 0;
         area.clearElements();
         for (Button b : typeButtons) {
             area.addGuiElement(b);
         }
-        totalHeight += 16 * 3 + 4 + 8;//type buttons height+buffer
+        totalHeight += 16 * 3 + 4 + 8;// type buttons height+buffer
 
         Label label = null;
         String propName;
@@ -128,11 +132,11 @@ public class GuiStructureValidationSettings extends GuiContainerBase {
         for (StructureValidationProperty property : parent.validator.getProperties()) {
             propName = property.getRegName();
             if (propName.equals(StructureValidator.PROP_BIOME_LIST)
-                    || propName.equals(StructureValidator.PROP_BIOME_WHITE_LIST)
-                    || propName.equals(StructureValidator.PROP_DIMENSION_LIST)
-                    || propName.equals(StructureValidator.PROP_DIMENSION_WHITE_LIST)
-                    || propName.equals(StructureValidator.PROP_BLOCK_LIST)) {
-                continue;//skip the properties handled by blocks, biome, or dimensions setup guis
+                || propName.equals(StructureValidator.PROP_BIOME_WHITE_LIST)
+                || propName.equals(StructureValidator.PROP_DIMENSION_LIST)
+                || propName.equals(StructureValidator.PROP_DIMENSION_WHITE_LIST)
+                || propName.equals(StructureValidator.PROP_BLOCK_LIST)) {
+                continue;// skip the properties handled by blocks, biome, or dimensions setup guis
             }
             label = new Label(8, totalHeight, "structure.validation." + property.getRegName());
             area.addGuiElement(label);
@@ -142,12 +146,12 @@ public class GuiStructureValidationSettings extends GuiContainerBase {
                     input = new PropertyNumberInputInteger(200, totalHeight - 1, 32, property, this);
                     area.addGuiElement(input);
                 }
-                break;
+                    break;
                 case StructureValidationProperty.DATA_TYPE_BOOLEAN: {
                     box = new PropertyCheckbox(200, totalHeight - 3, 16, 16, property);
                     area.addGuiElement(box);
                 }
-                break;
+                    break;
             }
 
             totalHeight += 16;
@@ -157,7 +161,8 @@ public class GuiStructureValidationSettings extends GuiContainerBase {
 
     @Override
     protected boolean onGuiCloseRequested() {
-        Minecraft.getMinecraft().displayGuiScreen(parent);
+        Minecraft.getMinecraft()
+            .displayGuiScreen(parent);
         return false;
     }
 
@@ -165,7 +170,8 @@ public class GuiStructureValidationSettings extends GuiContainerBase {
 
         final StructureValidationProperty prop;
 
-        public PropertyCheckbox(int topLeftX, int topLeftY, int width, int height, StructureValidationProperty property) {
+        public PropertyCheckbox(int topLeftX, int topLeftY, int width, int height,
+            StructureValidationProperty property) {
             super(topLeftX, topLeftY, width, height, "");
             this.prop = property;
             setChecked(prop.getDataBoolean());
@@ -181,7 +187,8 @@ public class GuiStructureValidationSettings extends GuiContainerBase {
 
         final StructureValidationProperty prop;
 
-        public PropertyNumberInputInteger(int topLeftX, int topLeftY, int width, StructureValidationProperty property, IWidgetSelection selector) {
+        public PropertyNumberInputInteger(int topLeftX, int topLeftY, int width, StructureValidationProperty property,
+            IWidgetSelection selector) {
             super(topLeftX, topLeftY, width, property.getDataInt(), selector);
             this.prop = property;
             this.setIntegerValue();

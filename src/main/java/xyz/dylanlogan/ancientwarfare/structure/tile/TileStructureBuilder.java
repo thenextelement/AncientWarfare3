@@ -1,7 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.structure.tile;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import java.util.EnumSet;
+import java.util.UUID;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -14,6 +15,9 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import xyz.dylanlogan.ancientwarfare.core.AncientWarfareCore;
 import xyz.dylanlogan.ancientwarfare.core.api.AWBlocks;
 import xyz.dylanlogan.ancientwarfare.core.api.ModuleStatus;
@@ -25,9 +29,6 @@ import xyz.dylanlogan.ancientwarfare.core.upgrade.WorksiteUpgrade;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBuilderTicked;
-
-import java.util.EnumSet;
-import java.util.UUID;
 
 public class TileStructureBuilder extends TileEntity implements IWorkSite, IOwnable {
 
@@ -63,20 +64,18 @@ public class TileStructureBuilder extends TileEntity implements IWorkSite, IOwna
     @Override
     public EnumSet<WorksiteUpgrade> getUpgrades() {
         return EnumSet.noneOf(WorksiteUpgrade.class);
-    }//NOOP
+    }// NOOP
 
     @Override
     public EnumSet<WorksiteUpgrade> getValidUpgrades() {
         return EnumSet.noneOf(WorksiteUpgrade.class);
-    }//NOOP
+    }// NOOP
 
     @Override
-    public void addUpgrade(WorksiteUpgrade upgrade) {
-    }//NOOP
+    public void addUpgrade(WorksiteUpgrade upgrade) {}// NOOP
 
     @Override
-    public void removeUpgrade(WorksiteUpgrade upgrade) {
-    }//NOOP
+    public void removeUpgrade(WorksiteUpgrade upgrade) {}// NOOP
 
     @Override
     public float getClientOutputRotation(ForgeDirection from, float delta) {
@@ -164,17 +163,17 @@ public class TileStructureBuilder extends TileEntity implements IWorkSite, IOwna
     }
 
     @Override
-    public boolean isOwner(EntityPlayer player){
+    public boolean isOwner(EntityPlayer player) {
         return this.owningPlayer == null || this.owningPlayer.equals(player.getUniqueID());
     }
 
     @Override
-    public String getOwnerName(){
+    public String getOwnerName() {
         return getOwnerAsPlayer().getCommandSenderName();
     }
 
     public final EntityPlayer getOwnerAsPlayer() {
-        if(owner==null || !owner.isEntityAlive() || owner.isEntityInvulnerable()) {
+        if (owner == null || !owner.isEntityAlive() || owner.isEntityInvulnerable()) {
             owner = AncientWarfareCore.proxy.getFakePlayer(this.getWorldObj(), null, owningPlayer);
         }
         return owner;
@@ -192,7 +191,7 @@ public class TileStructureBuilder extends TileEntity implements IWorkSite, IOwna
 
     public void onBlockBroken() {
         if (!worldObj.isRemote && !isStarted && builder != null && builder.getTemplate() != null) {
-            isStarted = true;//to prevent further drops
+            isStarted = true;// to prevent further drops
             ItemStack item = new ItemStack(AWBlocks.builderBlock);
             item.setTagInfo("structureName", new NBTTagString(builder.getTemplate().name));
         }
@@ -202,7 +201,7 @@ public class TileStructureBuilder extends TileEntity implements IWorkSite, IOwna
         int pass = builder.getPass() + 1;
         int max = builder.getMaxPasses();
         float percent = builder.getPercentDoneWithPass() * 100.f;
-        String perc = String.format("%.2f", percent)+"%";
+        String perc = String.format("%.2f", percent) + "%";
         player.addChatMessage(new ChatComponentTranslation("guistrings.structure.builder.state", perc, pass, max));
     }
 
@@ -222,7 +221,9 @@ public class TileStructureBuilder extends TileEntity implements IWorkSite, IOwna
         super.onDataPacket(net, pkt);
         NBTTagCompound tag = pkt.func_148857_g();
         if (tag.hasKey("bbMin") && tag.hasKey("bbMax")) {
-            clientBB = new StructureBB(new BlockPosition(tag.getCompoundTag("bbMin")), new BlockPosition(tag.getCompoundTag("bbMax")));
+            clientBB = new StructureBB(
+                new BlockPosition(tag.getCompoundTag("bbMin")),
+                new BlockPosition(tag.getCompoundTag("bbMax")));
         }
     }
 
@@ -237,7 +238,7 @@ public class TileStructureBuilder extends TileEntity implements IWorkSite, IOwna
         }
         this.isStarted = tag.getBoolean("started");
         this.storedEnergy = tag.getDouble("storedEnergy");
-        if(tag.hasKey("ownerId")){
+        if (tag.hasKey("ownerId")) {
             this.owningPlayer = UUID.fromString(tag.getString("ownerId"));
         }
     }
@@ -252,12 +253,12 @@ public class TileStructureBuilder extends TileEntity implements IWorkSite, IOwna
         }
         tag.setBoolean("started", isStarted);
         tag.setDouble("storedEnergy", storedEnergy);
-        if(owningPlayer!=null){
+        if (owningPlayer != null) {
             tag.setString("ownerId", owningPlayer.toString());
         }
     }
 
-    //*******************************************WORKSITE************************************************//
+    // *******************************************WORKSITE************************************************//
     @Override
     public boolean hasWork() {
         return storedEnergy < maxEnergyStored;
@@ -271,7 +272,8 @@ public class TileStructureBuilder extends TileEntity implements IWorkSite, IOwna
     @Override
     public final Team getTeam() {
         if (owningPlayer != null) {
-            worldObj.getScoreboard().getPlayersTeam(getOwnerName());
+            worldObj.getScoreboard()
+                .getPlayersTeam(getOwnerName());
         }
         return null;
     }

@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.npc.ai.owned;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.npc.ai.NpcAI;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
@@ -15,7 +16,7 @@ public class NpcAIPlayerOwnedPatrol extends NpcAI<NpcBase> {
     boolean atPoint;
     int ticksAtPoint;
 
-    int maxTicksAtPoint = 50;//default 2.5 second idle at each point
+    int maxTicksAtPoint = 50;// default 2.5 second idle at each point
 
     public CombatOrder orders;
     ItemStack ordersStack;
@@ -49,7 +50,9 @@ public class NpcAIPlayerOwnedPatrol extends NpcAI<NpcBase> {
         if (!npc.getIsAIEnabled() || npc.getAttackTarget() != null) {
             return false;
         }
-        return orders != null && ordersStack != null && orders.getPatrolDimension() == npc.worldObj.provider.dimensionId && !orders.isEmpty();
+        return orders != null && ordersStack != null
+            && orders.getPatrolDimension() == npc.worldObj.provider.dimensionId
+            && !orders.isEmpty();
     }
 
     @Override

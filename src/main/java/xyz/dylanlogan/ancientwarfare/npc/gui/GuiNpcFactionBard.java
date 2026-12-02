@@ -31,6 +31,7 @@ public class GuiNpcFactionBard extends GuiContainerBase<ContainerNpcFactionBard>
         final SongPlayData data = getContainer().data;
 
         Checkbox playerEntry = new Checkbox(8, totalHeight, 16, 16, "guistrings.play_on_player_entry") {
+
             @Override
             public void onToggled() {
                 data.setPlayOnPlayerEntry(checked());
@@ -41,6 +42,7 @@ public class GuiNpcFactionBard extends GuiContainerBase<ContainerNpcFactionBard>
         totalHeight += 16;
 
         Checkbox random = new Checkbox(8, totalHeight, 16, 16, "guistrings.random") {
+
             @Override
             public void onToggled() {
                 data.setRandom(checked());
@@ -51,6 +53,7 @@ public class GuiNpcFactionBard extends GuiContainerBase<ContainerNpcFactionBard>
         totalHeight += 16;
 
         NumberInput minDelay = new NumberInput(88, totalHeight, 55, data.getMinDelay(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 data.setMinDelay((int) value);
@@ -62,6 +65,7 @@ public class GuiNpcFactionBard extends GuiContainerBase<ContainerNpcFactionBard>
         totalHeight += 12;
 
         NumberInput maxDelay = new NumberInput(88, totalHeight, 55, data.getMaxDelay(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 data.setMaxDelay((int) value);
@@ -78,6 +82,7 @@ public class GuiNpcFactionBard extends GuiContainerBase<ContainerNpcFactionBard>
         totalHeight = addTuneEntries(data, totalHeight);
 
         Button newTuneButton = new Button(8, totalHeight, 120, 12, "guistrings.new_tune") {
+
             @Override
             protected void onPressed() {
                 data.addNewEntry();
@@ -100,6 +105,7 @@ public class GuiNpcFactionBard extends GuiContainerBase<ContainerNpcFactionBard>
     private int addTuneEntry(final SongEntry entry, final int index, int startHeight) {
         int y = startHeight;
         Text input = new Text(8, startHeight, 120, entry.name(), this) {
+
             @Override
             public void onTextUpdated(String oldText, String newText) {
                 super.onTextUpdated(oldText, newText);
@@ -111,6 +117,7 @@ public class GuiNpcFactionBard extends GuiContainerBase<ContainerNpcFactionBard>
 
         area.addGuiElement(new Label(8, startHeight + 1, "guistrings.length"));
         NumberInput length = new NumberInput(88, startHeight, 60, entry.length(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 entry.setLength(value);
@@ -121,6 +128,7 @@ public class GuiNpcFactionBard extends GuiContainerBase<ContainerNpcFactionBard>
 
         area.addGuiElement(new Label(8, startHeight + 1, "guistrings.volume"));
         NumberInput volume = new NumberInput(88, startHeight, 60, entry.volume(), this) {
+
             @Override
             public void onValueUpdated(float value) {
                 entry.setVolume((int) value);
@@ -130,6 +138,7 @@ public class GuiNpcFactionBard extends GuiContainerBase<ContainerNpcFactionBard>
         startHeight += 12;
 
         area.addGuiElement(new Button(160, y, 55, 12, "guistrings.up") {
+
             @Override
             protected void onPressed() {
                 final SongPlayData data = getContainer().data;
@@ -139,6 +148,7 @@ public class GuiNpcFactionBard extends GuiContainerBase<ContainerNpcFactionBard>
         });
 
         area.addGuiElement(new Button(160, y + 12, 55, 12, "guistrings.delete") {
+
             @Override
             protected void onPressed() {
                 final SongPlayData data = getContainer().data;
@@ -148,6 +158,7 @@ public class GuiNpcFactionBard extends GuiContainerBase<ContainerNpcFactionBard>
         });
 
         area.addGuiElement(new Button(160, y + 24, 55, 12, "guistrings.down") {
+
             @Override
             protected void onPressed() {
                 final SongPlayData data = getContainer().data;
@@ -164,7 +175,8 @@ public class GuiNpcFactionBard extends GuiContainerBase<ContainerNpcFactionBard>
     @Override
     protected boolean onGuiCloseRequested() {
         getContainer().sendTuneDataToServer(player);
-        NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_NPC_INVENTORY, getContainer().entity.getEntityId(), 0, 0);
+        NetworkHandler.INSTANCE
+            .openGui(player, NetworkHandler.GUI_NPC_INVENTORY, getContainer().entity.getEntityId(), 0, 0);
         return false;
     }
 

@@ -1,15 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.structure.item;
 
+import java.util.Set;
+
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
-
-import java.util.Set;
 
 public class ItemConstructionToolLakes extends Item {
 
@@ -21,7 +22,7 @@ public class ItemConstructionToolLakes extends Item {
 
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
-        if(world.isRemote){
+        if (world.isRemote) {
             return stack;
         }
         BlockPosition pos = BlockTools.getBlockClickedOn(player, world, true);

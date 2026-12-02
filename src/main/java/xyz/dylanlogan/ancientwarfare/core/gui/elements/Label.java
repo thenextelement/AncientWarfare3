@@ -31,10 +31,10 @@ public class Label extends GuiElement {
         }
     }
 
-    private void drawText(int offset){
-        if(width<Minecraft.getMinecraft().fontRenderer.getStringWidth(text)){
+    private void drawText(int offset) {
+        if (width < Minecraft.getMinecraft().fontRenderer.getStringWidth(text)) {
             Minecraft.getMinecraft().fontRenderer.drawSplitString(text, renderX - offset, renderY, width, 0xDDDDDD);
-        }else{
+        } else {
             Minecraft.getMinecraft().fontRenderer.drawStringWithShadow(text, renderX - offset, renderY, 0xffffffff);
         }
     }

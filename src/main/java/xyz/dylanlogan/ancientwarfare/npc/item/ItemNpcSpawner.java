@@ -1,7 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.npc.item;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import java.util.HashMap;
+import java.util.List;
+
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
@@ -12,16 +13,17 @@ import net.minecraft.nbt.NBTTagString;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import xyz.dylanlogan.ancientwarfare.core.api.AWItems;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.npc.entity.AWNPCEntityLoader;
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 
-import java.util.HashMap;
-import java.util.List;
-
 public class ItemNpcSpawner extends Item {
+
     /**
      * npc names are type.subtype :: resource-location
      */
@@ -34,7 +36,7 @@ public class ItemNpcSpawner extends Item {
         this.setTextureName("ancientwarfare:npc/spawner_miner");
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public void addInformation(ItemStack par1ItemStack, EntityPlayer par2EntityPlayer, List list, boolean par4) {
         list.add(StatCollector.translateToLocal("guistrings.npc.spawner.right_click_to_place"));
@@ -55,7 +57,7 @@ public class ItemNpcSpawner extends Item {
 
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
-        if(world.isRemote){
+        if (world.isRemote) {
             return stack;
         }
         BlockPosition hit = BlockTools.getBlockClickedOn(player, player.worldObj, true);
@@ -89,11 +91,14 @@ public class ItemNpcSpawner extends Item {
         if (npc == null) {
             return null;
         }
-        if (stack.hasTagCompound() && stack.getTagCompound().hasKey("npcStoredData")) {
+        if (stack.hasTagCompound() && stack.getTagCompound()
+            .hasKey("npcStoredData")) {
             for (int i = 0; i < 5; i++) {
                 npc.setCurrentItemOrArmor(i, null);
             }
-            npc.readAdditionalItemData(stack.getTagCompound().getCompoundTag("npcStoredData"));
+            npc.readAdditionalItemData(
+                stack.getTagCompound()
+                    .getCompoundTag("npcStoredData"));
         }
         return npc;
     }
@@ -127,15 +132,19 @@ public class ItemNpcSpawner extends Item {
     }
 
     public static String getNpcType(ItemStack stack) {
-        if (stack.hasTagCompound() && stack.getTagCompound().hasKey("npcType")) {
-            return stack.getTagCompound().getString("npcType");
+        if (stack.hasTagCompound() && stack.getTagCompound()
+            .hasKey("npcType")) {
+            return stack.getTagCompound()
+                .getString("npcType");
         }
         return null;
     }
 
     public static String getNpcSubtype(ItemStack stack) {
-        if (stack.hasTagCompound() && stack.getTagCompound().hasKey("npcSubtype")) {
-            return stack.getTagCompound().getString("npcSubtype");
+        if (stack.hasTagCompound() && stack.getTagCompound()
+            .hasKey("npcSubtype")) {
+            return stack.getTagCompound()
+                .getString("npcSubtype");
         }
         return "";
     }

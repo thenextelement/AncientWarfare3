@@ -1,12 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.automation.proxy;
 
-import cpw.mods.fml.client.config.DummyConfigElement.DummyCategoryElement;
-import cpw.mods.fml.client.config.IConfigElement;
-import cpw.mods.fml.client.registry.ClientRegistry;
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.item.Item;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.config.ConfigElement;
+
+import cpw.mods.fml.client.config.DummyConfigElement.DummyCategoryElement;
+import cpw.mods.fml.client.config.IConfigElement;
+import cpw.mods.fml.client.registry.ClientRegistry;
 import xyz.dylanlogan.ancientwarfare.automation.block.AWAutomationBlockLoader;
 import xyz.dylanlogan.ancientwarfare.automation.config.AWAutomationStatics;
 import xyz.dylanlogan.ancientwarfare.automation.gui.*;
@@ -24,16 +28,14 @@ import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.proxy.ClientProxyBase;
 import xyz.dylanlogan.ancientwarfare.core.render.TileCraftingTableRender;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class ClientProxyAutomation extends ClientProxyBase {
 
     @Override
     public void registerClient() {
         registerClientOptions();
 
-        NetworkHandler.registerGui(NetworkHandler.GUI_WORKSITE_INVENTORY_SIDE_ADJUST, GuiWorksiteInventorySideSelection.class);
+        NetworkHandler
+            .registerGui(NetworkHandler.GUI_WORKSITE_INVENTORY_SIDE_ADJUST, GuiWorksiteInventorySideSelection.class);
         NetworkHandler.registerGui(NetworkHandler.GUI_WORKSITE_ANIMAL_CONTROL, GuiWorksiteAnimalControl.class);
         NetworkHandler.registerGui(NetworkHandler.GUI_WORKSITE_AUTO_CRAFT, GuiWorksiteAutoCrafting.class);
         NetworkHandler.registerGui(NetworkHandler.GUI_WORKSITE_FISH_CONTROL, GuiWorksiteFishControl.class);
@@ -54,60 +56,87 @@ public class ClientProxyAutomation extends ClientProxyBase {
         NetworkHandler.registerGui(NetworkHandler.GUI_WAREHOUSE_STOCK, GuiWarehouseStockViewer.class);
         NetworkHandler.registerGui(NetworkHandler.GUI_WORKSITE_BOUNDS, GuiWorksiteBoundsAdjust.class);
 
-
         ClientRegistry.bindTileEntitySpecialRenderer(TileWorksiteBase.class, new RenderTileWorksite());
         ClientRegistry.bindTileEntitySpecialRenderer(TileWarehouseBase.class, new RenderTileWorksite());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileWarehouseStockViewer.class, new RenderTileWarehouseStockViewer());
+        ClientRegistry
+            .bindTileEntitySpecialRenderer(TileWarehouseStockViewer.class, new RenderTileWarehouseStockViewer());
 
-
-        TileCraftingTableRender tctr = new TileCraftingTableRender(new ModelAutoCraftingStation(), "textures/model/automation/tile_auto_crafting.png");
+        TileCraftingTableRender tctr = new TileCraftingTableRender(
+            new ModelAutoCraftingStation(),
+            "textures/model/automation/tile_auto_crafting.png");
         ClientRegistry.bindTileEntitySpecialRenderer(TileAutoCrafting.class, tctr);
-        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(AWAutomationBlockLoader.worksiteAutoCrafting), tctr);
+        MinecraftForgeClient
+            .registerItemRenderer(Item.getItemFromBlock(AWAutomationBlockLoader.worksiteAutoCrafting), tctr);
 
-        //*********************************************CONDUIT / TRANSPORT RENDERS***************************************************************//
+        // *********************************************CONDUIT / TRANSPORT
+        // RENDERS***************************************************************//
 
-        RenderTileTorqueTransport conduitRender = new RenderTileTorqueTransport(new ResourceLocation("ancientwarfare", "textures/model/automation/torque_conduit_light.png"), new ResourceLocation("ancientwarfare", "textures/model/automation/torque_conduit_medium.png"), new ResourceLocation("ancientwarfare", "textures/model/automation/torque_conduit_heavy.png"));
+        RenderTileTorqueTransport conduitRender = new RenderTileTorqueTransport(
+            new ResourceLocation("ancientwarfare", "textures/model/automation/torque_conduit_light.png"),
+            new ResourceLocation("ancientwarfare", "textures/model/automation/torque_conduit_medium.png"),
+            new ResourceLocation("ancientwarfare", "textures/model/automation/torque_conduit_heavy.png"));
         ClientRegistry.bindTileEntitySpecialRenderer(TileTorqueSidedCell.class, conduitRender);
-        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(AWAutomationBlockLoader.torqueConduit), conduitRender);
+        MinecraftForgeClient
+            .registerItemRenderer(Item.getItemFromBlock(AWAutomationBlockLoader.torqueConduit), conduitRender);
 
-        RenderTileTorqueTransport distributorRender = new RenderTileTorqueTransport(new ResourceLocation("ancientwarfare", "textures/model/automation/torque_distributor_light.png"), new ResourceLocation("ancientwarfare", "textures/model/automation/torque_distributor_medium.png"), new ResourceLocation("ancientwarfare", "textures/model/automation/torque_distributor_heavy.png"));
+        RenderTileTorqueTransport distributorRender = new RenderTileTorqueTransport(
+            new ResourceLocation("ancientwarfare", "textures/model/automation/torque_distributor_light.png"),
+            new ResourceLocation("ancientwarfare", "textures/model/automation/torque_distributor_medium.png"),
+            new ResourceLocation("ancientwarfare", "textures/model/automation/torque_distributor_heavy.png"));
         ClientRegistry.bindTileEntitySpecialRenderer(TileDistributor.class, distributorRender);
-        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(AWAutomationBlockLoader.torqueDistributor), distributorRender);
+        MinecraftForgeClient
+            .registerItemRenderer(Item.getItemFromBlock(AWAutomationBlockLoader.torqueDistributor), distributorRender);
 
-        RenderTileTorqueShaft shaftRender = new RenderTileTorqueShaft(new ResourceLocation("ancientwarfare", "textures/model/automation/torque_shaft_light.png"), new ResourceLocation("ancientwarfare", "textures/model/automation/torque_shaft_medium.png"), new ResourceLocation("ancientwarfare", "textures/model/automation/torque_shaft_heavy.png"));
+        RenderTileTorqueShaft shaftRender = new RenderTileTorqueShaft(
+            new ResourceLocation("ancientwarfare", "textures/model/automation/torque_shaft_light.png"),
+            new ResourceLocation("ancientwarfare", "textures/model/automation/torque_shaft_medium.png"),
+            new ResourceLocation("ancientwarfare", "textures/model/automation/torque_shaft_heavy.png"));
         ClientRegistry.bindTileEntitySpecialRenderer(TileTorqueShaft.class, shaftRender);
-        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(AWAutomationBlockLoader.torqueShaft), shaftRender);
+        MinecraftForgeClient
+            .registerItemRenderer(Item.getItemFromBlock(AWAutomationBlockLoader.torqueShaft), shaftRender);
 
-
-        //*********************************************STORAGE RENDERS***************************************************************//
+        // *********************************************STORAGE
+        // RENDERS***************************************************************//
         RenderTileTorqueFlywheelController storageControlRender = new RenderTileTorqueFlywheelController();
         ClientRegistry.bindTileEntitySpecialRenderer(TileFlywheelControl.class, storageControlRender);
-        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(AWAutomationBlockLoader.flywheel), storageControlRender);
+        MinecraftForgeClient
+            .registerItemRenderer(Item.getItemFromBlock(AWAutomationBlockLoader.flywheel), storageControlRender);
 
         RenderTileFlywheelStorage storageRender = new RenderTileFlywheelStorage();
         ClientRegistry.bindTileEntitySpecialRenderer(TileFlywheelStorage.class, storageRender);
-        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(AWAutomationBlockLoader.flywheelStorage), storageRender);
+        MinecraftForgeClient
+            .registerItemRenderer(Item.getItemFromBlock(AWAutomationBlockLoader.flywheelStorage), storageRender);
 
-        //*********************************************GENERATOR RENDERS***************************************************************//
+        // *********************************************GENERATOR
+        // RENDERS***************************************************************//
         RenderSterlingEngine sterlingRender = new RenderSterlingEngine();
         ClientRegistry.bindTileEntitySpecialRenderer(TileSterlingEngine.class, sterlingRender);
-        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(AWAutomationBlockLoader.torqueGeneratorSterling), sterlingRender);
+        MinecraftForgeClient.registerItemRenderer(
+            Item.getItemFromBlock(AWAutomationBlockLoader.torqueGeneratorSterling),
+            sterlingRender);
 
         RenderTileWaterwheel waterwheelRender = new RenderTileWaterwheel();
         ClientRegistry.bindTileEntitySpecialRenderer(TileWaterwheel.class, waterwheelRender);
-        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(AWAutomationBlockLoader.torqueGeneratorWaterwheel), waterwheelRender);
+        MinecraftForgeClient.registerItemRenderer(
+            Item.getItemFromBlock(AWAutomationBlockLoader.torqueGeneratorWaterwheel),
+            waterwheelRender);
 
         RenderTileHandEngine handGeneratorRender = new RenderTileHandEngine();
         ClientRegistry.bindTileEntitySpecialRenderer(TileHandGenerator.class, handGeneratorRender);
-        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(AWAutomationBlockLoader.handCrankedEngine), handGeneratorRender);
+        MinecraftForgeClient.registerItemRenderer(
+            Item.getItemFromBlock(AWAutomationBlockLoader.handCrankedEngine),
+            handGeneratorRender);
 
         RenderWindmillControl windmillControlRender = new RenderWindmillControl();
         ClientRegistry.bindTileEntitySpecialRenderer(TileWindmillController.class, windmillControlRender);
-        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(AWAutomationBlockLoader.windmillControl), windmillControlRender);
+        MinecraftForgeClient.registerItemRenderer(
+            Item.getItemFromBlock(AWAutomationBlockLoader.windmillControl),
+            windmillControlRender);
 
         RenderWindmillBlades bladeRender = new RenderWindmillBlades();
         ClientRegistry.bindTileEntitySpecialRenderer(TileWindmillBlade.class, bladeRender);
-        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(AWAutomationBlockLoader.windmillBlade), bladeRender);
+        MinecraftForgeClient
+            .registerItemRenderer(Item.getItemFromBlock(AWAutomationBlockLoader.windmillBlade), bladeRender);
     }
 
     private void registerClientOptions() {
@@ -128,6 +157,5 @@ public class ClientProxyAutomation extends ClientProxyBase {
             return list;
         }
     }
-
 
 }

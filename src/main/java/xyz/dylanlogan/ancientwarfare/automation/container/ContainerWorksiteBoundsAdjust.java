@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.automation.container;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.worksite.TileWorksiteUserBlocks;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerTileBase;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IBoundedSite;
@@ -13,11 +14,12 @@ public class ContainerWorksiteBoundsAdjust extends ContainerTileBase {
 
     public ContainerWorksiteBoundsAdjust(EntityPlayer player, int x, int y, int z) {
         super(player, x, y, z);
-        if(tileEntity instanceof IBoundedSite) {
-            min = getWorksite().getWorkBoundsMin().copy();
-            max = getWorksite().getWorkBoundsMax().copy();
-        }else
-            throw new IllegalArgumentException("Couldn't find work site");
+        if (tileEntity instanceof IBoundedSite) {
+            min = getWorksite().getWorkBoundsMin()
+                .copy();
+            max = getWorksite().getWorkBoundsMax()
+                .copy();
+        } else throw new IllegalArgumentException("Couldn't find work site");
     }
 
     @Override

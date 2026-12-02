@@ -1,11 +1,10 @@
 package xyz.dylanlogan.ancientwarfare.core.container;
 
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Slot;
 import net.minecraft.inventory.SlotCrafting;
 import net.minecraft.item.ItemStack;
-import xyz.dylanlogan.ancientwarfare.core.api.AWItems;
+
 import xyz.dylanlogan.ancientwarfare.core.item.ItemResearchBook;
 import xyz.dylanlogan.ancientwarfare.core.tile.TileEngineeringStation;
 
@@ -14,7 +13,14 @@ public class ContainerEngineeringStation extends ContainerTileBase<TileEngineeri
     public ContainerEngineeringStation(EntityPlayer player, int x, int y, int z) {
         super(player, x, y, z);
 
-        Slot slot = new SlotCrafting(player, tileEntity.layoutMatrix, tileEntity.result, 0, 3 * 18 + 3 * 18 + 8 + 18, 1 * 18 + 8) {
+        Slot slot = new SlotCrafting(
+            player,
+            tileEntity.layoutMatrix,
+            tileEntity.result,
+            0,
+            3 * 18 + 3 * 18 + 8 + 18,
+            1 * 18 + 8) {
+
             @Override
             public void onPickupFromSlot(EntityPlayer par1EntityPlayer, ItemStack par2ItemStack) {
                 tileEntity.preItemCrafted();
@@ -25,6 +31,7 @@ public class ContainerEngineeringStation extends ContainerTileBase<TileEngineeri
         addSlotToContainer(slot);
 
         slot = new Slot(tileEntity.bookInventory, 0, 8, 18 + 8) {
+
             @Override
             public boolean isItemValid(ItemStack par1ItemStack) {
                 return ItemResearchBook.getResearcherName(par1ItemStack) != null;
@@ -68,19 +75,21 @@ public class ContainerEngineeringStation extends ContainerTileBase<TileEngineeri
             int storageSlotsStart = craftSlotStart + tileEntity.layoutMatrix.getSizeInventory();
             int playerSlotStart = storageSlotsStart + tileEntity.extraSlots.getSizeInventory();
             int playerSlotEnd = playerSlotStart + playerSlots;
-            if (slotClickedIndex < craftSlotStart)//book or result slot
+            if (slotClickedIndex < craftSlotStart)// book or result slot
             {
-                if (!this.mergeItemStack(slotStack, playerSlotStart, playerSlotEnd, false))//merge into player inventory
+                if (!this.mergeItemStack(slotStack, playerSlotStart, playerSlotEnd, false))// merge into player
+                                                                                           // inventory
                     return null;
             } else {
-                if (slotClickedIndex < storageSlotsStart) {//craft matrix
-                    if (!this.mergeItemStack(slotStack, storageSlotsStart, playerSlotStart, false))//merge into storage
+                if (slotClickedIndex < storageSlotsStart) {// craft matrix
+                    if (!this.mergeItemStack(slotStack, storageSlotsStart, playerSlotStart, false))// merge into storage
                         return null;
-                } else if (slotClickedIndex < playerSlotStart) {//storage slots
-                    if (!this.mergeItemStack(slotStack, playerSlotStart, playerSlotEnd, false))//merge into player inventory
+                } else if (slotClickedIndex < playerSlotStart) {// storage slots
+                    if (!this.mergeItemStack(slotStack, playerSlotStart, playerSlotEnd, false))// merge into player
+                                                                                               // inventory
                         return null;
-                } else if (slotClickedIndex < playerSlotEnd) {//player slots, merge into storage
-                    if (!this.mergeItemStack(slotStack, storageSlotsStart, playerSlotStart, false))//merge into storage
+                } else if (slotClickedIndex < playerSlotEnd) {// player slots, merge into storage
+                    if (!this.mergeItemStack(slotStack, storageSlotsStart, playerSlotStart, false))// merge into storage
                         return null;
                 }
             }

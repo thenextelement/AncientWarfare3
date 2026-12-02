@@ -1,11 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.build.validation;
 
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.util.*;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
@@ -15,10 +20,6 @@ import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
 import xyz.dylanlogan.ancientwarfare.structure.template.load.TemplateParser;
 import xyz.dylanlogan.ancientwarfare.structure.world_gen.WorldStructureGenerator;
-
-import java.io.BufferedWriter;
-import java.io.IOException;
-import java.util.*;
 
 public abstract class StructureValidator {
 
@@ -42,7 +43,7 @@ public abstract class StructureValidator {
     public final StructureValidationType validationType;
 
     private HashMap<String, StructureValidationProperty> properties = new HashMap<String, StructureValidationProperty>();
-//private boolean survival;
+    // private boolean survival;
 
     protected StructureValidator(StructureValidationType validationType) {
         this.validationType = validationType;
@@ -66,12 +67,9 @@ public abstract class StructureValidator {
         }
     }
 
-    protected void readFromLines(List<String> lines) {
-    }
+    protected void readFromLines(List<String> lines) {}
 
-    protected void write(BufferedWriter writer) throws IOException {
-    }
-
+    protected void write(BufferedWriter writer) throws IOException {}
 
     /**
      * helper method to read data from tag -- to be overriden by
@@ -94,36 +92,42 @@ public abstract class StructureValidator {
         /**
          * TODO
          */
-//  this.validTargetBlocks.addAll(WorldStructureGenerator.defaultTargetBlocks); 
-//  int size = (template.ySize-template.yOffset)/3;
-//  this.borderSize = size;
-//  this.maxLeveling = template.ySize-template.yOffset;
-//  this.maxFill = size;
+        // this.validTargetBlocks.addAll(WorldStructureGenerator.defaultTargetBlocks);
+        // int size = (template.ySize-template.yOffset)/3;
+        // this.borderSize = size;
+        // this.maxLeveling = template.ySize-template.yOffset;
+        // this.maxFill = size;
     }
 
     /**
-     * should this template be included for selection for generation? should only validate block placement, most other stuff has been checked (dimension/biome/cluster value/etc)
+     * should this template be included for selection for generation? should only validate block placement, most other
+     * stuff has been checked (dimension/biome/cluster value/etc)
      */
-    public abstract boolean shouldIncludeForSelection(World world, int x, int y, int z, int face, StructureTemplate template);
+    public abstract boolean shouldIncludeForSelection(World world, int x, int y, int z, int face,
+        StructureTemplate template);
 
     /**
-     * if template should be included for selection, get the adjusted spawn Y level from the input block position.  this adjustedY will be used for validation and generation if template is selected and validated
+     * if template should be included for selection, get the adjusted spawn Y level from the input block position. this
+     * adjustedY will be used for validation and generation if template is selected and validated
      */
-    public int getAdjustedSpawnY(World world, int x, int y, int z, int face, StructureTemplate template, StructureBB bb) {
+    public int getAdjustedSpawnY(World world, int x, int y, int z, int face, StructureTemplate template,
+        StructureBB bb) {
         return y;
     }
 
     /**
      * if selected for placement, validate that placement. return false if placement is invalid
      */
-    public abstract boolean validatePlacement(World world, int x, int y, int z, int face, StructureTemplate template, StructureBB bb);
+    public abstract boolean validatePlacement(World world, int x, int y, int z, int face, StructureTemplate template,
+        StructureBB bb);
 
     /**
      * after validation, do any necessary clearing or leveling/etc
      */
-    public abstract void preGeneration(World world, BlockPosition pos, int face, StructureTemplate template, StructureBB bb);
+    public abstract void preGeneration(World world, BlockPosition pos, int face, StructureTemplate template,
+        StructureBB bb);
 
-    public void postGeneration(World world, BlockPosition origin, StructureBB bb){
+    public void postGeneration(World world, BlockPosition origin, StructureBB bb) {
 
     }
 
@@ -133,12 +137,13 @@ public abstract class StructureValidator {
      * implementations should fill the input x,y,z with whatever block is an appropriate 'fill' for that
      * validation type -- e.g. air or water
      */
-    public void handleClearAction(World world, int x, int y, int z, StructureTemplate template, StructureBB bb){
+    public void handleClearAction(World world, int x, int y, int z, StructureTemplate template, StructureBB bb) {
         world.setBlock(x, y, z, Blocks.air);
     }
 
-    public static boolean startLow(String text, String test){
-        return text.toLowerCase(Locale.ENGLISH).startsWith(test);
+    public static boolean startLow(String text, String test) {
+        return text.toLowerCase(Locale.ENGLISH)
+            .startsWith(test);
     }
 
     public static final StructureValidator parseValidator(List<String> lines) {
@@ -146,7 +151,8 @@ public abstract class StructureValidator {
         List<String> tagLines = new ArrayList<String>();
         Iterator<String> it = lines.iterator();
         String line;
-        boolean unique = false, worldGen = false, biome = false, dimension = false, blocks = false, survival = false, swap = false;
+        boolean unique = false, worldGen = false, biome = false, dimension = false, blocks = false, survival = false,
+            swap = false;
         int selectionWeight = 1, clusterValue = 1, duplicate = 1, maxLeveling = 0, maxFill = 0, borderSize = 0;
         int[] dimensions = null;
         Set<String> biomes = new HashSet<String>();
@@ -249,7 +255,12 @@ public abstract class StructureValidator {
         out.newLine();
         out.write("biomeWhiteList=" + validator.isBiomeWhiteList());
         out.newLine();
-        out.write("biomeList=" + StringTools.getCSVValueFor(validator.getBiomeList().toArray(new String[validator.getBiomeList().size()])));
+        out.write(
+            "biomeList=" + StringTools.getCSVValueFor(
+                validator.getBiomeList()
+                    .toArray(
+                        new String[validator.getBiomeList()
+                            .size()])));
         out.newLine();
         out.write("leveling=" + validator.getMaxLeveling());
         out.newLine();
@@ -279,54 +290,66 @@ public abstract class StructureValidator {
 
     public final void setProperty(String name, Object value) {
         if (properties.containsKey(name)) {
-            properties.get(name).setValue(value);
+            properties.get(name)
+                .setValue(value);
         } else {
             throw new IllegalArgumentException("Validation properties does not contain key for: " + name);
         }
     }
 
     public final void setBiomeWhiteList(boolean val) {
-        properties.get(PROP_BIOME_WHITE_LIST).setValue(val);
+        properties.get(PROP_BIOME_WHITE_LIST)
+            .setValue(val);
     }
 
     public final void setDimensionWhiteList(boolean val) {
-        properties.get(PROP_DIMENSION_WHITE_LIST).setValue(val);
+        properties.get(PROP_DIMENSION_WHITE_LIST)
+            .setValue(val);
     }
 
     public final boolean isBlockSwap() {
-        return properties.get(PROP_BLOCK_SWAP).getDataBoolean();
+        return properties.get(PROP_BLOCK_SWAP)
+            .getDataBoolean();
     }
 
     public final int getSelectionWeight() {
-        return properties.get(PROP_SELECTION_WEIGHT).getDataInt();
+        return properties.get(PROP_SELECTION_WEIGHT)
+            .getDataInt();
     }
 
     public final int getClusterValue() {
-        return properties.get(PROP_CLUSTER_VALUE).getDataInt();
+        return properties.get(PROP_CLUSTER_VALUE)
+            .getDataInt();
     }
 
     public final boolean isWorldGenEnabled() {
-        return properties.get(PROP_WORLD_GEN).getDataBoolean();
+        return properties.get(PROP_WORLD_GEN)
+            .getDataBoolean();
     }
 
     public final boolean isPreserveBlocks() {
-        return properties.get(PROP_PRESERVE_BLOCKS).getDataBoolean();
+        return properties.get(PROP_PRESERVE_BLOCKS)
+            .getDataBoolean();
     }
 
     public final boolean isBiomeWhiteList() {
-        return properties.get(PROP_BIOME_WHITE_LIST).getDataBoolean();
+        return properties.get(PROP_BIOME_WHITE_LIST)
+            .getDataBoolean();
     }
 
     public final boolean isUnique() {
-        return properties.get(PROP_UNIQUE).getDataBoolean();
+        return properties.get(PROP_UNIQUE)
+            .getDataBoolean();
     }
 
     public final boolean isDimensionWhiteList() {
-        return properties.get(PROP_DIMENSION_WHITE_LIST).getDataBoolean();
+        return properties.get(PROP_DIMENSION_WHITE_LIST)
+            .getDataBoolean();
     }
 
     public final int[] getAcceptedDimensions() {
-        return properties.get(PROP_DIMENSION_LIST).getDataIntArray();
+        return properties.get(PROP_DIMENSION_LIST)
+            .getDataIntArray();
     }
 
     public final void setValidDimension(Set<Integer> dims) {
@@ -336,47 +359,58 @@ public abstract class StructureValidator {
             dimsa[index] = dim;
             index++;
         }
-        properties.get(PROP_DIMENSION_LIST).setValue(dimsa);
+        properties.get(PROP_DIMENSION_LIST)
+            .setValue(dimsa);
     }
 
     public final int getMinDuplicateDistance() {
-        return properties.get(PROP_MIN_DUPLICATE_DISTANCE).getDataInt();
+        return properties.get(PROP_MIN_DUPLICATE_DISTANCE)
+            .getDataInt();
     }
 
     public final void setTargetBlocks(Collection<String> targetBlocks) {
         Set<String> blocks = new HashSet<String>();
         blocks.addAll(targetBlocks);
-        properties.get(PROP_BLOCK_LIST).setValue(blocks);
+        properties.get(PROP_BLOCK_LIST)
+            .setValue(blocks);
     }
 
     public final void setBiomeList(Collection<String> biomes) {
         Set<String> blocks = new HashSet<String>();
         blocks.addAll(biomes);
-        properties.get(PROP_BIOME_LIST).setValue(blocks);
+        properties.get(PROP_BIOME_LIST)
+            .setValue(blocks);
     }
 
     public Set<String> getTargetBlocks() {
-        return properties.get(PROP_BLOCK_LIST).getDataStringSet();
+        return properties.get(PROP_BLOCK_LIST)
+            .getDataStringSet();
     }
 
     public Set<String> getBiomeList() {
-        return properties.get(PROP_BIOME_LIST).getDataStringSet();
+        return properties.get(PROP_BIOME_LIST)
+            .getDataStringSet();
     }
 
     public int getMaxFill() {
-        return properties.get(PROP_MAX_FILL).getDataInt();
+        return properties.get(PROP_MAX_FILL)
+            .getDataInt();
     }
 
     public int getMaxLeveling() {
-        return properties.get(PROP_MAX_LEVELING).getDataInt();
+        return properties.get(PROP_MAX_LEVELING)
+            .getDataInt();
     }
 
     public int getBorderSize() {
-        return properties.get(PROP_BORDER_SIZE).getDataInt();
+        return properties.get(PROP_BORDER_SIZE)
+            .getDataInt();
     }
 
-    //************************************************ UTILITY METHODS *************************************************//
-    protected boolean validateBorderBlocks(World world, StructureTemplate template, StructureBB bb, int minY, int maxY, boolean skipWater) {
+    // ************************************************ UTILITY METHODS
+    // *************************************************//
+    protected boolean validateBorderBlocks(World world, StructureTemplate template, StructureBB bb, int minY, int maxY,
+        boolean skipWater) {
         Set<String> validTargetBlocks = getTargetBlocks();
         int bx, bz;
         int borderSize = getBorderSize();
@@ -406,18 +440,31 @@ public abstract class StructureValidator {
     /**
      * validates both top block height and block type for the input position and settings
      */
-    protected boolean validateBlockHeightAndType(World world, int x, int z, int min, int max, boolean skipWater, Set<String> validBlocks) {
+    protected boolean validateBlockHeightAndType(World world, int x, int z, int min, int max, boolean skipWater,
+        Set<String> validBlocks) {
         return validateBlockType(world, x, validateBlockHeight(world, x, z, min, max, skipWater), z, validBlocks);
     }
 
     /**
-     * validates top block height at X, Z is >=  min and <= max (inclusive)
+     * validates top block height at X, Z is >= min and <= max (inclusive)
      * returns topFoundY or -1 if not within range
      */
-    protected int validateBlockHeight(World world, int x, int z, int minimumAcceptableY, int maximumAcceptableY, boolean skipWater) {
+    protected int validateBlockHeight(World world, int x, int z, int minimumAcceptableY, int maximumAcceptableY,
+        boolean skipWater) {
         int topFilledY = WorldStructureGenerator.getTargetY(world, x, z, skipWater);
         if (topFilledY < minimumAcceptableY || topFilledY > maximumAcceptableY) {
-            AWLog.logDebug("rejected for leveling or depth test. foundY: " + topFilledY + " min: " + minimumAcceptableY + " max:" + maximumAcceptableY + " at: " + x + "," + topFilledY + "," + z);
+            AWLog.logDebug(
+                "rejected for leveling or depth test. foundY: " + topFilledY
+                    + " min: "
+                    + minimumAcceptableY
+                    + " max:"
+                    + maximumAcceptableY
+                    + " at: "
+                    + x
+                    + ","
+                    + topFilledY
+                    + ","
+                    + z);
             return -1;
         }
         return topFilledY;
@@ -436,7 +483,9 @@ public abstract class StructureValidator {
             return false;
         }
         if (!validBlocks.contains(BlockDataManager.INSTANCE.getNameForBlock(block))) {
-            AWLog.logDebug("Rejected for non-matching block: " + BlockDataManager.INSTANCE.getNameForBlock(block) + " at: " + x + "," + y + "," + z + " Valid blocks: " + validBlocks);
+            AWLog.logDebug(
+                "Rejected for non-matching block: " + BlockDataManager.INSTANCE
+                    .getNameForBlock(block) + " at: " + x + "," + y + "," + z + " Valid blocks: " + validBlocks);
             return false;
         }
         return true;
@@ -494,7 +543,9 @@ public abstract class StructureValidator {
         }
         int y = bb.min.y + template.yOffset + step - 1;
         Block block = world.getBlock(x, y, z);
-        if (block != null && block != Blocks.air && block.getMaterial() != Material.water && !AWStructureStatics.skippableBlocksContains(block)) {
+        if (block != null && block != Blocks.air
+            && block.getMaterial() != Material.water
+            && !AWStructureStatics.skippableBlocksContains(block)) {
             world.setBlock(x, y, z, fillBlock);
         }
     }
@@ -514,7 +565,8 @@ public abstract class StructureValidator {
         }
         for (int y = maxFillY; y > 1; y--) {
             block = world.getBlock(x, y, z);
-            if (AWStructureStatics.skippableBlocksContains(block) || block == Blocks.water || block == Blocks.flowing_water) {
+            if (AWStructureStatics.skippableBlocksContains(block) || block == Blocks.water
+                || block == Blocks.flowing_water) {
                 world.setBlock(x, y, z, fillBlockID);
             }
         }
@@ -577,7 +629,8 @@ public abstract class StructureValidator {
     }
 
     public boolean isSurvival() {
-        return properties.get(PROP_SURVIVAL).getDataBoolean();
+        return properties.get(PROP_SURVIVAL)
+            .getDataBoolean();
     }
 
 }

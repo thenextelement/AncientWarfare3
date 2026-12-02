@@ -1,14 +1,15 @@
 package xyz.dylanlogan.ancientwarfare.core.network;
 
+import java.io.IOException;
+
+import net.minecraft.nbt.CompressedStreamTools;
+import net.minecraft.nbt.NBTTagCompound;
+
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.ByteBufInputStream;
 import io.netty.buffer.ByteBufOutputStream;
-import net.minecraft.nbt.CompressedStreamTools;
-import net.minecraft.nbt.NBTTagCompound;
 import xyz.dylanlogan.ancientwarfare.core.research.ResearchData;
 import xyz.dylanlogan.ancientwarfare.core.research.ResearchTracker;
-
-import java.io.IOException;
 
 public class PacketResearchInit extends PacketBase {
 
@@ -20,7 +21,7 @@ public class PacketResearchInit extends PacketBase {
     }
 
     public PacketResearchInit() {
-        //reflection constructor
+        // reflection constructor
     }
 
     @Override

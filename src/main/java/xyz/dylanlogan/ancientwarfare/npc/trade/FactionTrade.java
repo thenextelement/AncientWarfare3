@@ -10,10 +10,10 @@ public class FactionTrade extends Trade {
     private int ticksTilRefill;
     private int maxAvailable;
     private int currentAvailable;
-//TODO add minLevel stat -- used to determine if trade should be available
+    // TODO add minLevel stat -- used to determine if trade should be available
 
     public FactionTrade() {
-        refillFrequency = 20 * 60 * 5;//five minutes per item refilled
+        refillFrequency = 20 * 60 * 5;// five minutes per item refilled
         ticksTilRefill = refillFrequency;
         maxAvailable = 1;
         currentAvailable = 1;
@@ -70,7 +70,7 @@ public class FactionTrade extends Trade {
 
     public void updateTrade(int ticks) {
         ticksTilRefill += ticks;
-        if (refillFrequency > 0)//update per freq period
+        if (refillFrequency > 0)// update per freq period
         {
             while (ticksTilRefill >= refillFrequency) {
                 ticksTilRefill -= refillFrequency;
@@ -78,10 +78,10 @@ public class FactionTrade extends Trade {
                     currentAvailable++;
                 }
             }
-        } else if (refillFrequency == 0)//full refill automatically if frequency==0
+        } else if (refillFrequency == 0)// full refill automatically if frequency==0
         {
             currentAvailable = maxAvailable;
-        }//dont refill if frequency<0
+        } // dont refill if frequency<0
     }
 
     @Override
@@ -95,7 +95,8 @@ public class FactionTrade extends Trade {
     protected void doTrade(EntityPlayer player, IInventory storage) {
         if (refillFrequency != 0) {
             currentAvailable--;
-        }//0 denotes instant restock, no reason to decrease qty if it will just be instantly restocked when GUI is opened next
+        } // 0 denotes instant restock, no reason to decrease qty if it will just be instantly restocked when GUI is
+          // opened next
         super.doTrade(player, storage);
     }
 }

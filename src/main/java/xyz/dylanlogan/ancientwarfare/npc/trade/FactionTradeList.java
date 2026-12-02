@@ -1,9 +1,9 @@
 package xyz.dylanlogan.ancientwarfare.npc.trade;
 
+import java.util.Iterator;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
-
-import java.util.Iterator;
 
 public final class FactionTradeList extends TradeList {
 

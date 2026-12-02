@@ -1,14 +1,15 @@
 package xyz.dylanlogan.ancientwarfare.npc.network;
 
+import java.io.IOException;
+
+import net.minecraft.nbt.CompressedStreamTools;
+import net.minecraft.nbt.NBTTagCompound;
+
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.ByteBufInputStream;
 import io.netty.buffer.ByteBufOutputStream;
-import net.minecraft.nbt.CompressedStreamTools;
-import net.minecraft.nbt.NBTTagCompound;
 import xyz.dylanlogan.ancientwarfare.core.network.PacketBase;
 import xyz.dylanlogan.ancientwarfare.npc.faction.FactionTracker;
-
-import java.io.IOException;
 
 public class PacketFactionUpdate extends PacketBase {
 
@@ -18,8 +19,7 @@ public class PacketFactionUpdate extends PacketBase {
         this.packetData = tag;
     }
 
-    public PacketFactionUpdate() {
-    }
+    public PacketFactionUpdate() {}
 
     @Override
     protected void writeToStream(ByteBuf data) {

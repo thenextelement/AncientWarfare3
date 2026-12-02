@@ -6,6 +6,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.crafting.AWCraftingManager;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IInteractableTile;
@@ -14,7 +15,7 @@ import xyz.dylanlogan.ancientwarfare.core.item.ItemResearchBook;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 
-public class TileWarehouseCraftingStation extends TileEntity implements IInteractableTile,IInvBasic {
+public class TileWarehouseCraftingStation extends TileEntity implements IInteractableTile, IInvBasic {
 
     public InventoryCrafting layoutMatrix;
     public InventoryCraftResult result;
@@ -24,6 +25,7 @@ public class TileWarehouseCraftingStation extends TileEntity implements IInterac
 
     public TileWarehouseCraftingStation() {
         Container c = new Container() {
+
             @Override
             public boolean canInteractWith(EntityPlayer var1) {
                 return true;
@@ -83,7 +85,7 @@ public class TileWarehouseCraftingStation extends TileEntity implements IInterac
     }
 
     public final TileWarehouseBase getWarehouse() {
-        if (yCoord <= 1)//could not possibly be a warehouse below...
+        if (yCoord <= 1)// could not possibly be a warehouse below...
         {
             return null;
         }
@@ -100,7 +102,9 @@ public class TileWarehouseCraftingStation extends TileEntity implements IInterac
     }
 
     private void onLayoutMatrixChanged() {
-        this.result.setInventorySlotContents(0, AWCraftingManager.INSTANCE.findMatchingRecipe(layoutMatrix, worldObj, getCrafterName()));
+        this.result.setInventorySlotContents(
+            0,
+            AWCraftingManager.INSTANCE.findMatchingRecipe(layoutMatrix, worldObj, getCrafterName()));
     }
 
     public String getCrafterName() {
@@ -108,13 +112,13 @@ public class TileWarehouseCraftingStation extends TileEntity implements IInterac
     }
 
     @Override
-    public void setWorldObj(World world){
+    public void setWorldObj(World world) {
         super.setWorldObj(world);
         onLayoutMatrixChanged();
     }
 
     @Override
-    public void onInventoryChanged(net.minecraft.inventory.InventoryBasic internal){
+    public void onInventoryChanged(net.minecraft.inventory.InventoryBasic internal) {
         onLayoutMatrixChanged();
         markDirty();
     }

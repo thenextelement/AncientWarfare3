@@ -1,7 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.automation.block;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -13,10 +13,11 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import xyz.dylanlogan.ancientwarfare.automation.item.AWAutomationItemLoader;
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.multiblock.TileFlywheelStorage;
-
-import java.util.List;
 
 public class BlockFlywheelStorage extends Block {
 
@@ -59,7 +60,7 @@ public class BlockFlywheelStorage extends Block {
                 return Blocks.iron_block.getIcon(side, 0);
             }
             case 2: {
-                //TODO change this to steel block icon...once I make a steel block...
+                // TODO change this to steel block icon...once I make a steel block...
                 return Blocks.iron_block.getIcon(side, 0);
             }
         }
@@ -68,8 +69,7 @@ public class BlockFlywheelStorage extends Block {
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void registerBlockIcons(IIconRegister register) {
-    }
+    public void registerBlockIcons(IIconRegister register) {}
 
     @Override
     public void onPostBlockPlaced(World world, int x, int y, int z, int meta) {
@@ -82,7 +82,7 @@ public class BlockFlywheelStorage extends Block {
     public void breakBlock(World world, int x, int y, int z, Block p_149749_5_, int p_149749_6_) {
         TileFlywheelStorage te = (TileFlywheelStorage) world.getTileEntity(x, y, z);
         super.breakBlock(world, x, y, z, p_149749_5_, p_149749_6_);
-        te.blockBroken();//have to call post block-break so that the controller properly sees the block as gone
+        te.blockBroken();// have to call post block-break so that the controller properly sees the block as gone
     }
 
     @Override
@@ -100,7 +100,7 @@ public class BlockFlywheelStorage extends Block {
         return true;
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public void getSubBlocks(Item p_149666_1_, CreativeTabs p_149666_2_, List list) {
         list.add(new ItemStack(Item.getItemFromBlock(this), 1, 0));

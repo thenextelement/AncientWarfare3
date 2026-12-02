@@ -43,8 +43,7 @@ public class InventorySlotlessBasic {
         if (amount <= 0 || filter == null) {
             return 0;
         }
-        if(amount > (totalSize - currentSize))
-            amount = totalSize - currentSize;
+        if (amount > (totalSize - currentSize)) amount = totalSize - currentSize;
         itemMap.addCount(filter, amount);
         currentSize += amount;
         return amount;

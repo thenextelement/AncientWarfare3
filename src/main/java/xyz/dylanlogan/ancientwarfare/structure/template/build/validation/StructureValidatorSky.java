@@ -1,14 +1,15 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.build.validation;
 
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.util.List;
+
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.StructureBB;
-
-import java.io.BufferedWriter;
-import java.io.IOException;
-import java.util.List;
 
 public class StructureValidatorSky extends StructureValidator {
 
@@ -55,13 +56,15 @@ public class StructureValidatorSky extends StructureValidator {
     }
 
     @Override
-    public int getAdjustedSpawnY(World world, int x, int y, int z, int face, StructureTemplate template, StructureBB bb) {
+    public int getAdjustedSpawnY(World world, int x, int y, int z, int face, StructureTemplate template,
+        StructureBB bb) {
         int range = maxGenerationHeight - minGenerationHeight + 1;
         return y + minFlyingHeight + world.rand.nextInt(range);
     }
 
     @Override
-    public boolean validatePlacement(World world, int x, int y, int z, int face, StructureTemplate template, StructureBB bb) {
+    public boolean validatePlacement(World world, int x, int y, int z, int face, StructureTemplate template,
+        StructureBB bb) {
         int maxY = minGenerationHeight - minFlyingHeight;
         return validateBorderBlocks(world, template, bb, 0, maxY, false);
     }

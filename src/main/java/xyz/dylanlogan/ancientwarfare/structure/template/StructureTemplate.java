@@ -1,13 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.structure.template;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.item.ItemStack;
+
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 import xyz.dylanlogan.ancientwarfare.structure.api.TemplateRule;
 import xyz.dylanlogan.ancientwarfare.structure.api.TemplateRuleEntity;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.validation.StructureValidator;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class StructureTemplate {
 
@@ -89,9 +90,22 @@ public class StructureTemplate {
     @Override
     public String toString() {
         StringBuilder b = new StringBuilder();
-        b.append("name: ").append(name).append("\n");
-        b.append("size: ").append(xSize).append(", ").append(ySize).append(", ").append(zSize).append("\n");
-        b.append("buildKey: ").append(xOffset).append(", ").append(yOffset).append(", ").append(zOffset);
+        b.append("name: ")
+            .append(name)
+            .append("\n");
+        b.append("size: ")
+            .append(xSize)
+            .append(", ")
+            .append(ySize)
+            .append(", ")
+            .append(zSize)
+            .append("\n");
+        b.append("buildKey: ")
+            .append(xOffset)
+            .append(", ")
+            .append(yOffset)
+            .append(", ")
+            .append(zOffset);
         return b.toString();
     }
 
@@ -119,7 +133,12 @@ public class StructureTemplate {
         if (this == o) return true;
         if (!(o instanceof StructureTemplate)) return false;
         StructureTemplate that = (StructureTemplate) o;
-        return xSize == that.xSize && ySize == that.ySize && zSize == that.zSize && xOffset == that.xOffset && yOffset == that.yOffset && zOffset == that.zOffset && name.equals(that.name);
+        return xSize == that.xSize && ySize == that.ySize
+            && zSize == that.zSize
+            && xOffset == that.xOffset
+            && yOffset == that.yOffset
+            && zOffset == that.zOffset
+            && name.equals(that.name);
     }
 
     @Override

@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.automation.gui;
 
 import net.minecraft.item.ItemStack;
+
 import xyz.dylanlogan.ancientwarfare.automation.container.ContainerWorksiteAutoCrafting;
 import xyz.dylanlogan.ancientwarfare.core.api.AWItems;
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
@@ -17,10 +18,14 @@ public class GuiWorksiteAutoCrafting extends GuiContainerBase<ContainerWorksiteA
     @Override
     public void initElements() {
         ItemSlot bookSlotIcon = new ItemSlot(8, 8, new ItemStack(AWItems.researchBook), this);
-        bookSlotIcon.setRenderTooltip(false).setHighlightOnMouseOver(false).setRenderSlotBackground(false).setRenderItemQuantity(false);
+        bookSlotIcon.setRenderTooltip(false)
+            .setHighlightOnMouseOver(false)
+            .setRenderSlotBackground(false)
+            .setRenderItemQuantity(false);
         addGuiElement(bookSlotIcon);
 
         Button button = new Button(143 - 18, 44, 36, 12, "guistrings.automation.craft") {
+
             @Override
             protected void onPressed() {
                 getContainer().craft();

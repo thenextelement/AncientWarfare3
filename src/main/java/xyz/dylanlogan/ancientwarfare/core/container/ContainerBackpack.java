@@ -3,6 +3,7 @@ package xyz.dylanlogan.ancientwarfare.core.container;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
+
 import xyz.dylanlogan.ancientwarfare.core.inventory.InventoryBackpack;
 import xyz.dylanlogan.ancientwarfare.core.item.ItemBackpack;
 
@@ -25,6 +26,7 @@ public class ContainerBackpack extends ContainerBase {
             xPos = (i % 9) * 18 + 8;
             yPos = (i / 9) * 18 + 8;
             addSlotToContainer(new Slot(inventory, i, xPos, yPos) {
+
                 @Override
                 public boolean isItemValid(ItemStack itemStack) {
                     return this.inventory.isItemValidForSlot(this.getSlotIndex(), itemStack);
@@ -50,12 +52,12 @@ public class ContainerBackpack extends ContainerBase {
         int slotNum;
         int xPos;
         int yPos;
-        for (x = 0; x < 9; ++x)//add player hotbar slots
+        for (x = 0; x < 9; ++x)// add player hotbar slots
         {
             slotNum = x;
             if (slotNum == backpackSlotIndex) {
                 continue;
-            }//TODO add fake slot in gui
+            } // TODO add fake slot in gui
             xPos = tx + x * 18;
             yPos = ty + gap + 3 * 18;
             this.addSlotToContainer(new Slot(player.inventory, x, xPos, yPos));
@@ -80,14 +82,14 @@ public class ContainerBackpack extends ContainerBase {
         if (theSlot != null && theSlot.getHasStack()) {
             ItemStack slotStack = theSlot.getStack();
             slotStackCopy = slotStack.copy();
-            if (slotClickedIndex < size)//clicked in backpack
+            if (slotClickedIndex < size)// clicked in backpack
             {
-                if (!this.mergeItemStack(slotStack, size, size + playerSlots, false))//merge into player inventory
+                if (!this.mergeItemStack(slotStack, size, size + playerSlots, false))// merge into player inventory
                 {
                     return null;
                 }
             } else {
-                if (!this.mergeItemStack(slotStack, 0, size, false))//merge into backpack
+                if (!this.mergeItemStack(slotStack, 0, size, false))// merge into backpack
                 {
                     return null;
                 }
@@ -104,6 +106,5 @@ public class ContainerBackpack extends ContainerBase {
         }
         return slotStackCopy;
     }
-
 
 }

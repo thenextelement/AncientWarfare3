@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.core.inventory;
 
 import net.minecraft.item.ItemStack;
+
 import xyz.dylanlogan.ancientwarfare.core.item.ItemBackpack;
 
 public class InventoryBackpack extends InventoryBasic {
@@ -16,8 +17,7 @@ public class InventoryBackpack extends InventoryBasic {
 
     @Override
     public boolean isItemValidForSlot(int var1, ItemStack var2) {
-        if (var2 != null && var2.getItem() instanceof ItemBackpack)
-            return false;
+        if (var2 != null && var2.getItem() instanceof ItemBackpack) return false;
         return super.isItemValidForSlot(var1, var2);
     }
 }

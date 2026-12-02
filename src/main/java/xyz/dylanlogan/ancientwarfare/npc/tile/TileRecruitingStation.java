@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.npc.tile;
 
 import net.minecraft.entity.player.EntityPlayer;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IInteractableTile;
 import xyz.dylanlogan.ancientwarfare.core.tile.TileOwned;
 

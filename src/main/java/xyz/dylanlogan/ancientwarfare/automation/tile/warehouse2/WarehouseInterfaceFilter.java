@@ -1,8 +1,10 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.warehouse2;
 
-import com.google.common.base.Predicate;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+
+import com.google.common.base.Predicate;
+
 import xyz.dylanlogan.ancientwarfare.core.interfaces.INBTSerialable;
 import xyz.dylanlogan.ancientwarfare.core.inventory.ItemQuantityMap;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
@@ -12,8 +14,7 @@ public final class WarehouseInterfaceFilter implements Predicate<ItemStack>, INB
     private ItemStack filterItem;
     private int quantity;
 
-    public WarehouseInterfaceFilter() {
-    }
+    public WarehouseInterfaceFilter() {}
 
     @Override
     public boolean apply(ItemStack item) {
@@ -22,16 +23,19 @@ public final class WarehouseInterfaceFilter implements Predicate<ItemStack>, INB
         }
         if (filterItem == null) {
             return false;
-        }//null filter item, invalid filter
+        } // null filter item, invalid filter
         if (item.getItem() != filterItem.getItem()) {
             return false;
-        }//item not equivalent, obvious mis-match
-        return InventoryTools.doItemStacksMatch(filterItem, item);//finally, items were equal, no ignores' -- check both dmg and tag
+        } // item not equivalent, obvious mis-match
+        return InventoryTools.doItemStacksMatch(filterItem, item);// finally, items were equal, no ignores' -- check
+                                                                  // both dmg and tag
     }
 
     @Override
     public boolean equals(Object object) {
-        return object instanceof WarehouseInterfaceFilter && ((WarehouseInterfaceFilter) object).quantity == this.quantity && this.apply(((WarehouseInterfaceFilter) object).filterItem);
+        return object instanceof WarehouseInterfaceFilter
+            && ((WarehouseInterfaceFilter) object).quantity == this.quantity
+            && this.apply(((WarehouseInterfaceFilter) object).filterItem);
     }
 
     @Override
@@ -80,8 +84,7 @@ public final class WarehouseInterfaceFilter implements Predicate<ItemStack>, INB
 
     public WarehouseInterfaceFilter copy() {
         WarehouseInterfaceFilter filter = new WarehouseInterfaceFilter();
-        if(this.filterItem!=null)
-            filter.setFilterItem(this.filterItem.copy());
+        if (this.filterItem != null) filter.setFilterItem(this.filterItem.copy());
         filter.setFilterQuantity(this.quantity);
         return filter;
     }

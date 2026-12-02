@@ -10,6 +10,7 @@ import net.minecraft.nbt.NBTTagDouble;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.structure.api.IStructureBuilder;
 import xyz.dylanlogan.ancientwarfare.structure.api.NBTTools;
@@ -22,28 +23,31 @@ public class TemplateRuleEntityLogic extends TemplateRuleVanillaEntity {
     ItemStack[] inventory;
     ItemStack[] equipment;
 
-    public TemplateRuleEntityLogic() {
-    }
+    public TemplateRuleEntityLogic() {}
 
     public TemplateRuleEntityLogic(World world, Entity entity, int turns, int x, int y, int z) {
         super(world, entity, turns, x, y, z);
         entity.writeToNBT(tag);
-        if (entity instanceof EntityLiving)//handles villagers / potentially other living npcs with inventories
+        if (entity instanceof EntityLiving)// handles villagers / potentially other living npcs with inventories
         {
             tag.removeTag("Equipment");
             equipment = new ItemStack[5];
             EntityLiving living = (EntityLiving) entity;
             for (int i = 0; i < 5; i++) {
-                equipment[i] = living.getEquipmentInSlot(i) == null ? null : living.getEquipmentInSlot(i).copy();
+                equipment[i] = living.getEquipmentInSlot(i) == null ? null
+                    : living.getEquipmentInSlot(i)
+                        .copy();
             }
         }
-        if (entity instanceof IInventory)//handles minecart-chests
+        if (entity instanceof IInventory)// handles minecart-chests
         {
             tag.removeTag("Items");
             IInventory eInv = (IInventory) entity;
             this.inventory = new ItemStack[eInv.getSizeInventory()];
             for (int i = 0; i < eInv.getSizeInventory(); i++) {
-                this.inventory[i] = eInv.getStackInSlot(i) == null ? null : eInv.getStackInSlot(i).copy();
+                this.inventory[i] = eInv.getStackInSlot(i) == null ? null
+                    : eInv.getStackInSlot(i)
+                        .copy();
             }
         }
         tag.removeTag("UUIDMost");
@@ -51,16 +55,21 @@ public class TemplateRuleEntityLogic extends TemplateRuleVanillaEntity {
     }
 
     @Override
-    public void handlePlacement(World world, int turns, int x, int y, int z, IStructureBuilder builder) throws EntityPlacementException {
+    public void handlePlacement(World world, int turns, int x, int y, int z, IStructureBuilder builder)
+        throws EntityPlacementException {
         Entity e = createEntity(world, turns, x, y, z, builder);
         world.spawnEntityInWorld(e);
     }
 
-    protected Entity createEntity(World world, int turns, int x, int y, int z, IStructureBuilder builder) throws EntityPlacementException {
+    protected Entity createEntity(World world, int turns, int x, int y, int z, IStructureBuilder builder)
+        throws EntityPlacementException {
         Entity e = EntityList.createEntityByName(mobID, world);
         if (e == null) {
-            throw new EntityPlacementException("Could not create entity for name: " + mobID + " Entity skipped during structure creation.\n" +
-                    "Entity data: " + tag);
+            throw new EntityPlacementException(
+                "Could not create entity for name: " + mobID
+                    + " Entity skipped during structure creation.\n"
+                    + "Entity data: "
+                    + tag);
         }
         NBTTagList list = new NBTTagList();
         list.appendTag(new NBTTagDouble(x + BlockTools.rotateFloatX(xOffset, zOffset, turns)));

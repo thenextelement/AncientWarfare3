@@ -1,20 +1,21 @@
 package xyz.dylanlogan.ancientwarfare.core.inventory;
 
+import java.util.*;
+
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.common.util.Constants;
-import xyz.dylanlogan.ancientwarfare.core.AncientWarfareCore;
 
-import java.util.*;
+import xyz.dylanlogan.ancientwarfare.core.AncientWarfareCore;
 
 public class ItemQuantityMap {
 
     private final Map<ItemHashEntry, Integer> map = new HashMap<ItemHashEntry, Integer>();
 
     /**
-     * puts all key/value pairs from the incoming map.  Overwrites existing counts.
+     * puts all key/value pairs from the incoming map. Overwrites existing counts.
      */
     public void putAll(ItemQuantityMap incoming) {
         for (ItemHashEntry entry : incoming.map.keySet()) {
@@ -84,8 +85,7 @@ public class ItemQuantityMap {
     public void addCount(ItemHashEntry entry, int count) {
         if (!map.containsKey(entry)) {
             map.put(entry, count);
-        }else
-            map.put(entry, map.get(entry) + count);
+        } else map.put(entry, map.get(entry) + count);
     }
 
     public void decreaseCount(ItemStack item, int count) {
@@ -97,7 +97,7 @@ public class ItemQuantityMap {
             int itemCount = map.get(entry) - count;
             if (itemCount <= 0) {
                 map.remove(entry);
-            }else{
+            } else {
                 map.put(entry, itemCount);
             }
         }
@@ -156,7 +156,8 @@ public class ItemQuantityMap {
         for (ItemHashEntry wrap1 : map.keySet()) {
             qty = map.get(wrap1);
             while (qty > 0) {
-                outStack = wrap1.getItemStack().copy();
+                outStack = wrap1.getItemStack()
+                    .copy();
                 outStack.stackSize = qty > outStack.getMaxStackSize() ? outStack.getMaxStackSize() : qty;
                 qty -= outStack.stackSize;
                 items.add(outStack);
@@ -174,7 +175,8 @@ public class ItemQuantityMap {
     public void getCompactItems(List<ItemStack> items) {
         ItemStack outStack;
         for (ItemHashEntry wrap1 : map.keySet()) {
-            outStack = wrap1.getItemStack().copy();
+            outStack = wrap1.getItemStack()
+                .copy();
             outStack.stackSize = map.get(wrap1);
             items.add(outStack);
         }
@@ -188,7 +190,7 @@ public class ItemQuantityMap {
         for (int i = 0; i < entryList.tagCount(); i++) {
             entryTag = entryList.getCompoundTagAt(i);
             entry = ItemHashEntry.readFromNBT(entryTag);
-            if(entry!=null) {
+            if (entry != null) {
                 qty = entryTag.getInteger("quantity");
                 map.put(entry, qty);
             }
@@ -214,7 +216,8 @@ public class ItemQuantityMap {
         int count = 0;
         int c1, c2, c3, c4;
         for (ItemHashEntry entry : this.map.keySet()) {
-            c1 = entry.getItemStack().getMaxStackSize();
+            c1 = entry.getItemStack()
+                .getMaxStackSize();
             c2 = this.getCount(entry);
             c3 = c2 / c1;
             c4 = c2 % c1;
@@ -240,6 +243,7 @@ public class ItemQuantityMap {
      * 
      */
     public static final class ItemHashEntry {
+
         private final Item item;
         private final int damage;
         private final NBTTagCompound itemTag;
@@ -258,7 +262,8 @@ public class ItemQuantityMap {
             }
             this.damage = item.getItemDamage();
             if (item.hasTagCompound()) {
-                this.itemTag = (NBTTagCompound) item.getTagCompound().copy();
+                this.itemTag = (NBTTagCompound) item.getTagCompound()
+                    .copy();
             } else {
                 this.itemTag = null;
             }
@@ -295,7 +300,7 @@ public class ItemQuantityMap {
             if (itemTag != null) {
                 hash = 31 * hash + itemTag.hashCode();
             }
-            return ((Long)hash).hashCode();
+            return ((Long) hash).hashCode();
         }
 
         @Override
@@ -307,11 +312,9 @@ public class ItemQuantityMap {
                 return false;
             }
             ItemHashEntry wrap = (ItemHashEntry) obj;
-            if(item == wrap.item && damage == wrap.damage){
-                if (itemTag == null)
-                    return wrap.itemTag == null;
-                else
-                    return wrap.itemTag != null && itemTag.equals(wrap.itemTag);
+            if (item == wrap.item && damage == wrap.damage) {
+                if (itemTag == null) return wrap.itemTag == null;
+                else return wrap.itemTag != null && itemTag.equals(wrap.itemTag);
             }
             return false;
         }
@@ -353,7 +356,7 @@ public class ItemQuantityMap {
 
         public static ItemHashEntry readFromNBT(NBTTagCompound tag) {
             Item item = (Item) Item.itemRegistry.getObject(tag.getString("itemName"));
-            if (item != null){
+            if (item != null) {
                 int dmg = tag.getInteger("damage");
                 NBTTagCompound itemTag = tag.hasKey("itemTag") ? tag.getCompoundTag("itemTag") : null;
                 return new ItemHashEntry(item, dmg, itemTag);

@@ -1,16 +1,5 @@
 package xyz.dylanlogan.ancientwarfare.structure.template;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagList;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.common.util.Constants;
-import xyz.dylanlogan.ancientwarfare.core.config.AWCoreStatics;
-import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
-import xyz.dylanlogan.ancientwarfare.core.util.TextureImageBased;
-import xyz.dylanlogan.ancientwarfare.structure.config.AWStructureStatics;
-
-import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.FileInputStream;
@@ -22,12 +11,25 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 
+import javax.imageio.ImageIO;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.common.util.Constants;
+
+import xyz.dylanlogan.ancientwarfare.core.config.AWCoreStatics;
+import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
+import xyz.dylanlogan.ancientwarfare.core.util.TextureImageBased;
+import xyz.dylanlogan.ancientwarfare.structure.config.AWStructureStatics;
+
 public class StructureTemplateManagerClient {
 
     private HashMap<String, ResourceLocation> clientTemplateImages = new HashMap<String, ResourceLocation>();
     private HashMap<String, StructureTemplateClient> clientTemplates = new HashMap<String, StructureTemplateClient>();
-    private StructureTemplateManagerClient() {
-    }
+
+    private StructureTemplateManagerClient() {}
 
     private static final StructureTemplateManagerClient instance = new StructureTemplateManagerClient();
 
@@ -88,7 +90,6 @@ public class StructureTemplateManagerClient {
         return clientTemplateImages.get(templateName + ".png");
     }
 
-
     private void loadTemplateImage(String imageName) {
         String pathBase = AWCoreStatics.configPathForFiles + "structures/image_cache/";
         File file = new File(pathBase + imageName);
@@ -103,11 +104,21 @@ public class StructureTemplateManagerClient {
         } else {
             try {
                 BufferedImage image = ImageIO.read(file);
-                if (image.getWidth() == AWStructureStatics.structureImageWidth && image.getHeight() == AWStructureStatics.structureImageHeight) {
+                if (image.getWidth() == AWStructureStatics.structureImageWidth
+                    && image.getHeight() == AWStructureStatics.structureImageHeight) {
                     Minecraft.getMinecraft().renderEngine.loadTexture(loc, new TextureImageBased(loc, image));
                     clientTemplateImages.put(imageName, loc);
                 } else {
-                    AWLog.logError("Error parsing image: " + file.getName() + " image was not of correct size. Found: " + image.getWidth() + "x" + image.getHeight() + "  Needed: " + AWStructureStatics.structureImageWidth + "x" + AWStructureStatics.structureImageHeight);
+                    AWLog.logError(
+                        "Error parsing image: " + file.getName()
+                            + " image was not of correct size. Found: "
+                            + image.getWidth()
+                            + "x"
+                            + image.getHeight()
+                            + "  Needed: "
+                            + AWStructureStatics.structureImageWidth
+                            + "x"
+                            + AWStructureStatics.structureImageHeight);
                 }
             } catch (IOException e) {
                 e.printStackTrace();

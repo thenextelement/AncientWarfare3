@@ -1,15 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.npc.item;
 
+import java.util.ArrayList;
+import java.util.Collection;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
 import xyz.dylanlogan.ancientwarfare.npc.orders.CombatOrder;
-
-import java.util.ArrayList;
-import java.util.Collection;
 
 public class ItemCombatOrder extends ItemOrders {
 
@@ -19,17 +20,17 @@ public class ItemCombatOrder extends ItemOrders {
         CombatOrder order = CombatOrder.getCombatOrder(stack);
         if (order != null && !order.isEmpty()) {
             for (int i = 0; i < order.size(); i++) {
-                positionList.add(order.get(i).offset(0, 1, 0));
+                positionList.add(
+                    order.get(i)
+                        .offset(0, 1, 0));
             }
         }
         return positionList;
     }
 
     @Override
-    public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player)
-    {
-        if(!world.isRemote)
-            NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_NPC_COMBAT_ORDER, 0, 0, 0);
+    public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
+        if (!world.isRemote) NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_NPC_COMBAT_ORDER, 0, 0, 0);
         return stack;
     }
 

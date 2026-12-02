@@ -1,14 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.core.item;
 
+import java.util.HashMap;
+import java.util.List;
+
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraftforge.oredict.OreDictionary;
-
-import java.util.HashMap;
-import java.util.List;
 
 /**
  * Handle subtypes through ItemStack damage values
@@ -33,7 +33,7 @@ public class ItemBase extends Item {
         return super.getUnlocalizedName(par1ItemStack) + "." + par1ItemStack.getItemDamage();
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public void getSubItems(Item item, CreativeTabs tab, List list) {
         for (Integer num : subItems.keySet()) {
@@ -54,16 +54,15 @@ public class ItemBase extends Item {
     }
 
     public void addSubItem(int num, String texture) {
-        if (!subItems.containsKey(num))
-            subItems.put(num, texture);
+        if (!subItems.containsKey(num)) subItems.put(num, texture);
     }
 
-    public void addSubItem(int num, String text, String ore){
+    public void addSubItem(int num, String text, String ore) {
         addSubItem(num, text);
         OreDictionary.registerOre(ore, new ItemStack(this, 1, num));
     }
 
-    public ItemStack getSubItem(int num){
+    public ItemStack getSubItem(int num) {
         return new ItemStack(this, 1, num);
     }
 }

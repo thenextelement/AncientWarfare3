@@ -36,6 +36,7 @@ public class GuiCombatOrder extends GuiContainerBase<ContainerCombatOrder> {
             area.addGuiElement(label);
 
             button = new IndexedButton(120, totalHeight, 12, 12, "+", i) {
+
                 @Override
                 protected void onPressed() {
                     getContainer().combatOrder.increment(index);
@@ -46,6 +47,7 @@ public class GuiCombatOrder extends GuiContainerBase<ContainerCombatOrder> {
             area.addGuiElement(button);
 
             button = new IndexedButton(120 + 12, totalHeight, 12, 12, "-", i) {
+
                 @Override
                 protected void onPressed() {
                     getContainer().combatOrder.decrement(index);
@@ -56,6 +58,7 @@ public class GuiCombatOrder extends GuiContainerBase<ContainerCombatOrder> {
             area.addGuiElement(button);
 
             button = new IndexedButton(120 + 12 + 12, totalHeight, 60, 12, "guistrings.npc.remove_point", i) {
+
                 @Override
                 protected void onPressed() {
                     hasChanged = true;
@@ -79,6 +82,7 @@ public class GuiCombatOrder extends GuiContainerBase<ContainerCombatOrder> {
     }
 
     private class IndexedButton extends Button {
+
         final int index;
 
         public IndexedButton(int topLeftX, int topLeftY, int width, int height, String text, int index) {

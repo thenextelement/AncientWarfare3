@@ -1,8 +1,9 @@
 package xyz.dylanlogan.ancientwarfare.npc.network;
 
-import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
+
+import io.netty.buffer.ByteBuf;
 import xyz.dylanlogan.ancientwarfare.core.network.PacketBase;
 import xyz.dylanlogan.ancientwarfare.npc.npc_command.NpcCommand;
 import xyz.dylanlogan.ancientwarfare.npc.npc_command.NpcCommand.CommandType;
@@ -34,8 +35,7 @@ public class PacketNpcCommand extends PacketBase {
         this.z = z;
     }
 
-    public PacketNpcCommand() {
-    }
+    public PacketNpcCommand() {}
 
     @Override
     protected void writeToStream(ByteBuf data) {

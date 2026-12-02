@@ -5,6 +5,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.AncientWarfareCore;
 
 public final class BlockPosition {
@@ -127,7 +128,7 @@ public final class BlockPosition {
         return new BlockPosition(this.x + x, this.y + y, this.z + z);
     }
 
-    public final BlockPosition sub(BlockPosition sub){
+    public final BlockPosition sub(BlockPosition sub) {
         return new BlockPosition(this.x - sub.x, this.y - sub.y, this.z - sub.z);
     }
 
@@ -162,7 +163,7 @@ public final class BlockPosition {
      * moves the blocks position forwards the input amount, relative to the input direction
      *
      * @param facing the direction that is 'forward' MC direction (0=south, 1=west, 2=north, 3=east)
-     * @param amt       how far to move in the given direction
+     * @param amt    how far to move in the given direction
      */
     public final BlockPosition moveForward(int facing, int amt) {
         if (facing == 0) {
@@ -176,7 +177,7 @@ public final class BlockPosition {
         }
     }
 
-    public final BlockPosition moveUp(int amt){
+    public final BlockPosition moveUp(int amt) {
         return new BlockPosition(x, y + amt, z);
     }
 
@@ -193,22 +194,20 @@ public final class BlockPosition {
         return "X:" + this.x + " Y:" + this.y + " Z:" + this.z;
     }
 
-
-    public Block get(int dimension){
+    public Block get(int dimension) {
         World world = AncientWarfareCore.proxy.getWorld(dimension);
-        if(world==null)
-            return null;
+        if (world == null) return null;
         return world.getBlock(x, y, z);
     }
 
-    public BlockPosition getMin(BlockPosition position){
+    public BlockPosition getMin(BlockPosition position) {
         int minX = position.x < this.x ? position.x : this.x;
         int minY = position.y < this.y ? position.y : this.y;
         int minZ = position.z < this.z ? position.z : this.z;
         return new BlockPosition(minX, minY, minZ);
     }
 
-    public BlockPosition getMax(BlockPosition position){
+    public BlockPosition getMax(BlockPosition position) {
         int maxX = position.x > this.x ? position.x : this.x;
         int maxY = position.y > this.y ? position.y : this.y;
         int maxZ = position.z > this.z ? position.z : this.z;
@@ -221,7 +220,7 @@ public final class BlockPosition {
         long result = prime ^ x;
         result = (prime * result) ^ z;
         result = (prime * result) ^ y + 17;
-        return ((Long)result).hashCode();
+        return ((Long) result).hashCode();
     }
 
     @Override
@@ -229,4 +228,3 @@ public final class BlockPosition {
         return this == obj || obj instanceof BlockPosition && this.equals((BlockPosition) obj);
     }
 }
-

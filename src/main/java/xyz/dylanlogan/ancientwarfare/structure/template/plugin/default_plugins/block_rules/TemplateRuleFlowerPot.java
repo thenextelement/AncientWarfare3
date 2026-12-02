@@ -6,6 +6,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityFlowerPot;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.structure.api.IStructureBuilder;
 
 public class TemplateRuleFlowerPot extends TemplateRuleVanillaBlocks {
@@ -26,8 +27,7 @@ public class TemplateRuleFlowerPot extends TemplateRuleVanillaBlocks {
         }
     }
 
-    public TemplateRuleFlowerPot() {
-    }
+    public TemplateRuleFlowerPot() {}
 
     @Override
     public boolean shouldReuseRule(World world, Block block, int meta, int turns, int x, int y, int z) {

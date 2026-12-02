@@ -15,6 +15,7 @@ public abstract class ClickableArea extends GuiElement {
     public ClickableArea(int topLeftX, int topLeftY, int width, int height) {
         super(topLeftX, topLeftY, width, height);
         Listener listener = new Listener(Listener.MOUSE_DOWN) {
+
             @Override
             public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                 if (ClickableArea.this.isMouseOverElement(evt.mx, evt.my)) {
@@ -30,7 +31,7 @@ public abstract class ClickableArea extends GuiElement {
 
     @Override
     public void render(int mouseX, int mouseY, float partialTick) {
-        //NOOP
+        // NOOP
     }
 
 }

@@ -1,7 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.automation.block;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import java.util.List;
+
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
@@ -13,14 +13,15 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import xyz.dylanlogan.ancientwarfare.automation.item.AWAutomationItemLoader;
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileDistributorHeavy;
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileDistributorLight;
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileDistributorMedium;
 import xyz.dylanlogan.ancientwarfare.automation.tile.torque.TileTorqueSidedCell;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RotationType;
-
-import java.util.List;
 
 public class BlockTorqueDistributor extends BlockTorqueBase {
 
@@ -49,7 +50,7 @@ public class BlockTorqueDistributor extends BlockTorqueBase {
         return new TileDistributorLight();
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public void getSubBlocks(Item item, CreativeTabs tab, List list) {
         list.add(new ItemStack(item, 1, 0));
@@ -59,8 +60,7 @@ public class BlockTorqueDistributor extends BlockTorqueBase {
 
     @Override
     @SideOnly(Side.CLIENT)
-    public void registerBlockIcons(IIconRegister register) {
-    }
+    public void registerBlockIcons(IIconRegister register) {}
 
     @Override
     @SideOnly(Side.CLIENT)

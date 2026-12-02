@@ -1,10 +1,10 @@
 package xyz.dylanlogan.ancientwarfare.core.util;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.util.ResourceLocation;
-
 import java.awt.image.BufferedImage;
 import java.util.HashMap;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.ResourceLocation;
 
 /**
  * TODO clean this class up to use new image/file based texture classes
@@ -19,8 +19,7 @@ public class AWTextureManager {
 
     private static AWTextureManager instance = new AWTextureManager();
 
-    private AWTextureManager() {
-    }
+    private AWTextureManager() {}
 
     private HashMap<String, ResourceLocation> locationTextures = new HashMap<String, ResourceLocation>();
     private HashMap<String, TextureImageBased> imageBasedTextures = new HashMap<String, TextureImageBased>();

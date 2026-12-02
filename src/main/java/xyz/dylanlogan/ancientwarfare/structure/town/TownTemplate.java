@@ -1,13 +1,15 @@
 package xyz.dylanlogan.ancientwarfare.structure.town;
 
+import java.util.*;
+
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplateManager;
 
-import java.util.*;
-
 public final class TownTemplate {
+
     private String townTypeName;//
 
     private boolean biomeWhiteList;//
@@ -16,28 +18,29 @@ public final class TownTemplate {
     private boolean dimensionWhiteList;//
     private List<Integer> dimensionList = new ArrayList<Integer>();//
 
-    private int minSize = 3;//size in chunks//
-    private int maxSize = 9;//size in chunks//
+    private int minSize = 3;// size in chunks//
+    private int maxSize = 9;// size in chunks//
 
     private int selectionWeight;
 
-    private int clusterValue;//value inserted into template gen map to discourage nearby random structure spawns
+    private int clusterValue;// value inserted into template gen map to discourage nearby random structure spawns
 
     /**
      * the nominal size of a town-block, in blocks
      */
     private int townBlockSize;//
     private int townPlotSize;//
-    private int townBuildingWidthExpansion;//used to expand buildings by a set size, for use with structure templates that have no surrounding space in them, to ensure room between structures
+    private int townBuildingWidthExpansion;// used to expand buildings by a set size, for use with structure templates
+                                           // that have no surrounding space in them, to ensure room between structures
 
     private Block roadFillBlock = Blocks.gravel;//
     private int roadFillMeta = 0;
 
-    private int wallStyle;//0==no wall, 1==corner only, 2==random walls, 3==by pattern//
-    private int wallSize;//size in blocks//
+    private int wallStyle;// 0==no wall, 1==corner only, 2==random walls, 3==by pattern//
+    private int wallSize;// size in blocks//
 
-    private int exteriorSize;//area outside of the walls, in blocks
-    private int exteriorPlotSize;//size of each plot in the area outside of the walls
+    private int exteriorSize;// area outside of the walls, in blocks
+    private int exteriorPlotSize;// size of each plot in the area outside of the walls
 
     private int interiorEmtpyPlotChance;
 
@@ -68,8 +71,7 @@ public final class TownTemplate {
     private List<TownStructureEntry> cosmeticStructureEntries = new ArrayList<TownStructureEntry>();
     private List<TownStructureEntry> exteriorStructureEntries = new ArrayList<TownStructureEntry>();
 
-    public TownTemplate() {
-    }
+    public TownTemplate() {}
 
     public void setTownTypeName(String townTypeName) {
         this.townTypeName = townTypeName;
@@ -365,19 +367,27 @@ public final class TownTemplate {
 
     public final boolean isValid() {
         if (wallStyle > 0 && cornerWalls.isEmpty()) {
-            AWLog.logError("Town template of: " + townTypeName + " is missing corner wall type for specified wall style of: " + wallStyle);
+            AWLog.logError(
+                "Town template of: " + townTypeName
+                    + " is missing corner wall type for specified wall style of: "
+                    + wallStyle);
             return false;
         }
-        if (wallStyle > 1 && (walls.isEmpty() || gateCenterWalls.isEmpty() || gateLeftWalls.isEmpty() || gateRightWalls.isEmpty())) {
-            AWLog.logError("Town template of: " + townTypeName + " is missing one or more wall types for specified wall style of: " + wallStyle);
+        if (wallStyle > 1
+            && (walls.isEmpty() || gateCenterWalls.isEmpty() || gateLeftWalls.isEmpty() || gateRightWalls.isEmpty())) {
+            AWLog.logError(
+                "Town template of: " + townTypeName
+                    + " is missing one or more wall types for specified wall style of: "
+                    + wallStyle);
             return false;
         }
         return townTypeName != null && !townTypeName.isEmpty();
     }
 
     public static final class TownStructureEntry {
+
         String templateName;
-        int min;//min # to generate
+        int min;// min # to generate
 
         public TownStructureEntry(String name, int min) {
             this.templateName = name;
@@ -391,6 +401,7 @@ public final class TownTemplate {
     }
 
     public static final class TownWallEntry {
+
         String templateName;
         String typeName;
         int weight;
@@ -408,6 +419,5 @@ public final class TownTemplate {
             return "[Town Wall: " + typeName + " :: " + id + " :: " + templateName + "]";
         }
     }
-
 
 }

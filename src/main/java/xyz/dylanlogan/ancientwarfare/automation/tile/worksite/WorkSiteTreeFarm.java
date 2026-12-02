@@ -1,5 +1,10 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.worksite;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFlower;
 import net.minecraft.block.BlockSapling;
@@ -16,17 +21,13 @@ import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.IShearable;
 import net.minecraftforge.common.util.Constants;
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.automation.tile.TreeFinder;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RelativeSide;
 import xyz.dylanlogan.ancientwarfare.core.inventory.ItemSlotFilter;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
-
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
 
 public class WorkSiteTreeFarm extends TileWorksiteUserBlocks {
 
@@ -51,9 +52,11 @@ public class WorkSiteTreeFarm extends TileWorksiteUserBlocks {
         int[] frontIndices = helper.getIndiceArrayForSpread(FRONT_LENGTH);
         int[] bottomIndices = helper.getIndiceArrayForSpread(BOTTOM_LENGTH);
         this.inventory.setAccessibleSideDefault(RelativeSide.TOP, RelativeSide.TOP, topIndices);
-        this.inventory.setAccessibleSideDefault(RelativeSide.FRONT, RelativeSide.FRONT, frontIndices);//saplings
-        this.inventory.setAccessibleSideDefault(RelativeSide.BOTTOM, RelativeSide.BOTTOM, bottomIndices);//bonemeal and shears
+        this.inventory.setAccessibleSideDefault(RelativeSide.FRONT, RelativeSide.FRONT, frontIndices);// saplings
+        this.inventory.setAccessibleSideDefault(RelativeSide.BOTTOM, RelativeSide.BOTTOM, bottomIndices);// bonemeal and
+                                                                                                         // shears
         ItemSlotFilter filter = new ItemSlotFilter() {
+
             @Override
             public boolean apply(ItemStack stack) {
                 return stack == null || isSapling(stack);
@@ -61,6 +64,7 @@ public class WorkSiteTreeFarm extends TileWorksiteUserBlocks {
         };
         this.inventory.setFilterForSlots(filter, frontIndices);
         filter = new ItemSlotFilter() {
+
             @Override
             public boolean apply(ItemStack stack) {
                 return stack == null || isBonemeal(stack) || stack.getItem() instanceof ItemShears;
@@ -74,12 +78,12 @@ public class WorkSiteTreeFarm extends TileWorksiteUserBlocks {
     }
 
     @Override
-    protected boolean isFarmable(Block block, int x, int y, int z){
-        if(super.isFarmable(block, x, y, z)){
-            if(block instanceof BlockSapling){
+    protected boolean isFarmable(Block block, int x, int y, int z) {
+        if (super.isFarmable(block, x, y, z)) {
+            if (block instanceof BlockSapling) {
                 return true;
             }
-            if(!(block instanceof IShearable) && !(block instanceof BlockFlower)){
+            if (!(block instanceof IShearable) && !(block instanceof BlockFlower)) {
                 return ((IPlantable) block).getPlantType(worldObj, x, y, z) == EnumPlantType.Plains;
             }
         }
@@ -91,11 +95,11 @@ public class WorkSiteTreeFarm extends TileWorksiteUserBlocks {
         validateCollection(blocksToFertilize);
         int chops = blocksToChop.size();
         validateCollection(blocksToChop);
-        if(blocksToChop.size() != chops){
+        if (blocksToChop.size() != chops) {
             markDirty();
         }
         validateCollection(blocksToPlant);
-        if(!hasShears){
+        if (!hasShears) {
             blocksToShear.clear();
         }
     }
@@ -111,12 +115,11 @@ public class WorkSiteTreeFarm extends TileWorksiteUserBlocks {
             if (stack == null) {
                 continue;
             }
-            if (i < TOP_LENGTH + FRONT_LENGTH){
-                if(isSapling(stack))
-                    saplingCount += stack.stackSize;
+            if (i < TOP_LENGTH + FRONT_LENGTH) {
+                if (isSapling(stack)) saplingCount += stack.stackSize;
             } else if (isBonemeal(stack)) {
                 bonemealCount += stack.stackSize;
-            } else if(stack.getItem() instanceof ItemShears){
+            } else if (stack.getItem() instanceof ItemShears) {
                 hasShears = true;
             }
         }
@@ -125,7 +128,7 @@ public class WorkSiteTreeFarm extends TileWorksiteUserBlocks {
     @Override
     protected boolean processWork() {
         BlockPosition position;
-        if(hasShears && !blocksToShear.isEmpty()){
+        if (hasShears && !blocksToShear.isEmpty()) {
             Iterator<BlockPosition> it = blocksToShear.iterator();
             while (it.hasNext() && (position = it.next()) != null) {
                 it.remove();
@@ -134,14 +137,17 @@ public class WorkSiteTreeFarm extends TileWorksiteUserBlocks {
                     ItemStack stack;
                     for (int i = TOP_LENGTH + FRONT_LENGTH; i < getSizeInventory(); i++) {
                         stack = getStackInSlot(i);
-                        if(stack!=null && stack.getItem() instanceof ItemShears){
-                            if(((IShearable) block).isShearable(stack, worldObj, position.x, position.y, position.z)){
-                                ArrayList<ItemStack> drops = ((IShearable) block).onSheared(stack, worldObj, position.x, position.y, position.z, getFortune());
-                                int[] combinedIndices = inventory.getRawIndicesCombined(RelativeSide.TOP, RelativeSide.FRONT);
-                                for(ItemStack drop : drops){
-                                    if(drop!=null) {
+                        if (stack != null && stack.getItem() instanceof ItemShears) {
+                            if (((IShearable) block).isShearable(stack, worldObj, position.x, position.y, position.z)) {
+                                ArrayList<ItemStack> drops = ((IShearable) block)
+                                    .onSheared(stack, worldObj, position.x, position.y, position.z, getFortune());
+                                int[] combinedIndices = inventory
+                                    .getRawIndicesCombined(RelativeSide.TOP, RelativeSide.FRONT);
+                                for (ItemStack drop : drops) {
+                                    if (drop != null) {
                                         drop = InventoryTools.mergeItemStack(inventory, drop, combinedIndices);
-                                        InventoryTools.dropItemInWorld(worldObj, drop, position.x, position.y, position.z);
+                                        InventoryTools
+                                            .dropItemInWorld(worldObj, drop, position.x, position.y, position.z);
                                     }
                                 }
                                 worldObj.setBlockToAir(position.x, position.y, position.z);
@@ -155,7 +161,7 @@ public class WorkSiteTreeFarm extends TileWorksiteUserBlocks {
             Iterator<BlockPosition> it = blocksToChop.iterator();
             while (it.hasNext() && (position = it.next()) != null) {
                 it.remove();
-                if(harvestBlock(position.x, position.y, position.z, RelativeSide.TOP)){
+                if (harvestBlock(position.x, position.y, position.z, RelativeSide.TOP)) {
                     addLeavesAround(position);
                     return true;
                 }
@@ -170,12 +176,13 @@ public class WorkSiteTreeFarm extends TileWorksiteUserBlocks {
                     stack = null;
                 }
             }
-            if (stack != null)//e.g. a sapling stack is present
+            if (stack != null)// e.g. a sapling stack is present
             {
                 Iterator<BlockPosition> it = blocksToPlant.iterator();
                 while (it.hasNext() && (position = it.next()) != null) {
                     it.remove();
-                    if (canReplace(position.x, position.y, position.z) && tryPlace(stack, position.x, position.y, position.z, ForgeDirection.UP)) {
+                    if (canReplace(position.x, position.y, position.z)
+                        && tryPlace(stack, position.x, position.y, position.z, ForgeDirection.UP)) {
                         saplingCount--;
                         return true;
                     }
@@ -191,7 +198,13 @@ public class WorkSiteTreeFarm extends TileWorksiteUserBlocks {
                     for (int i = TOP_LENGTH + FRONT_LENGTH; i < getSizeInventory(); i++) {
                         stack = getStackInSlot(i);
                         if (stack != null && isBonemeal(stack)) {
-                            if(ItemDye.applyBonemeal(stack, worldObj, position.x, position.y, position.z, getOwnerAsPlayer())){
+                            if (ItemDye.applyBonemeal(
+                                stack,
+                                worldObj,
+                                position.x,
+                                position.y,
+                                position.z,
+                                getOwnerAsPlayer())) {
                                 bonemealCount--;
                                 if (stack.stackSize <= 0) {
                                     setInventorySlotContents(i, null);
@@ -199,10 +212,10 @@ public class WorkSiteTreeFarm extends TileWorksiteUserBlocks {
                             }
                             block = worldObj.getBlock(position.x, position.y, position.z);
                             if (isFarmable(block, position.x, position.y, position.z)) {
-                                blocksToFertilize.add(position);//possible concurrent access exception?
-                                //technically, it would be, except by the time it hits this inner block, it is already
-                                //done iterating, as it will immediately hit the following break statement, and break
-                                //out of the iterating loop before the next element would have been iterated over
+                                blocksToFertilize.add(position);// possible concurrent access exception?
+                                // technically, it would be, except by the time it hits this inner block, it is already
+                                // done iterating, as it will immediately hit the following break statement, and break
+                                // out of the iterating loop before the next element would have been iterated over
                             } else if (block.getMaterial() == Material.wood) {
                                 addTreeBlocks(block, position);
                             }
@@ -217,7 +230,7 @@ public class WorkSiteTreeFarm extends TileWorksiteUserBlocks {
     }
 
     @Override
-    protected int[] getIndicesForPickup(){
+    protected int[] getIndicesForPickup() {
         return inventory.getRawIndicesCombined(RelativeSide.BOTTOM, RelativeSide.FRONT, RelativeSide.TOP);
     }
 
@@ -225,15 +238,15 @@ public class WorkSiteTreeFarm extends TileWorksiteUserBlocks {
         worldObj.theProfiler.startSection("TreeFinder");
         int chops = blocksToChop.size();
         TREE.findAttachedTreeBlocks(block, worldObj, base, blocksToChop);
-        if(blocksToChop.size() != chops){
+        if (blocksToChop.size() != chops) {
             addLeavesAround(base);
             markDirty();
         }
         worldObj.theProfiler.endSection();
     }
 
-    private void addLeavesAround(BlockPosition base){
-        if(hasShears) {
+    private void addLeavesAround(BlockPosition base) {
+        if (hasShears) {
             addLeaves(base, -1, (byte) 0);
             addLeaves(base, +1, (byte) 1);
             addLeaves(base, -1, (byte) 2);
@@ -295,26 +308,28 @@ public class WorkSiteTreeFarm extends TileWorksiteUserBlocks {
         }
     }
 
-    private void addLeaves(BlockPosition position, int offset, byte xOrYOrZ){
+    private void addLeaves(BlockPosition position, int offset, byte xOrYOrZ) {
         BlockPosition pos = position;
-        if(xOrYOrZ == 0){
+        if (xOrYOrZ == 0) {
             pos = pos.offset(offset, 0, 0);
-        }else if(xOrYOrZ == 1){
+        } else if (xOrYOrZ == 1) {
             pos = pos.offset(0, offset, 0);
-        }else if(xOrYOrZ == 2){
+        } else if (xOrYOrZ == 2) {
             pos = pos.offset(0, 0, offset);
         }
         Block block = worldObj.getBlock(pos.x, pos.y, pos.z);
-        if(block instanceof IShearable){
+        if (block instanceof IShearable) {
             LEAF.findAttachedTreeBlocks(block, worldObj, pos, blocksToShear);
         }
-        if(offset<0){
+        if (offset < 0) {
             addLeaves(position, -offset, xOrYOrZ);
         }
     }
 
     @Override
     protected boolean hasWorksiteWork() {
-        return (hasShears && !blocksToShear.isEmpty()) || !blocksToChop.isEmpty() || (bonemealCount > 0 && !blocksToFertilize.isEmpty()) || (saplingCount > 0 && !blocksToPlant.isEmpty());
+        return (hasShears && !blocksToShear.isEmpty()) || !blocksToChop.isEmpty()
+            || (bonemealCount > 0 && !blocksToFertilize.isEmpty())
+            || (saplingCount > 0 && !blocksToPlant.isEmpty());
     }
 }

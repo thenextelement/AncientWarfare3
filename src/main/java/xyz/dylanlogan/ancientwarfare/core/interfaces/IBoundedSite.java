@@ -30,7 +30,7 @@ public interface IBoundedSite {
     public void onBoundsAdjusted();
 
     /**
-     * Called from container AFTER bounds have been adjusted.  Tile should take this opportunity
+     * Called from container AFTER bounds have been adjusted. Tile should take this opportunity
      * to reseat any chunkloading or re-init any scan stuff
      */
     public void onPostBoundsAdjusted();

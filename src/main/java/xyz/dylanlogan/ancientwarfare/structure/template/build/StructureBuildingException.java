@@ -22,13 +22,13 @@ public class StructureBuildingException extends Exception {
         // TODO Auto-generated constructor stub
     }
 
-    protected StructureBuildingException(String arg0, Throwable arg1, boolean arg2,
-                                         boolean arg3) {
+    protected StructureBuildingException(String arg0, Throwable arg1, boolean arg2, boolean arg3) {
         super(arg0, arg1, arg2, arg3);
         // TODO Auto-generated constructor stub
     }
 
     public static class EntityPlacementException extends StructureBuildingException {
+
         public EntityPlacementException(String message, Throwable t) {
             super(message, t);
         }

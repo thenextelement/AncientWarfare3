@@ -6,6 +6,7 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.FishingHooks;
+
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.InventorySided;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RelativeSide;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler.RotationType;
@@ -25,7 +26,10 @@ public class WorkSiteFishFarm extends TileWorksiteBoundedInventory {
 
     public WorkSiteFishFarm() {
         this.inventory = new InventorySided(this, RotationType.FOUR_WAY, TOP_LENGTH);
-        this.inventory.setAccessibleSideDefault(RelativeSide.TOP, RelativeSide.TOP, InventoryTools.getIndiceArrayForSpread(TOP_LENGTH));
+        this.inventory.setAccessibleSideDefault(
+            RelativeSide.TOP,
+            RelativeSide.TOP,
+            InventoryTools.getIndiceArrayForSpread(TOP_LENGTH));
     }
 
     @Override
@@ -58,16 +62,16 @@ public class WorkSiteFishFarm extends TileWorksiteBoundedInventory {
         return 4;
     }
 
-    public boolean harvestFish(){
+    public boolean harvestFish() {
         return harvestFish;
     }
 
-    public boolean harvestInk(){
+    public boolean harvestInk() {
         return harvestInk;
     }
 
-    public void setHarvest(boolean fish, boolean ink){
-        if(harvestFish != fish || harvestInk != ink){
+    public void setHarvest(boolean fish, boolean ink) {
+        if (harvestFish != fish || harvestInk != ink) {
             harvestFish = fish;
             harvestInk = ink;
             markDirty();
@@ -117,7 +121,8 @@ public class WorkSiteFishFarm extends TileWorksiteBoundedInventory {
         for (int x = min.x; x <= max.x; x++) {
             for (int z = min.z; z <= max.z; z++) {
                 for (int y = max.y; y >= min.y; y--) {
-                    if (worldObj.getBlock(x, y, z).getMaterial() == Material.water) {
+                    if (worldObj.getBlock(x, y, z)
+                        .getMaterial() == Material.water) {
                         waterBlockCount++;
                     } else {
                         break;

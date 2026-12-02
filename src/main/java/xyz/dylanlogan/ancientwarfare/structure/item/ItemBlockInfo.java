@@ -5,6 +5,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockTools;
@@ -20,14 +21,16 @@ public class ItemBlockInfo extends Item {
 
     @Override
     public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
-        if(!world.isRemote) {
+        if (!world.isRemote) {
             BlockPosition pos = BlockTools.getBlockClickedOn(player, player.worldObj, false);
             if (pos != null) {
                 Block block = world.getBlock(pos.x, pos.y, pos.z);
                 int meta = world.getBlockMetadata(pos.x, pos.y, pos.z);
                 AWLog.logDebug("block: " + BlockDataManager.INSTANCE.getNameForBlock(block) + ", meta: " + meta);
-                if(block.hasTileEntity(meta)){
-                    AWLog.logDebug("tile: " + world.getTileEntity(pos.x, pos.y, pos.z).getClass());
+                if (block.hasTileEntity(meta)) {
+                    AWLog.logDebug(
+                        "tile: " + world.getTileEntity(pos.x, pos.y, pos.z)
+                            .getClass());
                 }
             }
         }

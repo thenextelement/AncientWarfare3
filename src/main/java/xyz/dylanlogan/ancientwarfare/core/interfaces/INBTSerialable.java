@@ -1,16 +1,17 @@
 package xyz.dylanlogan.ancientwarfare.core.interfaces;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.common.util.Constants;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Created by Olivier on 15/05/2015.
  */
 public interface INBTSerialable {
+
     void readFromNBT(NBTTagCompound tag);
 
     NBTTagCompound writeToNBT(NBTTagCompound tag);
@@ -25,15 +26,15 @@ public interface INBTSerialable {
             tag.setTag(key, list);
         }
 
-        public static <T extends INBTSerialable> List<T> read(NBTTagCompound tag, String key, Class<T> supplier){
+        public static <T extends INBTSerialable> List<T> read(NBTTagCompound tag, String key, Class<T> supplier) {
             NBTTagList tags = tag.getTagList(key, Constants.NBT.TAG_COMPOUND);
             ArrayList<T> list = new ArrayList<T>();
-            for(int i = 0; i < tags.tagCount(); i++){
+            for (int i = 0; i < tags.tagCount(); i++) {
                 try {
                     T element = supplier.newInstance();
                     element.readFromNBT(tags.getCompoundTagAt(i));
                     list.add(element);
-                }catch (Throwable ignored){}
+                } catch (Throwable ignored) {}
             }
             return list;
         }

@@ -2,18 +2,19 @@ package xyz.dylanlogan.ancientwarfare.npc.container;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
+
 import xyz.dylanlogan.ancientwarfare.npc.entity.NpcBase;
 
 public class ContainerNpcCreativeControls extends ContainerNpcBase<NpcBase> {
 
-    public String ownerName;//allow for editing owner name for player-owned, no effect on faction-owned
-    public boolean wander;//temp flag in all npcs
+    public String ownerName;// allow for editing owner name for player-owned, no effect on faction-owned
+    public boolean wander;// temp flag in all npcs
     public int maxHealth;
-    public int attackDamage;//faction based only
-    public int armorValue;//faction based only
-    public String customTexRef;//might as well allow for player-owned as well...
+    public int attackDamage;// faction based only
+    public int armorValue;// faction based only
+    public String customTexRef;// might as well allow for player-owned as well...
 
-    private boolean hasChanged;//if set to true, will set all flags to entity on container close
+    private boolean hasChanged;// if set to true, will set all flags to entity on container close
 
     public ContainerNpcCreativeControls(EntityPlayer player, int x, int y, int z) {
         super(player, x);

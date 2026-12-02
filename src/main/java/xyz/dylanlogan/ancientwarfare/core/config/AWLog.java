@@ -1,7 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.core.config;
 
-import xyz.dylanlogan.ancientwarfare.core.AncientWarfareCore;
 import org.apache.logging.log4j.Level;
+
+import xyz.dylanlogan.ancientwarfare.core.AncientWarfareCore;
 
 public class AWLog {
 

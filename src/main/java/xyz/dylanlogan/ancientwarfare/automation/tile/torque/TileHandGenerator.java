@@ -1,11 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.torque;
 
+import java.util.EnumSet;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.scoreboard.Team;
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.automation.config.AWAutomationStatics;
 import xyz.dylanlogan.ancientwarfare.core.config.AWCoreStatics;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IOwnable;
@@ -13,8 +16,6 @@ import xyz.dylanlogan.ancientwarfare.core.interfaces.ITorque.TorqueCell;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IWorkSite;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IWorker;
 import xyz.dylanlogan.ancientwarfare.core.upgrade.WorksiteUpgrade;
-
-import java.util.EnumSet;
 
 public class TileHandGenerator extends TileTorqueSingleCell implements IWorkSite, IOwnable {
 
@@ -108,8 +109,7 @@ public class TileHandGenerator extends TileTorqueSingleCell implements IWorkSite
     }
 
     @Override
-    public void onBlockBroken() {
-    }//NOOP
+    public void onBlockBroken() {}// NOOP
 
     @Override
     public EnumSet<WorksiteUpgrade> getUpgrades() {
@@ -122,12 +122,10 @@ public class TileHandGenerator extends TileTorqueSingleCell implements IWorkSite
     }// NOOP
 
     @Override
-    public void addUpgrade(WorksiteUpgrade upgrade) {
-    }// NOOP
+    public void addUpgrade(WorksiteUpgrade upgrade) {}// NOOP
 
     @Override
-    public void removeUpgrade(WorksiteUpgrade upgrade) {
-    }// NOOP
+    public void removeUpgrade(WorksiteUpgrade upgrade) {}// NOOP
 
     @Override
     public boolean hasWork() {
@@ -136,12 +134,16 @@ public class TileHandGenerator extends TileTorqueSingleCell implements IWorkSite
 
     @Override
     public void addEnergyFromWorker(IWorker worker) {
-        inputCell.setEnergy(inputCell.getEnergy() + AWCoreStatics.energyPerWorkUnit * worker.getWorkEffectiveness(getWorkType()) * AWAutomationStatics.hand_cranked_generator_output);
+        inputCell.setEnergy(
+            inputCell.getEnergy() + AWCoreStatics.energyPerWorkUnit * worker.getWorkEffectiveness(getWorkType())
+                * AWAutomationStatics.hand_cranked_generator_output);
     }
 
     @Override
     public void addEnergyFromPlayer(EntityPlayer player) {
-        inputCell.setEnergy(inputCell.getEnergy() + AWCoreStatics.energyPerWorkUnit * AWAutomationStatics.hand_cranked_generator_output);
+        inputCell.setEnergy(
+            inputCell.getEnergy()
+                + AWCoreStatics.energyPerWorkUnit * AWAutomationStatics.hand_cranked_generator_output);
     }
 
     @Override
@@ -151,12 +153,14 @@ public class TileHandGenerator extends TileTorqueSingleCell implements IWorkSite
 
     @Override
     public Team getTeam() {
-        return worldObj.getScoreboard().getPlayersTeam(ownerName);
+        return worldObj.getScoreboard()
+            .getPlayersTeam(ownerName);
     }
 
     @Override
-    public boolean isOwner(EntityPlayer player){
-        return player!=null && player.getCommandSenderName().equals(ownerName);
+    public boolean isOwner(EntityPlayer player) {
+        return player != null && player.getCommandSenderName()
+            .equals(ownerName);
     }
 
     @Override

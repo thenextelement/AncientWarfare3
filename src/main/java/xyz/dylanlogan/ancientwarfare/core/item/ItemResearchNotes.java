@@ -1,5 +1,8 @@
 package xyz.dylanlogan.ancientwarfare.core.item;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -9,12 +12,10 @@ import net.minecraft.nbt.NBTTagString;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.core.block.AWCoreBlockLoader;
 import xyz.dylanlogan.ancientwarfare.core.research.ResearchGoal;
 import xyz.dylanlogan.ancientwarfare.core.research.ResearchTracker;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class ItemResearchNotes extends Item {
 
@@ -24,7 +25,7 @@ public class ItemResearchNotes extends Item {
         this.setCreativeTab(AWCoreBlockLoader.coreTab);
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public void addInformation(ItemStack par1ItemStack, EntityPlayer par2EntityPlayer, List par3List, boolean par4) {
         NBTTagCompound tag = par1ItemStack.getTagCompound();
@@ -35,7 +36,10 @@ public class ItemResearchNotes extends Item {
             ResearchGoal goal = ResearchGoal.getGoal(name);
             if (goal != null) {
                 researchName = StatCollector.translateToLocal(name);
-                known = ResearchTracker.INSTANCE.hasPlayerCompleted(par2EntityPlayer.worldObj, par2EntityPlayer.getCommandSenderName(), goal.getId());
+                known = ResearchTracker.INSTANCE.hasPlayerCompleted(
+                    par2EntityPlayer.worldObj,
+                    par2EntityPlayer.getCommandSenderName(),
+                    goal.getId());
             } else {
                 researchName = "missing_goal_for_id_" + researchName;
             }
@@ -50,7 +54,7 @@ public class ItemResearchNotes extends Item {
         }
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public void getSubItems(Item item, CreativeTabs tab, List list) {
         if (displayCache != null) {
@@ -79,14 +83,19 @@ public class ItemResearchNotes extends Item {
             String name = tag.getString("researchName");
             ResearchGoal goal = ResearchGoal.getGoal(name);
             if (goal != null) {
-                boolean known = ResearchTracker.INSTANCE.hasPlayerCompleted(player.worldObj, player.getCommandSenderName(), goal.getId());
+                boolean known = ResearchTracker.INSTANCE
+                    .hasPlayerCompleted(player.worldObj, player.getCommandSenderName(), goal.getId());
                 if (!known) {
-                    if (ResearchTracker.INSTANCE.addResearchFromNotes(player.worldObj, player.getCommandSenderName(), goal.getId()) && !player.capabilities.isCreativeMode) {
+                    if (ResearchTracker.INSTANCE
+                        .addResearchFromNotes(player.worldObj, player.getCommandSenderName(), goal.getId())
+                        && !player.capabilities.isCreativeMode) {
                         player.addChatMessage(new ChatComponentTranslation("guistrings.research.learned_from_item"));
                         stack.stackSize--;
                     }
                 } else {
-                    if (ResearchTracker.INSTANCE.addProgressFromNotes(player.worldObj, player.getCommandSenderName(), goal.getId()) && !player.capabilities.isCreativeMode) {
+                    if (ResearchTracker.INSTANCE
+                        .addProgressFromNotes(player.worldObj, player.getCommandSenderName(), goal.getId())
+                        && !player.capabilities.isCreativeMode) {
                         player.addChatMessage(new ChatComponentTranslation("guistrings.research.added_progress"));
                         stack.stackSize--;
                     }

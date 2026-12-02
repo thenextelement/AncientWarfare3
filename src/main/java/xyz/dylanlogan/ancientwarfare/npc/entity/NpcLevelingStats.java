@@ -1,18 +1,19 @@
 package xyz.dylanlogan.ancientwarfare.npc.entity;
 
+import java.util.HashMap;
+
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.common.util.Constants;
+
 import xyz.dylanlogan.ancientwarfare.npc.AncientWarfareNPC;
 import xyz.dylanlogan.ancientwarfare.npc.config.AWNPCStatics;
-
-import java.util.HashMap;
 
 public class NpcLevelingStats {
 
     private final HashMap<String, ExperienceEntry> experienceMap = new HashMap<String, ExperienceEntry>();
-    private int xp;//'generic' xp, always incremented for all xp-types
+    private int xp;// 'generic' xp, always incremented for all xp-types
     private int level;
     private final NpcBase npc;
 
@@ -68,10 +69,11 @@ public class NpcLevelingStats {
 
     private void onBaseLevelGained(int newLevel) {
         level = newLevel;
-        if (newLevel <= AWNPCStatics.maxNpcLevel){
-            if(npc.getMaxHealthOverride() <= 0) {
+        if (newLevel <= AWNPCStatics.maxNpcLevel) {
+            if (npc.getMaxHealthOverride() <= 0) {
                 double health = AncientWarfareNPC.statics.getMaxHealthFor(npc.getNpcType()) + newLevel;
-                npc.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(health);
+                npc.getEntityAttribute(SharedMonsterAttributes.maxHealth)
+                    .setBaseValue(health);
             }
             npc.updateDamageFromLevel();
         }
@@ -118,6 +120,7 @@ public class NpcLevelingStats {
     }
 
     private class ExperienceEntry {
+
         int xp;
         int level;
     }

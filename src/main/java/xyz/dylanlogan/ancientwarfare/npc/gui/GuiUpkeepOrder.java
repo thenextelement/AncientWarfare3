@@ -1,6 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.npc.gui;
 
 import net.minecraft.item.ItemStack;
+
 import xyz.dylanlogan.ancientwarfare.core.container.ContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Button;
@@ -40,6 +41,7 @@ public class GuiUpkeepOrder extends GuiContainerBase<ContainerUpkeepOrder> {
             addGuiElement(label);
 
             button = new Button(8 + 18 + 10, 8 + 10, 55, 12, "guistrings.npc.remove_upkeep_point") {
+
                 @Override
                 protected void onPressed() {
                     getContainer().upkeepOrder.removeUpkeepPoint();
@@ -50,7 +52,13 @@ public class GuiUpkeepOrder extends GuiContainerBase<ContainerUpkeepOrder> {
 
             addGuiElement(button);
 
-            button = new Button(8 + 18 + 55 + 20, 8 + 10, 55, 12, getSideName(getContainer().upkeepOrder.getUpkeepBlockSide())) {
+            button = new Button(
+                8 + 18 + 55 + 20,
+                8 + 10,
+                55,
+                12,
+                getSideName(getContainer().upkeepOrder.getUpkeepBlockSide())) {
+
                 @Override
                 protected void onPressed() {
                     getContainer().upkeepOrder.changeBlockSide();
@@ -64,7 +72,13 @@ public class GuiUpkeepOrder extends GuiContainerBase<ContainerUpkeepOrder> {
             label = new Label(8 + 18 + 55 + 55 + 30, 8, "guistrings.npc.upkeep_time");
             addGuiElement(label);
 
-            NumberInput input = new NumberInput(8 + 18 + 55 + 55 + 30, 8 + 10, 60, (float) getContainer().upkeepOrder.getUpkeepAmount() / 1200.f, this) {
+            NumberInput input = new NumberInput(
+                8 + 18 + 55 + 55 + 30,
+                8 + 10,
+                60,
+                (float) getContainer().upkeepOrder.getUpkeepAmount() / 1200.f,
+                this) {
+
                 @Override
                 public void onValueUpdated(float value) {
                     float val = value * 1200.f;

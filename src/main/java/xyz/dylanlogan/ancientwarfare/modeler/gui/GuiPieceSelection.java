@@ -1,6 +1,11 @@
 package xyz.dylanlogan.ancientwarfare.modeler.gui;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
 import net.minecraft.client.Minecraft;
+
 import xyz.dylanlogan.ancientwarfare.core.gui.GuiContainerBase;
 import xyz.dylanlogan.ancientwarfare.core.gui.Listener;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Button;
@@ -9,10 +14,6 @@ import xyz.dylanlogan.ancientwarfare.core.gui.elements.GuiElement;
 import xyz.dylanlogan.ancientwarfare.core.gui.elements.Label;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelBaseAW;
 import xyz.dylanlogan.ancientwarfare.core.model.ModelPiece;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
 
 public class GuiPieceSelection extends GuiContainerBase {
 
@@ -44,21 +45,25 @@ public class GuiPieceSelection extends GuiContainerBase {
         addGuiElement(selectedPieceDisplayLabel);
 
         Button button = new Button(256 - 8 - 55 - 55 - 4, 8, 55, 12, "Cancel") {
+
             @Override
             protected void onPressed() {
                 getContainer().setGui(parent);
-                Minecraft.getMinecraft().displayGuiScreen(parent);
+                Minecraft.getMinecraft()
+                    .displayGuiScreen(parent);
             }
         };
         addGuiElement(button);
 
         button = new Button(256 - 8 - 55, 8, 55, 12, "Done") {
+
             @Override
             protected void onPressed() {
                 if (selectedPiece != null) {
                     onPieceSelected(pieceMap.get(selectedPiece));
                     getContainer().setGui(parent);
-                    Minecraft.getMinecraft().displayGuiScreen(parent);
+                    Minecraft.getMinecraft()
+                        .displayGuiScreen(parent);
                 }
             }
         };
@@ -78,11 +83,14 @@ public class GuiPieceSelection extends GuiContainerBase {
 
             label = new Label(3, totalHeight, piece.getName());
             label.addNewListener(new Listener(Listener.MOUSE_UP) {
+
                 @Override
                 public boolean onEvent(GuiElement widget, ActivationEvent evt) {
                     if (widget.isMouseOverElement(evt.mx, evt.my)) {
                         selectedPiece = (Label) widget;
-                        selectedPieceDisplayLabel.setText("Selected Piece: " + pieceMap.get(widget).getName());
+                        selectedPieceDisplayLabel.setText(
+                            "Selected Piece: " + pieceMap.get(widget)
+                                .getName());
                     }
                     return true;
                 }

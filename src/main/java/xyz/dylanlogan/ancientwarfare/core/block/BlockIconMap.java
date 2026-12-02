@@ -1,10 +1,10 @@
 package xyz.dylanlogan.ancientwarfare.core.block;
 
-import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.util.IIcon;
-
 import java.util.HashMap;
 import java.util.Map;
+
+import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.util.IIcon;
 
 public class BlockIconMap {
 
@@ -18,11 +18,11 @@ public class BlockIconMap {
     public void registerIcons(IIconRegister reg) {
         HashMap<String, IIcon> temp = new HashMap<String, IIcon>();
         IIcon icon;
-        for (Map.Entry<Integer,String> entry : iconTexMap.entrySet()) {
+        for (Map.Entry<Integer, String> entry : iconTexMap.entrySet()) {
             String tex = entry.getValue();
-            if(temp.containsKey(tex)){
+            if (temp.containsKey(tex)) {
                 icon = temp.get(tex);
-            }else {
+            } else {
                 icon = reg.registerIcon(tex);
                 temp.put(tex, icon);
             }

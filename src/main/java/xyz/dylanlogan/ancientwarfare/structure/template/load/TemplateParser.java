@@ -1,5 +1,9 @@
 package xyz.dylanlogan.ancientwarfare.structure.template.load;
 
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
 import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
 import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
 import xyz.dylanlogan.ancientwarfare.structure.api.TemplateParsingException;
@@ -10,10 +14,6 @@ import xyz.dylanlogan.ancientwarfare.structure.template.StructurePluginManager;
 import xyz.dylanlogan.ancientwarfare.structure.template.StructureTemplate;
 import xyz.dylanlogan.ancientwarfare.structure.template.build.validation.StructureValidator;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-
 public class TemplateParser {
 
     public static final TemplateParser INSTANCE = new TemplateParser();
@@ -23,7 +23,6 @@ public class TemplateParser {
     private TemplateParser() {
         converter = new TemplateFormatConverter();
     }
-
 
     public StructureTemplate parseTemplate(String fileName, List<String> templateLines) {
         try {
@@ -38,7 +37,8 @@ public class TemplateParser {
      */
     public static int lineNumber = -1;
 
-    private StructureTemplate parseTemplateLines(String fileName, List<String> lines) throws IllegalArgumentException, TemplateParsingException {
+    private StructureTemplate parseTemplateLines(String fileName, List<String> lines)
+        throws IllegalArgumentException, TemplateParsingException {
         lineNumber = -1;
         Iterator<String> it = lines.iterator();
         String line;
@@ -49,7 +49,6 @@ public class TemplateParser {
         TemplateRuleEntity[] entityRuleArray = null;
         StructureValidator validation = null;
         List<String> groupedLines = new ArrayList<String>();
-
 
         int parsedLayers = 0;
 
@@ -97,7 +96,9 @@ public class TemplateParser {
                 }
                 for (int i = 0; i < 4; i++) {
                     if (!initData[i]) {
-                        throw new TemplateParsingException("Could not parse template for " + fileName + " -- template was missing header or header data.");
+                        throw new TemplateParsingException(
+                            "Could not parse template for " + fileName
+                                + " -- template was missing header or header data.");
                     }
                 }
                 templateData = new short[xSize * ySize * zSize];
@@ -107,7 +108,12 @@ public class TemplateParser {
                 try {
                     return converter.convertOldTemplate(fileName, lines);
                 } catch (Exception e) {
-                    throw new TemplateParsingException("Error parsing template: " + fileName + " at line: " + (converter.lineNumber + 1) + " for line: " + lines.get(converter.lineNumber));
+                    throw new TemplateParsingException(
+                        "Error parsing template: " + fileName
+                            + " at line: "
+                            + (converter.lineNumber + 1)
+                            + " for line: "
+                            + lines.get(converter.lineNumber));
                 }
             }
             /**
@@ -222,14 +228,26 @@ public class TemplateParser {
             ruleNumber++;
         }
 
-        return constructTemplate(name, xSize, ySize, zSize, xOffset, yOffset, zOffset, templateData, ruleArray, entityRuleArray, validation);
+        return constructTemplate(
+            name,
+            xSize,
+            ySize,
+            zSize,
+            xOffset,
+            yOffset,
+            zOffset,
+            templateData,
+            ruleArray,
+            entityRuleArray,
+            validation);
     }
 
     private TemplateRule parseRule(List<String> templateLines, String ruleType) throws TemplateRuleParsingException {
         return StructurePluginManager.getRule(templateLines, ruleType);
     }
 
-    private StructureTemplate constructTemplate(String name, int x, int y, int z, int xo, int yo, int zo, short[] templateData, TemplateRule[] rules, TemplateRuleEntity[] entityRules, StructureValidator validation) {
+    private StructureTemplate constructTemplate(String name, int x, int y, int z, int xo, int yo, int zo,
+        short[] templateData, TemplateRule[] rules, TemplateRuleEntity[] entityRules, StructureValidator validation) {
         StructureTemplate template = new StructureTemplate(name, x, y, z, xo, yo, zo);
         template.setRuleArray(rules);
         template.setEntityRules(entityRules);
@@ -241,7 +259,8 @@ public class TemplateParser {
     /**
      * should parse layer and insert direcly into templateData
      */
-    private void parseLayer(List<String> templateLines, int yLayer, int xSize, int ySize, int zSize, short[] templateData) {
+    private void parseLayer(List<String> templateLines, int yLayer, int xSize, int ySize, int zSize,
+        short[] templateData) {
         int z = 0;
         for (String st : templateLines) {
             lineNumber++;

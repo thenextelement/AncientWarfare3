@@ -2,6 +2,7 @@ package xyz.dylanlogan.ancientwarfare.npc.trade;
 
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
+
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
 
 public final class POTradeWithdrawEntry extends POTradeTransferEntry {
@@ -28,6 +29,7 @@ public final class POTradeWithdrawEntry extends POTradeTransferEntry {
 
     public static enum POTradeWithdrawType implements TransferType {
         ALL_OF {
+
             @Override
             public void doTransfer(IInventory storage, IInventory move, int side, ItemStack filter) {
                 int count = InventoryTools.getCountOf(move, side, filter);
@@ -37,6 +39,7 @@ public final class POTradeWithdrawEntry extends POTradeTransferEntry {
             }
         },
         FILL_TO {
+
             @Override
             public void doTransfer(IInventory storage, IInventory move, int side, ItemStack filter) {
                 int count = InventoryTools.getCountOf(storage, -1, filter);

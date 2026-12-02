@@ -1,14 +1,16 @@
 package xyz.dylanlogan.ancientwarfare.core.crafting;
 
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.oredict.ShapelessOreRecipe;
-import xyz.dylanlogan.ancientwarfare.core.interfaces.IResearchRecipe;
-import xyz.dylanlogan.ancientwarfare.core.research.ResearchGoal;
-
 import java.util.HashSet;
 import java.util.Set;
 
-public class UnformedRecipeResearched extends ShapelessOreRecipe implements IResearchRecipe{
+import net.minecraft.item.ItemStack;
+import net.minecraftforge.oredict.ShapelessOreRecipe;
+
+import xyz.dylanlogan.ancientwarfare.core.interfaces.IResearchRecipe;
+import xyz.dylanlogan.ancientwarfare.core.research.ResearchGoal;
+
+public class UnformedRecipeResearched extends ShapelessOreRecipe implements IResearchRecipe {
+
     private final Set<Integer> neededResearch = new HashSet<Integer>();
 
     public UnformedRecipeResearched(ItemStack result, Object... recipe) {
@@ -24,16 +26,15 @@ public class UnformedRecipeResearched extends ShapelessOreRecipe implements IRes
     public int getRecipeHeight() {
         int sqrt = (int) Math.sqrt(getRecipeSize());
         int diff = getRecipeSize() - (sqrt * sqrt);
-        if(diff != 0)
-            return sqrt + 1;
+        if (diff != 0) return sqrt + 1;
         return sqrt;
     }
 
     @Override
     public int getRecipeWidth() {
         int h = getRecipeHeight();
-        for(int i = 1; i < h + 2; i++){
-            if(h * i >= getRecipeSize()){
+        for (int i = 1; i < h + 2; i++) {
+            if (h * i >= getRecipeSize()) {
                 return i;
             }
         }

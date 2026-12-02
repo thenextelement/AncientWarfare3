@@ -1,7 +1,7 @@
 package xyz.dylanlogan.ancientwarfare.structure.block;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -15,11 +15,12 @@ import net.minecraft.util.IIcon;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import xyz.dylanlogan.ancientwarfare.core.network.NetworkHandler;
 import xyz.dylanlogan.ancientwarfare.structure.item.AWStructuresItemLoader;
 import xyz.dylanlogan.ancientwarfare.structure.tile.TileAdvancedSpawner;
-
-import java.util.List;
 
 public class BlockAdvancedSpawner extends Block {
 
@@ -38,7 +39,8 @@ public class BlockAdvancedSpawner extends Block {
         TileEntity te = world.getTileEntity(x, y, z);
         if (te instanceof TileAdvancedSpawner) {
             TileAdvancedSpawner spawner = (TileAdvancedSpawner) te;
-            if (spawner.getSettings().isTransparent()) {
+            if (spawner.getSettings()
+                .isTransparent()) {
                 return transparentIcon;
             }
         }
@@ -62,8 +64,9 @@ public class BlockAdvancedSpawner extends Block {
     }
 
     @Override
-    public void addCollisionBoxesToList(World world, int x, int y, int z, AxisAlignedBB maskBB, List list, Entity entity){
-        if(world.loadedEntityList.contains(entity)){
+    public void addCollisionBoxesToList(World world, int x, int y, int z, AxisAlignedBB maskBB, List list,
+        Entity entity) {
+        if (world.loadedEntityList.contains(entity)) {
             super.addCollisionBoxesToList(world, x, y, z, maskBB, list, entity);
         }
     }
@@ -110,7 +113,8 @@ public class BlockAdvancedSpawner extends Block {
         if (te instanceof TileAdvancedSpawner) {
             ItemStack item = new ItemStack(this);
             NBTTagCompound settings = new NBTTagCompound();
-            ((TileAdvancedSpawner) te).getSettings().writeToNBT(settings);
+            ((TileAdvancedSpawner) te).getSettings()
+                .writeToNBT(settings);
             item.setTagInfo("spawnerSettings", settings);
             return item;
         }
@@ -118,11 +122,13 @@ public class BlockAdvancedSpawner extends Block {
     }
 
     @Override
-    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int sideHit, float hitX, float hitY, float hitZ) {
+    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int sideHit, float hitX,
+        float hitY, float hitZ) {
         if (player.capabilities.isCreativeMode) {
             if (!world.isRemote) {
                 if (player.isSneaking()) {
-                    NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_SPAWNER_ADVANCED_BLOCK_INVENTORY, x, y, z);
+                    NetworkHandler.INSTANCE
+                        .openGui(player, NetworkHandler.GUI_SPAWNER_ADVANCED_BLOCK_INVENTORY, x, y, z);
                 } else {
                     NetworkHandler.INSTANCE.openGui(player, NetworkHandler.GUI_SPAWNER_ADVANCED_BLOCK, x, y, z);
                 }

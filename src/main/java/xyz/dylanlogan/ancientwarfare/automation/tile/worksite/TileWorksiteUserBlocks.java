@@ -1,5 +1,10 @@
 package xyz.dylanlogan.ancientwarfare.automation.tile.worksite;
 
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Objects;
+
 import net.minecraft.block.Block;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
@@ -8,15 +13,11 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
+
 import xyz.dylanlogan.ancientwarfare.api.IAncientWarfarePlantable;
 import xyz.dylanlogan.ancientwarfare.core.block.BlockRotationHandler;
 import xyz.dylanlogan.ancientwarfare.core.util.BlockPosition;
 import xyz.dylanlogan.ancientwarfare.core.util.InventoryTools;
-
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Objects;
 
 public abstract class TileWorksiteUserBlocks extends TileWorksiteBlockBased {
 
@@ -26,7 +27,7 @@ public abstract class TileWorksiteUserBlocks extends TileWorksiteBlockBased {
 
     /**
      * flag should be set to true whenever updating inventory internally (e.g. harvesting blocks) to prevent
-     * unnecessary inventory rescanning.  should be set back to false after blocks are added to inventory
+     * unnecessary inventory rescanning. should be set back to false after blocks are added to inventory
      */
     private boolean shouldCountResources;
 
@@ -53,48 +54,58 @@ public abstract class TileWorksiteUserBlocks extends TileWorksiteBlockBased {
         return stack.getItem() == Items.dye && stack.getItemDamage() == 15;
     }
 
-    protected boolean isFarmable(Block block){
-        try{
+    protected boolean isFarmable(Block block) {
+        try {
             return isFarmable(block, 0, 0, 0);
-        }catch (Exception e){
+        } catch (Exception e) {
             return false;
         }
     }
 
-    protected boolean isFarmable(Block block, int x, int y, int z){
+    protected boolean isFarmable(Block block, int x, int y, int z) {
         return block instanceof IPlantable;
     }
 
-    protected boolean canReplace(int x, int y, int z){
-        return worldObj.getBlock(x, y, z).isReplaceable(worldObj, x, y, z);
+    protected boolean canReplace(int x, int y, int z) {
+        return worldObj.getBlock(x, y, z)
+            .isReplaceable(worldObj, x, y, z);
     }
 
-    protected boolean tryPlace(ItemStack stack, int x, int y, int z, ForgeDirection face){
+    protected boolean tryPlace(ItemStack stack, int x, int y, int z, ForgeDirection face) {
         ForgeDirection direction = face.getOpposite();
-        if(stack.getItem() instanceof IAncientWarfarePlantable) {
-            return ((IAncientWarfarePlantable) stack.getItem()).tryPlant(worldObj, x + direction.offsetX, y + direction.offsetY, z + direction.offsetZ, stack.copy());
+        if (stack.getItem() instanceof IAncientWarfarePlantable) {
+            return ((IAncientWarfarePlantable) stack.getItem())
+                .tryPlant(worldObj, x + direction.offsetX, y + direction.offsetY, z + direction.offsetZ, stack.copy());
         }
         EntityPlayer owner = getOwnerAsPlayer();
-        if(owner.isEntityInvulnerable()){
+        if (owner.isEntityInvulnerable()) {
             owner.inventory.setInventorySlotContents(owner.inventory.currentItem, stack);
         }
-        return stack.tryPlaceItemIntoWorld(owner, worldObj, x + direction.offsetX, y + direction.offsetY, z + direction.offsetZ, face.ordinal(), 0.25F, 0.25F, 0.25F);
+        return stack.tryPlaceItemIntoWorld(
+            owner,
+            worldObj,
+            x + direction.offsetX,
+            y + direction.offsetY,
+            z + direction.offsetZ,
+            face.ordinal(),
+            0.25F,
+            0.25F,
+            0.25F);
     }
 
     protected final void pickupItems() {
         List<EntityItem> items = getEntitiesWithinBounds(EntityItem.class);
-        if(items.isEmpty())
-            return;
+        if (items.isEmpty()) return;
         int[] indices = getIndicesForPickup();
         ItemStack stack;
         for (EntityItem item : items) {
-            if(item.isEntityAlive()) {
+            if (item.isEntityAlive()) {
                 stack = item.getEntityItem();
                 if (stack != null) {
                     stack = InventoryTools.mergeItemStack(inventory, stack, indices);
                     if (stack != null) {
                         item.setEntityItemStack(stack);
-                    }else{
+                    } else {
                         item.setDead();
                     }
                 }
@@ -102,13 +113,13 @@ public abstract class TileWorksiteUserBlocks extends TileWorksiteBlockBased {
         }
     }
 
-    protected int[] getIndicesForPickup(){
+    protected int[] getIndicesForPickup() {
         return inventory.getRawIndicesCombined();
     }
 
     @Override
     protected void validateCollection(Collection<BlockPosition> blocks) {
-        if(!hasWorkBounds()){
+        if (!hasWorkBounds()) {
             blocks.clear();
             return;
         }
@@ -134,7 +145,7 @@ public abstract class TileWorksiteUserBlocks extends TileWorksiteBlockBased {
         }
     }
 
-    //TODO implement to check target blocks, clear invalid ones
+    // TODO implement to check target blocks, clear invalid ones
     public void onTargetsAdjusted() {
         onBoundsAdjusted();
     }
@@ -169,7 +180,7 @@ public abstract class TileWorksiteUserBlocks extends TileWorksiteBlockBased {
     public void setTargetBlocks(byte[] targets) {
         boolean change = !Objects.deepEquals(targetMap, targets);
         targetMap = targets;
-        if(change) {
+        if (change) {
             onTargetsAdjusted();
             markDirty();
         }
@@ -191,7 +202,7 @@ public abstract class TileWorksiteUserBlocks extends TileWorksiteBlockBased {
 
     protected abstract void countResources();
 
-    protected final class SlotListener extends BlockRotationHandler.InventorySided{
+    protected final class SlotListener extends BlockRotationHandler.InventorySided {
 
         public SlotListener(int inventorySize) {
             super(TileWorksiteUserBlocks.this, BlockRotationHandler.RotationType.FOUR_WAY, inventorySize);
@@ -200,24 +211,21 @@ public abstract class TileWorksiteUserBlocks extends TileWorksiteBlockBased {
         @Override
         public ItemStack decrStackSize(int var1, int var2) {
             ItemStack result = super.decrStackSize(var1, var2);
-            if(result != null && getFilterForSlot(var1) != null)
-                shouldCountResources = true;
+            if (result != null && getFilterForSlot(var1) != null) shouldCountResources = true;
             return result;
         }
 
         @Override
         public ItemStack getStackInSlotOnClosing(int var1) {
             ItemStack result = super.getStackInSlotOnClosing(var1);
-            if(result != null && getFilterForSlot(var1) != null)
-                shouldCountResources = true;
+            if (result != null && getFilterForSlot(var1) != null) shouldCountResources = true;
             return result;
         }
 
         @Override
         public void setInventorySlotContents(int var1, ItemStack var2) {
             super.setInventorySlotContents(var1, var2);
-            if(getFilterForSlot(var1) != null)
-                shouldCountResources = true;
+            if (getFilterForSlot(var1) != null) shouldCountResources = true;
         }
     }
 }

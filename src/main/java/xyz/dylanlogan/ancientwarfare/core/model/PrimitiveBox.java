@@ -1,13 +1,15 @@
 package xyz.dylanlogan.ancientwarfare.core.model;
 
-import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
-import org.lwjgl.opengl.GL11;
-
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
+import org.lwjgl.opengl.GL11;
+
+import xyz.dylanlogan.ancientwarfare.core.util.StringTools;
+
 public class PrimitiveBox extends Primitive {
-    float x1, y1, z1, x2, y2, z2;//extends of bounding box in local space (post rotation) -- used for w/l/h for boxes
+
+    float x1, y1, z1, x2, y2, z2;// extends of bounding box in local space (post rotation) -- used for w/l/h for boxes
 
     public PrimitiveBox(ModelPiece parent) {
         super(parent);
@@ -37,7 +39,8 @@ public class PrimitiveBox extends Primitive {
         return z2 - z1;
     }
 
-    public PrimitiveBox(ModelPiece parent, float x1, float y1, float z1, float x2, float y2, float z2, float rx, float ry, float rz, float tx, float ty) {
+    public PrimitiveBox(ModelPiece parent, float x1, float y1, float z1, float x2, float y2, float z2, float rx,
+        float ry, float rz, float tx, float ty) {
         this(parent);
         this.x1 = x1;
         this.y1 = y1;
@@ -93,7 +96,7 @@ public class PrimitiveBox extends Primitive {
             l = 1;
         }
 
-//render the cube. only called a single time when building the display list for a piece
+        // render the cube. only called a single time when building the display list for a piece
         if (rx != 0) {
             GL11.glRotatef(rx, 1, 0, 0);
         }
@@ -106,7 +109,7 @@ public class PrimitiveBox extends Primitive {
 
         GL11.glBegin(GL11.GL_QUADS);
 
-        //front side
+        // front side
         tx1 = (tx + l) * px;
         ty1 = (th - (ty + l + h)) * py;
         tx2 = (tx + l + w) * px;
@@ -123,7 +126,7 @@ public class PrimitiveBox extends Primitive {
         GL11.glTexCoord2f(tx1, ty2);
         GL11.glVertex3f(x1, y2, z2);
 
-        ////rear side
+        //// rear side
         tx1 = (tx + l + l + w) * px;
         ty1 = (th - (ty + l + h)) * py;
         tx2 = (tx + l + w + l + w) * px;
@@ -140,7 +143,7 @@ public class PrimitiveBox extends Primitive {
         GL11.glTexCoord2f(tx1, ty2);
         GL11.glVertex3f(x2, y2, z1);
 
-        //right side
+        // right side
         tx1 = (tx + l + w) * px;
         ty1 = (th - (ty + l + h)) * py;
         tx2 = (tx + l + w + l) * px;
@@ -157,7 +160,7 @@ public class PrimitiveBox extends Primitive {
         GL11.glTexCoord2f(tx1, ty2);
         GL11.glVertex3f(x1, y2, z1);
 
-//  //left side
+        // //left side
         tx1 = (tx) * px;
         ty1 = (th - (ty + l + h)) * py;
         tx2 = (tx + l) * px;
@@ -174,7 +177,7 @@ public class PrimitiveBox extends Primitive {
         GL11.glTexCoord2f(tx1, ty2);
         GL11.glVertex3f(x2, y2, z2);
 
-//  //top side
+        // //top side
         tx1 = (tx + l) * px;
         ty1 = (th - (ty + l)) * py;
         tx2 = (tx + l + w) * px;
@@ -191,7 +194,7 @@ public class PrimitiveBox extends Primitive {
         GL11.glTexCoord2f(tx1, ty2);
         GL11.glVertex3f(x2, y2, z2);
 
-//  //bottom side
+        // //bottom side
         tx1 = (tx + l + w) * px;
         ty1 = (th - (ty + l)) * py;
         tx2 = (tx + l + w + w) * px;
@@ -213,15 +216,41 @@ public class PrimitiveBox extends Primitive {
 
     @Override
     public void addPrimitiveLines(ArrayList<String> lines) {
-        StringBuilder b = new StringBuilder("box=").append(parent.getName()).append(",");
-        b.append(x).append(",").append(y).append(",").append(z).append(",").append(rx).append(",").append(ry).append(",").append(rz).append(",").append(tx()).append(",").append(ty()).append(",");
-        b.append(x1).append(",").append(y1).append(",").append(z1).append(",").append(x2).append(",").append(y2).append(",").append(z2);
+        StringBuilder b = new StringBuilder("box=").append(parent.getName())
+            .append(",");
+        b.append(x)
+            .append(",")
+            .append(y)
+            .append(",")
+            .append(z)
+            .append(",")
+            .append(rx)
+            .append(",")
+            .append(ry)
+            .append(",")
+            .append(rz)
+            .append(",")
+            .append(tx())
+            .append(",")
+            .append(ty())
+            .append(",");
+        b.append(x1)
+            .append(",")
+            .append(y1)
+            .append(",")
+            .append(z1)
+            .append(",")
+            .append(x2)
+            .append(",")
+            .append(y2)
+            .append(",")
+            .append(z2);
         lines.add(b.toString());
     }
 
     @Override
     public void readFromLine(String[] lineBits) {
-//  String parent = lineBits[0];
+        // String parent = lineBits[0];
         x = StringTools.safeParseFloat(lineBits[1]);
         y = StringTools.safeParseFloat(lineBits[2]);
         z = StringTools.safeParseFloat(lineBits[3]);
@@ -265,31 +294,31 @@ public class PrimitiveBox extends Primitive {
                 setImagePixel(image, x, y, 0xffff0000);
             }
         }
-        //left face
+        // left face
         for (x = u; x < u + l; x++) {
             for (y = v + l; y < v + l + h; y++) {
                 setImagePixel(image, x, y, 0xff00aa00);
             }
         }
-        //right face
+        // right face
         for (x = u + l + w; x < u + l + w + l; x++) {
             for (y = v + l; y < v + l + h; y++) {
                 setImagePixel(image, x, y, 0xff00ff00);
             }
         }
-        //rear face
+        // rear face
         for (x = u + l + w + l; x < u + l + w + l + w; x++) {
             for (y = v + l; y < v + l + h; y++) {
                 setImagePixel(image, x, y, 0xffaa0000);
             }
         }
-        //top face
+        // top face
         for (x = u + l; x < u + l + w; x++) {
             for (y = v; y < v + l; y++) {
                 setImagePixel(image, x, y, 0xff0000ff);
             }
         }
-        //bottom face
+        // bottom face
         for (x = u + l + w; x < u + l + w + w; x++) {
             for (y = v; y < v + l; y++) {
                 setImagePixel(image, x, y, 0xff0000aa);

@@ -1,19 +1,20 @@
 package xyz.dylanlogan.ancientwarfare.structure.render;
 
+import java.util.HashMap;
+
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.ResourceLocation;
-import xyz.dylanlogan.ancientwarfare.core.util.RenderTools;
+
+import org.lwjgl.opengl.GL11;
+
 import xyz.dylanlogan.ancientwarfare.structure.entity.DualBoundingBox;
 import xyz.dylanlogan.ancientwarfare.structure.entity.EntityGate;
 import xyz.dylanlogan.ancientwarfare.structure.render.gate.RenderGateBasic;
 import xyz.dylanlogan.ancientwarfare.structure.render.gate.RenderGateDouble;
 import xyz.dylanlogan.ancientwarfare.structure.render.gate.RenderGateRotatingBridge;
 import xyz.dylanlogan.ancientwarfare.structure.render.gate.RenderGateSingle;
-import org.lwjgl.opengl.GL11;
-
-import java.util.HashMap;
 
 public final class RenderGateHelper extends Render {
 
@@ -37,14 +38,13 @@ public final class RenderGateHelper extends Render {
     public void doRender(Entity entity, double d0, double d1, double d2, float f, float f1) {
         GL11.glPushMatrix();
         EntityGate gate = (EntityGate) entity;
-        if(RenderManager.debugBoundingBox && !entity.isInvisible()){
+        if (RenderManager.debugBoundingBox && !entity.isInvisible()) {
             double x = d0 - entity.lastTickPosX, y = d1 - entity.lastTickPosY, z = d2 - entity.lastTickPosZ;
-            if(gate.edgePosition > 0 && entity.getBoundingBox() instanceof DualBoundingBox){
+            if (gate.edgePosition > 0 && entity.getBoundingBox() instanceof DualBoundingBox) {
                 renderOffsetAABB(((DualBoundingBox) entity.getBoundingBox()).getTop(), x, y, z);
                 renderOffsetAABB(((DualBoundingBox) entity.getBoundingBox()).getMin(), x, y, z);
                 renderOffsetAABB(((DualBoundingBox) entity.getBoundingBox()).getMax(), x, y, z);
-            }else
-                renderOffsetAABB(entity.getBoundingBox(), x, y, z);
+            } else renderOffsetAABB(entity.getBoundingBox(), x, y, z);
 
             GL11.glPopMatrix();
             return;
@@ -58,14 +58,18 @@ public final class RenderGateHelper extends Render {
         GL11.glTranslated(d0, d1, d2);
         GL11.glRotatef(f, 0, 1, 0);
         GL11.glScalef(-1, -1, 1);
-        this.gateRenders.get(gate.getGateType().getGlobalID()).doRender(entity, d0, d1, d2, f, f1);
+        this.gateRenders.get(
+            gate.getGateType()
+                .getGlobalID())
+            .doRender(entity, d0, d1, d2, f, f1);
         GL11.glColor4f(1.f, 1.f, 1.f, 1.f);
         GL11.glPopMatrix();
     }
 
     @Override
     protected ResourceLocation getEntityTexture(Entity entity) {
-        return ((EntityGate) entity).getGateType().getTexture();
+        return ((EntityGate) entity).getGateType()
+            .getTexture();
     }
 
 }

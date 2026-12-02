@@ -1,13 +1,14 @@
 package xyz.dylanlogan.ancientwarfare.core.crafting;
 
-import cpw.mods.fml.relauncher.ReflectionHelper;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.oredict.ShapedOreRecipe;
-import xyz.dylanlogan.ancientwarfare.core.interfaces.IResearchRecipe;
-import xyz.dylanlogan.ancientwarfare.core.research.ResearchGoal;
-
 import java.util.HashSet;
 import java.util.Set;
+
+import net.minecraft.item.ItemStack;
+import net.minecraftforge.oredict.ShapedOreRecipe;
+
+import cpw.mods.fml.relauncher.ReflectionHelper;
+import xyz.dylanlogan.ancientwarfare.core.interfaces.IResearchRecipe;
+import xyz.dylanlogan.ancientwarfare.core.research.ResearchGoal;
 
 public class RecipeResearched extends ShapedOreRecipe implements IResearchRecipe {
 

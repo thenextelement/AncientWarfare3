@@ -1,8 +1,9 @@
 package xyz.dylanlogan.ancientwarfare.core.network;
 
-import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
+
+import io.netty.buffer.ByteBuf;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IItemClickable;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IItemKeyInterface;
 import xyz.dylanlogan.ancientwarfare.core.interfaces.IItemKeyInterface.ItemKey;
@@ -40,18 +41,17 @@ public class PacketItemInteraction extends PacketBase {
     protected void execute(EntityPlayer player) {
         if (player != null) {
             ItemStack stack = player.getHeldItem();
-            if (stack == null)
-                return;
+            if (stack == null) return;
             if (type == 0) {
                 if (key >= 0 && key < ItemKey.values().length && stack.getItem() instanceof IItemKeyInterface) {
                     ((IItemKeyInterface) stack.getItem()).onKeyAction(player, stack, ItemKey.values()[key]);
                 }
-            } else if (type == 1)//item left-click
+            } else if (type == 1)// item left-click
             {
                 if (stack.getItem() instanceof IItemClickable) {
                     ((IItemClickable) stack.getItem()).onLeftClick(player, stack);
                 }
-            } else if (type == 2)//item right-click
+            } else if (type == 2)// item right-click
             {
                 if (stack.getItem() instanceof IItemClickable) {
                     ((IItemClickable) stack.getItem()).onRightClick(player, stack);

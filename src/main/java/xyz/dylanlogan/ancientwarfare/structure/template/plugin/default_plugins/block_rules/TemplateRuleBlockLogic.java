@@ -4,6 +4,7 @@ import net.minecraft.block.Block;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
+
 import xyz.dylanlogan.ancientwarfare.structure.api.IStructureBuilder;
 import xyz.dylanlogan.ancientwarfare.structure.block.BlockDataManager;
 
@@ -14,7 +15,7 @@ public class TemplateRuleBlockLogic extends TemplateRuleVanillaBlocks {
     public TemplateRuleBlockLogic(World world, int x, int y, int z, Block block, int meta, int turns) {
         super(world, x, y, z, block, meta, turns);
         TileEntity te = world.getTileEntity(x, y, z);
-        if(te!=null) {
+        if (te != null) {
             te.writeToNBT(tag);
             tag.removeTag("x");
             tag.removeTag("y");
@@ -22,8 +23,7 @@ public class TemplateRuleBlockLogic extends TemplateRuleVanillaBlocks {
         }
     }
 
-    public TemplateRuleBlockLogic() {
-    }
+    public TemplateRuleBlockLogic() {}
 
     @Override
     public void handlePlacement(World world, int turns, int x, int y, int z, IStructureBuilder builder) {
