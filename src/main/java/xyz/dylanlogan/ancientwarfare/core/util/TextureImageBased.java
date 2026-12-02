@@ -2,17 +2,20 @@ package xyz.dylanlogan.ancientwarfare.core.util;
 
 import java.awt.image.BufferedImage;
 
-import net.minecraft.client.renderer.texture.SimpleTexture;
+import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureUtil;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.util.ResourceLocation;
 
-public class TextureImageBased extends SimpleTexture {
+/**
+ * Not a SimpleTexture on purpose: MCPatcher (bundled in Angelica) unloads every SimpleTexture that has
+ * no backing resource file on each resource reload, which turned these textures into the missing texture.
+ */
+public class TextureImageBased extends AbstractTexture {
 
     BufferedImage image;
 
     public TextureImageBased(ResourceLocation par1ResourceLocation, BufferedImage image) {
-        super(par1ResourceLocation);
         this.image = image;
     }
 

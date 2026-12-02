@@ -6,17 +6,20 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
-import net.minecraft.client.renderer.texture.SimpleTexture;
+import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureUtil;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.util.ResourceLocation;
 
-public class TextureFileBased extends SimpleTexture {
+/**
+ * Not a SimpleTexture on purpose: MCPatcher (bundled in Angelica) unloads every SimpleTexture that has
+ * no backing resource file on each resource reload, which turned these textures into the missing texture.
+ */
+public class TextureFileBased extends AbstractTexture {
 
     private File file;
 
     public TextureFileBased(ResourceLocation par1ResourceLocation, File file) {
-        super(par1ResourceLocation);
         this.file = file;
     }
 
