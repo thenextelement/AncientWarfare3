@@ -1,5 +1,6 @@
 package xyz.dylanlogan.ancientwarfare.modeler;
 
+import xyz.dylanlogan.ancientwarfare.Tags;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.Mod.EventHandler;
 import cpw.mods.fml.common.Mod.Instance;
@@ -19,7 +20,7 @@ import xyz.dylanlogan.ancientwarfare.modeler.proxy.CommonProxyModeler;
         (
                 name = "Ancient Warfare Model Editor",
                 modid = "AncientWarfareModeler",
-                version = "@VERSION@",
+                version = Tags.VERSION,
                 dependencies = "required-after:AncientWarfare"
         )
 

@@ -1,5 +1,6 @@
 package xyz.dylanlogan.ancientwarfare.npc;
 
+import xyz.dylanlogan.ancientwarfare.Tags;
 import cpw.mods.fml.client.event.ConfigChangedEvent.OnConfigChangedEvent;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
@@ -36,7 +37,7 @@ import xyz.dylanlogan.ancientwarfare.npc.proxy.NpcCommonProxy;
         (
                 name = "Ancient Warfare NPCs",
                 modid = "AncientWarfareNpc",
-                version = "@VERSION@",
+                version = Tags.VERSION,
                 dependencies = "required-after:AncientWarfare"
         )
 

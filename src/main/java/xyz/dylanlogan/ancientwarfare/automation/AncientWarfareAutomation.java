@@ -1,5 +1,6 @@
 package xyz.dylanlogan.ancientwarfare.automation;
 
+import xyz.dylanlogan.ancientwarfare.Tags;
 import cpw.mods.fml.client.event.ConfigChangedEvent.OnConfigChangedEvent;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
@@ -29,7 +30,7 @@ import xyz.dylanlogan.ancientwarfare.core.proxy.CommonProxyBase;
         (
                 name = "Ancient Warfare Automation",
                 modid = "AncientWarfareAutomation",
-                version = "@VERSION@",
+                version = Tags.VERSION,
                 dependencies = "required-after:AncientWarfare;after:CoFHCore;after:BuildCraft|Core"
         )
 public class AncientWarfareAutomation {

@@ -1,5 +1,6 @@
 package xyz.dylanlogan.ancientwarfare.structure;
 
+import xyz.dylanlogan.ancientwarfare.Tags;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.Mod.EventHandler;
@@ -37,7 +38,7 @@ import xyz.dylanlogan.ancientwarfare.structure.world_gen.WorldStructureGenerator
         (
                 name = "Ancient Warfare Structures",
                 modid = "AncientWarfareStructure",
-                version = "@VERSION@",
+                version = Tags.VERSION,
                 dependencies = "required-after:AncientWarfare"
         )
 

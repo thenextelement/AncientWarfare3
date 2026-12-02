@@ -1,5 +1,6 @@
 package xyz.dylanlogan.ancientwarfare.core;
 
+import xyz.dylanlogan.ancientwarfare.Tags;
 import cpw.mods.fml.client.event.ConfigChangedEvent.OnConfigChangedEvent;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Mod;
@@ -29,7 +30,7 @@ import xyz.dylanlogan.ancientwarfare.core.research.ResearchTracker;
         (
                 name = "Ancient Warfare Core",
                 modid = AncientWarfareCore.modID,
-                version = "@VERSION@",
+                version = Tags.VERSION,
                 guiFactory = "xyz.dylanlogan.ancientwarfare.core.gui.options.OptionsGuiFactory"
         )
 public class AncientWarfareCore {

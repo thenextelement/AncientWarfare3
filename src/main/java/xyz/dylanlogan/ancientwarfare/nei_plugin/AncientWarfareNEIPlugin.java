@@ -1,5 +1,6 @@
 package xyz.dylanlogan.ancientwarfare.nei_plugin;
 
+import xyz.dylanlogan.ancientwarfare.Tags;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.Mod.EventHandler;
@@ -10,7 +11,7 @@ import xyz.dylanlogan.ancientwarfare.core.config.AWLog;
         (
                 name = "Ancient Warfare NEI Plugin",
                 modid = "AncientWarfareNEIPlugin",
-                version = "@VERSION@",
+                version = Tags.VERSION,
                 dependencies = "required-after:AncientWarfare;after:NotEnoughItems"
         )
 public class AncientWarfareNEIPlugin {
